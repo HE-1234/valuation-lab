@@ -1,14 +1,7 @@
-import {MCD_MESSAGES} from './mcd-messages.js';
-import {UBER_MESSAGES} from './uber-messages.js';
-import {NFLX_MESSAGES} from './nflx-messages.js';
-import {UMC_MESSAGES} from './umc-messages.js';
-import {CEVA_MESSAGES} from './ceva-messages.js';
-import {KEYS_MESSAGES} from './keys-messages.js';
-import {amdH1Revenue,fullFiscalRevenue} from './amd-periods.js';
-import {operatingCashChange,operatingCashPolicy} from './fn-operating-cash.js';
+import {openingStubRevenue,fullFiscalRevenue} from './annual-revenue-basis.js';
+import {operatingCashChange,operatingCashPolicy} from './annual-operating-cash.js';
 import {fixedCapitalSettlement,operatingInvestment,fixedCapitalFundingIssues} from './fixed-capital-funding.js';
-import {incrementalCaseVersion,incrementalIdentityValid} from './incremental-research-identity.js';
-// Explicit, editable horizon sensitivities. Frozen research cases are never changed.
+// Legacy research sensitivities retained for opening older, explicitly saved schedules.
 import {marginPathIssues,marginAtYear} from './margin-path.js';
 import {RESEARCH_PROFILE_ID,RESEARCH_VERSION} from './annual-research-identity.js';
 export const ANNUAL_GROWTH_HORIZON_VERSION='annual-growth-horizon-v1';
@@ -65,7 +58,7 @@ export function calculateDerivedReinvestment(d,revenueRows,{baselineAnnual=d.der
  return revenueRows.map((row,i)=>{
   const revenue=typeof row==='number'?row:row?.revenue;
   if(!finite(revenue)||revenue<=0)throw Error(`Year ${i+1}: a positive finite revenue is required.`);
-  const full=revenue+amdH1Revenue(d,i),delta=full-prior;prior=full;
+  const full=revenue+openingStubRevenue(d,i),delta=full-prior;prior=full;
   let investment;
   if(i<baselineAnnual.length){
    const base=baselineAnnual[i],baseDelta=fullFiscalRevenue(d,base,i)-basePrior;basePrior=fullFiscalRevenue(d,base,i);
@@ -84,23 +77,16 @@ export function calculateDerivedReinvestment(d,revenueRows,{baselineAnnual=d.der
 }
 
 function requireAnnualIdentity(d,c){
- const fundingIssues=fixedCapitalFundingIssues(d);if(fundingIssues.length)throw Error(fundingIssues.join(' '));
  if(!object(d)||![1,2].includes(d.schemaVersion)||!validRows(d.annual)||!validTerminal(d.terminal)||!finite(d.anchor?.revenue)||d.anchor.revenue<=0)throw Error('Complete valid annual and terminal inputs before deriving a growth horizon.');
- if((d.incrementalResearch&&!incrementalIdentityValid(d))||!c||d.profileId!==RESEARCH_PROFILE_ID||d.version!==(incrementalCaseVersion(c)||RESEARCH_VERSION)||d.sourceScenario!==c.scenario||d.caseId!==`${incrementalCaseVersion(c)||RESEARCH_VERSION}:${c.ticker}:${c.scenario}`||(d.schemaVersion===2&&d.derivedForecast?.sourceForecastHorizonYears!==c.forecastHorizonYears)||d.forecastHorizonYears!==d.annual.length||(d.schemaVersion===1&&d.forecastHorizonYears!==c.forecastHorizonYears)||d.ticker!==c.ticker||d.currency!==c.currency||d.discountOrigin!==c.valuationTiming?.discountOrigin||(!d.incrementalResearch&&d.anchor.revenue!==c.anchor?.revenue))throw Error('The derived forecast must retain its original dated research identity.');
-
+ const fundingIssues=fixedCapitalFundingIssues(d,c);if(fundingIssues.length)throw Error(fundingIssues.join(' '));
+ const reviewed=c?.incrementalResearch,identity=d.incrementalResearch;
+ const comparableMetadata=identity===undefined&&reviewed===undefined||object(identity)&&object(reviewed)
+  &&Object.keys(identity).length===Object.keys(reviewed).length&&Object.entries(reviewed).every(([key,value])=>identity[key]===value);
+ const version=reviewed?.version??RESEARCH_VERSION;
+ if(!c||!comparableMetadata||d.profileId!==RESEARCH_PROFILE_ID||d.version!==version||d.sourceScenario!==c.scenario||d.caseId!==`${version}:${c.ticker}:${c.scenario}`||(d.schemaVersion===2&&d.derivedForecast?.sourceForecastHorizonYears!==c.forecastHorizonYears)||d.forecastHorizonYears!==d.annual.length||(d.schemaVersion===1&&d.forecastHorizonYears!==c.forecastHorizonYears)||d.ticker!==c.ticker||d.currency!==c.currency||d.discountOrigin!==c.valuationTiming?.discountOrigin||d.anchor.revenue!==c.anchor?.revenue)throw Error('The derived forecast must retain its original dated research identity.');
 }
 
 export function deriveAnnualGrowthHorizon(d,c,{growthMaturityYear,explicitEarlyYears,marginalSalesCapital}={}){
- if(d?.ticker==='CEVA')throw Error(CEVA_MESSAGES.horizon[0]);
- if(d?.ticker==='MCD')throw Error(MCD_MESSAGES.terminal[0]);
- if(d?.ticker==='UBER')throw Error(UBER_MESSAGES.horizon[0]);
- if(d?.ticker==='NFLX')throw Error(NFLX_MESSAGES.horizon[0]);
- if(d?.ticker==='UMC')throw Error(UMC_MESSAGES.horizon[0]);
- if(d?.ticker==='RMBS')throw Error('RMBS retains ten rolling June years; edit the existing annual schedule.');
- if(d?.ticker==='KEYS')throw Error(KEYS_MESSAGES.horizon[0]);
- if(d?.ticker==='ARM')throw Error('ARM retains its reviewed ten-year component and funding schedule.');
- if(d?.ticker==='SNDK')throw Error('SNDK retains its reviewed ten-year schedule; horizon regeneration is outside the funding model.');
- if(d?.ticker==='CRDO')throw Error('CRDO retains its reviewed ten-year schedule; horizon regeneration is outside the funding model.');
  requireAnnualIdentity(d,c); if(!ANNUAL_GROWTH_HORIZONS.includes(growthMaturityYear))throw Error('Choose 10, 15 or 20 years to stable revenue growth.');
  if(d.schemaVersion===2){const issues=annualHorizonIssues(d);if(issues.length)throw Error(issues.join(' '));}
  const previous=d.schemaVersion===2?d.derivedForecast:null;
@@ -147,7 +133,7 @@ export function deriveAnnualGrowthHorizon(d,c,{growthMaturityYear,explicitEarlyY
    revenue=prior*(1+g);
   }
   if(!finite(revenue)||revenue<=0)throw Error(`Year ${year}: derived revenue exceeded the positive finite numerical range.`);
-  prior=revenue+amdH1Revenue(d,i);
+  prior=revenue+openingStubRevenue(d,i);
   const base=baselineAnnual[i];
   return base?{...base,revenue}:{year,period:`Year ${year} · derived extension`,revenue,margin:d.terminal.margin,taxRate:d.terminal.taxRate,reinvestment:0,wacc:d.terminal.wacc,...economicOverrides[year]};
  });
@@ -159,9 +145,6 @@ export function deriveAnnualGrowthHorizon(d,c,{growthMaturityYear,explicitEarlyY
  const investments=calculateDerivedReinvestment(next,next.annual);
  next.derivedForecast.generatedReinvestment=investments;
  next.annual.forEach((r,i)=>{r.reinvestment=Object.prototype.hasOwnProperty.call(investmentOverrides,r.year)?investmentOverrides[r.year]:investments[i];});
- if(next.ticker==='MRVL')next.annual.forEach((r,i)=>{r.period=`FY${2028+i}`;});
- if(next.ticker==='AMD')next.annual.forEach((r,i)=>{r.period=i?`FY${2026+i}`:'H2 FY2026';});
- if(next.ticker==='SNPS')next.annual.forEach((r,i)=>{r.period=`FY${2027+i}`;});
  const issues=annualHorizonIssues(next);if(issues.length)throw Error(issues.join(' '));
  return next;
 }
@@ -178,16 +161,6 @@ function currentMarginOverrides(d){
 // Existing rows remain exact. The adapter completes margin metadata and validates
 // the complete returned draft after replacing only the annual margin values.
 export function extendAnnualForMargin(d,c,terminalYear){
- if(d?.ticker==='CEVA'&&terminalYear>10)throw Error(CEVA_MESSAGES.horizon[0]);
- if(d?.ticker==='MCD'&&terminalYear>11)throw Error(MCD_MESSAGES.terminal[0]);
- if(d?.ticker==='UBER'&&terminalYear>10)throw Error(UBER_MESSAGES.horizon[0]);
- if(d?.ticker==='NFLX'&&terminalYear>10)throw Error(NFLX_MESSAGES.horizon[0]);
- if(d?.ticker==='UMC'&&terminalYear>10)throw Error(UMC_MESSAGES.horizon[0]);
- if(d?.ticker==='RMBS'&&terminalYear>10)throw Error('RMBS retains ten rolling June years; edit the existing annual schedule.');
- if(d?.ticker==='KEYS'&&terminalYear>10)throw Error(KEYS_MESSAGES.horizon[0]);
- if(d?.ticker==='ARM'&&terminalYear>10)throw Error('ARM margin endpoint cannot exceed its reviewed ten-year schedule.');
- if(d?.ticker==='SNDK'&&terminalYear>10)throw Error('SNDK margin endpoint cannot extend beyond its reviewed ten-year funding schedule.');
- if(d?.ticker==='CRDO'&&terminalYear>10)throw Error('CRDO margin endpoint cannot extend beyond its reviewed ten-year funding schedule.');
  requireAnnualIdentity(d,c);
  if(!Number.isInteger(terminalYear)||terminalYear<1||terminalYear>30)throw Error('Choose a margin endpoint from year 1 to year 30.');
  if(d.schemaVersion===2){const issues=annualHorizonIssues(d);if(issues.length)throw Error(issues.join(' '));}
@@ -215,8 +188,5 @@ export function extendAnnualForMargin(d,c,terminalYear){
   next.derivedForecast.generatedReinvestment.push(reinvestment);prior=revenue;
  }
  next.forecastHorizonYears=next.annual.length;next.userEdited=true;
- if(next.ticker==='MRVL')next.annual.forEach((r,i)=>{r.period=`FY${2028+i}`;});
- if(next.ticker==='AMD')next.annual.forEach((r,i)=>{r.period=i?`FY${2026+i}`:'H2 FY2026';});
- if(next.ticker==='SNPS')next.annual.forEach((r,i)=>{r.period=`FY${2027+i}`;});
  return next;
 }

@@ -37,7 +37,9 @@ test('renewed workspace: fresh default and all fourteen companies use complete r
   if(c.anchor.fiscalCalendarCaution)assert.ok(h.get('#research-editor').textContent.includes(c.anchor.fiscalCalendarCaution),c.ticker+' fiscal caution missing');
   assert.ok(h.get('#research-editor').textContent.includes(c.anchor.classification),c.ticker+' anchor classification missing');
  }
- assert.deepEqual(h.requests,['./data/renewed-research-2026-10-17/cases.json','./data/studio-research-presets-2026-10-17-v1.json']);
+ assert.deepEqual(h.requests,['./data/renewed-research-2026-10-17/cases.json','./data/current-universe.json',
+  './data/company-base-cases.json','./data/company-history.json','./data/damodaran-reference-tables.json',
+  './data/studio-research-presets-2026-10-17-v1.json']);
 });
 
 test('renewed workspace: repeated live number and text edits preserve focused controls and editor DOM',async()=>{
@@ -188,31 +190,37 @@ test('renewed workspace: runtime actions never read or overwrite legacy Studio a
  const storage=new Map(legacy),h=await startResearchWorkspace({storage});
  h.input(h.field('annual','revenue',0),'600000');h.input('#research-notes','Annual only');h.action('load');h.action('undo');h.action('normalize');h.action('export');h.select('GOOG');h.select('AAPL');
  for(const [name,value]of legacy)assert.equal(storage.get(name),value,name);
- assert.ok(h.reads.every(name=>name.startsWith(RESEARCH_STORAGE_PREFIX)));assert.ok(h.writes.every(({key:name})=>name.startsWith(RESEARCH_STORAGE_PREFIX)));
+ const annualKey=name=>name.startsWith(RESEARCH_STORAGE_PREFIX)||/^valuation-lab-annual-base-v1:[A-Z0-9.-]+$/.test(name);
+ assert.deepEqual(h.reads.filter(name=>!annualKey(name)),[]);assert.deepEqual(h.writes.filter(({key:name})=>!annualKey(name)),[]);
 });
 
-test('renewed workspace: index initially shows only Year-by-year with coherent navigation and the legacy Studio retained',()=>{
+test('Studio opens Guided and exposes the Year-by-year and Historical routes',()=>{
  const document=minimalDocument();document.root.innerHTML=read('index.html');
  const active=document.querySelectorAll('[data-tab]').filter(el=>el.classList.contains('active'));
- assert.equal(active.length,1);assert.equal(active[0].dataset.tab,'renewed');assert.equal(active[0].getAttribute('aria-current'),'page');
- assert.equal(document.querySelector('#breadcrumb').textContent,'Studio / Year-by-year');
- const pages=document.querySelectorAll('.page').filter(el=>!el.classList.contains('hidden')&&!el.hidden);assert.equal(pages.length,1);assert.equal(pages[0].id,'renewed');
- assert.ok(document.querySelector('#renewed-research-app'));assert.ok(document.querySelector('#guided-app'));assert.ok(document.querySelector('#current').classList.contains('hidden'));
+ assert.equal(active.length,1);assert.equal(active[0].dataset.tab,'current');assert.equal(active[0].getAttribute('aria-current'),'page');
+ assert.equal(document.querySelector('#breadcrumb').textContent,'Studio / Guided valuation');
+ const pages=document.querySelectorAll('.page').filter(el=>!el.classList.contains('hidden')&&!el.hidden);assert.equal(pages.length,1);assert.equal(pages[0].id,'current');
+ assert.ok(document.querySelector('#renewed-research-app'));assert.ok(document.querySelector('#guided-app'));assert.ok(document.querySelector('#renewed').classList.contains('hidden'));
  assert.equal(document.querySelector('[data-tab="current"]').textContent,'Guided valuation');assert.equal(document.querySelector('[data-tab="current"]').getAttribute('aria-controls'),'current');
  assert.equal(document.querySelector('#renewed').querySelector('h1').textContent,'Annual valuation studio');assert.ok(document.querySelector('#renewed').querySelector('h1').classList.contains('sr-only'));
  const scripts=document.querySelectorAll('script').map(el=>el.getAttribute('src')).filter(Boolean);for(const script of ['app.js','guided.js','research-view.js'])assert.ok(scripts.includes(script));
 });
 
-test('renewed workspace: original scalar Studio baseline financial data remain byte-identical',()=>{
- // Captured from committed pre-integration source ea930d2, not from this build's
- // generated research package. Authorized schema-2 growth/UI edits are verified by
- // their own migration/golden tests; these hashes preserve financial evidence.
- const protectedFiles={
-  'data/company-base-cases.json':'883e8ed981bc307b7d477aca82e5978d05215234a57c5df9d3c551bac3d642c6',
-  'data/current-universe.json':'6f607bb6dd8707e91810bbdf251a8ffb358d1b44fe739ec2418c36fb3b9e8be1',
-  'data/current-market-references.json':'cb1ea4dd76a79c15a9379963e95ab5c52376fd499e6c105e1c75c2ff74c19850',
- };
- for(const [file,hash]of Object.entries(protectedFiles))assert.equal(createHash('sha256').update(read(file)).digest('hex'),hash,file);
+test('current filing data refresh independently from the frozen Historical teaching cases',()=>{
+ const historicalHash='6cdf199740c0549e32258211dd31abea59259cf46ecd7526b43bf932abf1e4b9';
+ assert.equal(createHash('sha256').update(read('data/companies.json')).digest('hex'),historicalHash);
+ const universe=JSON.parse(read('data/current-universe.json'));
+ const references=JSON.parse(read('data/current-market-references.json'));
+ assert.equal(universe.companies.length,56);
+ for(const company of universe.companies){
+  const snapshot=company.snapshots.find(row=>row.id===company.currentSnapshotId);
+  assert.ok(snapshot?.sourceUrl,company.ticker);
+  assert.equal(company.referenceQuote.date,universe.asOf,company.ticker);
+  assert.equal(company.referenceQuote.currency,company.currency,company.ticker);
+  assert.ok(company.referenceQuote.price>0&&company.referenceQuote.sourceUrl.startsWith('https://'),company.ticker);
+ }
+ assert.equal(references.riskFreeReference.observationDate,universe.asOf);
+ assert.equal(references.equityRiskPremiumReference.referenceDate,universe.asOf);
 });
 
 test('renewed workspace: annual simulation receives exact draft, saves per company and cleans up before rerender',async()=>{

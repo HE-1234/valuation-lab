@@ -1,5 +1,10 @@
 import * as guidedAnnualAvailability from '../dist/guided-annual-availability.js';
 import * as numberDisplay from '../dist/number-display.js';
+import {guidedBasesFor} from '../dist/guided-bases.js';
+import {bindGuidedMessages} from '../dist/guided-localization.js';
+import * as damodaranStudio from '../dist/damodaran-studio.js';
+import {localizedText,t} from '../dist/i18n.js';
+import {myValuationsButtonHTML,mountMyValuations} from '../dist/my-valuations-view.js';
 // Minimal DOM execution fixture; deliberately not a layout, accessibility or browser oracle.
 import fs from 'node:fs';
 import * as engine from '../dist/engine.js';
@@ -60,9 +65,9 @@ export async function startStudio({storage=new Map(),storageBlocked=false,histor
  const localStorage={getItem:k=>{if(storageBlocked)throw Error('blocked');return storage.get(k)||null;},setItem:(k,v)=>{if(storageBlocked)throw Error('blocked');storage.set(k,v);}};
  const library=customLibrary||JSON.parse(read('../dist/data/current-universe.json'));
  const baseCases=customBaseCases===undefined?JSON.parse(read('../dist/data/company-base-cases.json')):customBaseCases;
- const files={'company-base-cases':baseCases,'current-universe':library,'company-history':JSON.parse(read('../dist/data/company-history.json')),'current-market-references':JSON.parse(read('../dist/data/current-market-references.json'))};
+ const files={'company-base-cases':baseCases,'current-universe':library,'company-history':JSON.parse(read('../dist/data/company-history.json')),'current-market-references':JSON.parse(read('../dist/data/current-market-references.json')),'damodaran-reference-tables':JSON.parse(read('../dist/data/damodaran-reference-tables.json'))};
  const fetch=async path=>({ok:!((historyMissing&&path.includes('company-history'))||(baseCasesMissing&&path.includes('company-base-cases'))),json:async()=>structuredClone(files[Object.keys(files).find(k=>path.includes(k))])});
- const deps={...guidedAnnualAvailability,bindGuidedAnnualAvailability:(root,ticker)=>guidedAnnualAvailability.bindGuidedAnnualAvailability(root,ticker,{open:annualWorkspace?.openCompany}),...numberDisplay,createContextualEvidencePanel,cancelMotion,updateFeedback,prepareFlowTables,...engine,...current,...history,...historyView,...approvedCharts,...marginPathView,...capitalEfficiency,...capitalEfficiencyView,mountSimulation:(root,snapshot,draft,options)=>{const m={root,ticker:snapshot.ticker,sourceId:snapshot.raw.id,snapshot:structuredClone(snapshot),draft:structuredClone(draft),options,released:false};mounts.push(m);return()=>{m.released=true}},enterPanel:node=>{entrances.push(node);if(motion)return actualEnterPanel(node);},reducedMotion:()=>true,window,CustomEvent,document,localStorage,fetch,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:fixture'},revokeObjectURL(){}},Blob,setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)};
+ const deps={...guidedAnnualAvailability,guidedBasesFor,bindGuidedMessages,...damodaranStudio,localizedText,t,preloadDefaults:async()=>new Map(),myValuationsButtonHTML,mountMyValuations,bindGuidedAnnualAvailability:(root,ticker)=>guidedAnnualAvailability.bindGuidedAnnualAvailability(root,ticker,{open:annualWorkspace?.openCompany}),...numberDisplay,createContextualEvidencePanel,cancelMotion,updateFeedback,prepareFlowTables,...engine,...current,...history,...historyView,...approvedCharts,...marginPathView,...capitalEfficiency,...capitalEfficiencyView,mountSimulation:(root,snapshot,draft,options)=>{const m={root,ticker:snapshot.ticker,sourceId:snapshot.raw.id,snapshot:structuredClone(snapshot),draft:structuredClone(draft),options,released:false};mounts.push(m);return()=>{m.released=true}},enterPanel:node=>{entrances.push(node);if(motion)return actualEnterPanel(node);},reducedMotion:()=>true,window,CustomEvent,document,localStorage,fetch,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:fixture'},revokeObjectURL(){}},Blob,setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)};
  const source=read('../dist/guided.js').replace(/^import .*;\n/gm,'');
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
  await new AsyncFunction(...Object.keys(deps),source)(...Object.values(deps));

@@ -1,8 +1,6 @@
-import {calculateResearchOperating,researchTimingResult} from './research-model.js';
-import {calculateResearchBridge} from './research-claims.js';
-import {getLocale,onLocaleChange} from './i18n.js';
-import {annualTextHTML} from './annual-localization.js';
-import {incrementalRecord} from './incremental-registry.js';
+import {getLocale,localizedText,onLocaleChange} from './i18n.js';
+import './guided-localization.js';
+import {reviewedAnnualSources} from './annual-company-library.js';
 
 // This is a presentation of the existing annual workspace. There is one set of
 // inputs, one controller and one saved draft; no financial adapter or proxy case.
@@ -104,10 +102,10 @@ export function mountReviewedGuided({document=globalThis.document,window=globalT
   if(!editor)return;
   if(!panelSemantics.has(editor))panelSemantics.set(editor,{role:editor.getAttribute('role'),'aria-labelledby':editor.getAttribute('aria-labelledby')});
   editor.setAttribute('role','tabpanel');editor.setAttribute('aria-labelledby',`guided-reviewed-${step}`);
-  let needsAllocation=['UBER','MCD','NFLX'].includes(state.company.ticker),allocationSuppressed=false;
-  if(needsAllocation)try{const timing=researchTimingResult(state.draft,calculateResearchOperating(state.draft));const bridge=calculateResearchBridge(state.draft,timing.enterprise,{...state.draft.bridgeInputs,calculationDate:timing.date});allocationSuppressed=bridge.uberAllocation?.status==='suppressed_nonpositive_economics'||bridge.mcdAllocation?.allocation_status==='nonpositive value: allocation suppressed'||bridge.nflxAllocation?.status==='withheld_funding_or_value_gate';needsAllocation=!Number.isFinite(bridge.perShare)&&!allocationSuppressed;}catch{/* Incomplete inputs still require an allocation. */}
+  const valuation=state.valuation??state.damodaranValue;
+  const needsAllocation=!!valuation?.forecast&&!Number.isFinite(valuation.equityBridge?.perShare);
   const nav=document.createElement('nav');nav.className='guided-reviewed-nav';nav.setAttribute('aria-label',text('Guided review steps','引导式审阅步骤'));
-  nav.innerHTML=`${allocationSuppressed?`<p class="guided-allocation-status" role="status">${text('Selected allocation assumptions are complete. A positive per-share value is withheld because this scenario has nonpositive economics or fails a funding/value constraint. Review the scenario and claims below.','已选分配假设完整。由于此情景的经济价值非正，或未满足融资／价值约束，暂不显示正的每股价值。请审阅下方情景及请求权。')}</p>`:''}${needsAllocation?`<div class="guided-allocation-prompt"><p>${text('Business value is available. To calculate value per share, choose how cash, investments, debts and other claims affect common shareholders. Review the June 30, 2026 assumptions below or enter your own. Blank amounts remain unknown; the dated illustrations are not current target prices.','经营价值已可计算。计算每股价值需要明确现金、投资、债务及其他请求权如何影响普通股股东。请审阅下方 2026 年 6 月 30 日假设或输入自己的假设。空白金额仍为未知；注明日期的示例不是当前目标价。')}</p><button type="button" data-review-allocation>${text('Choose assumptions for value per share','选择每股价值假设')}</button></div>`:''}<div class="guided-reviewed-intro"><b>${esc(state.company.ticker)} · ${text('Shape the business','构建业务假设')}</b><p>${text('These steps edit the same company-specific case as Year-by-year. Changes are shared between both views.','这些步骤与逐年模型编辑同一个公司专属案例。两个视图共享修改。')}</p></div><div role="tablist" aria-label="${text('Guided assumptions','引导式假设')}">${REVIEW_STEPS.map((s,i)=>`<button type="button" id="guided-reviewed-${s.id}" role="tab" data-review-step="${s.id}" aria-controls="research-editor" aria-selected="${s.id===step}" tabindex="${s.id===step?'0':'-1'}"><span>${i+1}</span> ${label(s)}</button>`).join('')}</div>`;
+  nav.innerHTML=`${needsAllocation?`<div class="guided-allocation-prompt"><p>${localizedText('guided.reviewedBridgePrompt')}</p><button type="button" data-review-allocation>${localizedText('guided.reviewedBridgeAction')}</button></div>`:''}<div class="guided-reviewed-intro"><b>${esc(state.company.ticker)} · ${text('Shape the business','构建业务假设')}</b><p>${text('These steps edit the same company-specific case as Year-by-year. Changes are shared between both views.','这些步骤与逐年模型编辑同一个公司专属案例。两个视图共享修改。')}</p></div><div role="tablist" aria-label="${text('Guided assumptions','引导式假设')}">${REVIEW_STEPS.map((s,i)=>`<button type="button" id="guided-reviewed-${s.id}" role="tab" data-review-step="${s.id}" aria-controls="research-editor" aria-selected="${s.id===step}" tabindex="${s.id===step?'0':'-1'}"><span>${i+1}</span> ${label(s)}</button>`).join('')}</div>`;
   shell.querySelector('.workspace-main').before(nav);
   const allocation=nav.querySelector('[data-review-allocation]');
   if(allocation)allocation.onclick=()=>{
@@ -121,15 +119,10 @@ export function mountReviewedGuided({document=globalThis.document,window=globalT
    button.onclick=()=>setStep(button.dataset.reviewStep,true);
    button.onkeydown=e=>{const next=e.key==='ArrowRight'?(i+1)%6:e.key==='ArrowLeft'?(i+5)%6:e.key==='Home'?0:e.key==='End'?5:null;if(next===null)return;e.preventDefault();setStep(REVIEW_STEPS[next].id,true);};
   });
-  const record=incrementalRecord(state.company.ticker),context=document.createElement('section');context.className='guided-reviewed-context';
-  context.innerHTML=`<p class="eyebrow">${text('STEP','步骤')} ${index+1} / 6</p><h2>${label(definition)}</h2>${definition.prose.filter(k=>record?.prose[k]).map(k=>`<p>${annualTextHTML(record.prose[k].en)}</p>`).join('')}${record?`<a href="${esc(record.identity.reportPath)}" target="_blank" rel="noopener">${text('Company research and sources','公司研究与来源')} ↗</a>`:''}`;
-  const required={
-   UBER:text('Required inputs: common shares, additional shares from earned awards, option value, cash needed to run the business, investments, debt, finance leases, redeemable and nonredeemable minority interests, legal and tax claims, derivatives, commitments and other claims.','必填项：普通股股数、已赚取奖励新增股数、期权价值、经营所需现金、投资、债务、融资租赁、可赎回及不可赎回少数股东权益、法律及税务请求权、衍生品、承诺和其他请求权。'),
-   MCD:text('Required inputs: finance lease claims, affiliate equity value, other nonoperating assets, minimum operating cash, existing award claims and other claims ahead of common shareholders.','必填项：融资租赁请求权、关联企业股权价值、其他非经营资产、最低经营现金、现有奖励请求权及普通股股东之前的其他请求权。'),
-   NFLX:text('Required inputs: operating cash, debt value and its valuation basis; option volatility, remaining life and risk-free rate; RSU/PSU units; tax, Brazil, other and financing-derivative claims; existing award expense and its recognition date. The annual schedules also need existing award expense, retained future compensation, other operating costs and claim payments.','必填项：经营现金、债务价值及估值依据；期权波动率、剩余年限及无风险利率；RSU/PSU 单位；税务、巴西、其他及融资衍生品请求权；现有奖励费用及确认日期。年度明细还需现有奖励费用、保留的未来薪酬、其他经营成本及请求权支付。')
-  };
-  if(step==='equity'&&required[state.company.ticker])context.insertAdjacentHTML('beforeend',`<p>${required[state.company.ticker]}</p>`);
-  if(step==='equity'&&state.company.ticker==='UBER')context.insertAdjacentHTML('beforeend',`<p>${text('The June 30 per-share calculation needs values for 14 inputs. The Careem investment amount is needed only for the optional October calculation. The illustration supplies analyst assumptions that you can inspect and edit below.','六月三十日每股计算需要 14 个输入值。Careem 投资金额仅在使用可选十月计算时需要。示例提供分析师假设，可在下方查看和编辑。')}</p>`);
+  const context=document.createElement('section');context.className='guided-reviewed-context';
+  const source=state.damodaranContext?.snapshot?.sourceUrl??state.snapshot?.sourceUrl??state.company?.sourceUrl??reviewedAnnualSources[ticker]?.reportPath;
+  const sourceLink=/^(https?:\/\/|\.\/data\/)/.test(source??'')?`<a href="${esc(source)}" target="_blank" rel="noopener">${text('Company research and sources','公司研究与来源')} ↗</a>`:'';
+  context.innerHTML=`<p class="eyebrow">${text('STEP','步骤')} ${index+1} / 6</p><h2>${label(definition)}</h2>${sourceLink}`;
   editor.prepend(context);
   // Existing controls and their handlers remain intact. Only visibility changes.
   root.querySelectorAll('[data-annual-editor-panel]').forEach(panel=>hide(panel,!definition.panels.includes(panel.dataset.annualEditorPanel)));
@@ -139,9 +132,6 @@ export function mountReviewedGuided({document=globalThis.document,window=globalT
   const capital=root.querySelector('[aria-labelledby="annual-group-capital"]');
   capital?.querySelectorAll('.annual-proxy-grid > label').forEach(node=>hide(node,step==='risk'?!node.querySelector('[data-year-field="wacc"]'):!!node.querySelector('[data-year-field="wacc"]')));
   if(capital)hide(capital.querySelector('#annual-capital-diagnostics'),step==='risk');
-  // Netflix's content-payment timing belongs with investment.
-  const timing=root.querySelector('[data-nflx-content-timing]');
-  if(timing)hide(timing.closest('.research-field-grid'),step!=='investment');
   hide(editor,false);
   const footer=document.createElement('div');footer.className='guided-reviewed-footer';
   footer.innerHTML=`<button type="button" data-review-back ${index===0?'disabled':''}>${text('Back','上一步')}</button><span>${index+1} / 6</span><button type="button" data-review-next>${index===5?text('Review forecast','查看预测'):text('Next','下一步')}</button>`;

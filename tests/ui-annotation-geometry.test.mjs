@@ -5,16 +5,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {annualRevenueGrowthData,annualRevenueGrowthChartHTML,annualFCFFGrowthData,annualFCFFGrowthChartHTML} from '../dist/annual-revenue-growth-chart.js';
 import {growthChartData} from '../dist/approved-charts.js';
-import {researchDraftFor,calculateResearchOperating} from '../dist/research-model.js';
-import {deriveAnnualGrowthHorizon} from '../dist/annual-growth-horizon.js';
-import {incrementalRecord} from '../dist/incremental-registry.js';
-import {incrementalResearchDraft} from '../dist/incremental-research.js';
+import {calculateResearchOperating,setResearchDamodaranContext} from '../dist/research-model.js';
 import {simulationDefaults} from '../dist/simulation.js';
+import {simulationResearchDefaults} from '../dist/research-simulation.js';
 import {annualResearchSimulationAdapter} from '../dist/research-simulation-view.js';
 import {setLocale} from '../dist/i18n.js';
-import {minimalDocument} from './research-workspace-harness.mjs';
+import {minimalDocument,startResearchWorkspace} from './research-workspace-harness.mjs';
 import {fixture as simulationFixture} from './v7-simulation-harness.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const data=name=>JSON.parse(read(`dist/data/${name}`));
 const css=read('dist/research.css'),report=read('dist/skins/report.css');
 const rule=(source,selector)=>{
  const offset=source.indexOf(selector+'{');assert.notEqual(offset,-1,selector);
@@ -34,21 +33,30 @@ test('annotation geometry: only annual columns grow; plot height, wrapping, typo
  assert.doesNotMatch(repaired,/font|color|overflow:(?:hidden|auto|scroll)|max-height|visibility|display:none/);
 });
 
-const models=()=>{
- const mcd=incrementalRecord('MCD'),mcdDraft=incrementalResearchDraft({ticker:'MCD',presetId:mcd.identity.version,incrementalResearch:mcd.identity,annualCase:mcd.annualCase});
- const aapl=JSON.parse(read('dist/data/renewed-research-2026-10-17/cases.json')).companies.find(c=>c.ticker==='AAPL');
- assert.ok(aapl);
- return [['MCD-11',mcdDraft,11],...[10,15,20].map(n=>['AAPL-'+n,deriveAnnualGrowthHorizon(researchDraftFor(aapl),aapl,{growthMaturityYear:n}),n])];
-};
-for(const locale of ['en','zh-Hans'])test(`annotation geometry: MCD11 and annual10/15/20 retain every ${locale} year/status/value and shared signed scale`,()=>{
+let sources;
+const currentSources=()=>sources??={universe:data('current-universe.json'),referenceTables:data('damodaran-reference-tables.json')};
+function annualDraft(workspace,ticker,horizon){
+ const {universe,referenceTables}=currentSources();
+ const company=universe.companies.find(row=>row.ticker===ticker),snapshot=company.snapshots.find(row=>row.id===company.currentSnapshotId);
+ workspace.choose(ticker);
+ if(horizon)workspace.change('#annual-horizon-years',horizon);
+ const {draft}=workspace.getState();
+ setResearchDamodaranContext(draft,{company,snapshot,referenceTables});
+ return draft;
+}
+for(const locale of ['en','zh-Hans'])test(`annotation geometry: MCD11 and annual10/15/20 retain every ${locale} year/status/value and shared signed scale`,async()=>{
+ const workspace=await startResearchWorkspace({filedData:true});
  try{
   setLocale(locale);
-  for(const [name,draft,count]of models()){
+  for(const [ticker,count]of [['MCD',11],['AAPL',10],['AAPL',15],['AAPL',20]]){
+   const name=`${ticker}-${count}`,draft=annualDraft(workspace,ticker,count);
    const before=structuredClone(draft),operating=calculateResearchOperating(draft),rows=operating.rows;
    assert.equal(rows.length,count,name);
+   assert.equal(operating.valuation.forecast.rows.length,count,name);
+   const anchor={...draft.anchor,revenue:operating.valuation.cleanBase.revenue0};
    const beforeRows=structuredClone(rows);
    const variants=[
-    [annualRevenueGrowthData(rows,draft.anchor.revenue),annualRevenueGrowthChartHTML(rows,{anchor:draft.anchor,terminalGrowth:draft.terminal.growth})],
+    [annualRevenueGrowthData(rows,anchor.revenue),annualRevenueGrowthChartHTML(rows,{anchor,terminalGrowth:draft.terminal.growth})],
     [annualFCFFGrowthData(rows),annualFCFFGrowthChartHTML(rows)]
    ];
    for(const [points,html]of variants){
@@ -65,10 +73,9 @@ for(const locale of ['en','zh-Hans'])test(`annotation geometry: MCD11 and annual
      assert.equal(!!column.querySelector('.annual-growth-status'),!!p.status,name+' transition retained');
      if(p.status){assert.ok(column.querySelector('.annual-growth-status').textContent.trim());assert.equal(column.querySelector('.approved-growth-value').textContent,'—');}
     });
-    if(name==='MCD-11'&&points[0].status){
-     const expected=locale==='en'?'No comparable period':'无可比期间';
+    if(points[0].status==='missingBase'){
+     const expected=locale==='en'?'No prior value':'无上年值';
      assert.equal(columns[0].querySelector('.annual-growth-status').textContent,expected);
-     assert.equal(columns[1].querySelector('.annual-growth-status').textContent,expected);
      assert.equal(table.querySelectorAll('td')[0].textContent,expected);
     }
    }
@@ -76,7 +83,7 @@ for(const locale of ['en','zh-Hans'])test(`annotation geometry: MCD11 and annual
    assert.deepEqual(draft,before,name+' chart rendering cannot mutate financial inputs');
    assert.deepEqual(calculateResearchOperating(draft),operating,name+' financial outputs unchanged');
   }
- }finally{setLocale('en');}
+ }finally{workspace.destroy();setLocale('en');}
 });
 
 test('trial geometry: only fourth-button remote controls receive the <=760px escape from nowrap',()=>{
@@ -100,13 +107,16 @@ test('trial geometry: only fourth-button remote controls receive the <=760px esc
  assert.ok(report.includes('& body .simulation-lab .mc-run-actions .rx-trials .rx-choice > button { flex: none !important; width: auto !important; }'));
 });
 
-for(const locale of ['en','zh-Hans'])test(`trial geometry: standard and restored custom counts keep native ${locale} options, reset/Undo and idle behavior`,()=>{
+for(const locale of ['en','zh-Hans'])test(`trial geometry: standard and restored custom counts keep native ${locale} options, reset/Undo and idle behavior`,async()=>{
+ const workspace=await startResearchWorkspace({filedData:true});
  try{
   setLocale(locale);
+  const draft=annualDraft(workspace,'MCD',11),{damodaranContext,valuation}=calculateResearchOperating(draft);
+  const context={...damodaranContext,baseValuation:valuation};
   for(const prefixed of [false,true])for(const count of [1000,5000,10000,7,37,4000]){
-   const r=incrementalRecord('MCD'),draft=prefixed?incrementalResearchDraft({ticker:'MCD',presetId:r.identity.version,incrementalResearch:r.identity,annualCase:r.annualCase}):null;
-   if(draft)draft.researchSimulationConfig.trials=count;
-   const config=prefixed?structuredClone(draft.researchSimulationConfig):{...simulationDefaults(),trials:count},changes=[],adapter=prefixed?annualResearchSimulationAdapter(draft):undefined;
+   const config={...(prefixed?simulationResearchDefaults(draft,context):simulationDefaults()),trials:count},changes=[];
+   draft.researchSimulationConfig=structuredClone(config);
+   const adapter=prefixed?annualResearchSimulationAdapter(draft,context):undefined;
    const h=simulationFixture({ticker:'ANNOTATION-'+locale+'-'+count,simulationConfig:config,adapter,runOnMount:false,reduced:true,autoplay:false,onConfigChange:c=>changes.push(c)});
    try{
     const select=h.get('#mc-trials'),options=[...select.innerHTML.matchAll(/<option\b[^>]*value="([^"]+)"/g)].map(m=>m[1]);
@@ -118,5 +128,5 @@ for(const locale of ['en','zh-Hans'])test(`trial geometry: standard and restored
     assert.deepEqual(changes.at(-1),config);assert.equal(h.get('#mc-chart'),null);
    }finally{h.cleanup();}
   }
- }finally{setLocale('en');}
+ }finally{workspace.destroy();setLocale('en');}
 });

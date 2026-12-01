@@ -10,13 +10,64 @@
   "snapshots": {
     "annual": {
       "periodEnd": "2025-12-31",
-      "label": "FY2025",
+      "label": "FY ended 2025-12-31",
       "form": "10-K",
       "accession": "0001058090-26-000009",
       "filedAt": "2026-02-04",
       "acceptedAt": "2026-02-04T21:51:26.000Z",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
       "ttmComponents": null,
+      "cashAndEquivalents": 350.545,
+      "shortTermInvestments": 698.591,
+      "marketableSecuritiesNoncurrent": null,
+      "longTermInvestments": 302.405,
+      "nonmarketableEquityInvestments": null,
+      "equityMethodInvestments": 28.216,
+      "nolCarryforward": null,
+      "bookEquity": 2830.607,
+      "longTermDebtTotal": 0.0,
+      "longTermDebtCurrent": null,
+      "longTermDebtNoncurrent": null,
+      "commercialPaper": null,
+      "shortTermBorrowings": null,
+      "financeLeaseLiabilityTotal": null,
+      "financeLeaseLiabilityCurrent": null,
+      "financeLeaseLiabilityNoncurrent": null,
+      "operatingLeaseLiabilities": 5075.814,
+      "operatingLeaseLiabilityCurrent": 302.38,
+      "operatingLeaseLiabilityNoncurrent": 4773.434,
+      "noncontrollingInterest": 0,
+      "preferredEquity": 0,
+      "unvestedRSUs": 5.731,
+      "preferredShares": null,
+      "sharesOutstanding": 1304.36,
+      "revenue": 11925.601,
+      "operatingIncome": 1935.798,
+      "debtCurrent": 0,
+      "debtNoncurrent": 0,
+      "bookDebtExLeases": 0,
+      "weightedDebtMaturityYears": null,
+      "leaseSchedule": {
+        "annualCommitments": [
+          521.413,
+          569.2,
+          553.401,
+          536.731,
+          513.146
+        ],
+        "thereafter": 4780.639,
+        "reportedLeaseExpense0": null,
+        "assetLifeYears": null
+      },
+      "sharesDate": "2025-12-31",
+      "options": {
+        "count": 10.598,
+        "weightedExercisePrice": 38.8,
+        "weightedRemainingYears": 4.0,
+        "aggregateIntrinsicValue": 53.211
+      },
+      "convertibles": [],
+      "otherClaims": [],
       "carriedFrom": {},
       "evidence": {
         "revenue": {
@@ -85,167 +136,1199 @@
         "options.aggregateIntrinsicValue": {
           "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
           "locator": "Share-based compensation note; option activity at period end. Column: aggregateIntrinsicValue."
+        },
+        "equityMethodInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:EquityMethodInvestments",
+          "tag": "us-gaap:EquityMethodInvestments",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "bookEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:StockholdersEquity",
+          "tag": "us-gaap:StockholdersEquity",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "longTermDebtTotal": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:LongTermDebt",
+          "tag": "us-gaap:LongTermDebt",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": false
+        },
+        "operatingLeaseLiabilityCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "operatingLeaseLiabilityNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "bookDebtExLeases": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "Funded debt including separately identified finance leases",
+          "formula": "Funded debt including separately identified finance leases",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "components": {
+            "debtCurrent": {
+              "value": 0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "Consolidated balance sheet and debt note; no borrowings outstanding; operating leases excluded."
+            },
+            "debtNoncurrent": {
+              "value": 0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "Consolidated balance sheet and debt note; no borrowings outstanding; operating leases excluded."
+            }
+          },
+          "originalDocumentVerified": false
+        },
+        "leaseSchedule": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "Undiscounted operating lease maturities and annual lease cost as reported",
+          "formula": "Undiscounted operating lease maturities and annual lease cost as reported",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "components": {
+            "NextTwelveMonths": {
+              "value": 521.413,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "YearTwo": {
+              "value": 569.2,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearTwo",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearTwo",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "YearThree": {
+              "value": 553.401,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearThree",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearThree",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "YearFour": {
+              "value": 536.731,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFour",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFour",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "YearFive": {
+              "value": 513.146,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFive",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFive",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "AfterYearFive": {
+              "value": 4780.639,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "netIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:NetIncomeLoss",
+          "tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "stockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "pretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "incomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "capitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "depreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "operatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
         }
       },
-      "convertibles": [],
-      "otherClaims": [],
       "note": "Amounts in USD millions; shares in millions. Primary financial statements and debt/share notes checked in the filed document. Restricted cash is not an excess asset. Operating leases remain operating expenses and are not deducted again as financial debt. Stock compensation remains in operating expenses; outstanding awards are also reflected as current ownership claims. ",
-      "revenue": 11925.601,
-      "operatingIncome": 1935.798,
-      "cashAndEquivalents": 350.545,
-      "shortTermInvestments": 698.591,
-      "longTermInvestments": 302.405,
+      "interestExpense": null,
+      "netIncome": 1535.761,
+      "researchAndDevelopment": null,
+      "stockBasedCompensation": 119.543,
+      "pretaxIncome": 2009.519,
+      "incomeTaxExpense": 473.758,
+      "capitalExpenditure": 666.336,
+      "depreciationAmortization": 361.382,
+      "operatingCashFlow": 2113.926
+    },
+    "ttm": {
+      "periodEnd": "2026-09-30",
+      "label": "TTM through 2026-09-30",
+      "form": "10-Q",
+      "accession": "0001058090-26-000104",
+      "filedAt": "2026-10-29",
+      "acceptedAt": "2026-10-28T22:23:01.000Z",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+      "ttmComponents": {
+        "ytdStart": "2026-01-01",
+        "ytdEnd": "2026-09-30",
+        "priorYtdStart": "2025-01-01",
+        "priorYtdEnd": "2025-09-30",
+        "annualRevenue": 11925.601,
+        "ytdRevenue": 9729.966,
+        "priorYtdRevenue": 8942.09,
+        "annualOperatingIncome": 1935.798,
+        "ytdOperatingIncome": 1374.622,
+        "priorYtdOperatingIncome": 1515.479,
+        "annualInterestExpense": null,
+        "ytdInterestExpense": null,
+        "priorYtdInterestExpense": null,
+        "annualNetIncome": 1535.761,
+        "ytdNetIncome": 1046.245,
+        "priorYtdNetIncome": 1204.829,
+        "annualResearchAndDevelopment": null,
+        "ytdResearchAndDevelopment": null,
+        "priorYtdResearchAndDevelopment": null,
+        "annualStockBasedCompensation": 119.543,
+        "ytdStockBasedCompensation": 86.369,
+        "priorYtdStockBasedCompensation": 93.966,
+        "annualPretaxIncome": 2009.519,
+        "ytdPretaxIncome": 1396.202,
+        "priorYtdPretaxIncome": 1575.876,
+        "annualIncomeTaxExpense": 473.758,
+        "ytdIncomeTaxExpense": 349.957,
+        "priorYtdIncomeTaxExpense": 371.047,
+        "annualCapitalExpenditure": 666.336,
+        "ytdCapitalExpenditure": 640.597,
+        "priorYtdCapitalExpenditure": 468.881,
+        "annualDepreciationAmortization": 361.382,
+        "ytdDepreciationAmortization": 297.656,
+        "priorYtdDepreciationAmortization": 268.68,
+        "annualOperatingCashFlow": 2113.926,
+        "ytdOperatingCashFlow": 1922.138,
+        "priorYtdOperatingCashFlow": 1688.082
+      },
+      "cashAndEquivalents": 634.21,
+      "shortTermInvestments": 268.354,
+      "marketableSecuritiesNoncurrent": 20.399,
+      "longTermInvestments": 100.365,
+      "nonmarketableEquityInvestments": null,
+      "equityMethodInvestments": 27.781,
+      "nolCarryforward": null,
+      "bookEquity": 2455.144,
+      "longTermDebtTotal": null,
+      "longTermDebtCurrent": null,
+      "longTermDebtNoncurrent": null,
+      "commercialPaper": null,
+      "shortTermBorrowings": null,
+      "financeLeaseLiabilityTotal": null,
+      "financeLeaseLiabilityCurrent": null,
+      "financeLeaseLiabilityNoncurrent": null,
+      "operatingLeaseLiabilities": 5599.031,
+      "operatingLeaseLiabilityCurrent": 321.557,
+      "operatingLeaseLiabilityNoncurrent": 5277.474,
+      "noncontrollingInterest": null,
+      "preferredEquity": null,
+      "unvestedRSUs": null,
+      "preferredShares": null,
+      "sharesOutstanding": 1264.975,
       "debtCurrent": 0,
       "debtNoncurrent": 0,
-      "operatingLeaseLiabilities": 5075.814,
-      "noncontrollingInterest": 0,
-      "preferredEquity": 0,
-      "sharesDate": "2025-12-31",
-      "sharesOutstanding": 1304.36,
-      "unvestedRSUs": 5.731,
+      "bookDebtExLeases": 0,
+      "weightedDebtMaturityYears": null,
+      "leaseSchedule": null,
+      "sharesDate": "2026-10-26",
       "options": {
         "count": 10.598,
         "weightedExercisePrice": 38.8,
         "weightedRemainingYears": 4.0,
         "aggregateIntrinsicValue": 53.211
-      }
-    },
-    "ttm": {
-      "periodEnd": "2026-06-30",
-      "label": "TTM through 2026-06-30",
-      "form": "10-Q",
-      "accession": "0001058090-26-000066",
-      "filedAt": "2026-07-31",
-      "acceptedAt": "2026-07-31T16:23:51.000Z",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-      "ttmComponents": {
-        "annualRevenue": 11925.601,
-        "ytdRevenue": 6436.804,
-        "priorYtdRevenue": 5938.646,
-        "annualOperatingIncome": 1935.798,
-        "ytdOperatingIncome": 922.658,
-        "priorYtdOperatingIncome": 1038.307,
-        "ytdStart": "2026-01-01",
-        "ytdEnd": "2026-06-30",
-        "priorYtdStart": "2025-01-01",
-        "priorYtdEnd": "2025-06-30"
-      },
-      "carriedFrom": {},
-      "evidence": {
-        "revenue": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated income statement; total revenue. TTM = annual + current YTD - comparable prior YTD.",
-          "tag": "us-gaap:Revenues"
-        },
-        "operatingIncome": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated income statement; reported operating income. TTM = annual + current YTD - comparable prior YTD.",
-          "tag": "us-gaap:OperatingIncomeLoss"
-        },
-        "ttmComponents.annualRevenue": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
-          "locator": "Consolidated income statement; annualRevenue; matching annual / year-to-date statement column."
-        },
-        "ttmComponents.ytdRevenue": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated income statement; ytdRevenue; matching annual / year-to-date statement column."
-        },
-        "ttmComponents.priorYtdRevenue": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated income statement; priorYtdRevenue; matching annual / year-to-date statement column."
-        },
-        "ttmComponents.annualOperatingIncome": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
-          "locator": "Consolidated income statement; annualOperatingIncome; matching annual / year-to-date statement column."
-        },
-        "ttmComponents.ytdOperatingIncome": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated income statement; ytdOperatingIncome; matching annual / year-to-date statement column."
-        },
-        "ttmComponents.priorYtdOperatingIncome": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated income statement; priorYtdOperatingIncome; matching annual / year-to-date statement column."
-        },
-        "cashAndEquivalents": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated balance sheet; cash and cash equivalents; restricted and client funds excluded.",
-          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue"
-        },
-        "shortTermInvestments": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated balance sheet; current investments / marketable securities."
-        },
-        "longTermInvestments": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Balance sheet long-term investments plus separate equity investments in other assets: 97.079 + 106.596; investment income is outside operating profit."
-        },
-        "debtCurrent": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated balance sheet and debt note; no borrowings outstanding; operating leases excluded."
-        },
-        "debtNoncurrent": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated balance sheet and debt note; no borrowings outstanding; operating leases excluded."
-        },
-        "operatingLeaseLiabilities": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Lease note; current plus noncurrent operating lease liability. Kept separate from financial debt."
-        },
-        "noncontrollingInterest": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated balance sheet; noncontrolling interests. No claim added where no separate noncontrolling equity line is reported."
-        },
-        "preferredEquity": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated balance sheet / equity note: no outstanding preferred equity claim identified."
-        },
-        "sharesOutstanding": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Consolidated statements: actual shares outstanding at period end; all share classes included; stock-split adjusted."
-        },
-        "unvestedRSUs": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Share-based compensation note; outstanding restricted units plus performance units. RSU 4.175 + PSU 1.864"
-        },
-        "options.count": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Share-based compensation note; option activity at period end."
-        },
-        "options.weightedExercisePrice": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Share-based compensation note; option activity at period end. Column: weightedExercisePrice."
-        },
-        "options.weightedRemainingYears": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Share-based compensation note; option activity at period end. Column: weightedRemainingYears."
-        },
-        "options.aggregateIntrinsicValue": {
-          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000066/cmg-20260630.htm",
-          "locator": "Share-based compensation note; option activity at period end. Column: aggregateIntrinsicValue."
-        }
       },
       "convertibles": [],
       "otherClaims": [],
-      "note": "Amounts in USD millions; shares in millions. Primary financial statements and debt/share notes checked in the filed document. Restricted cash is not an excess asset. Operating leases remain operating expenses and are not deducted again as financial debt. Stock compensation remains in operating expenses; outstanding awards are also reflected as current ownership claims. ",
-      "revenue": 12423.759,
-      "operatingIncome": 1820.149,
-      "cashAndEquivalents": 228.199,
-      "shortTermInvestments": 449.658,
-      "longTermInvestments": 203.675,
-      "debtCurrent": 0,
-      "debtNoncurrent": 0,
-      "operatingLeaseLiabilities": 5419.196,
-      "noncontrollingInterest": 0,
-      "preferredEquity": 0,
-      "sharesDate": "2026-06-30",
-      "sharesOutstanding": 1267.838,
-      "unvestedRSUs": 6.039,
-      "options": {
-        "count": 12.824,
-        "weightedExercisePrice": 39.28,
-        "weightedRemainingYears": 4.1,
-        "aggregateIntrinsicValue": 27.667
-      }
+      "carriedFrom": {
+        "options": {
+          "date": "2025-12-31",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "why": "Current filing did not expose the option inventory in standardized Company Facts."
+        }
+      },
+      "evidence": {
+        "cashAndEquivalents": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "shortTermInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:MarketableSecuritiesCurrent",
+          "tag": "us-gaap:MarketableSecuritiesCurrent",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "longTermInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:LongTermInvestments",
+          "tag": "us-gaap:LongTermInvestments",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "equityMethodInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:EquityMethodInvestments",
+          "tag": "us-gaap:EquityMethodInvestments",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "bookEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:StockholdersEquity",
+          "tag": "us-gaap:StockholdersEquity",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "operatingLeaseLiabilities": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "+",
+          "formula": "+",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "operatingLeaseLiabilityCurrent": {
+              "value": 321.557,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+              "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-3"
+            },
+            "operatingLeaseLiabilityNoncurrent": {
+              "value": 5277.474,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+              "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-3"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "operatingLeaseLiabilityCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "operatingLeaseLiabilityNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-3"
+        },
+        "sharesOutstanding": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "dei:EntityCommonStockSharesOutstanding",
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": null,
+          "periodEnd": "2026-10-26",
+          "originalDocumentVerified": true,
+          "contextRef": "c-2"
+        },
+        "annualRevenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "Consolidated income statement; total revenue. Full fiscal year.",
+          "tag": "us-gaap:Revenues"
+        },
+        "ytdRevenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:Revenues",
+          "tag": "us-gaap:Revenues",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdRevenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:Revenues",
+          "tag": "us-gaap:Revenues",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualRevenue": {
+              "value": 11925.601,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "Consolidated income statement; total revenue. Full fiscal year.",
+              "tag": "us-gaap:Revenues"
+            },
+            "ytdRevenue": {
+              "value": 9729.966,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:Revenues",
+              "tag": "us-gaap:Revenues",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdRevenue": {
+              "value": 8942.09,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:Revenues",
+              "tag": "us-gaap:Revenues",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": false
+        },
+        "annualOperatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "Consolidated income statement; reported operating income.",
+          "tag": "us-gaap:OperatingIncomeLoss"
+        },
+        "ytdOperatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:OperatingIncomeLoss",
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdOperatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:OperatingIncomeLoss",
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "operatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualOperatingIncome": {
+              "value": 1935.798,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "Consolidated income statement; reported operating income.",
+              "tag": "us-gaap:OperatingIncomeLoss"
+            },
+            "ytdOperatingIncome": {
+              "value": 1374.622,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:OperatingIncomeLoss",
+              "tag": "us-gaap:OperatingIncomeLoss",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdOperatingIncome": {
+              "value": 1515.479,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:OperatingIncomeLoss",
+              "tag": "us-gaap:OperatingIncomeLoss",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": false
+        },
+        "annualNetIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:NetIncomeLoss",
+          "tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdNetIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:NetIncomeLoss",
+          "tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdNetIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:NetIncomeLoss",
+          "tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "netIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualNetIncome": {
+              "value": 1535.761,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:NetIncomeLoss",
+              "tag": "us-gaap:NetIncomeLoss",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdNetIncome": {
+              "value": 1046.245,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:NetIncomeLoss",
+              "tag": "us-gaap:NetIncomeLoss",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdNetIncome": {
+              "value": 1204.829,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:NetIncomeLoss",
+              "tag": "us-gaap:NetIncomeLoss",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualStockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdStockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdStockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "stockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualStockBasedCompensation": {
+              "value": 119.543,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:ShareBasedCompensation",
+              "tag": "us-gaap:ShareBasedCompensation",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdStockBasedCompensation": {
+              "value": 86.369,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:ShareBasedCompensation",
+              "tag": "us-gaap:ShareBasedCompensation",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdStockBasedCompensation": {
+              "value": 93.966,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:ShareBasedCompensation",
+              "tag": "us-gaap:ShareBasedCompensation",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualPretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdPretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdPretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "pretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualPretaxIncome": {
+              "value": 2009.519,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdPretaxIncome": {
+              "value": 1396.202,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdPretaxIncome": {
+              "value": 1575.876,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualIncomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdIncomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdIncomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "incomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualIncomeTaxExpense": {
+              "value": 473.758,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:IncomeTaxExpenseBenefit",
+              "tag": "us-gaap:IncomeTaxExpenseBenefit",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdIncomeTaxExpense": {
+              "value": 349.957,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:IncomeTaxExpenseBenefit",
+              "tag": "us-gaap:IncomeTaxExpenseBenefit",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdIncomeTaxExpense": {
+              "value": 371.047,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:IncomeTaxExpenseBenefit",
+              "tag": "us-gaap:IncomeTaxExpenseBenefit",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualCapitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdCapitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdCapitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "capitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualCapitalExpenditure": {
+              "value": 666.336,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdCapitalExpenditure": {
+              "value": 640.597,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdCapitalExpenditure": {
+              "value": 468.881,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualDepreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdDepreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdDepreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "depreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualDepreciationAmortization": {
+              "value": 361.382,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:DepreciationDepletionAndAmortization",
+              "tag": "us-gaap:DepreciationDepletionAndAmortization",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdDepreciationAmortization": {
+              "value": 297.656,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:DepreciationDepletionAndAmortization",
+              "tag": "us-gaap:DepreciationDepletionAndAmortization",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdDepreciationAmortization": {
+              "value": 268.68,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:DepreciationDepletionAndAmortization",
+              "tag": "us-gaap:DepreciationDepletionAndAmortization",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualOperatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001058090-26-000009",
+          "filedAt": "2026-02-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdOperatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdOperatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-15"
+        },
+        "operatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "components": {
+            "annualOperatingCashFlow": {
+              "value": 2113.926,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001058090-26-000009",
+              "filedAt": "2026-02-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdOperatingCashFlow": {
+              "value": 1922.138,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdOperatingCashFlow": {
+              "value": 1688.082,
+              "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001058090-26-000104",
+              "filedAt": "2026-10-29",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-15"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "debtCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Note 12, Debt; no outstanding borrowings under the revolving facility; the balance sheet has no funded debt line.",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true
+        },
+        "debtNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Note 12, Debt; no outstanding borrowings under the revolving facility; the balance sheet has no funded debt line.",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true
+        },
+        "bookDebtExLeases": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Note 12, Debt; no outstanding borrowings under the revolving facility; the balance sheet has no funded debt line.",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true
+        },
+        "marketableSecuritiesNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+          "locator": "Note 3, Investments, long-term investments total in the investment types table.",
+          "accession": "0001058090-26-000104",
+          "filedAt": "2026-10-29",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true
+        }
+      },
+      "note": "SEC Company Facts, matched by filing accession, unit and period. Unmapped facts are unavailable pending filing-table review.",
+      "revenue": 12713.477000000003,
+      "operatingIncome": 1794.941,
+      "interestExpense": null,
+      "netIncome": 1377.177,
+      "researchAndDevelopment": null,
+      "stockBasedCompensation": 111.94600000000001,
+      "pretaxIncome": 1829.845,
+      "incomeTaxExpense": 452.6679999999999,
+      "capitalExpenditure": 838.052,
+      "depreciationAmortization": 390.358,
+      "operatingCashFlow": 2347.982
     }
   },
   "notes": [
@@ -257,5 +1340,7 @@
     "sourceUrl": "https://data.sec.gov/submissions/CIK0001058090.json",
     "latestPeriodicAccession": "0001058090-26-000066",
     "latestAnnualAccession": "0001058090-26-000009"
-  }
+  },
+  "asOf": "2026-12-01",
+  "retrievedAt": "2026-12-01T22:06:58.715709+00:00"
 }

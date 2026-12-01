@@ -107,7 +107,16 @@ test('complete presets: absent preset data is disclosed and saved operating work
 test('complete presets: Guided explicitly loads selected complete Annual case without changing Guided inputs',async()=>{
  const calls=[],h=await startStudio({annualWorkspace:{useResearch:(...args)=>calls.push(args)}});h.change('#current-company','GOOG');h.input('#g-growth','23');const before=h.state('GOOG');
  h.get('#use-research').click();assert.deepEqual(calls,[['GOOG',{originPage:'current'}]]);assert.deepEqual(h.state('GOOG'),before);
- assert.match(h.get('.guided-research-preset').textContent,/opens Year-by-year/);assert.match(h.get('#load-base-case').textContent,/earlier Guided inputs/);
+ assert.match(h.get('.guided-research-preset').textContent,/opens Year-by-year/);
+ assert.equal(h.get('#load-base-case'),null);
+ assert.match(h.get('.base-case-fallback').textContent,/no researched case is available for this exact baseline/);
+ h.change('#current-snapshot','GOOG-CURRENT-2025-12-31');
+ assert.match(h.get('#load-base-case').textContent,/earlier Guided inputs/);
+ h.change('#current-company','RDDT');
+ assert.match(h.get('#guided-load-scope').textContent,/Opens Year-by-year/);
+ const reddit=h.state('RDDT');h.get('#use-research').click();
+ assert.deepEqual(calls.at(-1),['RDDT',{originPage:'current'}]);
+ assert.deepEqual(h.state('RDDT'),reddit);
 });
 
 test('complete presets: real Guided-to-Annual handoff and Undo preserve both models across company selection',async()=>{
@@ -133,6 +142,7 @@ test('complete presets: all fourteen deterministic baselines match Monte Carlo, 
 test('complete presets: MC reset uses versioned research distributions and leaves legacy Fixed reset alone',()=>{
  const bundle=readBundle(),preset=bundle.presets[0],d=studioResearchDraft(preset,bundle),adapter=annualResearchSimulationAdapter(d);
  assertFreshJointDefaults(adapter.defaults());assert.deepEqual(adapter.defaults().drivers,preset.simulationConfig.drivers);assert.match(adapter.defaultNote,/Research preset/);
+ assert.equal(adapter.presentationMessage('defaultNote').params.version,STUDIO_PRESETS_VERSION);
  const copy=adapter.defaults();copy.seed='changed';assert.notEqual(adapter.defaults().seed,'changed');
  const legacy=researchDraftFor(preset.annualCase);assert.deepEqual(annualResearchSimulationAdapter(legacy).defaults(),simulationResearchDefaults(legacy));
 });

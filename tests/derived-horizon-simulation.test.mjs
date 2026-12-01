@@ -83,7 +83,13 @@ test('derived simulation UI: effective response is explicit and cannot select fi
  assert.equal(adapter.validate(d.researchSimulationConfig).capitalPolicy,DERIVED_CAPITAL_POLICY);
  assert.throws(()=>adapter.validate(false),/object/);
  const h=fixture({reduced:true,autoplay:false,draftOverride:d,snapshotOverride:{ticker:d.ticker,currency:d.currency,periodEnd:d.discountOrigin,raw:{id:d.caseId}},adapter});
- try{assert.ok(h.get('#mc-chart'));assert.match(h.get('#mc-summary-content').innerHTML,/Committed-spending-floor-plus-growth/);}finally{h.cleanup();}
+ try{
+  assert.ok(h.get('#mc-chart'));
+  const result=adapter.simulate(d.researchSimulationConfig);
+  assert.equal(result.method.capitalPolicy,DERIVED_CAPITAL_POLICY);
+  assert.match(result.method.capitalDescription,/Committed-spending-floor-plus-growth/);
+  assert.match(h.get('#mc-summary-content').innerHTML,/Annual investment follows the selected schedule|Committed-spending-floor-plus-growth/);
+ }finally{h.cleanup();}
 });
 
 test('derived simulation UI: pending and invalid edits withhold exports, superseded run cannot publish, completed export replays',async()=>{

@@ -1,15 +1,7 @@
-import {UMC_MESSAGES} from './umc-messages.js';
-import {RMBS_MESSAGES} from './rmbs-messages.js';
-import {CEVA_MESSAGES} from './ceva-messages.js';
-import {KEYS_MESSAGES} from './keys-messages.js';
-import {ARM_MESSAGES} from './arm-messages.js';
-import {SNDK_MESSAGES} from './sndk-messages.js';
-import {amdH1Revenue,fullFiscalRevenue} from './amd-periods.js';
+import {openingStubRevenue,fullFiscalRevenue} from './annual-revenue-basis.js';
 import {isJoint,jointDefaults,jointEffectiveConfig,validateJointState,prepareJointSimulation,jointEndpoints,jointResultMetadata,JOINT_NOTE} from './joint-simulation-config.js';
 import {DEFAULT_SIMULATION_TRIALS} from './simulation-count-policy.js';
 import {applyResearchReferenceDefaults} from './research-reference-defaults.js';
-import {SNPS_FUNDING_NOTE} from './snps-opening-stub.js';
-import {incrementalRecord} from './incremental-registry.js';
 import {fixedCapitalSettlement,operatingInvestment,scaleOperatingInvestment} from './fixed-capital-funding.js';
 import {annualPathDefaults,validateAnnualPathConfig,prepareAnnualPath,annualPathAudit,annualMetricDefaults,validateAnnualMetrics,prepareAnnualMetrics,sampleAnnualMetrics,annualMetricsAudit,annualMetricConstraint,conditionedGrowthContext} from './annual-path-sampling.js';
 // Conditional uncertainty around the dated annual research schedule. No stock-price
@@ -18,7 +10,8 @@ import {calculateResearchOperating,researchDraftIssues,researchTimingResult} fro
 import {marginAtYear} from './margin-path.js';
 import {calculateDerivedReinvestment,DERIVED_CAPITAL_POLICY} from './annual-growth-horizon.js';
 import {calculateResearchBridge} from './research-claims.js';
-import {annualTerminalDefaults,validateAnnualTerminal,createSeededRandom,distributionQuantile,distributionSummary,validateDriverDistribution,histogram,quantile} from './simulation.js';
+import {valueDamodaranCompany} from './damodaran-engine.js';
+import {annualTerminalDefaults,validateAnnualTerminal,createSeededRandom,distributionQuantile,distributionSummary,empiricalCDF,validateDriverDistribution,histogram,quantile} from './simulation.js';
 
 export const RESEARCH_SIMULATION_VERSION='1.0.0';
 export const RESEARCH_SIMULATION_DRIVER_KEYS=Object.freeze(['growthPremium','marginShift','investmentMultiplier','waccShift']);
@@ -41,9 +34,12 @@ const fixedStresses=Object.freeze({growthPremium:0,marginShift:0,investmentMulti
 const levels=Object.freeze({p5:.05,p10:.1,p25:.25,p50:.5,p75:.75,p90:.9,p95:.95});
 const capitalPolicies=Object.freeze(['fixed-schedule','revenue-scaled',DERIVED_CAPITAL_POLICY]);
 
-export function simulationResearchDefaults(draft){
- return jointDefaults(applyResearchReferenceDefaults(draft,{trials:DEFAULT_SIMULATION_TRIALS,seed:'annual-research',binCount:36,dependence:'independent',capitalPolicy:'fixed-schedule',method:'annual-path',annualPath:{...annualPathDefaults(draft?.annual?.length??30),...(draft?.incrementalResearch?{innovationSD:0,persistence:0}:{})},annualMetrics:annualMetricDefaults(draft?.annual?.length??30,'investmentFactor'),...(draft?{annualTerminal:annualTerminalDefaults(draft.terminal)}:{}),
-  drivers:Object.fromEntries(RESEARCH_SIMULATION_DRIVER_KEYS.map(k=>[k,{type:'fixed',value:fixedStresses[k]}]))}),{horizon:draft?.annual?.length??30,capital:'investmentFactor'});
+export function simulationResearchDefaults(draft,damodaranContext){
+ const forecast=damodaranContext?damodaranValuation(damodaranContext).forecast:null;
+ const horizon=forecast?.rows.length??draft?.annual?.length??30;
+ const terminal=forecast?.terminal??draft?.terminal;
+ return jointDefaults(applyResearchReferenceDefaults(draft,{trials:DEFAULT_SIMULATION_TRIALS,seed:'annual-research',binCount:36,dependence:'independent',capitalPolicy:'fixed-schedule',method:'annual-path',annualPath:{...annualPathDefaults(horizon),...(draft?.incrementalResearch?{innovationSD:0,persistence:0}:{})},annualMetrics:annualMetricDefaults(horizon,'investmentFactor'),...(terminal?{annualTerminal:annualTerminalDefaults(terminal)}:{}),
+  drivers:Object.fromEntries(RESEARCH_SIMULATION_DRIVER_KEYS.map(k=>[k,{type:'fixed',value:fixedStresses[k]}]))}),{horizon,capital:'investmentFactor'});
 }
 
 export function validateResearchSimulationConfig(config=simulationResearchDefaults()){
@@ -92,8 +88,9 @@ function buildTrialDraft(d,stress,capitalPolicy,growthPath){
   const weight=n>1?(n-1-index)/(n-1):0;
   // Bypass reconstruction at zero premium to preserve reviewed amounts bit for
   // bit, including a nonconstant annual path and the final explicit-year rate.
-  const revenue=growthPath?trialPrior*(1+growthPath[index])-amdH1Revenue(d,index):stress.growthPremium===0?row.revenue:trialPrior*(1+reviewedGrowth+stress.growthPremium*weight)-amdH1Revenue(d,index);
-  reviewedPrior=fullFiscalRevenue(d,row,index);trialPrior=revenue+amdH1Revenue(d,index);
+  const stub=openingStubRevenue(d,index);
+  const revenue=growthPath?trialPrior*(1+growthPath[index])-stub:stress.growthPremium===0?row.revenue:trialPrior*(1+reviewedGrowth+stress.growthPremium*weight)-stub;
+  reviewedPrior=fullFiscalRevenue(d,row,index);trialPrior=revenue+stub;
   const scale=!derived&&capitalPolicy==='revenue-scaled'?revenue/row.revenue:1;
   return {...row,revenue,margin:row.margin+marginDelta(row.year),reinvestment:scaleOperatingInvestment(d,row,stress.investmentMultiplier*scale),wacc:row.wacc+stress.waccShift};
  });
@@ -134,11 +131,6 @@ export function researchStressDraft(draft,stresses={},capitalPolicy='fixed-sched
 }
 
 function bridgeFor(d,enterprise,date){
- if(d.ticker==='MCD')return {status:'operating-only',eligible:false,equity:null,perShare:null,rawPerShare:null,claimRepricedPerTrial:false,current_target:null,current_upside:null,funding_certified:false,reasons:[incrementalRecord('MCD').prose.uncertainty.en],warnings:[incrementalRecord('MCD').prose.uncertainty.en],calculationDate:date};
- if(d.ticker==='UBER')return {status:'operating-only',eligible:false,equity:null,perShare:null,rawPerShare:null,claimRepricedPerTrial:false,current_target:null,current_price_target:null,reasons:[incrementalRecord('UBER').prose.uncertainty.en],warnings:[incrementalRecord('UBER').prose.uncertainty.en],calculationDate:date};
- if(d.ticker==='NFLX')return {status:'operating-only',eligible:false,equity:null,perShare:null,rawPerShare:null,claimRepricedPerTrial:false,current_target:null,current_price_target:null,reasons:[incrementalRecord('NFLX').prose.uncertainty.en],warnings:[incrementalRecord('NFLX').prose.uncertainty.en],calculationDate:date};
- if(d.ticker==='UMC')return {status:'operating-only',eligible:false,equity:null,perShare:null,rawPerShare:null,claimRepricedPerTrial:false,current_target:null,current_price_target:null,reasons:[incrementalRecord('UMC').prose.uncertainty.en],warnings:[incrementalRecord('UMC').prose.uncertainty.en],calculationDate:date};
- if(d.ticker==='RMBS')return {status:'operating-only',eligible:false,equity:null,perShare:null,rawPerShare:null,claimRepricedPerTrial:false,reasons:[RMBS_MESSAGES.simulation[0]],warnings:[RMBS_MESSAGES.simulation[0]],calculationDate:date};
  try{return calculateResearchBridge(d,enterprise,{...d.bridgeInputs,calculationDate:date});}
  catch(error){
   return {status:'invalid',eligible:false,equity:null,perShare:null,rawPerShare:null,reasons:[error.message],warnings:[],calculationDate:date};
@@ -150,7 +142,21 @@ function requireTiming(d,operating){
  if(!finite(timing.enterprise))throw Error('Timing valuation exceeded the finite numerical range.');
  return timing;
 }
-export function researchAnnualPathContext(draft){
+function damodaranValuation(context){
+ return context.baseValuation??valueDamodaranCompany(context.snapshot,context.config,context.options);
+}
+
+export function researchAnnualPathContext(draft,damodaranContext){
+ if(damodaranContext){
+  const {forecast}=damodaranValuation(damodaranContext), {rows,terminal}=forecast;
+  const baseline=rows.map(row=>row.growth);
+  let terminalYear=rows.length+1;
+  while(terminalYear>1&&Math.abs(baseline[terminalYear-2]-terminal.growth)<=1e-12)terminalYear--;
+  return {baseline,terminalYear,terminalGrowth:terminal.growth,
+   metrics:{...Object.fromEntries(['margin','taxRate','wacc','reinvestment'].map(key=>[key,rows.map(row=>row[key])])),investmentFactor:rows.map(()=>1)},
+   terminals:{...terminal,investmentFactor:1,reinvestment:rows.at(-1).reinvestment},
+   terminalScalars:{growth:terminal.growth,taxRate:terminal.taxRate,roic:terminal.roic},capital:'investmentFactor',currency:damodaranContext.snapshot.currency};
+ }
  let prior=draft.anchor.revenue;
  const baseline=draft.annual.map((row,i)=>{const full=fullFiscalRevenue(draft,row,i),growth=full/prior-1;prior=full;return growth;});
  const derived=draft.schemaVersion===2?draft.derivedForecast:null;
@@ -159,21 +165,101 @@ export function researchAnnualPathContext(draft){
  const terminalYear=plateauMatches?candidate:baseline.length+1;
  return {baseline,terminalYear,terminalGrowth:draft.terminal.growth,metrics:{...Object.fromEntries(['margin','taxRate','wacc','reinvestment'].map(k=>[k,draft.annual.map(r=>k==='reinvestment'?operatingInvestment(draft,r):r[k])])),investmentFactor:draft.annual.map(()=>1)},terminals:{...draft.terminal,investmentFactor:1,reinvestment:draft.annual.at(-1).reinvestment},terminalScalars:{growth:draft.terminal.growth,taxRate:draft.terminal.taxRate,roic:draft.terminal.roic},capital:'investmentFactor',currency:draft.currency,...(!plateauMatches?{terminalAnchorNote:'Edited revenue departs from the prior stable-growth plateau. The edited baseline is retained; the fixed stable-growth anchor is the terminal continuation after the full explicit forecast.'}:{})};
 }
-function prepareRun(draft,config){
+function prepareRun(draft,config,damodaranContext){
  // Capture before asynchronous yields: later edits cannot alter an in-flight run.
- const d=structuredClone(draft),supplied=config??d?.researchSimulationConfig??simulationResearchDefaults(d),authored=validateResearchSimulationConfig(supplied),c=jointEffectiveConfig(authored);
+ const d=structuredClone(draft),dm=damodaranContext?structuredClone(damodaranContext):null;
+ if(dm)dm.baseValuation=damodaranValuation(dm);
+ const supplied=config??d?.researchSimulationConfig??simulationResearchDefaults(d,dm),authored=validateResearchSimulationConfig(supplied),c=jointEffectiveConfig(authored);
  if(d.schemaVersion===2)c.capitalPolicy=DERIVED_CAPITAL_POLICY;
  else if(c.capitalPolicy===DERIVED_CAPITAL_POLICY)throw Error('Derived capital policy requires a version-2 annual horizon draft.');
- const context=c.method==='annual-path'?conditionedGrowthContext(researchAnnualPathContext(d),c.annualTerminal):null;
- if(isJoint(authored)&&context?.metrics?.reinvestment)context.terminals.reinvestment=operatingInvestment(d,d.annual.at(-1));
+ if(dm&&c.capitalPolicy===DERIVED_CAPITAL_POLICY&&!(d.derivedForecast?.marginalSalesCapital>0))throw Error('A positive marginal sales-to-capital ratio is required for the derived capital policy.');
+ const context=c.method==='annual-path'?conditionedGrowthContext(researchAnnualPathContext(d,dm),c.annualTerminal):null;
+ if(!dm&&isJoint(authored)&&context?.metrics?.reinvestment)context.terminals.reinvestment=operatingInvestment(d,d.annual.at(-1));
  const pathSampler=context?prepareAnnualPath(context.baseline,c.annualPath,context):null;
  const jointSampler=isJoint(authored)?prepareJointSimulation(context,authored):null;
- const operating=calculateResearchOperating(d),timing=requireTiming(d,operating),bridge=bridgeFor(d,timing.enterprise,timing.date);
+ const baseline=dm?damodaranResearchBaseline(dm):legacyResearchBaseline(d);
  if(c.annualMetrics?.reinvestment&&c.capitalPolicy!=='fixed-schedule')throw Error('Direct annual investment requires the fixed-schedule policy; use annual investmentFactor with a revenue-response policy.');
  const metricSamplers=pathSampler&&c.annualMetrics?prepareAnnualMetrics(context,c.annualMetrics):null;
- return {draft:d,config:c,authored,jointSampler,pathSampler,metricSamplers,omitMethod:!own(supplied,'method'),baseline:{...operating,enterprise:timing.enterprise,originEnterprise:operating.enterprise,operating,timing,bridge},
-  random:createSeededRandom(c.seed),completed:0,draws:[],equityDraws:[],perShareDraws:[],scenarios:[],exclusions:{},exclusionExamples:{},bridgeReasons:{},nonpositiveEquityCount:0,
+ return {draft:d,config:c,authored,jointSampler,pathSampler,metricSamplers,omitMethod:!own(supplied,'method'),baseline,damodaran:dm,
+  random:createSeededRandom(c.seed),completed:0,draws:[],equityDraws:[],perShareDraws:[],rawPerShareDraws:[],scenarios:[],exclusions:{},exclusionExamples:{},bridgeReasons:{},nonpositiveEquityCount:0,
   inputDistributions:Object.fromEntries(RESEARCH_SIMULATION_DRIVER_KEYS.map(k=>[k,{...distributionSummary(c.drivers[k]),...(pathSampler&&k==='growthPremium'?{active:false,inactiveReason:'Annual growth path replaces this growth premium distribution.'}:metricSamplers&&(metricSamplers.investmentFactor||metricSamplers.reinvestment)&&k==='investmentMultiplier'?{active:false,inactiveReason:'Annual capital paths replace this scalar investment multiplier.'}:metricSamplers&&(k==='marginShift'||k==='waccShift')?{active:true,scope:'terminal endpoint only'}:{})}]))};
+}
+
+function legacyResearchBaseline(d){
+ const operating=calculateResearchOperating(d),timing=requireTiming(d,operating),bridge=bridgeFor(d,timing.enterprise,timing.date);
+ return {...operating,enterprise:timing.enterprise,originEnterprise:operating.enterprise,operating,timing,bridge};
+}
+
+function damodaranResearchBaseline({baseValuation,snapshot}){
+ const {forecast,equityBridge}=baseValuation;
+ const operating={...forecast,enterprise:forecast.goingConcernEV,forecastPV:forecast.pvExplicit,terminalPV:forecast.pvTerminal};
+ const eligible=finite(equityBridge.perShare);
+ const bridge={...equityBridge,eligible,equity:equityBridge.commonEquity,status:eligible?'source-dated':'operating-only'};
+ const timing={status:'origin',date:snapshot.periodEnd,enterprise:operating.enterprise,label:'Filing snapshot'};
+ return {...operating,originEnterprise:operating.enterprise,operating,bridge,timing};
+}
+
+function selectedShareRatio(context){
+ const {snapshot,config,options}=context;
+ return (config.bridge??config.bridgeConfig)?.shareMode==='adr'?snapshot.adrRatio??options?.company?.adrRatio??1:1;
+}
+
+function damodaranInvestmentPath(state,rows,growth,terminalGrowth,metricPaths,investmentMultiplier){
+ if(metricPaths?.reinvestment)return metricPaths.reinvestment;
+ const {config,baseValuation}=state.damodaran;
+ const operating=config.operating??config.operatingConfig??{};
+ const policy=state.config.capitalPolicy;
+ const capitalFactor=metricPaths?.investmentFactor;
+ if(policy==='fixed-schedule')return rows.map((row,i)=>row.reinvestment*(capitalFactor?.[i]??investmentMultiplier));
+ const revenues=[baseValuation.cleanBase.revenue0];
+ for(const rate of growth)revenues.push(revenues.at(-1)*(1+rate));
+ revenues.push(revenues.at(-1)*(1+terminalGrowth));
+ const lag=operating.reinvestmentLag??operating.lag??0;
+ return rows.map((row,i)=>{
+  const ratio=revenues[i+1]/row.revenue;
+  let investment=row.reinvestment*ratio;
+  if(policy===DERIVED_CAPITAL_POLICY){
+   const scale=Math.max(1,ratio);
+   const extra=Math.max(0,revenues[i+1+lag]-revenues[i+lag]-Math.max(0,row.deltaRevenue)*scale);
+   investment=Math.min(0,row.reinvestment)+Math.max(0,row.reinvestment)*scale+extra/state.draft.derivedForecast.marginalSalesCapital;
+  }
+  return investment*(capitalFactor?.[i]??investmentMultiplier);
+ });
+}
+
+function recordDamodaranTrial(state,trial,stress,terminal,growthPath,metricPaths){
+ const {snapshot,config,options,baseValuation}=state.damodaran;
+ const {rows,terminal:baseTerminal}=baseValuation.forecast;
+ const operating=config.operating??config.operatingConfig??{};
+ const wacc=config.wacc??config.waccConfig??{};
+ const terminalConfig=config.terminal??config.terminalConfig??{};
+ const growth=growthPath??rows.map((row,i)=>row.growth+stress.growthPremium*(rows.length-1-i)/(rows.length-1));
+ const margin=metricPaths?.margin??rows.map(row=>row.margin+stress.marginShift);
+ const switchedTaxCoverage=margin.some((value,i)=>(value>0)!==(rows[i].margin>0));
+ const trialConfig={...config,wacc:{...wacc,dynamicTaxShield:wacc.dynamicTaxShield??(switchedTaxCoverage?'all':undefined),waccShift:(wacc.waccShift??0)+stress.waccShift},
+  operating:{...operating,growth,margin,
+   taxRate:metricPaths?.taxRate??rows.map(row=>row.taxRate),salesCapital:rows.map(row=>row.salesCapital),
+   wacc:metricPaths?.wacc??(operating.wacc==null?undefined:rows.map(row=>row.wacc+stress.waccShift)),
+   directReinvestment:damodaranInvestmentPath(state,rows,growth,terminal.growth,metricPaths,stress.investmentMultiplier)},
+  terminal:{...terminalConfig,growth:terminal.growth,margin:terminal.margin,taxRate:terminal.taxRate,
+   ...(baseTerminal.moatMode==='durable-moat'?{roic:terminal.roic}:{})}};
+ let value;
+ try{value=valueDamodaranCompany(snapshot,trialConfig,options);}
+ catch(error){reject(state,error.guardrails?'terminal-constraints':'valuation-rejected',error.message);return;}
+ const {forecast,equityBridge}=value;
+ const {perShare,commonEquity}=equityBridge;
+ const rawPerShare=equityBridge.rawPerShare===null?null:equityBridge.rawPerShare*selectedShareRatio(state.damodaran);
+ const enterprise=forecast.goingConcernEV;
+ const eligible=finite(perShare)&&finite(rawPerShare)&&finite(commonEquity);
+ state.draws.push(enterprise);
+ if(eligible){
+  state.equityDraws.push(commonEquity);state.perShareDraws.push(perShare);state.rawPerShareDraws.push(rawPerShare);
+  if(commonEquity<=0)state.nonpositiveEquityCount++;
+ }else for(const reason of equityBridge.warnings)state.bridgeReasons[reason]=(state.bridgeReasons[reason]??0)+1;
+ state.scenarios.push({trial,...stress,...(growthPath?{growthPath}:{}),...(metricPaths?{metricPaths}:{}),
+  ...(state.pathSampler?{terminal:forecast.terminal}:{}),enterprise,originEnterprise:enterprise,forecastPV:forecast.pvExplicit,terminalPV:forecast.pvTerminal,
+  equity:commonEquity,perShare,rawPerShare,bridgeStatus:eligible?'source-dated':'operating-only',
+  ...(eligible?{claims:{allocationShares:equityBridge.shares,employeeOptions:equityBridge.optionValue}}:{})});
 }
 function reject(state,reason,detail){
  state.exclusions[reason]=(state.exclusions[reason]||0)+1;
@@ -198,13 +284,15 @@ function step(state,count){
   let stress;
   try{stress=Object.fromEntries(RESEARCH_SIMULATION_DRIVER_KEYS.map((k,i)=>[k,state.pathSampler&&k==='growthPremium'?0:distributionQuantile(uniforms[i],c.drivers[k])]))}
   catch(error){reject(state,'sampling-rejected',error.message);continue;}
-  const terminal={...d.terminal,margin:d.terminal.margin+stress.marginShift,wacc:d.terminal.wacc+stress.waccShift};
+  const baseTerminal=state.damodaran?.baseValuation.forecast.terminal??d.terminal;
+  const terminal={...baseTerminal,margin:baseTerminal.margin+stress.marginShift,wacc:baseTerminal.wacc+stress.waccShift};
   if(state.pathSampler)for(const [k,spec]of Object.entries(c.annualTerminal||{}))terminal[k]=distributionQuantile(state.random(),spec);
-  let jointDraw;try{jointDraw=state.jointSampler?.sample(state.random,jointEndpoints(state.jointSampler,{...terminal,investmentFactor:1,reinvestment:operatingInvestment(d,d.annual.at(-1))}));}catch(error){if(!state.jointSampler)throw error;reject(state,'joint-'+(error.code||'sampling-rejected'),error.message);continue;}
+  let jointDraw;try{jointDraw=state.jointSampler?.sample(state.random,jointEndpoints(state.jointSampler,{...terminal,investmentFactor:1,reinvestment:state.damodaran?.baseValuation.forecast.rows.at(-1).reinvestment??operatingInvestment(d,d.annual.at(-1))}));}catch(error){if(!state.jointSampler)throw error;reject(state,'joint-'+(error.code||'sampling-rejected'),error.message);continue;}
   const growthPath=jointDraw?.growthPath??state.pathSampler?.sample(state.random,terminal.growth);
   const metricPaths=jointDraw?jointDraw.metricPaths:state.metricSamplers?sampleAnnualMetrics(state.metricSamplers,state.random,terminal):null;
   const metricIssue=annualMetricConstraint(metricPaths);if(metricIssue){reject(state,metricIssue);continue;}
   if(growthPath?.some(g=>!finite(g)||g<=-1)){reject(state,'annual-growth-bounds');continue;}
+  if(state.damodaran){recordDamodaranTrial(state,trial,stress,terminal,growthPath,metricPaths);continue;}
   let next;
   // An exactly baseline path (zero SD or every year fixed) retains reviewed revenue bit for bit.
   try{const annualStress=metricPaths?{...stress,...(metricPaths.margin?{marginShift:0}:{}),...(metricPaths.wacc?{waccShift:0}:{}),...((metricPaths.reinvestment||metricPaths.investmentFactor)?{investmentMultiplier:1}:{})}:stress;next=buildTrialDraft(d,annualStress,c.capitalPolicy,growthPath?.every((g,i)=>g===state.pathSampler.baseline[i])?undefined:growthPath);
@@ -227,9 +315,11 @@ function step(state,count){
    const reasons=bridge.reasons?.length?bridge.reasons:['A valid source-dated common-equity bridge is unavailable.'];
    for(const reason of reasons)state.bridgeReasons[reason]=(state.bridgeReasons[reason]||0)+1;
   }
-  state.scenarios.push({trial,...stress,...(d.ticker==='CEVA'?{liquidityTests:operating.liquidityTests,minimumModeledLiquidity:operating.minimumModeledLiquidity,annualFunding:operating.rows.map(r=>({...r})),terminalFunding:operating.terminal}:{}),...(d.ticker==='KEYS'?{liquidityTests:operating.liquidityTests,minimumModeledLiquidity:operating.minimumModeledLiquidity,annualFunding:operating.rows.map(r=>({...r})),terminalFunding:operating.terminal}:{}),...(d.ticker==='ARM'?{liquidityTests:operating.liquidityTests,minimumModeledLiquidity:operating.minimumModeledLiquidity,annualFunding:operating.rows.map(r=>({...r})),terminalFunding:operating.terminal}:{}),...(d.ticker==='SNDK'?{liquidityTests:operating.liquidityTests,minimumModeledLiquidity:operating.minimumModeledLiquidity,openingSurplus:operating.openingSurplus,terminalFundingFloor:operating.terminal.fundingFloor,annualFunding:operating.rows.map(r=>({year:r.year,revenue:r.revenue,fcff:r.fcff,enteredReinvestment:r.enteredReinvestment,fundingFloor:r.fundingFloor,investmentFloorTopUp:r.investmentFloorTopUp,reinvestment:r.reinvestment,fundingCashPool:r.funding_cash_pool_before_financing}))}:{}),...(d.ticker==='CRDO'?{liquidityTests:operating.liquidityTests,minimumModeledLiquidity:operating.minimumModeledLiquidity,annualFunding:operating.rows.map(r=>({year:r.year,fcff:r.fcff,remainingOperatingFraction:r.remainingOperatingFraction,capacityDeposit:r.capacityDeposit,capacityRecovery:r.capacityRecovery,liquidityAfterReservedClaims:r.liquidityAfterReservedClaims})),estimatedCash:operating.estimatedCash,estimatedShares:operating.estimatedShares}:{}),...(d.ticker==='AMD'?{annualFunding:operating.rows.map(r=>({year:r.year,revenue:r.revenue,fullFiscalRevenue:r.fullFiscalRevenue,growth:r.growth,margin:r.margin,taxRate:r.taxRate,physicalNetCapex:r.physicalNetCapex,incrementalNWC:r.incrementalNWC,directFundingFloor:r.directFundingFloor,additionalEconomicReserve:r.additionalEconomicReserve,fixedOpeningFunding:r.fixedOpeningFunding,requiredInvestment:r.requiredInvestment,enteredReinvestment:r.enteredReinvestment,investmentFloorTopUp:r.investmentFloorTopUp,reinvestment:r.reinvestment})),terminalFundingFloor:operating.terminal.fundingFloor}:{}),...(['NVMI','ONTO','CAMT','MRVL'].includes(d.ticker)?{annualFunding:operating.rows.map(r=>({year:r.year,revenue:r.revenue,margin:r.margin,taxRate:r.taxRate,enteredReinvestment:r.enteredReinvestment,physicalNetCapex:r.physicalNetCapex,incrementalSupplierDeposits:r.incrementalSupplierDeposits,incrementalNWC:r.incrementalNWC,incrementalOperatingCash:r.incrementalOperatingCash,fundingFloor:r.fundingFloor,requiredInvestment:r.requiredInvestment,investmentFloorTopUp:r.investmentFloorTopUp,reinvestment:r.reinvestment})),terminalFundingFloor:operating.terminal.fundingFloor}:{}),...(d.annualFundingPolicy?{annualFunding:operating.rows.map(r=>({year:r.year,periodEnd:r.periodEnd,enteredReinvestment:r.enteredReinvestment,investmentFloor:r.investmentFloor,investmentFloorTopUp:r.investmentFloorTopUp,reinvestment:r.reinvestment}))}:{}),...(growthPath?{growthPath}:{}),...(metricPaths?{metricPaths}:{}),...(state.pathSampler?{terminal}:{}),enterprise,originEnterprise:operating.enterprise,forecastPV:operating.forecastPV,terminalPV:operating.terminalPV,
+  const funding=d.annualFundingPolicy?{annualFunding:operating.rows.map(r=>({year:r.year,periodEnd:r.periodEnd,enteredReinvestment:r.enteredReinvestment,investmentFloor:r.investmentFloor,investmentFloorTopUp:r.investmentFloorTopUp,reinvestment:r.reinvestment}))}:{};
+  state.scenarios.push({trial,...stress,...funding,...(growthPath?{growthPath}:{}),...(metricPaths?{metricPaths}:{}),...(state.pathSampler?{terminal}:{}),
+   enterprise,originEnterprise:operating.enterprise,forecastPV:operating.forecastPV,terminalPV:operating.terminalPV,
    peakEconomicDeficit:operating.peakEconomicDeficit,equity:bridgeEligible?bridge.equity:null,perShare:bridgeEligible?bridge.rawPerShare:null,rawPerShare:bridgeEligible?bridge.rawPerShare:null,
-   bridgeStatus:bridge.status,...(bridgeEligible?{claims:{allocationShares:bridge.allocationShares,assetTotal:bridge.assetTotal,claimTotal:bridge.claimTotal,warrantClaim:bridge.warrantClaim,...(['cdns-conditional-full-participation-v3','snps-conditional-full-participation-v3'].includes(bridge.claimAllocationModel)?{claimAllocationModel:bridge.claimAllocationModel,allocationUnits:bridge.allocationUnits,assumedAwardUnits:bridge.assumedAwardUnits,assumedAwardEquity:bridge.assumedAwardEquity,equityPoolBeforeExistingEquityClaims:bridge.equityPoolBeforeExistingEquityClaims,unallocatedShortfall:bridge.unallocatedShortfall,allocationResidual:bridge.allocationResidual}:{}),...(bridge.claimAllocationModel==='fn-joint-european-v1'?{claimAllocationModel:bridge.claimAllocationModel,awardClaim:bridge.awardClaim,equityPoolBeforeExistingEquityClaims:bridge.equityPoolBeforeExistingEquityClaims,unallocatedShortfall:bridge.unallocatedShortfall,openingOperatingCashReserve:bridge.openingOperatingCashReserve,allocationResidual:bridge.allocation.residual}:{})}}:{})});
+   bridgeStatus:bridge.status,...(bridgeEligible?{claims:{allocationShares:bridge.allocationShares,assetTotal:bridge.assetTotal,claimTotal:bridge.claimTotal,warrantClaim:bridge.warrantClaim}}:{})});
  }
 }
 function summarize(draws,binCount,basis,units){
@@ -256,15 +346,51 @@ function summarize(draws,binCount,basis,units){
  }else bins=histogram(samples,binCount);
  return {status:n?'ready':'empty',basis,units,draws:[...draws],samples,rawSamples:[...samples],accepted:n,mean,median:quantiles.p50,quantiles,histogram:bins};
 }
+function finishDamodaranRun(state,{units,enterprise,equity,perShare,zeroEquityShare}){
+ const {config,baseline,damodaran,draft}=state;
+ const {snapshot,baseValuation}=damodaran;
+ const accepted=state.draws.length,eligible=state.equityDraws.length;
+ const authored=structuredClone(state.authored);
+ if(draft.schemaVersion===2)authored.capitalPolicy=config.capitalPolicy;
+ if(state.omitMethod&&config.method==='legacy')delete authored.method;
+ const observed=baseValuation.referenceQuote;
+ const quotePrice=observed?.price*selectedShareRatio(damodaran);
+ let quote={status:'blocked',message:'No verified current market-price comparison is supplied for this source-dated annual-research simulation.'};
+ if(eligible&&finite(quotePrice)&&quotePrice>0&&/^\d{4}-\d{2}-\d{2}$/.test(observed.date??'')&&observed.currency===units.currency&&/^https?:\/\//.test(observed.sourceUrl??'')){
+  const cdf=empiricalCDF(perShare.samples,quotePrice);
+  quote={status:'ready',price:quotePrice,date:observed.date,currency:observed.currency,sourceUrl:observed.sourceUrl,cdf,percentile:cdf*100};
+ }
+ const bridgeCoverage={accepted:eligible,eligible,blocked:accepted-eligible,total:accepted,complete:accepted>0&&eligible===accepted,
+  share:accepted?eligible/accepted:null,reasons:state.bridgeReasons,baselineEligible:baseline.bridge.eligible};
+ const dependence=state.jointSampler?jointResultMetadata(state.jointSampler,[]).dependence:{id:'independent',label:'Independent analyst stress draws',latentCorrelations:null};
+ const capitalDescription='Annual investment follows the selected schedule or revenue response and the sampled investment assumptions.';
+ return {...(state.jointSampler?jointResultMetadata(state.jointSampler,state.scenarios):{}),...enterprise,
+  version:RESEARCH_SIMULATION_VERSION,valuationEngine:'damodaran-fcff',units,enterprise,equity,perShare,config:authored,baseline,
+  damodaranContext:{snapshot,config:damodaran.config,options:damodaran.options},
+  classification:'Conditional annual-research DCF simulation; analyst stresses, not calibrated probabilities',
+  scenarios:state.scenarios,...(state.pathSampler?{annualPaths:{...annualPathAudit(state.pathSampler,state.scenarios),...(state.metricSamplers?{metrics:annualMetricsAudit(state.metricSamplers,state.scenarios)}:{})}}:{}),
+  inputDistributions:state.inputDistributions,attempts:config.trials,accepted,excluded:config.trials-accepted,exclusions:state.exclusions,exclusionExamples:state.exclusionExamples,
+  zeroEquityCount:state.nonpositiveEquityCount,zeroEquityShare,bridgeCoverage,quote,dependence,
+  timing:{...baseline.timing,discountOrigin:snapshot.periodEnd},warnings:[...Object.keys(state.bridgeReasons)],
+  method:{capitalPolicy:config.capitalPolicy,capitalDescription,distribution:'Shared fixed, triangular, uniform or conditionally truncated normal inverse CDF',random:'FNV-1a seed hash / Mulberry32'}};
+}
 function finishRun(state){
  const {config:c,baseline,draft:d}=state,accepted=state.draws.length,excluded=c.trials-accepted;
- const units={currency:d.currency,financials:'millions',shares:d.ticker==='UBER'?'actual count (policy inputs; not sampled)':'millions',enterprise:`${d.currency} millions`,equity:`${d.currency} millions`,perShare:`${d.currency} per ${['TSM','ASML','FN','UMC'].includes(d.ticker)?'ordinary':'common'} share`};
+ const currency=state.damodaran?.baseValuation.waccSchedule.currency??d.currency;
+ const equityBasis=state.damodaran?.snapshot.shareBasis??d.shareBasis??d.anchor?.shareBasis??'';
+ const nativeShareUnit=/ordinary|non-us/i.test(equityBasis)||currency!=='USD'?'ordinary':'common';
+ const shareUnit=state.damodaran&&selectedShareRatio(state.damodaran)!==1?'ADS':`${nativeShareUnit} share`;
+ const units={currency,financials:'millions',shares:'millions',enterprise:`${currency} millions`,equity:`${currency} millions`,perShare:`${currency} per ${shareUnit}`};
  const enterprise=summarize(state.draws,c.binCount,'enterprise',units.enterprise);
  const equity=summarize(state.equityDraws,c.binCount,'equity',units.equity);
  const perShare=summarize(state.perShareDraws,c.binCount,'perShare',units.perShare);
  const eligible=state.equityDraws.length,zeroEquityShare=eligible?state.nonpositiveEquityCount/eligible:null;
  Object.assign(perShare,{zeroEquityCount:state.nonpositiveEquityCount,zeroEquityShare,nonpositiveEquityCount:state.nonpositiveEquityCount,nonpositiveEquityShare:zeroEquityShare});
- const capitalDescription=d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.terminal[0]:d.ticker==='KEYS'?KEYS_MESSAGES.terminal[0]+' '+KEYS_MESSAGES.mapping[0]:d.ticker==='MRVL'?incrementalRecord(d.ticker).prose.funding.en:d.annualFundingPolicy?SNPS_FUNDING_NOTE:d.fixedCapitalFunding?incrementalRecord(d.ticker).prose.funding.en:state.metricSamplers?.investmentFactor?'Annual investment factors apply after the selected capital response. At factor 1, fixed-schedule retains edited pre-reserve investment; revenue-responsive policies may change it. Selected fixed funding is not multiplied, and required operating-cash changes are derived separately. No independent dollar-investment draw is added; the scalar investment multiplier is inactive.':state.metricSamplers?.reinvestment?'Annual net investment is sampled directly in native-currency millions around the edited signed schedule. It replaces the scalar investment multiplier and revenue-response policy; fixed investment years remain exact even when revenue varies. Revenue and investment are distinct primitive assumptions; implied returns are derived.':d.schemaVersion===2
+ if(state.damodaran){
+  perShare.rawSamples=[...state.rawPerShareDraws].sort((a,b)=>a-b);
+  return finishDamodaranRun(state,{units,enterprise,equity,perShare,zeroEquityShare});
+ }
+ const capitalDescription=state.metricSamplers?.investmentFactor?'Annual investment factors apply after the selected capital response. At factor 1, fixed-schedule retains edited pre-reserve investment; revenue-responsive policies may change it. Selected fixed funding is not multiplied, and required operating-cash changes are derived separately. No independent dollar-investment draw is added; the scalar investment multiplier is inactive.':state.metricSamplers?.reinvestment?'Annual net investment is sampled directly in native-currency millions around the edited signed schedule. It replaces the scalar investment multiplier and revenue-response policy; fixed investment years remain exact even when revenue varies. Revenue and investment are distinct primitive assumptions; implied returns are derived.':d.schemaVersion===2
   ? 'Committed-spending-floor-plus-growth capital sensitivity: retain current edited positive annual investment as a floor, scale upward with revenue and fund additional expansion at the stated marginal sales / capital. Preserve explicit signed releases without amplification. Apply the optional investment multiplier separately after this response. This is an analyst sensitivity, not verified capacity economics; gross capex, maintenance, working capital and customer advances are not separately rebuilt.'
   : c.capitalPolicy==='fixed-schedule'
   ? 'Fixed reviewed absolute net-investment schedule, multiplied by the sampled investment stress. This is a capacity/commitment stress; not every amount is contractual. Revenue changes alone do not change explicit investment.'
@@ -275,11 +401,11 @@ function finishRun(state){
   state.metricSamplers?'Annual operating primitives use separate Gaussian AR(1) bridges around the edited baseline, conditioned on user-fixed years and terminal endpoints. Scalar margin and WACC shifts control terminal targets only. Annual growth holds sampled stable growth at the selected maturity and throughout its plateau.':state.pathSampler?'Annual growth uses a Gaussian AR(1) bridge around reviewed baseline growth, conditioned exactly on fixed years and the terminal continuation anchor. The growth-premium distribution is inactive. Innovation SD and persistence are illustrative assumptions.':'One driver vector generates the complete annual path. The growth premium fades to zero in the final explicit year; reviewed growth and maturity shape are preserved around it.',
   ...(state.pathSampler?.terminalAnchorNote?[state.pathSampler.terminalAnchorNote]:[]),
   capitalDescription,
-  d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.terminal[0]:d.ticker==='KEYS'?KEYS_MESSAGES.terminal[0]:d.ticker==='ARM'?ARM_MESSAGES.terminal[0]:d.ticker==='SNDK'?SNDK_MESSAGES.terminal[0]:state.metricSamplers||c.annualTerminal?'Historical anchors, forecast horizon, timing stub inputs and dated claims assumptions stay fixed. Annual and terminal tax can vary; terminal investment remains NOPAT × sampled growth / sampled ROIC.':'Tax, terminal growth, terminal ROIC, anchor revenue, forecast horizon, timing stub inputs and selected capital/claims assumptions stay fixed. Terminal investment remains NOPAT × growth / ROIC.',
-  ...(baseline.bridge.claimRepricedPerTrial?[d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.funding[0]:d.ticker==='KEYS'?KEYS_MESSAGES.funding[0]:d.ticker==='ARM'?ARM_MESSAGES.funding[0]:d.ticker==='SNDK'?SNDK_MESSAGES.funding[0]:d.ticker==='CRDO'?'CRDO existing options and conditional award claims are jointly repriced from intrinsic common value in every trial. Interim balance and claim assumptions remain fixed; no market quote is used.':d.ticker==='FN'?'Fabrinet warrants are jointly repriced from intrinsic share value in each trial; required operating cash follows the same revenue path. Selected claim counts, rate, term and volatility stay fixed.':'Selected capital assumptions stay fixed; AAOI note and customer-warrant claim values are repriced from each trial operating value using the selected option-inclusive approximation.']:[]),
-  d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.funding[0]:d.ticker==='KEYS'?KEYS_MESSAGES.funding[0]:d.ticker==='ARM'?ARM_MESSAGES.funding[0]:d.ticker==='SNDK'?SNDK_MESSAGES.funding[0]:d.operatingCashFunding?'Investment inputs and draws are before required-cash changes. The fixed 3% reserve policy can fund cash growth or release cash as next-year sales change; the opening payable settlement remains fixed.':state.metricSamplers?.reinvestment?'Direct additive investment uncertainty may produce a signed release; this is an explicit user-selected scenario assumption, not a release inferred from falling revenue.':'Signed explicit net investment is preserved, including an explicit release or customer-advance assumption. Falling revenue never creates an investment release automatically.',
+  state.metricSamplers||c.annualTerminal?'Historical anchors, forecast horizon, timing stub inputs and dated claims assumptions stay fixed. Annual and terminal tax can vary; terminal investment remains NOPAT × sampled growth / sampled ROIC.':'Tax, terminal growth, terminal ROIC, anchor revenue, forecast horizon, timing stub inputs and selected capital/claims assumptions stay fixed. Terminal investment remains NOPAT × growth / ROIC.',
+  ...(baseline.bridge.claimRepricedPerTrial?['Selected capital assumptions stay fixed. The bridge reprices option-linked claims from operating value on each trial.']:[]),
+  d.operatingCashFunding?'Investment inputs precede the modeled required-cash changes. The opening payable settlement remains fixed.':state.metricSamplers?.reinvestment?'Direct additive investment uncertainty may produce a signed release; this is an explicit user-selected scenario assumption, not a release inferred from falling revenue.':'Signed explicit net investment is preserved, including an explicit release or customer-advance assumption. Falling revenue never automatically creates an investment release.',
   'Future FCFF funding deficits remain inside operating value and are never deducted a second time as opening debt. This is not a financing, distress or recovery model.',
-  d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.simulation[0]:d.ticker==='KEYS'?KEYS_MESSAGES.simulation[0]:d.ticker==='ARM'?ARM_MESSAGES.simulation[0]:d.ticker==='SNDK'?SNDK_MESSAGES.simulation[0]:d.ticker==='CRDO'?'CRDO trials requiring external funding or nonpositive equity-pool distress mechanics are excluded; no unfunded EV or common-share price is released.':d.ticker==='FN'?'Negative operating EV remains signed. A nonpositive equity allocation pool gives zero ordinary-share value and an explicit unallocated capital shortfall.':'Negative operating EV, common equity and per-share values remain signed. No zero floor or clipping is applied.',
+  'Negative operating EV, common equity and per-share values remain signed. No zero floor or clipping is applied.',
   ...baseline.operating.warnings,...baseline.timing.warnings,...(baseline.bridge.warnings||[])
  ];
  if(eligible<accepted)warnings.push(`A valid dated common-equity allocation is available for ${eligible} of ${accepted} accepted operating scenarios. Operating EV remains available; missing capital, share or security information is not filled with zero.`);
@@ -289,7 +415,7 @@ function finishRun(state){
  if(state.metricSamplers)warnings.push('Annual margin, operating tax, WACC and signed net investment have separate conditioned paths. New metric SD defaults are zero until explicitly edited; they are analyst judgments, not sourced volatility estimates. Terminal margin and WACC use scalar stresses; optional terminal growth, tax and ROIC are sampled once. Fixed years retain baseline values; zero SD removes residual noise but retains deterministic conditional-mean movement toward a changed terminal endpoint. Derived revenue, earnings, FCFF, discount factors and implied returns are not sampled again.');
  if(state.jointSampler){for(let i=warnings.length-1;i>=0;i--)if(/separate Gaussian|separate conditioned|independent across metrics/.test(warnings[i]))warnings.splice(i,1);warnings.push(JOINT_NOTE);}
  const exportedConfig=structuredClone(state.authored);if(d.schemaVersion===2)exportedConfig.capitalPolicy=c.capitalPolicy;if(state.omitMethod&&c.method==='legacy')delete exportedConfig.method;
- return {...(state.jointSampler?jointResultMetadata(state.jointSampler,state.scenarios):{}),version:RESEARCH_SIMULATION_VERSION,...(d.ticker==='MCD'?{current_target:null,current_upside:null,funding_certified:false}:{}),...(d.ticker==='UBER'?{current_target:null,current_price_target:null,conditional_june_model:true}:{}),...(d.ticker==='NFLX'?{current_target:null,current_upside:null,current_price_target:null,conditional_june_model:true,post_june_ledger_only:true}:{}),...(d.ticker==='UMC'?{current_target:null,current_price_target:null,selected_policy:d.umcPolicy?.policy_id??null,operating_assets_only:true,nonoperating_investment_portfolio_excluded:true}:{}),...enterprise,basis:'enterprise',units,enterprise,equity,perShare,
+ return {...(state.jointSampler?jointResultMetadata(state.jointSampler,state.scenarios):{}),version:RESEARCH_SIMULATION_VERSION,...enterprise,basis:'enterprise',units,enterprise,equity,perShare,
   classification:'Conditional annual-research DCF simulation; analyst stresses, not calibrated probabilities',config:exportedConfig,baseline,
   scenarios:state.scenarios,...(state.pathSampler?{annualPaths:{...annualPathAudit(state.pathSampler,state.scenarios),...(state.metricSamplers?{metrics:annualMetricsAudit(state.metricSamplers,state.scenarios)}:{})}}:{}),inputDistributions:state.inputDistributions,attempts:c.trials,accepted,excluded,exclusions:state.exclusions,exclusionExamples:state.exclusionExamples,
   zeroEquityCount:state.nonpositiveEquityCount,zeroEquityShare,
@@ -297,27 +423,28 @@ function finishRun(state){
   timing:{status:baseline.timing.status,date:baseline.timing.date,discountOrigin:d.discountOrigin,label:baseline.timing.label},
   quote:{status:'blocked',message:'No verified current market-price comparison is supplied for this source-dated annual-research simulation.'},
   dependence:state.jointSampler?jointResultMetadata(state.jointSampler,[]).dependence:{id:'independent',label:'Independent analyst stress draws',description:state.metricSamplers?'Annual primitive innovations are independent across metrics, with each metric’s own serial persistence. Scalar terminal draws are independent. These are explicit modeling assumptions, not estimated correlations.':'The four stress inputs are sampled independently. This is a modeling assumption, not evidence of independence.',latentCorrelations:null},
-  warnings,method:{...(d.openingStub?{openingStub:structuredClone(d.openingStub),annualReference:structuredClone(d.anchor),openingStubPolicy:d.ticker==='MRVL'?incrementalRecord(d.ticker).prose.scope.en:d.ticker==='SNPS'?'Selected fiscal Q4 cash flows, restructuring settlement and WACC fixed; annual intervals use actual days / 365.25. Only FY2027 onward is edited or sampled; source whole-curve WACC sensitivities differ.':'Selected H2 cash flows and WACC fixed; only FY2027 onward is edited or sampled. Source whole-curve WACC sensitivities differ.'}:{}),distribution:'Shared fixed, triangular, uniform or conditionally truncated normal inverse CDF',random:'FNV-1a seed hash / Mulberry32',
+  warnings,method:{...(d.openingStub?{openingStub:structuredClone(d.openingStub),annualReference:structuredClone(d.anchor),openingStubPolicy:d.openingStub.note??'The dated cash-flow stub is fixed. Simulation varies only the subsequent explicit annual periods.'}:{}),distribution:'Shared fixed, triangular, uniform or conditionally truncated normal inverse CDF',random:'FNV-1a seed hash / Mulberry32',
    sampling:'Exactly the requested attempted-trial count; invalid outcomes excluded without clipping or redraw',quantiles:'linear interpolation at (n−1)p (type 7)',histogram:'equal-width bins; left-closed/right-open except the inclusive final upper edge',
    inputUnits:'growthPremium, marginShift and waccShift are fractions of one (0.01 = one percentage point); investmentMultiplier is a nonnegative multiple',
    growth:state.jointSampler?JOINT_NOTE:state.pathSampler?'Exact Gaussian AR(1) bridge around reviewed annual growth; all fixed years and terminal continuation anchor are conditioned exactly':'growth[i] = reviewedGrowth[i] + growthPremium × (N−1−i)/(N−1); premium is zero when N=1; revenue is reconstructed sequentially from the anchor',
    ...(d.marginPath?.enabled===true?{margin:state.metricSamplers?.margin?'Annual margin uses a conditioned Gaussian path around the edited calendar baseline; user-fixed years remain exact. Scalar margin shift controls only the terminal endpoint.':'Anchored-start margin sensitivity: shift interim and terminal targets together; add each calendar-year curve delta to edited annual margins, generated margins and manual overrides. Starting margin, source provenance and margin dates stay fixed; manual row offsets are preserved.'}:{}),
-   capitalPolicy:c.capitalPolicy,capitalDescription,...(d.annualFundingPolicy?{annualFundingPolicy:structuredClone(d.annualFundingPolicy)}:{}),...(d.operatingCashFunding?{operatingCashFunding:structuredClone(d.operatingCashFunding)}:{}),...(d.fixedCapitalFunding?{fixedCapitalFunding:structuredClone(d.fixedCapitalFunding),fixedCapitalFundingNote:'Only operating investment is scaled or sampled; registry-backed opening funding remains fixed in its specified years.'}:{}),...(d.schemaVersion===2?{capitalResponseBaseline:'Current edited annual schedule',marginalSalesCapital:d.derivedForecast.marginalSalesCapital,investmentMultiplierOrder:'After derived capital response'}:{}),terminal:d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.terminal[0]:d.ticker==='KEYS'?KEYS_MESSAGES.terminal[0]:d.ticker==='ARM'?ARM_MESSAGES.terminal[0]:d.ticker==='SNDK'?SNDK_MESSAGES.terminal[0]:d.ticker==='MRVL'?incrementalRecord(d.ticker).prose.terminal.en:'Final explicit revenue × (1+sampled g), scalar terminal margin and WACC, selected terminal tax and NOPAT × g / ROIC reinvestment; optional terminal distributions are drawn once per trial',
-   bridge:d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.funding[0]:d.ticker==='KEYS'?KEYS_MESSAGES.funding[0]:d.ticker==='ARM'?ARM_MESSAGES.funding[0]:d.ticker==='SNDK'?SNDK_MESSAGES.funding[0]:d.ticker==='CRDO'?'Each trial rechecks the dated cash bridge, deposit-before-receipts test and annual liquidity, then jointly allocates existing options and conditional awards from intrinsic common value':d.ticker==='FN'?'Each trial recomputes opening operating cash and jointly solves ordinary equity, legacy awards and Amazon warrants; no market-price plug or second exercise-proceeds credit':baseline.bridge.claimRepricedPerTrial?'Selected dated capital assumptions applied to each accepted operating scenario; AAOI option claim values are repriced per trial, never inferred from funding deficits':'Existing source-dated bridge applied independently to each accepted operating scenario; capital claims are not inferred from funding deficits',output:d.ticker==='MCD'?incrementalRecord('MCD').prose.uncertainty.en:d.ticker==='UBER'?incrementalRecord('UBER').prose.uncertainty.en:d.ticker==='NFLX'?incrementalRecord('NFLX').prose.uncertainty.en:d.ticker==='UMC'?incrementalRecord('UMC').prose.uncertainty.en:d.ticker==='RMBS'?RMBS_MESSAGES.simulation[0]:d.ticker==='CEVA'?CEVA_MESSAGES.simulation[0]:d.ticker==='KEYS'?KEYS_MESSAGES.simulation[0]:d.ticker==='ARM'?ARM_MESSAGES.simulation[0]:d.ticker==='SNDK'?SNDK_MESSAGES.simulation[0]:d.ticker==='CRDO'?'Conditional funded operating and ordinary-equity distributions; unsupported financing and nonpositive equity pools are excluded with reasons':d.ticker==='FN'?'Signed operating EV and conditional coupled ordinary allocation; nonpositive allocation pools retain an explicit shortfall with zero ordinary value':'Primary distribution is operating EV in native-currency millions; separate signed equity and native per-share distributions retain bridge coverage',
+   capitalPolicy:c.capitalPolicy,capitalDescription,...(d.annualFundingPolicy?{annualFundingPolicy:structuredClone(d.annualFundingPolicy)}:{}),...(d.operatingCashFunding?{operatingCashFunding:structuredClone(d.operatingCashFunding)}:{}),...(d.fixedCapitalFunding?{fixedCapitalFunding:structuredClone(d.fixedCapitalFunding),fixedCapitalFundingNote:'Only operating investment is scaled or sampled; registry-backed opening funding remains fixed in its specified years.'}:{}),...(d.schemaVersion===2?{capitalResponseBaseline:'Current edited annual schedule',marginalSalesCapital:d.derivedForecast.marginalSalesCapital,investmentMultiplierOrder:'After derived capital response'}:{}),terminal:'Final explicit revenue × (1+sampled g), scalar terminal margin and WACC, selected terminal tax and NOPAT × g / ROIC reinvestment; optional terminal distributions are drawn once per trial',
+   bridge:baseline.bridge.claimRepricedPerTrial?'Selected dated capital assumptions applied to each accepted operating scenario; option-linked claim values are repriced per trial':'Existing source-dated bridge applied independently to each accepted operating scenario; capital claims are not inferred from funding deficits',
+   output:'Primary distribution is operating EV in native-currency millions; separate signed equity and native per-share distributions retain bridge coverage',
    timing:'Selected timing policy applied to each trial; timing inputs stay fixed and incomplete timing withholds calculation'}};
 }
 
-export function simulateResearch(draft,config){
- const state=prepareRun(draft,config);step(state,state.config.trials);return finishRun(state);
+export function simulateResearch(draft,config,damodaranContext){
+ const state=prepareRun(draft,config,damodaranContext);step(state,state.config.trials);return finishRun(state);
 }
 function checkAborted(signal){
  if(signal?.aborted){const error=Error('Annual research simulation cancelled.');error.name='AbortError';throw error;}
 }
-export async function simulateResearchAsync(draft,config,{signal,onProgress,yieldControl=()=>new Promise(resolve=>setTimeout(resolve,0)),chunkSize=100}={}){
+export async function simulateResearchAsync(draft,config,{signal,onProgress,yieldControl=()=>new Promise(resolve=>setTimeout(resolve,0)),chunkSize=100,damodaranContext}={}){
  checkAborted(signal);
  if(!Number.isInteger(chunkSize)||chunkSize<1||chunkSize>50000)throw Error('Simulation chunk size must be an integer from 1 to 50,000.');
  if(typeof yieldControl!=='function'||onProgress!==undefined&&typeof onProgress!=='function')throw Error('Simulation progress and yield controls must be functions.');
- const state=prepareRun(draft,config),total=state.config.trials;
+ const state=prepareRun(draft,config,damodaranContext),total=state.config.trials;
  onProgress?.({completed:0,total});checkAborted(signal);
  while(state.completed<total){
   await yieldControl();checkAborted(signal);

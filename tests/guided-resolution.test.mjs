@@ -1,12 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {currentSnapshot,draftFor,calculateCurrent,claimsDefinition,claimsSensitivity,valueCurrentWithClaims} from '../dist/current-model.js';
+import {currentSnapshot,draftFor,calculateCurrent,claimsDefinition,claimsSensitivity,valueCurrentWithClaims,defaultDamodaranGrowth,guidedDamodaranContext,calculateGuidedDamodaran} from '../dist/current-model.js';
 import {callProxy,allocateAwards} from '../dist/resolved-claims.js';
 import {guidedBasesFor} from '../dist/guided-bases.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
 const u=read('../dist/data/current-universe.json'),cases=read('../dist/data/company-base-cases.json');
-function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),r=guidedBasesFor(c).find(s=>s.snapshotMode===mode),s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
+const archived={
+ AAPL:{ttm:'AAPL-TTM-2026-06-27'},META:{ttm:'META-TTM-2026-06-30'},ASML:{ttm:'ASML-TTM-2026-09-27'},
+ TSLA:{'annual-reference':'TSLA-CURRENT-2025-12-31',ttm:'TSLA-TTM-2026-06-30'},
+ NBIS:{'annual-reference':'NBIS-ANNUAL-REFERENCE-2025-12-31',ttm:'NBIS-TTM-2026-06-30'},
+};
+function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),r=c.snapshots.find(s=>s.id===archived[ticker]?.[mode]);assert.ok(r,ticker+' '+mode);const s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
 test('debt proxies preserve reported unknowns and have linear per-share materiality',()=>{
  for(const ticker of ['AAPL','META','ASML']){const {r,s,d}=fixture(ticker),p=r.guidedDebtProxy,v=calculateCurrent(s,d);assert.equal(r.facts.debt,null);assert.ok(r.missingFields.includes('debt'));near(s.debt,p.modelDebt);assert.equal(p.status,'explicit-proxy');
@@ -34,6 +39,26 @@ test('positive-equity Nebius stresses expose reserve and option effects hidden b
  const {s,d}=fixture('NBIS');d.assumptions.otherAssets+=60000;const base=calculateCurrent(s,d),stress=calculateCurrent(s,{...d,claims:{...d.claims,subsidiaryReserve:1000}});assert.ok(base.perShare>0);assert.ok(stress.perShare<base.perShare);assert.ok(base.perShare-stress.perShare<=900/base.claimsBridge.allocationShares+1e-7);
  const variants=claimsSensitivity(s,d);assert.ok(variants.every(x=>Number.isFinite(x.perShare)));assert.ok(variants.find(x=>x.changes.convertibleCase==='principal-only').perShare>base.perShare);
 });
-test('all offered Guided bases calculate while source records retain original missing values',()=>{
- let count=0;for(const c of u.companies)for(const r of guidedBasesFor(c)){const s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff=u.asOf;assert.ok(Number.isFinite(calculateCurrent(s,d).perShare),r.id);count++;}assert.equal(count,102);
+test('all offered Guided bases forecast and withhold per-share values when required inputs are unavailable',()=>{
+ const referenceTables=read('../dist/data/damodaran-reference-tables.json');
+ const history=read('../dist/data/company-history.json');
+ let count=0,complete=0,partial=0;
+ for(const company of u.companies)for(const raw of guidedBasesFor(company)){
+  const before=structuredClone(raw);
+  const draft=draftFor(company,raw,{baseCases:cases});
+  draft.cutoff=u.asOf;
+  draft.assumptions.terminalGrowth=defaultDamodaranGrowth(company,referenceTables,draft.assumptions.terminalGrowth);
+  const context=guidedDamodaranContext(company,raw,draft,{referenceTables,historyAnnualRows:history.companies[company.ticker]?.annual});
+  const value=calculateGuidedDamodaran(context,draft);
+  const bridge=value.damodaran.equityBridge;
+  assert.ok(Number.isFinite(value.enterprise),raw.id);
+  assert.equal(value.rows.length,draft.assumptions.years,raw.id);
+  const required=['missing-cash','missing-market-debt','missing-primary-shares','missing-distress-recovery-capital'];
+  if(bridge.warnings.some(warning=>required.includes(warning))){assert.equal(value.perShare,null,raw.id);partial++;}
+  else{assert.ok(Number.isFinite(value.perShare),raw.id);complete++;}
+  assert.deepEqual(raw,before,raw.id);
+  count++;
+ }
+ assert.ok(count>u.companies.length);
+ assert.ok(complete>0&&partial>0);
 });

@@ -1,4 +1,4 @@
-// Independent source/numerical QA for current-period claim overlays.
+// Independent source/numerical QA for the dated October claim overlays.
 // This oracle deliberately does not call the production FCFF or claims functions.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,9 @@ import {simulateCurrent} from '../dist/simulation.js';
 const json=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
 const universe=json('../dist/data/current-universe.json'),cases=json('../dist/data/company-base-cases.json'),facts=json('./fixtures/special-claims-source-facts.json');
 const near=(actual,expected,label='value')=>assert.ok(Number.isFinite(actual)&&Number.isFinite(expected)&&Math.abs(actual-expected)<=1e-9*Math.max(1,Math.abs(expected)),`${label}: ${actual} != ${expected}`);
-const pairing=(ticker,id)=>{const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(r=>r.id===(id||company.currentSnapshotId)),snapshot=currentSnapshot(company,raw),draft={...draftFor(company,raw),cutoff:universe.asOf};return {company,raw,snapshot,draft};};
+const archiveCutoff='2026-10-29';
+const archiveByTicker={AAOI:'AAOI-TTM-2026-06-30',GOOG:'GOOG-TTM-2026-06-30'};
+const pairing=(ticker,id=archiveByTicker[ticker])=>{const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(r=>r.id===id);assert.ok(raw,id);const snapshot=currentSnapshot(company,raw),draft={...draftFor(company,raw),cutoff:archiveCutoff};return {company,raw,snapshot,draft};};
 const variants=['AAOI-CURRENT-2025-12-31','AAOI-TTM-2026-06-30','GOOG-TTM-2026-06-30'];
 function operating(snapshot,draft,a=draft.assumptions){
  let prior=snapshot.revenue,pv=0;const rows=[],start=(snapshot.ebit+draft.normalizationDelta)/snapshot.revenue;
@@ -107,7 +109,7 @@ test('special claims: AAOI alternative note treatments remain mutually exclusive
 });
 
 test('special claims: AAOI preserved legacy linear stress remains negative before the disclosed common-equity floor',()=>{
- const {company,raw,snapshot}=pairing('AAOI'),fresh=draftFor(company,raw,{baseCases:cases}),draft={...fresh,operatingProfile:{schemaVersion:1,id:'linear-v1'},assumptions:{...fresh.assumptions,salesCapital:.8},cutoff:universe.asOf},{result,expected}=matchesOracle(snapshot,draft);
+ const {company,raw,snapshot}=pairing('AAOI'),fresh=draftFor(company,raw,{baseCases:cases}),draft={...fresh,operatingProfile:{schemaVersion:1,id:'linear-v1'},assumptions:{...fresh.assumptions,salesCapital:.8},cutoff:archiveCutoff},{result,expected}=matchesOracle(snapshot,draft);
  assert.ok(expected.enterprise<0);assert.ok(result.enterprise<0);assert.ok(result.rawPerShare<0);assert.equal(result.perShare,0);assert.equal(result.rows.filter(r=>r.fcff<0).length,9);assert.equal(result.claimsBridge.warrantClaim,0);assert.match(result.claimsBridge.warnings.join(' '),/financing|funding/);
 });
 
@@ -167,7 +169,7 @@ test('special claims: evidence, inputs and immutable exports cannot be mutated b
 });
 
 test('special operating path: fresh researched AAOI uses the disclosed staged ramp and exact terminal cash-flow transition',()=>{
- const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:universe.asOf};assert.equal(draft.operatingProfile?.id,'aaoi-capacity-ramp-v1');const {result,expected}=matchesOracle(snapshot,draft);
+ const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:archiveCutoff};assert.equal(draft.operatingProfile?.id,'aaoi-capacity-ramp-v1');const {result,expected}=matchesOracle(snapshot,draft);
  near(result.enterprise,-320.9030677269786,'independent staged operating EV');near(result.equity,-359.1210677269786,'staged residual common equity');assert.equal(result.perShare,0);assert.equal(result.rows.filter(r=>r.fcff<0).length,5);assert.equal(result.operatingProfile.annualPath.length,10);
  const annual=result.operatingProfile.annualPath;for(const [i,rate]of [.6,.4,.3,.2,.15,.1,.08,.05,.03,.025].entries())near(annual[i].growth,rate,'staged growth year '+(i+1));for(const [i,margin]of [-.05,0,.05,.08,.1,.12,.12,.12,.12,.12].entries())near(annual[i].margin,margin,'staged margin year '+(i+1));for(const [i,capital]of [.8,.8,1,1.2,1.4,1.6,1.6].entries())near(annual[i].salesCapital,capital,'staged capital year '+(i+1));
  const a=draft.assumptions,terminalCapitalIntensity=(1+a.terminalGrowth)*a.targetMargin*(1-a.tax)/a.terminalROIC;near(1/annual.at(-1).salesCapital,terminalCapitalIntensity);near(result.rows.at(-1).fcff*(1+a.terminalGrowth),result.terminalNopat-result.terminalReinvestment,'terminal FCFF continuity');near(expected.rows.at(-1).fcff,result.rows.at(-1).fcff);
@@ -185,7 +187,7 @@ test('special operating path: absence of optional research and restored legacy d
 });
 
 test('special operating path: staged selection fails closed for wrong baseline/date, malformed profiles, duplicate overrides and zero mature margin',()=>{
- const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:universe.asOf};
+ const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:archiveCutoff};
  for(const operatingProfile of [null,{},[],42,{schemaVersion:0,id:'aaoi-capacity-ramp-v1'},{schemaVersion:1,id:'unknown'},{schemaVersion:1,id:'aaoi-capacity-ramp-v1',skip:true}])assert.throws(()=>calculateCurrent(snapshot,{...draft,operatingProfile}));
  assert.throws(()=>calculateCurrent(snapshot,{...draft,cutoff:'2026-10-16'}),/October 17|after the valuation date/);
  for(const assumptions of [{...draft.assumptions,years:9},{...draft.assumptions,targetMargin:0},{...draft.assumptions,yearlyOverrides:Array(10).fill({growth:.1,margin:.1,taxRate:.25,salesCapital:2,wacc:.1})}])assert.throws(()=>calculateCurrent(snapshot,{...draft,assumptions}));
@@ -193,7 +195,7 @@ test('special operating path: staged selection fails closed for wrong baseline/d
 });
 
 test('special operating path: every staged Monte Carlo draw rebuilds its growth, margin, capital intensity and claims consistently',()=>{
- const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:universe.asOf};const config={trials:151,seed:'independent-staged-AAOI',drivers:{growth:{type:'uniform',low:-.2,high:.9},targetMargin:{type:'uniform',low:.01,high:.6},salesCapital:{type:'uniform',low:.4,high:4},wacc:{type:'uniform',low:.06,high:.2}}};
+ const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:archiveCutoff};const config={trials:151,seed:'independent-staged-AAOI',drivers:{growth:{type:'uniform',low:-.2,high:.9},targetMargin:{type:'uniform',low:.01,high:.6},salesCapital:{type:'uniform',low:.4,high:4},wacc:{type:'uniform',low:.06,high:.2}}};
  let positive=0,zero=0;
  for(const method of ['fair-value','if-converted']){const d={...draft,claims:{...draft.claims,method}},sim=simulateCurrent(snapshot,d,config);assert.equal(sim.accepted,151);assert.equal(sim.excluded,0);
   for(const trial of sim.scenarios){const a={...d.assumptions,...Object.fromEntries(['growth','targetMargin','salesCapital','wacc'].map(k=>[k,trial[k]]))},expected=oracle(snapshot,d,a),actual=calculateCurrent(snapshot,{...d,assumptions:a});near(trial.rawPerShare,expected.rawPerShare,'staged simulated raw');near(trial.perShare,expected.perShare,'staged simulated per share');near(actual.enterprise,expected.enterprise,'staged draw EV');near(actual.rows.at(-1).fcff*(1+a.terminalGrowth),actual.terminalNopat-actual.terminalReinvestment,'staged draw terminal continuity');if(trial.perShare>0)positive++;else zero++;}
@@ -203,7 +205,7 @@ test('special operating path: every staged Monte Carlo draw rebuilds its growth,
 });
 
 test('special operating path: invalid zero-margin draws are excluded without replacement and a zero-margin baseline is withheld',()=>{
- const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:universe.asOf};
+ const {company,raw,snapshot}=pairing('AAOI'),draft={...draftFor(company,raw,{baseCases:cases}),cutoff:archiveCutoff};
  const sim=simulateCurrent(snapshot,draft,{trials:11,seed:'zero-staged-margin',drivers:{targetMargin:{type:'fixed',value:0}}});
  assert.equal(sim.accepted,0);assert.equal(sim.excluded,11);assert.equal(sim.status,'empty');assert.deepEqual(sim.exclusions,{'valuation-rejected':11});assert.deepEqual(sim.scenarios,[]);assert.deepEqual(sim.draws,[]);
  assert.throws(()=>simulateCurrent(snapshot,{...draft,assumptions:{...draft.assumptions,targetMargin:0}},{trials:11}),/positive mature margin/);

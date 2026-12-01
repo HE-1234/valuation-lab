@@ -1,24 +1,72 @@
-// Usage: node check.mjs TICKER [patch.json]  -> prints Year-by-year per-share status with an optional draft patch.
-import fs from 'node:fs';
-const D='/Users/erichuang/Documents/Code/valuation-lab/dist/';
-const {incrementalRecord}=await import(D+'incremental-registry.js');
-const {researchDraftFor,calculateResearchOperating,researchTimingResult}=await import(D+'research-model.js');
-const {calculateResearchBridge}=await import(D+'research-claims.js');
-const {analystAllocationResult}=await import(D+'analyst-allocation-view.js');
-const {nvmiConditionalResult}=await import(D+'nvmi-conditional-view.js');
-const [t,file]=process.argv.slice(2);
-const rec=incrementalRecord(t);
-const renewed=JSON.parse(fs.readFileSync(D+'data/renewed-research-2026-10-17/cases.json','utf8')).companies.find(c=>c.ticker===t);
-if(!rec&&!renewed)throw Error('no research case '+t);
-const d=researchDraftFor(rec?rec.annualCase:renewed);
-if(!rec&&process.env.CAPITAL_PRESET){const {getCurrentCapitalPreset}=await import(D+'current-capital-presets.js');const pr=getCurrentCapitalPreset(t);if(pr){d.currentCapitalScenario=structuredClone(pr.scenario);d.timing=structuredClone(pr.timing);}}
-if(file){const p=JSON.parse(fs.readFileSync(file,'utf8'));Object.assign(d,structuredClone(p.draftPatch));}
-const op=calculateResearchOperating(d),timing=researchTimingResult(d,op);
-let bridge=null;try{bridge=calculateResearchBridge(d,timing.enterprise,{...(d.bridgeInputs||{}),calculationDate:timing.date});}catch(e){bridge={message:e.message};}
-const a=analystAllocationResult(d);let n=null;try{n=nvmiConditionalResult(d);}catch(e){n={error:e.message};}
-const out={ticker:t,origin:d.discountOrigin,currency:d.currency,EV:op.enterprise,timing:timing.status,
- bridge:{equity:bridge?.equity??null,perShare:bridge?.rawPerShare??null,message:bridge?.message||bridge?.reason||null,status:bridge?.status||null},
- analyst:a&&{status:a.status,perShare:a.perShare,signed:a.signedResidualPerShare,missing:a.missing,errors:(a.errors||[]).map(e=>Array.isArray(e)?e[0]:e)},
- nvmi:n&&{perShare:n.perShare,error:n.error||null,status:n.status||null}};
-const per=out.bridge.perShare??out.analyst?.perShare??out.nvmi?.perShare;
-console.log(JSON.stringify({...out,PER_SHARE:Number.isFinite(per)?per:null},null,1));
+// Usage: node check.mjs TICKER [patch.json]
+// An optional draftPatch may override annual rows or settings under draft.damodaran.
+import { readFile } from 'node:fs/promises';
+import { annualCasesFromUniverse, fetchReviewedAnnualCases } from '../../../dist/annual-company-library.js';
+import { analystAllocationResult } from '../../../dist/analyst-allocation-view.js';
+import {
+  calculateResearchOperating,
+  researchDraftFor,
+  researchTimingResult,
+  setResearchDamodaranContext,
+} from '../../../dist/research-model.js';
+
+const dist = new URL('../../../dist/', import.meta.url);
+const readJSON = async file => JSON.parse(await readFile(file, 'utf8'));
+const readData = path => readJSON(new URL(path, dist));
+async function fetchLocal(path) {
+  try {
+    const data = await readData(path);
+    return { ok: true, json: async () => data };
+  } catch (error) {
+    if (error.code === 'ENOENT') return { ok: false, status: 404 };
+    throw error;
+  }
+}
+
+const [symbol, patchPath] = process.argv.slice(2);
+if (!symbol) throw Error('Usage: node check.mjs TICKER [patch.json]');
+const ticker = symbol.toUpperCase();
+const [universe, historicalCases, baseCases, history, referenceTables, reviewedCases, patch] = await Promise.all([
+  readData('data/current-universe.json'),
+  readData('data/renewed-research-2026-10-17/cases.json'),
+  readData('data/company-base-cases.json'),
+  readData('data/company-history.json'),
+  readData('data/damodaran-reference-tables.json'),
+  fetchReviewedAnnualCases(fetchLocal),
+  patchPath ? readJSON(patchPath) : null,
+]);
+const company = universe.companies.find(entry => entry.ticker === ticker);
+const companyCase = annualCasesFromUniverse(universe, historicalCases.companies, {
+  reviewedCases, baseCases, referenceTables,
+}).find(entry => entry.ticker === ticker);
+if (!company || !companyCase) throw Error(`No annual filing case for ${ticker}.`);
+const draft = researchDraftFor(companyCase);
+if (patchPath) {
+  if (!patch?.draftPatch || typeof patch.draftPatch !== 'object' || Array.isArray(patch.draftPatch)) {
+    throw Error('The patch file must contain a draftPatch object.');
+  }
+  Object.assign(draft, patch.draftPatch);
+}
+const snapshot = company.snapshots.find(row => row.id === (draft.snapshotId ?? company.currentSnapshotId));
+if (!snapshot) throw Error(`No matching filing snapshot for ${ticker}.`);
+setResearchDamodaranContext(draft, { snapshot, company, referenceTables, historyAnnualRows: history.companies?.[ticker]?.annual });
+
+const operating = calculateResearchOperating(draft);
+const timing = researchTimingResult(draft, operating);
+const { equityBridge, guardrails } = operating.valuation;
+const analyst = draft.analystConditionalAllocation?.enabled ? analystAllocationResult(draft) : null;
+const out = {
+  ticker, origin: snapshot.periodEnd, filedAt: snapshot.filedAt, sourceUrl: snapshot.sourceUrl,
+  currency: operating.currency, EV: operating.enterprise, timing: timing.status,
+  bridge: {
+    equity: equityBridge.commonEquity, perShare: equityBridge.perShare, rawPerShare: equityBridge.rawPerShare,
+    status: equityBridge.perShare === null ? 'operating-only' : 'priced', warnings: equityBridge.warnings,
+  },
+  guardrails: guardrails.all,
+  analyst: analyst && {
+    status: analyst.status, perShare: analyst.perShare, signed: analyst.signedResidualPerShare,
+    missing: analyst.missing, errors: (analyst.errors ?? []).map(error => Array.isArray(error) ? error[0] : error),
+  },
+  PER_SHARE: equityBridge.perShare,
+};
+console.log(JSON.stringify(out, null, 1));

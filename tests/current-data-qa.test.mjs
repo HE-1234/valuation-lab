@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {currentSnapshot,draftFor,currentIssues,calculateCurrent,REQUIRED_TICKERS,nativeShareBasisVerified,claimsDefinition} from '../dist/current-model.js';
+import {calculateGuidedDamodaran,currentSnapshot,defaultDamodaranGrowth,draftFor,guidedDamodaranContext,REQUIRED_TICKERS} from '../dist/current-model.js';
+import {guidedBasesFor} from '../dist/guided-bases.js';
 import {eligibleSnapshots} from '../dist/engine.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url),'utf8'));
 const load=()=>read('../dist/data/current-universe.json');
@@ -11,6 +12,44 @@ test('current data QA: complete requested universe with unique source IDs and cu
 test('current data QA: current facts stay separate from historical sources and cannot enter any future backtest',()=>{const d=load(),old=read('../dist/data/companies.json');const oldIds=new Set(old.companies.flatMap(c=>c.snapshots.map(s=>s.id)));for(const c of d.companies)for(const raw of c.snapshots){assert.equal(raw.backtestEligible,false,raw.id);assert.equal(oldIds.has(raw.id),false,raw.id);assert.equal(eligibleSnapshots([currentSnapshot(c,raw)],'2030-01-01').length,0,raw.id);}});
 test('current data QA: dated current observations and original source URLs are explicit',()=>{const d=load();for(const c of d.companies)for(const raw of c.snapshots){const s=currentSnapshot(c,raw);assert.match(s.sourceUrl,/^https:\/\//,raw.id);assert.ok(s.currency,raw.id);assert.ok(raw.units.financials.includes('millions'),raw.id);assert.ok(raw.units.shares.includes('millions'),raw.id);assert.ok(Date.parse(s.periodEnd)<=Date.parse(s.filedAt),raw.id);assert.ok(Date.parse(s.filedAt)<=Date.parse(d.asOf+'T23:59:59Z'),raw.id);assert.equal(raw.entryPrice??null,null,raw.id);}});
 test('current data QA: every nonnull source fact carries evidence, while missing facts remain null',()=>{for(const c of load().companies)for(const s of c.snapshots){for(const [k,v]of Object.entries(s.facts)){if(v!==null){assert.equal(typeof v,'number',`${s.id} ${k}`);assert.ok(Number.isFinite(v),`${s.id} ${k}`);assert.ok(s.factEvidence[k],`${s.id} ${k} has no evidence`);}else assert.ok(s.missingFields.includes(k),`${s.id} ${k} not declared missing`);}}});
-test('current data QA: all retained TTM component arithmetic recomputes independently',()=>{let formulas=0;for(const c of load().companies)for(const s of c.snapshots){if(s.snapshotMode!=='ttm')continue;for(const [key,e]of Object.entries(s.factEvidence||{})){if(e.formula==='annual + currentYTD - priorYTD'){near(s.facts[key],(e.annual.fact.val+e.currentYTD.fact.val-e.priorYTD.fact.val)/1e6);for(const p of [e.annual,e.currentYTD,e.priorYTD]){assert.equal(p.originalInlineVerified,true);assert.match(p.sourceUrl,/^https:\/\//);}formulas++;}if(e.calculation==='FY2025 + current YTD - prior YTD'){const [a,b,c]=e.componentValues;near(s.facts[key],a+b-c);assert.equal(e.components.length,3);formulas++;}}assert.equal(s.facts.dilutedShares,null,'Weighted-average diluted shares cannot be added like flows');}assert.ok(formulas>50);});
-test('current data QA: quarterly and specialist securities remain blocked; viable annual/TTM data calculate without acknowledgement',()=>{for(const c of load().companies)for(const raw of c.snapshots){const s=currentSnapshot(c,raw),d={...draftFor(c,raw),cutoff:load().asOf,modelReviewed:true,bridgeReviewed:true};const issues=currentIssues(s,d);const blocked=raw.snapshotMode==='latest-quarter'||(c.ticker==='NBIS'&&!claimsDefinition(s)||c.ticker==='TSM'&&!nativeShareBasisVerified(s))||['revenue','ebit','cash','debt','shares'].some(k=>s[k]===null)||(raw.fatalBlockers||[]).some(b=>!(nativeShareBasisVerified(s)&&b.startsWith('Reporting currency differs from USD quote currency;')));if(blocked){assert.ok(issues.length,raw.id);assert.throws(()=>calculateCurrent(s,d),undefined,raw.id);}else{assert.deepEqual(issues,[],raw.id);assert.ok(Number.isFinite(calculateCurrent(s,d).perShare),raw.id);}if(!blocked)assert.deepEqual(calculateCurrent(s,{...d,bridgeReviewed:false,modelReviewed:false}),calculateCurrent(s,d),raw.id+' acknowledgements must not change valuation');}});
-test('current data QA: foreign currency and security distinctions are retained',()=>{const d=load(),tsm=d.companies.find(c=>c.ticker==='TSM'),nbis=d.companies.find(c=>c.ticker==='NBIS');assert.equal(tsm.currency,'TWD');for(const s of tsm.snapshots){assert.equal(s.currency,'TWD');assert.equal(s.quoteCurrency,'USD');assert.ok((s.fatalBlockers||[]).some(b=>/currency|ADR/i.test(b)));}for(const raw of nbis.snapshots){const model=claimsDefinition(currentSnapshot(nbis,raw));if(['annual-reference','ttm'].includes(raw.snapshotMode)){assert.equal(model?.perimeterVerified,true);assert.ok(raw.reviewRequired.some(x=>/funding stress/.test(x)));}else assert.ok((raw.fatalBlockers||[]).some(b=>/financing|claims|warrant|Avride.*award/i.test(b)));}});
+test('current data QA: all retained TTM component arithmetic recomputes independently',()=>{let formulas=0;for(const c of load().companies)for(const s of c.snapshots){if(s.snapshotMode!=='ttm')continue;for(const [key,e]of Object.entries(s.factEvidence||{})){if(e.formula==='annual + currentYTD - priorYTD'){near(s.facts[key],(e.annual.fact.val+e.currentYTD.fact.val-e.priorYTD.fact.val)/1e6);for(const p of [e.annual,e.currentYTD,e.priorYTD]){assert.equal(p.originalInlineVerified,true);assert.match(p.sourceUrl,/^https:\/\//);}formulas++;}if(e.calculation==='FY2025 + current YTD - prior YTD'){const [a,b,c]=e.componentValues;near(s.facts[key],a+b-c);assert.equal(e.components.length,3);formulas++;}}if(s.ttmComponents){for(const [field,key] of [['Revenue','revenue'],['OperatingIncome','operatingIncome']]){const values=['annual','ytd','priorYtd'].map(prefix=>s.ttmComponents[prefix+field]);if(!values.every(Number.isFinite))continue;near(s.facts[key],values[0]+values[1]-values[2]);formulas++;}}assert.equal(s.facts.dilutedShares,null,'Weighted-average diluted shares cannot be added like flows');}assert.ok(formulas>150);});
+
+test('current data QA: every newest annual or TTM snapshot uses the unified valuation and withholds unverified equity',()=>{
+ const data=load(),referenceTables=read('../dist/data/damodaran-reference-tables.json'),baseCases=read('../dist/data/company-base-cases.json'),history=read('../dist/data/company-history.json');
+ let full=0,partial=0;
+ for(const company of data.companies){
+  const raw=company.snapshots.find(row=>row.id===company.currentSnapshotId);
+  const bases=guidedBasesFor(company);
+  assert.ok(bases.includes(raw),raw.id);
+  assert.ok(bases.every(row=>['annual-reference','ttm'].includes(row.snapshotMode)),raw.id);
+  const draft=draftFor(company,raw,{baseCases});draft.cutoff=data.asOf;
+  draft.assumptions.terminalGrowth=defaultDamodaranGrowth(company,referenceTables,draft.assumptions.terminalGrowth);
+  const context=guidedDamodaranContext(company,raw,draft,{referenceTables,historyAnnualRows:history.companies[company.ticker]?.annual});
+  const value=calculateGuidedDamodaran(context,draft),equity=value.damodaran.equityBridge;
+  assert.ok(Number.isFinite(value.enterprise),raw.id);
+  assert.equal(value.rows.length,draft.assumptions.years,raw.id);
+  if(equity.cashTotal===null||equity.marketDebt===null||equity.shares===null){
+   assert.equal(value.perShare,null,raw.id);
+   assert.ok(equity.warnings.some(warning=>['missing-cash','missing-market-debt','missing-primary-shares'].includes(warning)),raw.id);
+   partial++;
+  }else{assert.ok(Number.isFinite(value.perShare),raw.id);full++;}
+  assert.equal(calculateGuidedDamodaran(context,{...draft,bridgeReviewed:true,modelReviewed:true}).perShare,value.perShare,raw.id+' acknowledgements must not change valuation');
+ }
+ assert.ok(full>0,'some sources supply a complete equity bridge');
+ assert.ok(partial>0,'missing inputs exercise the partial bridge');
+});
+
+test('current data QA: the dated quotes and foreign security counts keep their reported bases',()=>{
+ const data=load();
+ for(const company of data.companies){
+  assert.equal(company.referenceQuote.date,data.asOf,company.ticker);
+  assert.equal(company.referenceQuote.currency,company.currency,company.ticker);
+  assert.ok(company.referenceQuote.price>0,company.ticker);
+  assert.match(company.referenceQuote.sourceUrl,/^https:\/\//,company.ticker);
+ }
+ const tsm=data.companies.find(company=>company.ticker==='TSM'),t=tsm.snapshots.find(row=>row.id===tsm.currentSnapshotId);
+ assert.equal(t.currency,'TWD');assert.equal(t.quoteCurrency,'USD');assert.equal(t.adrRatio,5);
+ assert.match(tsm.referenceQuote.shareBasis,/ordinary/i);assert.equal(t.unvestedRSUsIncludedInShares,true);
+ const nbis=data.companies.find(company=>company.ticker==='NBIS'),n=nbis.snapshots.find(row=>row.id===nbis.currentSnapshotId);
+ assert.ok(n.prefundedWarrantShares>0);assert.ok(n.unvestedRSUs>0);assert.ok(n.sharesOutstanding>n.prefundedWarrantShares);
+});

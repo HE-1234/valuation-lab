@@ -103,14 +103,25 @@ export function minimalDocument(){
 
 export const bundledResearch=()=>JSON.parse(fs.readFileSync(new URL('../dist/data/renewed-research-2026-10-17/cases.json',import.meta.url),'utf8'));
 
-export async function startResearchWorkspace({storage=new Map(),storageBlocked=false,readBlocked=storageBlocked,writeBlocked=storageBlocked,library=bundledResearch(),fetcher,simulationMount,presetBundle,presetsMissing=false,catalogBundle=null,incrementalBundle,navigate,workspaceMount=mountResearchWorkspace}={}){
+const filingPaths=new Set(['current-universe.json','company-base-cases.json','company-history.json','damodaran-reference-tables.json'].map(name=>`./data/${name}`));
+const filingText=new Map();
+export async function startResearchWorkspace({storage=new Map(),storageBlocked=false,readBlocked=storageBlocked,writeBlocked=storageBlocked,library=bundledResearch(),fetcher,simulationMount,presetBundle,presetsMissing=false,catalogBundle=null,incrementalBundle,navigate,workspaceMount=mountResearchWorkspace,filedData=false}={}){
  const document=minimalDocument(),root=document.root,reads=[],writes=[],requests=[],downloads=[],navigations=[];
  const storageAPI={
   getItem(key){reads.push(key);if(readBlocked)throw Error('Storage read blocked');return storage.has(key)?storage.get(key):null;},
   setItem(key,value){writes.push({key,value});if(writeBlocked)throw Error('Storage write blocked');storage.set(key,value);}
  };
  const workspace=await workspaceMount(root,{
-  fetcher:fetcher|| (async path=>{requests.push(path);if(path===STUDIO_PRESETS_PATH){if(presetsMissing)return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../dist/data/studio-research-presets-2026-10-17-v1.json',import.meta.url),'utf8'))};}if(path!==RESEARCH_PATH)throw Error('Unexpected fetch '+path);return {ok:true,json:async()=>structuredClone(library)};}),
+  fetcher:fetcher|| (async path=>{
+   requests.push(path);
+   if(path===STUDIO_PRESETS_PATH){if(presetsMissing)return {ok:false};return {ok:true,json:async()=>JSON.parse(fs.readFileSync(new URL('../dist/data/studio-research-presets-2026-10-17-v1.json',import.meta.url),'utf8'))};}
+   if(filedData&&(filingPaths.has(path)||path.endsWith('/reviewed-package.json'))){
+    if(!filingText.has(path))filingText.set(path,fs.readFileSync(new URL(`../dist/${path}`,import.meta.url),'utf8'));
+    return {ok:true,json:async()=>JSON.parse(filingText.get(path))};
+   }
+   if(path!==RESEARCH_PATH)throw Error('Unexpected fetch '+path);
+   return {ok:true,json:async()=>structuredClone(library)};
+  }),
   storage:storageAPI,simulationMount,presetBundle,catalogBundle,incrementalBundle,navigate:navigate|| (page=>navigations.push(page)),download:(name,value)=>downloads.push({name,value:structuredClone(value)})
  });
  const get=selector=>root.querySelector(selector);

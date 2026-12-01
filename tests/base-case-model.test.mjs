@@ -6,7 +6,7 @@ import {currentSnapshot,draftFor,safeDraft,currentIssues,calculateCurrent,freeze
 import {isUntouchedGenericDraft,BASE_CASE_PATH} from '../dist/base-cases.js';
 import {simulateCurrent,simulationDefaults} from '../dist/simulation.js';
 const universe=JSON.parse(fs.readFileSync(new URL('../dist/data/current-universe.json',import.meta.url)));
-const company=universe.companies.find(c=>c.ticker==='AAPL'),raw=company.snapshots.find(s=>s.id===company.currentSnapshotId),snapshot=currentSnapshot(company,raw);
+const company=universe.companies.find(c=>c.ticker==='AAPL'),raw=company.snapshots.find(s=>s.id==='AAPL-TTM-2026-06-27'),snapshot=currentSnapshot(company,raw);
 const assumptions={...defaults,growth:.06,targetMargin:.3,tax:.24,salesCapital:3,wacc:.095,terminalGrowth:.02,terminalROIC:.14};
 const baseCases={schemaVersion:1,version:'test-v1',asOf:'2026-10-17',sources:{filing:{title:'Source filing',url:raw.sourceUrl,publishedAt:raw.filingDate}},companies:{AAPL:{ticker:'AAPL',snapshotId:raw.id,asOf:'2026-10-17',summary:'A dated researched teaching case.',assumptions,rationale:Object.fromEntries(Object.keys(defaults).map(k=>[k,`Explicit judgment for ${k}.`])),sourceIds:['filing']}}};
 const copy=x=>structuredClone(x);
@@ -71,7 +71,7 @@ test('base cases: missing or delayed optional JSON returns a generic-compatible 
 });
 test('current claims: exact affected baselines require a source-specific bridge rather than acknowledgement flags',()=>{
  const affected=new Set(['AAOI-CURRENT-2025-12-31','AAOI-CURRENT-2026-06-30','AAOI-TTM-2026-06-30','GOOG-CURRENT-2026-06-30','GOOG-TTM-2026-06-30']);
- for(const c of universe.companies.filter(c=>['AAOI','GOOG'].includes(c.ticker)))for(const r of c.snapshots){
+ for(const c of universe.companies.filter(c=>['AAOI','GOOG'].includes(c.ticker)))for(const r of c.snapshots.filter(r=>r.filedAt<='2026-10-29')){
   const s=currentSnapshot(c,r),d=draftFor(c,r),e=currentClaimsEvidence(s);assert.equal(e.length,affected.has(r.id)?1:0,r.id);
   if(!affected.has(r.id)){assert.doesNotThrow(()=>calculateCurrent(s,d));continue;}
   assert.match(e[0].sourceUrl,/sec\.gov\/Archives/);assert.ok(e[0].amount>0);
@@ -86,9 +86,28 @@ test('current claims: exact affected baselines require a source-specific bridge 
  const goog=universe.companies.find(c=>c.ticker==='GOOG'),annual=goog.snapshots.find(r=>r.id==='GOOG-CURRENT-2025-12-31');assert.deepEqual(currentClaimsEvidence(currentSnapshot(goog,annual)),[]);
 });
 
-test('base cases: all fourteen shipped cases load only their exact current baseline with distinct assumptions',()=>{
+test('base cases: all current companies have source-matched researched cases without applying them to other periods',()=>{
  const shipped=JSON.parse(fs.readFileSync(new URL('../dist/data/company-base-cases.json',import.meta.url))),signatures=new Set(),before=JSON.stringify(universe);
- assert.equal(Object.keys(shipped.companies).length,14);let supported=0;
- for(const c of universe.companies){const r=c.snapshots.find(x=>x.id===c.currentSnapshotId),b=researchCaseFor(shipped,c,r);assert.ok(b,c.ticker+' case rejected');const d=draftFor(c,r,{baseCases:shipped});assert.equal(d.assumptionProvenance.kind,'researched-base-case',c.ticker);assert.equal(d.assumptionProvenance.version,shipped.version);assert.deepEqual(d.assumptions,b.assumptions);assert.equal(d.normalizationDelta,b.normalization.normalizationDelta);assert.equal(d.modelReviewed,false);assert.equal(d.bridgeReviewed,false);signatures.add(JSON.stringify(d.assumptions));const s=currentSnapshot(c,r);if(currentIssues(s,d).length)assert.ok(['NBIS','TSM'].includes(c.ticker));else{supported++;assert.ok(Number.isFinite(calculateCurrent(s,d).perShare));assert.ok(simulateCurrent(s,d,{trials:10,seed:'shipped-case-check'}).accepted>0,c.ticker);}for(const alternate of c.snapshots.filter(x=>x.id!==r.id))assert.equal(researchCaseFor(shipped,c,alternate),null,c.ticker+' research leaked to another baseline');}
- assert.equal(signatures.size,14);assert.equal(supported,12);assert.equal(JSON.stringify(universe),before);
+ assert.deepEqual(Object.keys(shipped.companies).sort(),universe.companies.map(c=>c.ticker).sort());
+ let supported=0;
+ for(const c of universe.companies){
+  const entry=shipped.companies[c.ticker];let accepted=0;
+  for(const raw of c.snapshots){
+   const reviewed=entry.bySnapshot?.[raw.id]??entry;
+   const available=(raw.availableFrom??raw.acceptedAt??raw.filedAt??raw.filingDate).slice(0,10);
+   const exact=reviewed.snapshotId===raw.id&&available<=reviewed.asOf;
+   const lookedUp=researchCaseFor(shipped,c,raw);
+   assert.equal(Boolean(lookedUp),exact,raw.id);
+   if(!exact)continue;
+   accepted++;
+   const d=draftFor(c,raw,{baseCases:shipped});
+   assert.equal(d.assumptionProvenance.kind,'researched-base-case',c.ticker);assert.equal(d.assumptionProvenance.version,shipped.version);
+   assert.deepEqual(d.assumptions,lookedUp.assumptions);assert.equal(d.normalizationDelta,lookedUp.normalization.normalizationDelta);
+   assert.equal(d.modelReviewed,false);assert.equal(d.bridgeReviewed,false);signatures.add(JSON.stringify(d.assumptions));
+   const s=currentSnapshot(c,raw);
+   if(!currentIssues(s,d).length){assert.ok(Number.isFinite(calculateCurrent(s,d).perShare));assert.ok(simulateCurrent(s,d,{trials:3,seed:'shipped-case-check'}).accepted>0,c.ticker);supported++;}
+  }
+  assert.ok(accepted>0,c.ticker+' has at least one retained, date-valid researched case');
+ }
+ assert.ok(signatures.size>=56);assert.ok(supported>0);assert.equal(JSON.stringify(universe),before);
 });

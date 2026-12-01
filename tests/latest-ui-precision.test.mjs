@@ -35,7 +35,7 @@ for(const locale of ['en','zh-Hans'])test(`precision ${locale} labels approximat
 });
 
 test('actual engine exclusions feed accepted-only sampling precision without mutating settings',async()=>{
- const h=guideFixture({research:true,ticker:'UMC',configMutate:c=>{c.trials=1200;(c.jointAnnual?.drivers||c.drivers).waccShift={type:'uniform',low:-.15,high:.15};}});
+ const h=guideFixture({research:true,ticker:'AAPL',configMutate:c=>{c.trials=1200;(c.jointAnnual?.drivers||c.drivers).waccShift={type:'uniform',low:-.15,high:.15};}});
  try{
   const initial=structuredClone(h.draft.researchSimulationConfig);h.get('#mc-tab-sampling').click();await h.flush();h.get('#mc-run').click();await h.flush();
   const run=h.runs.find(r=>r.config.trials===1200);assert.ok(run?.result);assert.ok(run.result.excluded>0);assert.ok(run.result.accepted>=100&&run.result.accepted<1200);assert.equal(h.root.mcState.latest.accepted,run.result.accepted);

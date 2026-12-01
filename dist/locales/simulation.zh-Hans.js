@@ -1,4 +1,12 @@
 export default {
+  dmPercentileLine: 'P10 {p10} · P25 {p25} · P50 {p50} · P75 {p75} · P90 {p90}',
+  dmEnterpriseUnit: '百万 {currency} 经营资产价值',
+  dmEnterprisePhrase: '经营资产价值（百万 {currency}）',
+  dmEnterpriseAxis: '经营资产价值 · 百万 {currency}',
+  dmEnterpriseCaption: '经营资产价值（百万 {currency}）',
+  dmEnterpriseQuote: '权益桥接数据不完整，无法比较每股估值与股价。',
+  dmMethod: '每次试验均按当前估值假设重算可结转亏损、动态 WACC、财务困境调整及期权价值。',
+  dmAnnualInvestment: '年度再投资按所选的逐年计划或收入变化计算，并采用抽样得到的投资假设。',
   "samplingCountPolicy": "2026-10-18 应用设定：新设定和明确重置使用 5,000 次尝试情境。已储存次数保留，直到重置或选择「使用研究」。这只是数值抽样选择，不代表预测信心提高；有日期的研究档案保留原次数。",
   "t0": "营收成长率",
   "t1": "成熟期利润率",

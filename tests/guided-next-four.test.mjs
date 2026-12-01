@@ -10,22 +10,29 @@ const universe=read('../dist/data/current-universe.json'),cases=read('../dist/da
 const tickers=['ORCL','DELL','ALAB','ADBE'];
 const near=(a,b)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 function fixture(t,mode='ttm'){
- const company=universe.companies.find(c=>c.ticker===t),raw=guidedBasesFor(company).find(r=>r.snapshotMode===mode);
+ const company=universe.companies.find(c=>c.ticker===t),review=cases.companies[t];
+ const ids=[review.snapshotId,...Object.keys(review.bySnapshot??{})];
+ const raw=company.snapshots.find(r=>r.snapshotMode===mode&&ids.includes(r.id));
+ assert.ok(raw,t+' '+mode);
  const snapshot=currentSnapshot(company,raw),draft=draftFor(company,raw,{baseCases:cases});draft.cutoff='2026-10-21';
  return {company,raw,snapshot,draft};
 }
-test('the four requested companies supply eight unique source-dated annual/TTM bases',()=>{
+test('the four companies keep eight reviewed October bases and expose the latest filed bases',()=>{
  for(const t of tickers){
   assert.equal(universe.companies.filter(c=>c.ticker===t).length,1,t);
   const source=read(`../scripts/guided-filing-data/${t}.json`);
-  assert.equal(guidedBasesFor(fixture(t).company).length,2,t);
+  const latestBases=guidedBasesFor(fixture(t).company);
+  assert.equal(latestBases.length,2,t);
   for(const [kind,mode]of [['annual','annual-reference'],['ttm','ttm']]){
    const {raw,snapshot,draft}=fixture(t,mode),s=source.snapshots[kind];
-   assert.equal(raw.periodEnd,s.periodEnd);assert.equal(raw.sourceUrl,s.sourceUrl);
-   assert.ok(s.filedAt<='2026-10-21');assert.equal(draft.assumptionProvenance.kind,'researched-base-case');
-   near(snapshot.revenue,s.revenue);near(snapshot.ebit,s.operatingIncome);
-   near(snapshot.cash,s.cashAndEquivalents+s.shortTermInvestments);
-   near(raw.facts.debt,s.debtCurrent+s.debtNoncurrent);
+   const latest=latestBases.find(row=>row.snapshotMode===mode);
+   assert.equal(latest.periodEnd,s.periodEnd);assert.equal(latest.sourceUrl,s.sourceUrl);assert.equal(latest.accession,s.accession);
+   assert.ok(latest.filedAt<=universe.asOf);assert.ok(raw.filedAt<='2026-10-21');
+   assert.equal(draft.assumptionProvenance.kind,'researched-base-case');
+   near(latest.revenue,s.revenue);near(latest.EBIT,s.operatingIncome);
+   near(snapshot.cash,raw.facts.cashAndEquivalents+raw.facts.shortTermInvestments);
+   near(raw.facts.debt,raw.facts.debtCurrent+raw.facts.debtNoncurrent);
+   if(s.debtCurrent!==null&&s.debtNoncurrent!==null)near(latest.facts.debt,s.debtCurrent+s.debtNoncurrent);
    assert.ok(Number.isFinite(calculateCurrent(snapshot,draft).perShare));
    if(kind==='ttm'){const c=s.ttmComponents;near(s.revenue,c.annualRevenue+c.ytdRevenue-c.priorYtdRevenue);near(s.operatingIncome,c.annualOperatingIncome+c.ytdOperatingIncome-c.priorYtdOperatingIncome);}
   }

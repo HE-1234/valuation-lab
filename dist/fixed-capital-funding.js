@@ -1,15 +1,62 @@
-import {incrementalRecord} from './incremental-registry.js';
-// The amount and calendar year come from the immutable source registry, never
-// from editable row metadata, factor draws or horizon interpolation.
-export function fixedCapitalFunding(d){const r=incrementalRecord(d?.ticker);return (d?.selectedIncrementalScenario?r?.alternatives.find(x=>x.name===d.selectedIncrementalScenario)?.annualCase:r?.annualCase)?.fixedCapitalFunding;}
-export function fixedCapitalSettlement(d,year){return fixedCapitalFunding(d)?.schedule.find(row=>row.year===year)?.amount||0;}
-export function operatingInvestment(d,row){return row.reinvestment-fixedCapitalSettlement(d,row.year);}
-export function scaleOperatingInvestment(d,row,multiplier){if(multiplier===1)return row.reinvestment;const fixed=fixedCapitalSettlement(d,row.year);return (row.reinvestment-fixed)*multiplier+fixed;}
-export function fixedCapitalFundingIssues(d){
- const funding=fixedCapitalFunding(d),errors=[],minimumError=d?.ticker==='ASML'?'Total investment cannot be below the selected fixed customer-advance runoff.':'Year 1 total investment cannot be below the fixed opening capex-payable settlement.';
- if(JSON.stringify(d?.fixedCapitalFunding)!==JSON.stringify(funding))errors.push('Retain the reviewed fixed opening-capital funding amount and year.');
- if(!funding)return errors;
- for(const rows of [d.annual,d.derivedForecast?.baselineAnnual])if(Array.isArray(rows))for(const row of rows){const fixed=fixedCapitalSettlement(d,row?.year);if(fixed&&typeof row.reinvestment==='number'&&row.reinvestment<fixed)errors.push(minimumError);if((row?.openingCapitalPayableSettlement!==undefined&&row.openingCapitalPayableSettlement!==fixed)||(row?.fixedOpeningFunding!==undefined&&row.fixedOpeningFunding!==fixed))errors.push('Retain the reviewed fixed opening-capital funding amount and year.');}
- for(const [year,amount]of Object.entries(d.derivedForecast?.investmentOverrides||{}))if(amount<fixedCapitalSettlement(d,Number(year)))errors.push(minimumError);
- return [...new Set(errors)];
+const FUNDING_IDENTITY = 'Retain the reviewed fixed opening-capital funding amount and year.';
+
+export function fixedCapitalFunding(draft) {
+ return draft?.fixedCapitalFunding;
+}
+
+export function fixedCapitalSettlement(draft, year) {
+ const schedule = fixedCapitalFunding(draft)?.schedule;
+ if (!Array.isArray(schedule)) return 0;
+ const amount = schedule.find(row => row?.year === year)?.amount;
+ return Number.isFinite(amount) ? amount : 0;
+}
+
+export function operatingInvestment(draft, row) {
+ return row.reinvestment - fixedCapitalSettlement(draft, row.year);
+}
+
+export function scaleOperatingInvestment(draft, row, multiplier) {
+ if (multiplier === 1) return row.reinvestment;
+ const fixed = fixedCapitalSettlement(draft, row.year);
+ return (row.reinvestment - fixed) * multiplier + fixed;
+}
+
+export function fixedCapitalFundingIssues(draft, sourceCase) {
+ const funding = fixedCapitalFunding(draft);
+ if (sourceCase && JSON.stringify(funding) !== JSON.stringify(fixedCapitalFunding(sourceCase))) return [FUNDING_IDENTITY];
+ if (funding === undefined) return [];
+ const schedule = funding?.schedule;
+ if (!Array.isArray(schedule) || !schedule.length || (funding.currency && draft.currency && funding.currency !== draft.currency)) {
+  return [FUNDING_IDENTITY];
+ }
+ const byYear = new Map();
+ for (const row of schedule) {
+  if (!Number.isInteger(row?.year) || row.year < 1 || byYear.has(row.year) || !Number.isFinite(row.amount) || row.amount < 0) {
+   return [FUNDING_IDENTITY];
+  }
+  byYear.set(row.year, row);
+ }
+ const errors = new Set();
+ function checkAmount(year, amount) {
+  const settlement = byYear.get(year);
+  if (!(settlement?.amount > 0 && Number.isFinite(amount) && amount < settlement.amount)) return;
+  if (settlement.kind === 'customer-advance-runoff') {
+   errors.add('Total investment cannot be below the selected fixed customer-advance runoff.');
+  } else if (year === 1) {
+   errors.add('Year 1 total investment cannot be below the fixed opening capex-payable settlement.');
+  } else {
+   errors.add(FUNDING_IDENTITY);
+  }
+ }
+ for (const rows of [draft.annual, draft.derivedForecast?.baselineAnnual]) {
+  if (!Array.isArray(rows)) continue;
+  for (const row of rows) {
+   const fixed = byYear.get(row?.year)?.amount ?? 0;
+   checkAmount(row?.year, row?.reinvestment);
+   if ((row?.openingCapitalPayableSettlement !== undefined && row.openingCapitalPayableSettlement !== fixed) ||
+       (row?.fixedOpeningFunding !== undefined && row.fixedOpeningFunding !== fixed)) errors.add(FUNDING_IDENTITY);
+  }
+ }
+ for (const [year, amount] of Object.entries(draft.derivedForecast?.investmentOverrides ?? {})) checkAmount(Number(year), amount);
+ return [...errors];
 }

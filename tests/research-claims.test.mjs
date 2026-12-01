@@ -17,7 +17,17 @@ const obligation=(t,id)=>reg(t).obligationAssetRegister.items.find(x=>x.id===id)
 const row=(r,id)=>r.rows.find(x=>x.id===id);
 const close=(a,b,label='')=>{assert.ok(Number.isFinite(a)&&Number.isFinite(b),label+' finite');assert.ok(Math.abs(a-b)<=Math.max(1,Math.abs(b))*2e-12,label+': '+a+' != '+b);};
 const sourceCase=t=>({...c(t),discountOrigin:researchBridgeDefinition(t).referenceDate});
-const amazonEquity=e('AMZN').supplementalEvidence['capital-funding-reconciliation'].companyReconciliation.reported_and_derived_USDm.June_current_marketable_equity_included;
+const amazonEvidence=e('AMZN').supplementalEvidence['capital-funding-reconciliation'].companyReconciliation.reported_and_derived_USDm;
+const amazonEquity=amazonEvidence.June_current_marketable_equity_included;
+const archivedFundedDebt={
+ AAPL:f('AAPL').claimsAndFinancing.debtExactSum,MSFT:f('MSFT').claimsAndFinancing.financialDebtCarrying,
+ AMZN:amazonEvidence.June_debt_carrying,META:f('META').balanceAndCommitments2026Q2.debtCarryingValue,
+ COHR:f('COHR').balanceSheet.debtBook,
+};
+const archivedCoverShares={
+ META:reg('META').unresolvedObligationAssetRegister.find(item=>item.item==='SBC, repurchases and shares').currentSharesMillions,
+ NVDA:f('NVDA').claimsAndAssets.coverSharesMillions,COHR:f('COHR').balanceSheet.commonSharesAt2026_08_10,
+};
 const defaultOptions=()=>({});
 const evaluate=(t,ev=100000,options={})=>calculateResearchBridge(sourceCase(t),ev,{...defaultOptions(t),...options});
 const expectedFixedLines={
@@ -43,10 +53,14 @@ test('claims definitions: exactly 14 complete source identities; definition read
 });
 
 for(const company of cases)test(`claims source audit: ${company.ticker} cash, debt, shares, dated sources and fixed allocations`,()=>{
- const ticker=company.ticker,d=researchBridgeDefinition(ticker),old=snapshots.find(x=>x.ticker===ticker),snapshot=old.snapshots.find(x=>x.id===old.currentSnapshotId),s=snapshot.facts;
+ const ticker=company.ticker,d=researchBridgeDefinition(ticker),old=snapshots.find(x=>x.ticker===ticker);
+ const matching=old.snapshots.filter(x=>x.periodEnd===d.referenceDate&&(x.sourceUrl||x.sourceURL)===d.sourceUrl);
+ const snapshot=matching.find(x=>x.snapshotMode!=='latest-quarter')??matching[0];
+ assert.ok(snapshot,ticker+' reviewed filing');
+ const s=snapshot.facts;
  const cash=ticker==='AMZN'?s.cash-amazonEquity:s.cash;
- const debt=ticker==='TSLA'?f('TSLA').balanceAndClaims.currentDebtCarrying+f('TSLA').balanceAndClaims.longTermDebtCarrying:ticker==='LITE'?obligation('LITE','LITE-converts')+obligation('LITE','LITE-term'):s.debt;
- const shares=ticker==='NBIS'?f('NBIS').balanceSheet.commonTotal+f('NBIS').balanceSheet.preFundedWarrantShares:s.periodEndShares??s.shares;
+ const debt=ticker==='TSLA'?f('TSLA').balanceAndClaims.currentDebtCarrying+f('TSLA').balanceAndClaims.longTermDebtCarrying:ticker==='LITE'?obligation('LITE','LITE-converts')+obligation('LITE','LITE-term'):archivedFundedDebt[ticker]??s.debt;
+ const shares=ticker==='NBIS'?f('NBIS').balanceSheet.commonTotal+f('NBIS').balanceSheet.preFundedWarrantShares:archivedCoverShares[ticker]??s.periodEndShares??s.shares;
  close(d.cash,cash,ticker+' cash');close(d.debt,debt,ticker+' debt');close(d.shares,shares,ticker+' shares');
  assert.equal(d.referenceDate,snapshot.periodEnd);assert.equal(d.sourceUrl,snapshot.sourceUrl||snapshot.sourceURL);assert.equal(d.currency,company.currency);
  assert.deepEqual(d.lines.map(x=>x.id).sort(),Object.keys(expectedFixedLines[ticker]).sort());

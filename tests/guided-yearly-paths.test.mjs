@@ -37,14 +37,15 @@ test('Yearly capital path: year 1 is the initial ratio, set years follow, intens
  assert.ok(capitalPathIssues({...draft.capitalPath,extra:1}).length);
 });
 
-const value=h=>h.get('#guided-results').textContent.match(/([\d,]+\.\d+)\s*USD/)?.[1];
+const value=h=>JSON.parse(h.get('#guided-results').getAttribute('data-bridge')).perShare;
 test('Switching to "Set each year" starts from the current path, so the value does not jump',async()=>{
- const h=await startStudio();h.step(3);const before=value(h);
- h.change('#guided-margin-mode','yearly');const p=h.state().marginPath;
+ const h=await startStudio();h.change('#current-company','GOOG');h.step(3);const before=value(h);
+ assert.ok(Number.isFinite(before));
+ h.change('#guided-margin-mode','yearly');const p=h.state('GOOG').marginPath;
  assert.equal(p.version,YEARLY_MARGIN_PATH_VERSION);assert.ok(p.nearTermMargins.length>=1);
- assert.ok(Math.abs(Number(value(h).replace(/,/g,''))-Number(before.replace(/,/g,'')))<.1,`${before} → ${value(h)}`);
+ close(value(h),before,.1);
  h.step(4);const capitalBefore=value(h);h.change('#guided-capital-mode','yearly');
- assert.equal(h.state().capitalPath.version,2);assert.equal(value(h),capitalBefore);
+ assert.equal(h.state('GOOG').capitalPath.version,2);assert.equal(value(h),capitalBefore);
 });
 test('Yearly fields edit the draft; shrinking and growing the count restores dropped years',async()=>{
  const h=await startStudio();h.step(3);h.change('#guided-margin-mode','yearly');

@@ -1,4 +1,12 @@
 export default {
+  dmPercentileLine: 'P10 {p10} · P25 {p25} · P50 {p50} · P75 {p75} · P90 {p90}',
+  dmEnterpriseUnit: '{currency} million EV',
+  dmEnterprisePhrase: '{currency} million operating value',
+  dmEnterpriseAxis: 'OPERATING ENTERPRISE VALUE · {currency} MILLIONS',
+  dmEnterpriseCaption: 'Operating enterprise value ({currency} millions)',
+  dmEnterpriseQuote: 'Share-price comparison is unavailable when the equity bridge is incomplete.',
+  dmMethod: 'Every trial recalculates NOLs, dynamic WACC, distress and option claims with the current valuation assumptions.',
+  dmAnnualInvestment: 'Annual investment follows the selected schedule or revenue response and the sampled investment assumptions.',
   "samplingCountPolicy": "Application policy dated 2026-10-18: fresh settings and explicit resets use 5,000 attempted scenarios. Saved counts stay unchanged until reset or Use research. This is a numerical sampling choice, not greater forecast confidence; dated research files retain their original counts.",
   "t0": "Revenue growth",
   "t1": "Mature margin",

@@ -8,8 +8,8 @@ import {simulateCurrent,createSeededRandom,SIMULATION_DRIVER_KEYS,distributionQu
 const universe=JSON.parse(fs.readFileSync(new URL('../dist/data/current-universe.json',import.meta.url)));
 const research=JSON.parse(fs.readFileSync(new URL('../dist/data/company-base-cases.json',import.meta.url)));
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)),`${a} != ${b}`);
-function context(ticker='AMZN'){
- const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(s=>s.id===company.currentSnapshotId),snapshot=currentSnapshot(company,raw),draft=draftFor(company,raw,{baseCases:research});
+function context(ticker='AMZN',snapshotId){
+ const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(s=>s.id===(snapshotId??company.currentSnapshotId)),snapshot=currentSnapshot(company,raw),draft=draftFor(company,raw,{baseCases:research});
  draft.cutoff=universe.asOf;return {company,raw,snapshot,draft};
 }
 function enable(draft,extra={}){draft.capitalPath={...capitalPathDefaults(draft),laterSalesCapital:4,...extra};return draft;}
@@ -45,7 +45,7 @@ test('capital efficiency: own calendar replaces only capital, and older flexible
 });
 test('capital efficiency: every growth mode, independent margin curve, AAOI staged path and longer calendar compose',()=>{
  for(const ticker of ['AMZN','AAOI'])for(const mode of ['legacy','immediate','maintain','annual']){
-  const {snapshot:s,draft:d}=context(ticker);if(mode!=='legacy'){d.operatingProfile=independentGrowthProfile(d,{mode,explicitYears:mode==='immediate'?0:3,subsequentGrowth:mode==='annual'?[.25,.15]:[]});d.assumptions.years=20;}
+  const {snapshot:s,draft:d}=context(ticker,ticker==='AAOI'?'AAOI-TTM-2026-06-30':undefined);if(mode!=='legacy'){d.operatingProfile=independentGrowthProfile(d,{mode,explicitYears:mode==='immediate'?0:3,subsequentGrowth:mode==='annual'?[.25,.15]:[]});d.assumptions.years=20;}
   d.marginPath={enabled:true,interimMargin:.3,interimYear:3,declineStartYear:8,terminalYear:23};const old=operatingAssumptions(s,d,d.assumptions),claims=structuredClone(d.claims);enable(d);
   const next=operatingAssumptions(s,d,d.assumptions);assert.equal(next.years,23);for(let i=0;i<23;i++)for(const k of ['growth','margin','taxRate','wacc'])assert.equal(next.yearlyOverrides[i][k],old.yearlyOverrides[i][k]);
   const v=calculateCurrent(s,d);assert.equal(v.rows.length,23);assert.deepEqual(d.claims,claims);assert.equal(v.operatingProfile.capitalPath.terminalYear,15);
@@ -77,10 +77,11 @@ test('capital efficiency: all malformed inputs remain invalid after restore, no 
  const bad=structuredClone(d);bad.assumptions.yearlyOverrides=[];assert.throws(()=>calculateCurrent(s,bad),/second annual/);
 });
 test('capital efficiency: input text, source identity, claims, restore, export, disabled state and researched reset are preserved',()=>{
- const {snapshot:s,draft:d,company,raw}=context('GOOG');enable(d);const before=structuredClone(d),restored=safeDraft(d,company,raw,{baseCases:research});assert.deepEqual(calculateCurrent(s,restored),calculateCurrent(s,d));assert.deepEqual(restored.claims,d.claims);assert.deepEqual(freezeCurrent(s,d).draft.capitalPath,d.capitalPath);
+ const earlierGoog='GOOG-CURRENT-2025-12-31';
+ const {snapshot:s,draft:d,company,raw}=context('GOOG',earlierGoog);enable(d);const before=structuredClone(d),restored=safeDraft(d,company,raw,{baseCases:research});assert.deepEqual(calculateCurrent(s,restored),calculateCurrent(s,d));assert.deepEqual(restored.claims,d.claims);assert.deepEqual(freezeCurrent(s,d).draft.capitalPath,d.capitalPath);
  restored.capitalPath.laterSalesCapital=9;assert.deepEqual(d,before);assert.equal(restored.assumptionProvenance.userEdited,true);
  const invalid=structuredClone(d);invalid.capitalPath.laterSalesCapital=null;invalid.capitalPath.inputText={laterSalesCapital:'oops'};const back=safeDraft(invalid,company,raw);assert.equal(back.capitalPath.inputText.laterSalesCapital,'oops');assert.throws(()=>calculateCurrent(s,back));
- const loaded=loadResearchedBaseCase(d,company,raw,research);assert.equal(loaded.capitalPath,undefined);assert.deepEqual(calculateCurrent(s,loaded),calculateCurrent(s,context('GOOG').draft));assert.deepEqual(d,before);
+ const loaded=loadResearchedBaseCase(d,company,raw,research);assert.equal(loaded.capitalPath,undefined);assert.deepEqual(calculateCurrent(s,loaded),calculateCurrent(s,context('GOOG',earlierGoog).draft));assert.deepEqual(d,before);
  const generic=draftFor(company,raw);generic.capitalPath={enabled:false};assert.equal(isUntouchedGenericDraft(generic,company,raw),false);
 });
 test('capital efficiency: numerically nonfinite input and valuation arithmetic fails closed',()=>{

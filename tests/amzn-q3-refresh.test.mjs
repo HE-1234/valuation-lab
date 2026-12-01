@@ -1,51 +1,110 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {guidedBasesFor} from '../dist/guided-bases.js';
-import {currentSnapshot,draftFor,calculateCurrent,safeDraft,researchCaseFor} from '../dist/current-model.js';
-import {simulateCurrent} from '../dist/simulation.js';
-const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
-const u=read('../dist/data/current-universe.json'),cases=read('../dist/data/company-base-cases.json');
-const c=u.companies.find(x=>x.ticker==='AMZN'),r=c.snapshots.find(x=>x.id===c.currentSnapshotId);
-const near=(a,b)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),`${a} != ${b}`);
-const fixture=()=>{const s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-29';return {s,d};};
+import { guidedBasesFor } from '../dist/guided-bases.js';
+import { calculateGuidedDamodaran, currentSnapshot, draftFor, guidedDamodaranContext, researchCaseFor, safeDraft } from '../dist/current-model.js';
+import { simulateCurrent } from '../dist/simulation.js';
 
-test('Amazon financial-period choices and current selection use the September TTM',()=>{
- assert.equal(c.currentSnapshotId,'AMZN-TTM-2026-09-30');
- assert.deepEqual(guidedBasesFor(c).map(x=>x.id),['AMZN-CURRENT-2025-12-31','AMZN-TTM-2026-09-30']);
- assert.equal(r.periodStart,'2025-10-01');assert.equal(r.periodEnd,'2026-09-30');
- assert.match(r.fiscalLabel,/Provisional TTM through 2026-09-30/);
- assert.equal(r.provisionalEarningsRelease,true);assert.match(r.sourceForm,/8-K.*not yet available/);
- assert.equal(r.filedAt,'2026-10-29');assert.equal(r.backtestEligible,false);
+const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url)));
+const universe = read('../dist/data/current-universe.json');
+const baseCases = read('../dist/data/company-base-cases.json');
+const referenceTables = read('../dist/data/damodaran-reference-tables.json');
+const historyAnnualRows = read('../dist/data/company-history.json').companies.AMZN.annual;
+const company = universe.companies.find(row => row.ticker === 'AMZN');
+const raw = company.snapshots.find(row => row.id === company.currentSnapshotId);
+const filing = read('../scripts/guided-filing-data/AMZN.json').snapshots.ttm;
+const near = (actual, expected) => assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) < 1e-8 * Math.max(1, Math.abs(expected)), `${actual} != ${expected}`);
+const makeContext = draft => guidedDamodaranContext(company, raw, draft, { referenceTables, historyAnnualRows });
+
+function fixture() {
+ const snapshot = currentSnapshot(company, raw);
+ const draft = draftFor(company, raw, { baseCases });
+ draft.cutoff = universe.asOf;
+ return { snapshot, draft };
+}
+
+test('Amazon uses the filed September 10-Q to extend its latest audited annual base', () => {
+ assert.equal(company.currentSnapshotId, 'AMZN-TTM-2026-09-30');
+ assert.deepEqual(guidedBasesFor(company).map(row => row.id), ['AMZN-CURRENT-2025-12-31', raw.id]);
+ assert.equal(raw.periodEnd, '2026-09-30');
+ assert.equal(raw.fiscalLabel, 'TTM through 2026-09-30');
+ assert.equal(raw.sourceForm, '10-Q');
+ assert.equal(raw.filedAt, '2026-10-30');
+ assert.equal(raw.accession, '0001018724-26-000040');
+ assert.equal(raw.accession, filing.accession);
+ assert.match(raw.sourceUrl, /000101872426000040\/amzn-20260930\.htm$/);
+ assert.ok(!raw.provisionalEarningsRelease);
+ assert.equal(raw.backtestEligible, false);
+ assert.equal(raw.ttmComponents.ytdStart, '2026-01-01');
+ assert.equal(raw.ttmComponents.ytdEnd, '2026-09-30');
 });
-test('Amazon September TTM flows independently reconcile a full year plus comparable nine-month periods',()=>{
- const {s}=fixture();near(s.revenue,716924+584069-503538);near(s.ebit,79975+79389-54998);
- near(r.facts.netIncome,77670+113587-56478);near(r.facts.operatingCashFlow,139514+113841-85055);
- near(r.facts.capitalExpenditure,131819+175670-92297);near(r.facts.incomeTaxExpense,19087+33939-14141);
- near(r.facts.pretaxIncome,97311+147560-70706);assert.equal(r.facts.dilutedShares,null);
+
+test('Amazon September TTM flows independently reconcile an audited year and two nine-month periods', () => {
+ const { snapshot } = fixture();
+ near(snapshot.revenue, 716924 + 584069 - 503538);
+ near(snapshot.ebit, 79975 + 79389 - 54998);
+ near(raw.facts.netIncome, 77670 + 113587 - 56478);
+ near(raw.facts.operatingCashFlow, 139514 + 113841 - 85055);
+ near(raw.facts.capitalExpenditure, 131819 + 175670 - 92297);
+ near(raw.facts.incomeTaxExpense, 19087 + 33939 - 14141);
+ near(raw.facts.pretaxIncome, 97311 + 147560 - 70706);
+ near(raw.interestExpense, 2274 + 3805 - 1595);
+ assert.equal(raw.facts.dilutedShares, null);
 });
-test('Amazon September cash and ownership use the release while absent debt facts remain unknown',()=>{
- const {s,d}=fixture();near(s.cash,55783+58443);near(s.shares,10811+223);
- assert.equal(r.sharesDate,'2026-09-30');assert.notEqual(s.shares,10929);
- for(const k of ['debt','longTermDebtCurrent','shortTermBorrowings','financeLeaseLiabilityTotal','financingObligations','otherLongTermInvestments'])assert.equal(r.facts[k],null,k);
- near(s.debt,173125+3330+325+13451+9315);
- assert.equal(r.guidedDebtProxy.reportedDebt,null);
- assert.ok(r.guidedDebtProxy.proxyComponents.every(x=>x.sourceDate==='2026-06-30'));
- near(d.assumptions.otherAssets,224895);assert.equal(r.guidedModelProxies.otherAssets.sourceDate,'2026-06-30');
- assert.match(c.guidedEarningsUpdate.priorBase,/assumptions, not reported September liabilities/);
+
+test('Amazon September cash, ownership and funded debt come from the September filing', () => {
+ const { snapshot, draft } = fixture();
+ near(snapshot.cash, 55783 + 58443);
+ near(raw.sharesOutstanding, 10811);
+ assert.equal(raw.sharesDate, '2026-09-30');
+ assert.equal(raw.unvestedRSUs, null);
+ assert.equal(raw.factEvidence.periodEndShares.originalDocumentVerified, true);
+ near(raw.facts.debtCurrent, 6827 + 380 + 1866);
+ near(raw.facts.debtNoncurrent, 173125 + 12629);
+ near(raw.bookDebtExLeases, 194827);
+ near(raw.operatingLeaseLiabilities, 100288);
+ near(raw.crossHoldings, 143700 + 395);
+ assert.equal(raw.marketableSecuritiesNoncurrent, null);
+ assert.equal(raw.guidedDebtProxy, undefined);
+ assert.equal(draft.assumptions.otherAssets, 0);
 });
-test('Amazon preserved June and annual cases retain their own inputs and saved edits',()=>{
- const june=c.snapshots.find(x=>x.id==='AMZN-TTM-2026-06-30');
- near(june.revenue,775680);near(june.EBIT,93712);near(june.cash,122988);near(june.debt,155315);
- const d=draftFor(c,june,{baseCases:cases});d.assumptions.growth=.081;d.notes.story='My June case';
- const restored=safeDraft(d,c,june,{baseCases:cases});near(restored.assumptions.growth,.081);assert.equal(restored.notes.story,d.notes.story);
- const annual=c.snapshots.find(x=>x.id==='AMZN-CURRENT-2025-12-31');
- near(researchCaseFor(cases,c,annual).assumptions.otherAssets,65359);
- assert.equal(researchCaseFor(cases,c,r).snapshotId,r.id);
+
+test('Amazon retained June and annual cases preserve their own inputs and saved edits', () => {
+ const june = company.snapshots.find(row => row.id === 'AMZN-TTM-2026-06-30');
+ near(june.revenue, 775680);
+ near(june.EBIT, 93712);
+ near(june.cash, 122988);
+ near(june.debt, 155315);
+ const draft = draftFor(company, june, { baseCases });
+ draft.assumptions.growth = .081;
+ draft.notes.story = 'My June case';
+ const restored = safeDraft(draft, company, june, { baseCases });
+ near(restored.assumptions.growth, .081);
+ assert.equal(restored.notes.story, draft.notes.story);
+ const annual = company.snapshots.find(row => row.id === 'AMZN-CURRENT-2025-12-31');
+ near(researchCaseFor(baseCases, company, annual).assumptions.otherAssets, 65359);
+ near(researchCaseFor(baseCases, company, june).assumptions.otherAssets, 224895);
+ assert.equal(researchCaseFor(baseCases, company, raw), null);
 });
-test('Amazon deterministic simulation uses the September base and applies the asset proxy once',()=>{
- const {s,d}=fixture(),v=calculateCurrent(s,d),simulation=simulateCurrent(s,d,{trials:5,seed:'amzn-q3-refresh'});
- assert.equal(simulation.accepted,5);for(const draw of simulation.draws)near(draw,v.perShare);
- const zeroAsset=calculateCurrent(s,{...d,assumptions:{...d.assumptions,otherAssets:0}});
- near(v.perShare-zeroAsset.perShare,224895/11034);
+
+test('Amazon deterministic simulation uses the current bridge and adds filed cross-holdings once', () => {
+ const { snapshot, draft } = fixture();
+ const context = makeContext(draft);
+ const value = calculateGuidedDamodaran(context, draft);
+ const { equityBridge, cleanBase, referenceQuote } = value.damodaran;
+ assert.equal(cleanBase.revenue0, 797455);
+ assert.equal(equityBridge.basicShares, 10811);
+ assert.equal(equityBridge.crossHoldings, 144095);
+ assert.equal(equityBridge.otherNonOpAssets, 0);
+ assert.equal(referenceQuote.date, '2026-12-01');
+
+ const simulation = simulateCurrent(snapshot, draft, { trials: 5, seed: 'amzn-q3-refresh' }, { ...context, baseValuation: value.damodaran });
+ assert.equal(simulation.accepted, 5);
+ assert.equal(simulation.valuationEngine, 'damodaran-fcff');
+ assert.equal(simulation.quote.price, referenceQuote.price);
+ for (const draw of simulation.draws) near(draw, value.perShare);
+
+ const noHoldings = { ...draft, damodaran: { bridge: { crossHoldings: 0 } } };
+ const noHoldingsValue = calculateGuidedDamodaran(makeContext(noHoldings), noHoldings);
+ near(value.rawPerShare - noHoldingsValue.rawPerShare, 144095 / 10811);
 });

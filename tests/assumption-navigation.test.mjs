@@ -33,7 +33,9 @@ test('assumption navigation: all eight categories remain direct, named tabs for 
   assert.equal(list.getAttribute('aria-label'),'Assumption categories');
   for(const [id] of categories){h.step(id);checkSelection(h,id);assert.equal(h.get('.assumption-tabs'),list);assert.equal(h.get('#simulation-lab'),chart);}
   assert.equal(h.mounts.length,mounts,'Category selection does not restart the distribution');
-  assert.equal(h.app.querySelectorAll('[type="checkbox"]').length,0);
+  assert.equal(list.querySelectorAll('[type="checkbox"]').length,0);
+  assert.equal(h.get('[data-dm-field="cleanup.capitalizeLeases"]').getAttribute('type'),'checkbox');
+  assert.equal(h.get('[data-dm-field="cleanup.capitalizeRnD"]').getAttribute('type'),'checkbox');
  }
 });
 

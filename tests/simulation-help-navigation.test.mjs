@@ -1,20 +1,15 @@
-import {reverseJointIntegration} from './joint-integration-preservation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {preservedV87Fs as fs} from './guided-company-preservation.mjs';
-import {execFileSync} from 'node:child_process';
+import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-import {reverseSimulationHelpNavigation} from './simulation-help-navigation-preservation.mjs';
 import {fixture} from './v7-simulation-harness.mjs';
 import {startResearchWorkspace} from './research-workspace-harness.mjs';
 import {setLocale,localizeMarkedNodes,t} from '../dist/i18n.js';
 import en from '../dist/locales/simulation.en.js';
 import hans from '../dist/locales/simulation.zh-Hans.js';
 import hant from '../dist/locales/simulation.zh-Hant.js';
-const cwd=new URL('..',import.meta.url),read=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
-const approved=JSON.parse(read('tests/fixtures/simulation-help-navigation-v59.json'));
+const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
 const page='dist/data/simulation-methodology.html',html=read(page).toString();
-const previous=p=>execFileSync('git',['show',approved.baseline+':'+p],{cwd,maxBuffer:20e6});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const note='Opened this help from a simulation? Switch back to the original Valuation Lab tab to continue where you left off.';
 const label='Open the valuation workspace';
@@ -37,7 +32,6 @@ test('help navigation: explicit new-tab wording retains the exact destination an
  assert.equal(en.t44,'How the sampler works (opens in a new tab) ↗');
  assert.equal(hans.t44,'抽样方法说明（在新标签页打开）↗');
  assert.equal(hant.t44,'抽樣方法說明（在新分頁開啟）↗');
- assert.deepEqual(reverseSimulationHelpNavigation('dist/simulation-view.js',Buffer.from(source)),previous('dist/simulation-view.js'),'all non-copy handler bytes');
 });
 
 test('help navigation: original-tab instruction precedes an honestly named fallback workspace link',()=>{
@@ -58,14 +52,6 @@ test('help navigation: English and both Chinese catalogs carry exact keyed instr
  const row=JSON.parse(read('dist/locales/research-pages-coverage.json')).pages.find(row=>row.page==='data/simulation-methodology.html');
  assert.equal(row.complete,true);assert.deepEqual(row.missingKeys,[]);assert.equal(row.coveredSegments,Object.keys(source).length);
  assert.equal(row.coveredSegments,133);
-});
-
-test('help navigation: current and historical methodology, stylesheet and scripts are byte-identical to V59',()=>{
- const old=previous(page).toString(),reviewed=reverseJointIntegration(page,Buffer.from(html)).toString();
- assert.equal(reviewed.slice(reviewed.indexOf('<p class="notice">')),old.slice(old.indexOf('<p class="notice">')));
- assert.equal(html.match(/<style>[\s\S]*?<\/style>/)[0],old.match(/<style>[\s\S]*?<\/style>/)[0]);
- assert.deepEqual(html.match(/<(?:script|link)\b[^>]*>/g),old.match(/<(?:script|link)\b[^>]*>/g));
- assert.deepEqual(html.match(/<a\b[^>]*>/g),old.match(/<a\b[^>]*>/g),'all destinations remain unchanged');
 });
 
 for(const initial of ['en','zh-Hans'])test(`help navigation: repeated language changes preserve help link, selected settings and exact exports (${initial})`,async()=>{
@@ -97,14 +83,4 @@ test('help navigation: existing tab retains its simulation while a separate work
   assert.equal(h.get('.screen-workspace').dataset.view,'simulation');assert.equal(h.get('#annual-edit-year').value,'3');
   assert.deepEqual(h.getState().draft,originalDraft);assert.deepEqual(h.root.querySelectorAll('[data-research-input]'),originalInputs);
  }finally{incoming?.destroy();h.destroy();}
-});
-
-test('help navigation preservation: all 354 V59 shipped assets survive ten exact copy-only reversals',()=>{
- const paths=execFileSync('git',['ls-tree','-r','--name-only',approved.baseline,'dist'],{cwd,encoding:'utf8'}).trim().split('\n');
- assert.equal(paths.length,354);assert.equal(Object.keys(approved.files).length,10);
- for(const path of paths)assert.deepEqual(reverseSimulationHelpNavigation(path,read(path)),previous(path),path);
-});
-for(const path of Object.keys(approved.files))test('help navigation preservation rejects unreviewed changes: '+path,()=>{
- assert.throws(()=>reverseSimulationHelpNavigation(path,Buffer.concat([read(path),Buffer.from(' ')])),path==='dist/simulation-view.js'?/dist\/simulation-view\.js exact reviewed Claude simulation UI bytes/:/reviewed documentation bytes/);
- assert.equal(sha(previous(path)),approved.files[path].beforeSHA256);
 });

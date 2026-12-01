@@ -84,7 +84,7 @@ function expectedTrials(d,config){
    assumptions[key]=distribution.type==='fixed'?distribution.value:distribution.low+(distribution.high-distribution.low)*u;
   }
   const rates=annualRates(d,assumptions);
-  const valid=assumptions.targetMargin>0&&assumptions.wacc>assumptions.terminalGrowth&&rates.every(g=>g>=-.5&&g<=2);
+  const valid=assumptions.targetMargin>0&&assumptions.wacc>assumptions.terminalGrowth&&rates.every(g=>Number.isFinite(g)&&g>-1);
   (valid?accepted:excluded).push({trial,assumptions,rates});
  }
  return {accepted,excluded};
@@ -204,17 +204,17 @@ test('flexible oracle: zero terminal growth has zero mature reinvestment without
  assert.ok(result.operatingProfile.annualPath.every(row=>Number.isFinite(row.salesCapital)&&row.salesCapital>0));
 });
 
-test('flexible oracle: scalar and annual growth bounds are distinct and exact endpoints are supported',()=>{
- for(const growth of [-.5,1]){
+test('flexible oracle: scalar and annual growth stay strictly above a 100% decline',()=>{
+ for(const growth of [-.999999,2.25]){
   const d=draft({mode:'annual',explicitYears:3,years:10});d.assumptions.growth=growth;
-  d.operatingProfile.subsequentGrowth=[-.5,2];
+  d.operatingProfile.subsequentGrowth=[-.999999,2.25];
   const result=calculateCurrent(snapshot(),d);assertValuation(result,oracle(snapshot(),d),'growth bounds');
-  assert.equal(result.rows[0].growth,growth);assert.equal(result.rows[1].growth,-.5);assert.equal(result.rows[2].growth,2);
+  assert.equal(result.rows[0].growth,growth);assert.equal(result.rows[1].growth,-.999999);assert.equal(result.rows[2].growth,2.25);
  }
- for(const growth of [-.5000001,1.0000001,NaN,Infinity,'0.1']){
+ for(const growth of [-1,-1.0000001,NaN,Infinity,'0.1']){
   const d=draft();d.assumptions.growth=growth;assert.throws(()=>calculateCurrent(snapshot(),d),undefined,`scalar ${growth}`);
  }
- for(const growth of [-.5000001,2.0000001,NaN,Infinity,'0.1',null]){
+ for(const growth of [-1,-1.0000001,NaN,Infinity,'0.1',null]){
   const d=draft({mode:'annual',explicitYears:3});d.operatingProfile.subsequentGrowth[0]=growth;
   assert.throws(()=>calculateCurrent(snapshot(),d),undefined,`annual ${growth}`);
  }
@@ -266,23 +266,21 @@ test('flexible oracle: subsequent annual rates shift by sampled initial growth m
 });
 
 test('flexible oracle: out-of-bounds annual draws are excluded exactly, with no clipping or replacement',()=>{
- for(const boundary of ['lower','upper']){
-  const s=snapshot(),d=draft({mode:'annual',explicitYears:3,years:10});
-  d.assumptions.growth=.2;d.operatingProfile.subsequentGrowth=boundary==='lower'?[-.5,.1]:[2,.1];
-  const config={trials:251,seed:'annual-boundary-'+boundary,drivers:{growth:{type:'uniform',low:0,high:.4}}};
-  const result=assertSimulation(s,d,config);
-  assert.ok(result.accepted>0&&result.excluded>0);
-  assert.equal(result.exclusions['valuation-rejected'],result.excluded);
-  assert.match(result.warnings.join(' '),/conditional on.*valid trials/i);
-  const trialIds=new Set(result.scenarios.map(s=>s.trial));
-  assert.ok(Array.from({length:config.trials},(_,i)=>i+1).some(id=>!trialIds.has(id)));
- }
+ const s=snapshot(),d=draft({mode:'annual',explicitYears:3,years:10});
+ d.assumptions.growth=.2;d.operatingProfile.subsequentGrowth=[-.9,.1];
+ const config={trials:251,seed:'annual-boundary-lower',drivers:{growth:{type:'uniform',low:0,high:.4}}};
+ const result=assertSimulation(s,d,config);
+ assert.ok(result.accepted>0&&result.excluded>0);
+ assert.equal(result.exclusions['valuation-rejected'],result.excluded);
+ assert.match(result.warnings.join(' '),/conditional on.*valid trials/i);
+ const trialIds=new Set(result.scenarios.map(s=>s.trial));
+ assert.ok(Array.from({length:config.trials},(_,i)=>i+1).some(id=>!trialIds.has(id)));
 });
 
 test('flexible oracle: incompatible annual bounds yield empty MC rather than repaired paths',()=>{
  const s=snapshot(),d=draft({mode:'annual',explicitYears:3,years:20});
- d.assumptions.growth=.2;d.operatingProfile.subsequentGrowth=[-.5,2];
- const result=assertSimulation(s,d,{trials:103,seed:'all-annual-paths-rejected',drivers:{growth:{type:'uniform',low:0,high:.4}}});
+ d.assumptions.growth=.2;d.operatingProfile.subsequentGrowth=[-.99,2];
+ const result=assertSimulation(s,d,{trials:103,seed:'all-annual-paths-rejected',drivers:{growth:{type:'uniform',low:0,high:.15}}});
  assert.equal(result.status,'empty');assert.equal(result.accepted,0);assert.equal(result.excluded,103);
  assert.deepEqual(result.samples,[]);assert.deepEqual(result.scenarios,[]);assert.equal(result.median,null);
 });
@@ -294,7 +292,7 @@ test('flexible oracle: a sampled zero mature margin is rejected, never silently 
 
 test('flexible oracle: terminal-constraint exclusions and annual-path exclusions consume the original draws',()=>{
  const s=snapshot(),d=draft({mode:'annual',explicitYears:5,years:15});
- d.assumptions.growth=.2;d.operatingProfile.subsequentGrowth=[2,.1,.2,.3];
+ d.assumptions.growth=.2;d.operatingProfile.subsequentGrowth=[-.9,.1,.2,.3];
  const result=assertSimulation(s,d,{trials:257,seed:'mixed-rejections',drivers:{growth:{type:'uniform',low:0,high:.4},wacc:{type:'uniform',low:.01,high:.08}}});
  assert.ok(result.exclusions['terminal-constraints']>0);assert.ok(result.exclusions['valuation-rejected']>0);
  assert.ok(result.accepted>0);
@@ -373,20 +371,21 @@ test('flexible oracle: AAOI and GOOG keep their independently calculated claims 
   const operating=oracle(s,d,a);let rawPerShare;
   if(s.ticker==='AAOI'){
    const f=facts.AAOI[s.periodEnd],w=facts.AAOI.customerWarrant;
+   const allocatedShares=f.periodEndCommonShares+f.unvestedEmployeeAwards;
    const equityBeforeWarrants=operating.enterprise+s.cash+a.otherAssets-f.bankDebt-a.otherClaims-f.bankAcceptancePayable-f.noteFairValue;
-   rawPerShare=equityBeforeWarrants/f.periodEndCommonShares>w.exercisePrice
-    ?(equityBeforeWarrants+w.maximumShares*w.exercisePrice)/(f.periodEndCommonShares+w.maximumShares)
-    :equityBeforeWarrants/f.periodEndCommonShares;
+   rawPerShare=equityBeforeWarrants/allocatedShares>w.exercisePrice
+    ?(equityBeforeWarrants+w.maximumShares*w.exercisePrice)/(allocatedShares+w.maximumShares)
+    :equityBeforeWarrants/allocatedShares;
   }else{
    const f=facts.GOOG;
    const dividendPV=dividendDates.reduce((sum,date,i)=>sum+f.preferredShares*(i?f.liquidationPreferencePerPreferred*f.couponRate/4:f.firstDividendPerPreferred)/(1+f.couponRate)**((Date.parse(date)-Date.parse(f.periodEnd))/(365.25*86400000)),0);
    const equity=operating.enterprise+s.cash+a.otherAssets+f.noncurrentInvestments-s.debt-a.otherClaims-f.financeLeaseLiability-f.noncontrollingInterestsIncludingRedeemable-dividendPV;
-   rawPerShare=equity/(f.periodEndCommonShares+f.totalMaximumCommonShares);
+   rawPerShare=equity/(f.periodEndCommonShares+f.totalMaximumCommonShares+f.unvestedEmployeeAwards);
   }
   return {...operating,rawPerShare,perShare:Math.max(0,rawPerShare)};
  };
  for(const ticker of ['AAOI','GOOG'])for(const mode of ['immediate','maintain','annual']){
-  const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(r=>r.id===company.currentSnapshotId),s=currentSnapshot(company,raw);
+  const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(r=>r.id===`${ticker}-TTM-2026-06-30`),s=currentSnapshot(company,raw);
   const flexibleDraft=draft({mode,explicitYears:mode==='immediate'?0:5,years:20});
   const d={...draftFor(company,raw),cutoff:universe.asOf,assumptions:flexibleDraft.assumptions,operatingProfile:flexibleDraft.operatingProfile};
   const value=calculateCurrent(s,d),expected=commonValue(s,d,d.assumptions);
@@ -404,7 +403,8 @@ test('flexible oracle: AAOI and GOOG keep their independently calculated claims 
 
 test('flexible oracle: protected engine is unchanged and legacy profiles retain legacy economics',()=>{
  const engine=fs.readFileSync(new URL('../dist/engine.js',import.meta.url));
- assert.equal(createHash('sha256').update(engine).digest('hex'),'3229a8fcc63a64b34051be19e375484445878c9cd7ada030fa8b3397dac8e8f7');
+ // Pin the engine from b00ac70 (the baseline immediately before this rebuild).
+ assert.equal(createHash('sha256').update(engine).digest('hex'),'31abfd370cdd174fa4362147cd03ab1e915d62fde344747b3e2412dce9b0106c');
  for(const profile of [undefined,{schemaVersion:1,id:'linear-v1'}]){
   const s=snapshot(),d=draft();if(profile)d.operatingProfile=profile;else delete d.operatingProfile;
   const actual=calculateCurrent(s,d),expected=valueCompany({...s,provisionalBridge:true},d.assumptions);

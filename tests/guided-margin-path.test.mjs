@@ -1,19 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {currentSnapshot,draftFor,calculateCurrent,safeDraft,freezeCurrent,operatingAssumptions,independentGrowthProfile,resolvedMarginPath,currentIssues,loadResearchedBaseCase,valueCurrentWithClaims} from '../dist/current-model.js';
+import {currentSnapshot,draftFor,calculateCurrent,safeDraft,freezeCurrent,operatingAssumptions,independentGrowthProfile,resolvedMarginPath,currentIssues,loadResearchedBaseCase,valueCurrentWithClaims,REQUIRED_TICKERS} from '../dist/current-model.js';
 import {isUntouchedGenericDraft} from '../dist/base-cases.js';
 import {simulateCurrent} from '../dist/simulation.js';
 const universe=JSON.parse(fs.readFileSync(new URL('../dist/data/current-universe.json',import.meta.url)));
 const research=JSON.parse(fs.readFileSync(new URL('../dist/data/company-base-cases.json',import.meta.url)));
+const archiveCutoff='2026-10-17';
 function context(ticker='AMZN'){
- const company=universe.companies.find(c=>c.ticker===ticker),raw=company.snapshots.find(s=>s.id===company.currentSnapshotId),snapshot=currentSnapshot(company,raw),draft=draftFor(company,raw,{baseCases:research});
- draft.cutoff=universe.asOf;return {company,raw,snapshot,draft};
+ const company=universe.companies.find(c=>c.ticker===ticker),entry=research.companies[ticker];
+ const review=[entry,...Object.values(entry.bySnapshot||{})].find(c=>c.asOf===archiveCutoff&&Array.isArray(c.stressIllustrations));
+ assert.ok(review,`${ticker} archived research case`);
+ const raw=company.snapshots.find(s=>s.id===review.snapshotId),snapshot=currentSnapshot(company,raw),draft=draftFor(company,raw,{baseCases:research});
+ draft.cutoff=archiveCutoff;return {company,raw,snapshot,draft};
 }
 function path(draft,extra={}){draft.marginPath={enabled:true,interimMargin:.3,interimYear:3,declineStartYear:7,terminalYear:18,...extra};draft.assumptions.targetMargin=.16;return draft;}
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 test('Guided margin: all 14 absent and disabled cases retain exact economics, errors and simulations',()=>{
- for(const company of universe.companies){const {snapshot,draft}=context(company.ticker),disabled={...structuredClone(draft),marginPath:{enabled:false}};
+ for(const ticker of REQUIRED_TICKERS){const {snapshot,draft}=context(ticker),disabled={...structuredClone(draft),marginPath:{enabled:false}};
   if(currentIssues(snapshot,draft).length){assert.deepEqual(currentIssues(snapshot,disabled),currentIssues(snapshot,draft));continue;}
   assert.deepEqual(calculateCurrent(snapshot,disabled),calculateCurrent(snapshot,draft));
   assert.deepEqual(simulateCurrent(snapshot,disabled,{trials:7,seed:'margin-disabled'}),simulateCurrent(snapshot,draft,{trials:7,seed:'margin-disabled'}));

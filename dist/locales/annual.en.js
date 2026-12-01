@@ -1,4 +1,8 @@
 export default {
+  "damodaran.filingBase": "Reported base through {date}",
+  "damodaran.sources": "{ticker} · Research and original sources",
+  "damodaran.horizon": "Forecast horizon (years)",
+  "damodaran.horizonRange": "Choose an integer forecast horizon from 3 to 30 years.",
 "crdo.fundingGap": "CRDO requires funding beyond this zero-borrowing model. Maximum modeled cash shortfall: {amount} USDm. No enterprise, common-equity or per-share value is released.",
 "crdo.inputInvalid": "{label}: finite input within its stated bounds is required.",
   "samplingCountPolicy": "Application policy dated 2026-10-18: fresh settings and explicit resets use 5,000 attempted scenarios. Saved counts stay unchanged until reset or Use research. This is a numerical sampling choice, not greater forecast confidence; dated research files retain their original counts.",
@@ -623,5 +627,6 @@ export default {
   "period.authored26": "Annual model year 7; Rolling year ending August 2027; not fiscal FY2027 plus 6 years",
   "period.authored27": "Annual model year 8; Rolling year ending August 2027; not fiscal FY2027 plus 7 years",
   "period.authored28": "Annual model year 9; Rolling year ending August 2027; not fiscal FY2027 plus 8 years",
-  "period.authored29": "Annual model year 10; Rolling year ending August 2027; not fiscal FY2027 plus 9 years"
+  "period.authored29": "Annual model year 10; Rolling year ending August 2027; not fiscal FY2027 plus 9 years",
+  "simulation.presetDefaults": "Research preset {version} supplies the starting distributions."
 };

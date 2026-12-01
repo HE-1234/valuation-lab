@@ -6,6 +6,8 @@ import {ANNUAL_GROWTH_PATH,ANNUAL_METRIC_PATHS,annualPathDefaults,validateAnnual
 import {operatingAssumptions} from './current-operating.js';
 import {defaults, valueCompany, validDate} from './engine.js';
 import {calculateCurrent, currentIssues, quoteComparison, valueCurrentWithClaims} from './current-model.js';
+import {valueDamodaranCompany} from './damodaran-engine.js';
+import {repriceDamodaranScenario} from './damodaran-companions.js';
 
 export const SIMULATION_VERSION = '1.1.0';
 export const SIMULATION_DRIVER_KEYS = Object.freeze(['growth', 'targetMargin', 'salesCapital', 'wacc']);
@@ -334,17 +336,48 @@ function finiteValuation(value) {
 function comparison(snapshot, draft, baseline, samples) {
  const q = quoteComparison(snapshot,draft,baseline);
  if (q.status !== 'ready') return q;
+ return datedComparison({...q,sourceUrl:draft.quote.sourceUrl,currency:draft.quote.currency},samples);
+}
+
+function datedComparison(q, samples) {
  // Date-only quotes are explicitly dated observations, not intraday/live quotes.
  if (!/^\d{4}-\d{2}-\d{2}$/.test(q.date) || !validDate(q.date)) return {status:'blocked',message:'Quote comparison withheld: use a valid dated observation (YYYY-MM-DD).'};
  if (!samples.length) return {status:'blocked',message:'Quote percentile is unavailable because no valid simulated draws remain.'};
  const belowCount = bound(samples,q.price,false), atOrBelowCount = bound(samples,q.price,true), aboveCount = samples.length-atOrBelowCount;
  const cdf = atOrBelowCount/samples.length;
- return {...q,sourceUrl:draft.quote.sourceUrl,currency:draft.quote.currency,basisConfirmed:true,cdf,percentile:100*cdf,belowCount,atOrBelowCount,equalCount:atOrBelowCount-belowCount,aboveCount,
+ return {...q,basisConfirmed:true,cdf,percentile:100*cdf,belowCount,atOrBelowCount,equalCount:atOrBelowCount-belowCount,aboveCount,
   fractionAbove:aboveCount/samples.length,denominator:samples.length,
   message:'Price percentile = share of accepted simulated DCF values at or below the entered price, including ties. Conditional model frequency, not a probability of investment profit or a stock-price forecast.'};
 }
 
-export function currentAnnualPathContext(snapshot,draft){
+function currentDamodaranBaseline({snapshot,config,options,baseValuation}) {
+ return baseValuation ?? valueDamodaranCompany(snapshot,config,options);
+}
+
+export function currentDamodaranSimulationAssumptions(context) {
+ const {forecast,horizonYears} = currentDamodaranBaseline(context);
+ const {growth,margin,taxRate,wacc,roic} = forecast.terminal;
+ return {years:horizonYears, growth:forecast.rows[0].growth, targetMargin:margin, tax:taxRate, wacc,
+  salesCapital:forecast.rows[0].salesCapital, terminalGrowth:growth, terminalROIC:roic};
+}
+
+function damodaranAnnualPathContext({forecast}, config) {
+ const {rows, terminal} = forecast;
+ const baseline = rows.map(row=>row.growth);
+ const growth = (config?.operating ?? config?.operatingConfig)?.growth;
+ const maturity = growth?.maturityYear ?? baseline.length;
+ const terminalYear = baseline.slice(maturity-1).every(rate=>Math.abs(rate-terminal.growth)<=1e-12)
+  ? maturity : baseline.length+1;
+ const capital = terminal.margin>0 && terminal.taxRate<1
+  ? terminal.roic/((1+terminal.growth)*terminal.margin*(1-terminal.taxRate)) : rows.at(-1).salesCapital;
+ return {baseline,terminalYear,terminalGrowth:terminal.growth,
+  metrics:Object.fromEntries(['margin','taxRate','wacc','salesCapital'].map(key=>[key,rows.map(row=>row[key])])),
+  terminals:{margin:terminal.margin,taxRate:terminal.taxRate,wacc:terminal.wacc,salesCapital:capital},
+  terminalScalars:{growth:terminal.growth,taxRate:terminal.taxRate,roic:terminal.roic},capital:'salesCapital'};
+}
+
+export function currentAnnualPathContext(snapshot,draft,damodaranContext){
+ if (damodaranContext) return damodaranAnnualPathContext(currentDamodaranBaseline(damodaranContext),damodaranContext.config);
  const baseline=calculateCurrent(snapshot,draft);
  const growth=baseline.rows.map(r=>r.growth),stable=draft.assumptions.terminalGrowth,maturity=draft.assumptions.years;
  const terminalYear=growth.slice(maturity-1).every(g=>Math.abs(g-stable)<=1e-12)?maturity:growth.length+1;
@@ -353,18 +386,53 @@ export function currentAnnualPathContext(snapshot,draft){
  return {baseline:growth,terminalYear,terminalGrowth:stable,metrics,terminals:{margin:a.targetMargin,taxRate:a.tax,wacc:a.wacc,salesCapital:a.targetMargin>0?a.terminalROIC/((1+a.terminalGrowth)*a.targetMargin*(1-a.tax)):a.salesCapital},terminalScalars:{growth:a.terminalGrowth,taxRate:a.tax,roic:a.terminalROIC},capital:'salesCapital'};
 }
 
-function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64) {
+function damodaranSimulationValue(valuation,basis) {
+ const {equityBridge,forecast} = valuation;
+ const enterprise = equityBridge.valueOpAssets ?? forecast.goingConcernEV;
+ const perShare = equityBridge.perOrdinaryShare;
+ return {enterprise,equity:equityBridge.commonEquity,perShare,rawPerShare:equityBridge.rawPerShare,
+  chartValue:basis==='enterprise'?enterprise:perShare,
+  rawChartValue:basis==='enterprise'?enterprise:equityBridge.rawPerShare};
+}
+
+function damodaranTrial(context,a,growthPath,metricPaths) {
+ const {forecast} = context.baseValuation;
+ const {terminal} = forecast;
+ const annualPaths = {...metricPaths};
+ if(growthPath)annualPaths.growth=growthPath;
+ if(annualPaths.wacc?.every((rate,i)=>rate===forecast.rows[i].wacc))delete annualPaths.wacc;
+ const risk=context.config?.wacc??context.config?.waccConfig;
+ const marginVaried=a.targetMargin!==terminal.margin||annualPaths.margin?.some((value,i)=>value!==forecast.rows[i].margin);
+ const trialContext=marginVaried&&risk?.dynamicTaxShield==null
+  ?{...context,config:{...context.config,wacc:{...risk,dynamicTaxShield:'all'}}}:context;
+ return repriceDamodaranScenario(trialContext,{
+  strictPaths:true,growth5Y:a.growth,targetMargin:a.targetMargin,salesCapital:a.salesCapital,
+  waccShift:a.wacc-terminal.wacc,annualPaths,
+  terminal:{growth:a.terminalGrowth,taxRate:a.tax,roic:a.terminalROIC},
+ });
+}
+
+function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64, damodaranContext) {
  assertObject(snapshot,'Snapshot');
  assertObject(draft,'Current valuation draft');
  assertObject(draft.assumptions,'Current valuation assumptions');
- const issues = currentIssues(snapshot,draft);
- if (issues.length) throw new Error(issues.join(' '));
- if (draft.assumptions.yearlyOverrides != null) throw new Error('Monte Carlo requires the coherent scalar growth/margin transition. Explicit yearly overrides are unsupported; remove them rather than silently ignoring them.');
- if (!finite(draft.normalizationDelta)) throw new Error('EBIT normalization must be a finite number.');
- const baseline = calculateCurrent(snapshot,draft);
- if (!finiteValuation(baseline)) throw new Error('Baseline valuation is numerically nonfinite; revise the scale or assumptions before simulating.');
- const authored = validateSimulationConfig(config ?? simulationDefaults(draft.assumptions),baseline.assumptions),c=jointEffectiveConfig(authored);
- const context=c.method==='annual-path'?conditionedGrowthContext(currentAnnualPathContext(snapshot,draft),c.annualTerminal):null;
+ let baseline,dm,displayBasis;
+ if(damodaranContext){
+  const baseValuation=currentDamodaranBaseline(damodaranContext);
+  dm={...damodaranContext,baseValuation};
+  displayBasis=finite(baseValuation.equityBridge.perOrdinaryShare)?'perShare':'enterprise';
+  baseline={...damodaranSimulationValue(baseValuation,displayBasis),assumptions:currentDamodaranSimulationAssumptions(dm),
+   rows:baseValuation.forecast.rows};
+ }else{
+  const issues = currentIssues(snapshot,draft);
+  if (issues.length) throw new Error(issues.join(' '));
+  if (draft.assumptions.yearlyOverrides != null) throw new Error('Monte Carlo requires the coherent scalar growth/margin transition. Explicit yearly overrides are unsupported; remove them rather than silently ignoring them.');
+  if (!finite(draft.normalizationDelta)) throw new Error('EBIT normalization must be a finite number.');
+  baseline=calculateCurrent(snapshot,draft);
+  if (!finiteValuation(baseline)) throw new Error('Baseline valuation is numerically nonfinite; revise the scale or assumptions before simulating.');
+ }
+ const authored = validateSimulationConfig(config ?? simulationDefaults(dm?baseline.assumptions:draft.assumptions),baseline.assumptions),c=jointEffectiveConfig(authored);
+ const context=c.method==='annual-path'?conditionedGrowthContext(currentAnnualPathContext(snapshot,draft,dm),c.annualTerminal):null;
  const pathSampler=context?prepareAnnualPath(context.baseline,c.annualPath,context):null;
  const jointSampler=isJoint(authored)?prepareJointSimulation(context,authored):null;
  const metricSamplers=pathSampler&&c.annualMetrics?prepareAnnualMetrics(context,c.annualMetrics):null;
@@ -381,7 +449,9 @@ function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64) {
   if(terminal.growth!==undefined)a.terminalGrowth=terminal.growth;
   if(terminal.taxRate!==undefined)a.tax=terminal.taxRate;
   if(terminal.roic!==undefined)a.terminalROIC=terminal.roic;
-  const endpoints={growth:a.terminalGrowth,margin:a.targetMargin,taxRate:a.tax,wacc:a.wacc,salesCapital:a.targetMargin>0?a.terminalROIC/((1+a.terminalGrowth)*a.targetMargin*(1-a.tax)):a.salesCapital};
+  if(dm?.baseValuation.forecast.terminal.moatMode==='no-moat')a.terminalROIC=a.wacc;
+  const terminalCapital=a.targetMargin>0&&(!dm||a.tax<1)?a.terminalROIC/((1+a.terminalGrowth)*a.targetMargin*(1-a.tax)):a.salesCapital;
+  const endpoints={growth:a.terminalGrowth,margin:a.targetMargin,taxRate:a.tax,wacc:a.wacc,salesCapital:terminalCapital};
   let jointDraw;try{jointDraw=jointSampler?.sample(random,jointEndpoints(jointSampler,endpoints));}catch(error){if(!jointSampler)throw error;exclude('joint-'+(error.code||'sampling-rejected'));continue;}
   const growthPath=jointDraw?.growthPath??pathSampler?.sample(random,a.terminalGrowth);
   const metricPaths=jointDraw?jointDraw.metricPaths:metricSamplers?sampleAnnualMetrics(metricSamplers,random,endpoints):null;
@@ -391,17 +461,18 @@ function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64) {
    if(growthPath.some(g=>!finite(g)||g<=-1)){exclude('annual-growth-bounds');continue;}
    a[ANNUAL_GROWTH_PATH]=growthPath;
   }
-  if (!(a.wacc > a.terminalGrowth && a.terminalROIC > a.terminalGrowth && a.terminalROIC > 0)) {exclude('terminal-constraints');continue;}
+  if (!dm && !(a.wacc > a.terminalGrowth && a.terminalROIC > a.terminalGrowth && a.terminalROIC > 0)) {exclude('terminal-constraints');continue;}
   try {
-   const value = valueCurrentWithClaims(snapshot,draft,a);
-   if (!finiteValuation(value)) {exclude('nonfinite-valuation');continue;}
-   draws.push(value.perShare); rawDraws.push(value.rawPerShare);
-   if (value.equity <= 0) zeroEquityCount++;
-   scenarios.push({trial:trial+1,...(growthPath?{growthPath}:{}),...(metricPaths?{metricPaths}:{}),...(pathSampler?{terminal:{growth:a.terminalGrowth,margin:a.targetMargin,taxRate:a.tax,wacc:a.wacc,roic:a.terminalROIC,salesCapital:a.targetMargin>0?a.terminalROIC/((1+a.terminalGrowth)*a.targetMargin*(1-a.tax)):a.salesCapital}}:{}),...Object.fromEntries(SIMULATION_DRIVER_KEYS.map(k=>[k,a[k]])),perShare:value.perShare,rawPerShare:value.rawPerShare,...(value.claimsBridge?{claims:{method:value.claimsBridge.method,allocationShares:value.claimsBridge.allocationShares,additionalClaims:value.claimsBridge.additionalClaims,additionalAssets:value.claimsBridge.additionalAssets,warrantClaim:value.claimsBridge.warrantClaim}}:{})});
+   const valuation=dm?damodaranTrial(dm,a,growthPath,metricPaths):null;
+   const value = valuation ? damodaranSimulationValue(valuation,displayBasis) : valueCurrentWithClaims(snapshot,draft,a);
+   if (dm?!(finite(value.chartValue)&&finite(value.rawChartValue)):!finiteValuation(value)) {exclude('nonfinite-valuation');continue;}
+   draws.push(dm?value.chartValue:value.perShare); rawDraws.push(dm?value.rawChartValue:value.rawPerShare);
+   if (finite(value.equity)&&value.equity<=0) zeroEquityCount++;
+   scenarios.push({trial:trial+1,...(growthPath?{growthPath}:{}),...(metricPaths?{metricPaths}:{}),...(pathSampler?{terminal:{...endpoints,roic:a.terminalROIC}}:{}),...Object.fromEntries(SIMULATION_DRIVER_KEYS.map(k=>[k,a[k]])),perShare:value.perShare,rawPerShare:value.rawPerShare,...(valuation?{enterprise:value.enterprise}:{}),...(value.claimsBridge?{claims:{method:value.claimsBridge.method,allocationShares:value.claimsBridge.allocationShares,additionalClaims:value.claimsBridge.additionalClaims,additionalAssets:value.claimsBridge.additionalAssets,warrantClaim:value.claimsBridge.warrantClaim}}:{})});
   } catch (error) {
    // Bounded driver validation is performed up front; no silent redraws.
    if (!(error instanceof Error)) throw error;
-   exclude('valuation-rejected');
+   exclude(dm&&error.name==='DamodaranValidationError'?'terminal-constraints':'valuation-rejected');
   }
  }
  const samples = [...draws].sort((a,b)=>a-b), rawSamples = [...rawDraws].sort((a,b)=>a-b);
@@ -412,7 +483,7 @@ function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64) {
  const warnings = [
   'Conditional distribution of DCF values under selected assumptions. Frequencies are not calibrated real-world outcome probabilities, expected returns, or stock-price forecasts.',
   'Initial ranges are illustrative teaching assumptions, not estimates fitted to company or market data. Review every distribution family, parameter and dependence against evidence.',
-  metricSamplers||Object.keys(terminalSamplers).length?'Forecast horizon, source financials and dated capital/claims inputs remain fixed. Annual and terminal operating inputs follow the explicitly selected uncertainty settings. Any source-specific allocation rule is applied to each trial.':'Tax, terminal growth, terminal marginal ROIC, forecast horizon, source financials and selected capital/claims assumptions are fixed. Any source-specific allocation rule is applied to each trial. Unmodeled uncertainty remains.',
+  dm?'Every trial recalculates NOLs, dynamic WACC, distress and option claims with the current valuation assumptions.':metricSamplers||Object.keys(terminalSamplers).length?'Forecast horizon, source financials and dated capital/claims inputs remain fixed. Annual and terminal operating inputs follow the explicitly selected uncertainty settings. Any source-specific allocation rule is applied to each trial.':'Tax, terminal growth, terminal marginal ROIC, forecast horizon, source financials and selected capital/claims assumptions are fixed. Any source-specific allocation rule is applied to each trial. Unmodeled uncertainty remains.',
   metricSamplers?'Annual operating primitives use separate Gaussian AR(1) bridges around the edited baseline. Growth and annual capital replace their scalar distributions; scalar margin and WACC control terminal endpoints only. User-fixed years remain exact.':pathSampler?'Annual growth uses a Gaussian AR(1) bridge around the deterministic baseline, exactly conditioned on fixed-year and terminal anchors. The scalar growth distribution is inactive. Other driver distributions are unchanged.':'Each trial draws a whole-business growth/margin path once; annual growth is not independently resampled. WACC is nominal and currency-consistent; simulation does not remove the need for a risk-adjusted discount rate.',
   'Negative modeled common-equity values are retained at the engine’s zero equity floor, with raw pre-floor values exported. This is not a distress/recovery or financing model.'
  ];
@@ -434,29 +505,34 @@ function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64) {
  if(jointSampler){for(let i=warnings.length-1;i>=0;i--)if(/separate Gaussian|separate conditioned|independent across metrics/.test(warnings[i]))warnings.splice(i,1);warnings.push(JOINT_NOTE);}
  const exportedConfig=clone(authored);
  if(c.method==='legacy'&&config&&!own(config,'method'))delete exportedConfig.method;
+ const referenceQuote=dm?.baseValuation.referenceQuote;
+ const quote=dm?(displayBasis==='enterprise'?{status:'blocked',message:'Share-price comparison is unavailable when the equity bridge is incomplete.'}
+  :referenceQuote?.price>0 && /^https?:\/\//.test(referenceQuote.sourceUrl??'')?datedComparison({...referenceQuote,status:'ready'},samples)
+  :{status:'missing',message:'No verified current market price. Add a dated, sourced quote to compare.'}):comparison(snapshot,draft,baseline,samples);
  return {
   ...(jointSampler?jointResultMetadata(jointSampler,scenarios):{}),
   version:SIMULATION_VERSION,status:accepted ? 'ready' : 'empty',classification:'Conditional educational DCF simulation',
+  ...(dm?{valuationEngine:'damodaran-fcff',displayBasis}:{}),
   config:exportedConfig,baseline,draws,samples,rawSamples,scenarios,...(pathSampler?{annualPaths:{...annualPathAudit(pathSampler,scenarios),...(metricSamplers?{metrics:annualMetricsAudit(metricSamplers,scenarios)}:{})}}:{}),
   inputDistributions:Object.fromEntries(SIMULATION_DRIVER_KEYS.map(key=>[key,{...distributionSummary(c.drivers[key],key),...(pathSampler&&key==='growth'?{active:false,inactiveReason:'Annual growth path replaces this scalar growth distribution.'}:metricSamplers?.salesCapital&&key==='salesCapital'?{active:false,inactiveReason:'Annual capital efficiency replaces this scalar distribution.'}:metricSamplers&&(key==='targetMargin'||key==='wacc')?{active:true,scope:'terminal endpoint only'}:{})}])),
   attempts:c.trials,accepted,excluded,exclusions,zeroEquityCount,zeroEquityShare:accepted ? zeroEquityCount/accepted : null,
   mean,median:quantiles.p50,quantiles,histogram:histogram(samples,c.binCount),
-  units:{currency:snapshot.currency,perShare:`${snapshot.currency} per common share`,financials:'millions',shares:'millions'},
-  quote:comparison(snapshot,draft,baseline,samples),dependence:jointSampler?jointResultMetadata(jointSampler,[]).dependence:dependence,warnings,
+  units:{currency:snapshot.currency,perShare:`${snapshot.currency} per common share`,financials:'millions',shares:'millions',...(dm?{display:displayBasis==='enterprise'?`${snapshot.currency} million EV`:`${snapshot.currency} per common share`}:{})},
+  quote,dependence:jointSampler?jointResultMetadata(jointSampler,[]).dependence:dependence,warnings,
   method:{distribution:'per-driver fixed, triangular, uniform or conditionally truncated normal',normal:'inverse conditional CDF using stable log tails; no clipping or rejection resampling; mean/SD are underlying normal parameters',inputUnits:'growth, targetMargin and wacc are fractions (0.10 = 10%); salesCapital is a ratio',quantiles:'linear interpolation at (n−1)p (type 7)',ecdf:'right-continuous; count(value ≤ price) / accepted trials',histogram:'equal-width bins; left-closed/right-open except final bin includes its upper edge',sampling:'exact attempted-trial count; invalid draws excluded without replacement',random:'FNV-1a seed hash / Mulberry32',path:jointSampler?JOINT_NOTE:pathSampler?'Exact Gaussian annual-growth bridge; existing margins, capital calendars, claims and FCFF engine':'one driver vector per trial, existing deterministic transition and FCFF engine'}
  };
 }
 
 // Both runners consume the same generator. Yielding never changes RNG state,
 // draw order, exclusions, arithmetic, or the final default result.
-export function simulateCurrent(snapshot,draft,config) {
- const run=currentSimulationSteps(snapshot,draft,config);let next;
+export function simulateCurrent(snapshot,draft,config,damodaranContext) {
+ const run=currentSimulationSteps(snapshot,draft,config,64,damodaranContext);let next;
  do {next=run.next();} while(!next.done);
  return next.value;
 }
-export async function simulateCurrentAsync(snapshot,draft,config,{signal,onProgress,yieldControl=()=>new Promise(resolve=>setTimeout(resolve,0)),chunkSize=64}={}) {
+export async function simulateCurrentAsync(snapshot,draft,config,{signal,onProgress,yieldControl=()=>new Promise(resolve=>setTimeout(resolve,0)),chunkSize=64,damodaranContext}={}) {
  if(!Number.isInteger(chunkSize)||chunkSize<1||chunkSize>1000)throw new Error('Chunk size must be an integer from 1 to 1,000.');
- const run=currentSimulationSteps(structuredClone(snapshot),structuredClone(draft),config==null?config:structuredClone(config),chunkSize);
+ const run=currentSimulationSteps(structuredClone(snapshot),structuredClone(draft),config==null?config:structuredClone(config),chunkSize,damodaranContext==null?undefined:structuredClone(damodaranContext));
  const aborted=()=>{if(signal?.aborted){const error=new Error('Simulation canceled.');error.name='AbortError';throw error;}};
  try {
   while(true){aborted();const next=run.next();if(next.done){aborted();onProgress?.({completed:next.value.attempts,total:next.value.attempts});return next.value;}

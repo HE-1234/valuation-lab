@@ -8,7 +8,6 @@ import {startResearchWorkspace,minimalDocument,bundledResearch} from './research
 import {researchDraftFor,calculateResearchOperating,RESEARCH_STORAGE_PREFIX} from '../dist/research-model.js';
 import {calculateResearchBridge} from '../dist/research-claims.js';
 import {startStudio} from './v7-runtime-harness.mjs';
-import {calculateCurrent} from '../dist/current-model.js';
 const read=name=>fs.readFileSync(new URL('../dist/'+name,import.meta.url),'utf8');
 const withoutTime=d=>{const copy=structuredClone(d);delete copy.updatedAt;return copy;};
 function navigationFixture(hash=''){
@@ -75,7 +74,7 @@ test('feedback annual: true starting-case deltas follow edits, reloads, Undo and
  h.change('#research-timing-mode','as-of-scenario');assert.match(h.get('.comparison-unavailable').textContent,/different valuation dates/);
 });
 test('feedback annual: signed negative operating EV and native TWD share labels survive formatting',async()=>{
- const h=await startResearchWorkspace();h.input(h.field('annual','reinvestment',0),'100000000');assert.ok(calculateResearchOperating(h.getState().draft).enterprise<0);assert.match(h.get('.research-big-value').textContent,/^−\$/);assert.match(h.get('#research-results').textContent,/Negative operating value is preserved/);
+ const h=await startResearchWorkspace({filedData:true});h.input(h.field('annual','reinvestment',0),'100000000');assert.ok(calculateResearchOperating(h.getState().draft).enterprise<0);assert.match(h.get('.research-big-value').textContent,/^−\$/);assert.match(h.get('#research-results').textContent,/Negative operating value is preserved/);
  h.select('TSM');assert.match(h.get('.research-big-value').textContent,/^NT\$/);assert.match(h.get('.research-equity-value').textContent,/TWD.*ordinary share/);assert.match(h.get('#research-editor').textContent,/TWD millions/);
 });
 test('feedback annual: summary precedes full-width editor and uncertainty; all year semantics remain',async()=>{
@@ -84,10 +83,12 @@ test('feedback annual: summary precedes full-width editor and uncertainty; all y
  const css=read('workspace.css');assert.match(css,/#research-editor>\.research-schedule\{grid-column:1\/-1/);assert.match(css,/th:first-child\{[^}]*position:static;left:auto/);assert.match(css,/--type-body:1rem/);assert.match(css,/--type-support:\.875rem/);assert.match(css,/max-inline-size:var\(--reading-measure\)/);
 });
 test('feedback guided: numerical change comes from opening model and never writes comparison into drafts',async()=>{
- const h=await startStudio(),initial=structuredClone(h.state());const mounted=h.mounts.at(-1),base=calculateCurrent(mounted.snapshot,initial).perShare;
- h.step(3);h.input('#g-targetMargin','40');const now=calculateCurrent(mounted.snapshot,h.state()).perShare,delta=now-base;
+ const h=await startStudio();h.change('#current-company','GOOG');
+ const value=()=>{h.flush();return h.mounts.at(-1).options.damodaranContext.baseValuation.equityBridge.perShare;};
+ const base=value();assert.ok(Number.isFinite(base));
+ h.step(3);h.input('#g-targetMargin','40');const delta=value()-base;assert.ok(delta>0);
  const node=h.get('[data-value-change="guided"]');assert.ok(node);assert.ok(node.textContent.includes(Math.abs(delta).toLocaleString('en-US',{maximumFractionDigits:2})));assert.match(node.textContent,/from starting case/);assert.match(h.get('.comparison-basis').textContent,/Mature EBIT margin/);
- assert.equal(h.state().openingValues,undefined);assert.equal(h.state().comparison,undefined);h.change('#current-company','MSFT');h.change('#current-company','AAPL');assert.equal(h.get('[data-value-change="guided"]').textContent,node.textContent);
+ assert.equal(h.state().openingValues,undefined);assert.equal(h.state().comparison,undefined);h.change('#current-company','MSFT');h.change('#current-company','GOOG');assert.equal(h.get('[data-value-change="guided"]').textContent,node.textContent);
 });
 
 test('feedback reading: result disclosures use dark-surface text and Learn has a bounded reading measure',()=>{

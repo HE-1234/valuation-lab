@@ -1,315 +1,1773 @@
 {
- "ticker": "UBER",
- "name": "Uber Technologies, Inc.",
- "cik": "0001543151",
- "currency": "USD",
- "filerType": "domestic",
- "shareBasis": "ordinary-common",
- "adrRatio": 1,
- "listedUnit": "common share",
- "snapshots": {
-  "annual": {
-   "periodEnd": "2025-12-31",
-   "label": "FY2025",
-   "form": "10-K",
-   "accession": "0001543151-26-000015",
-   "filedAt": "2026-02-13",
-   "acceptedAt": "2026-02-14T02:08:17.000Z",
-   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-   "revenue": 52017,
-   "operatingIncome": 5565,
-   "ttmComponents": null,
-   "cashAndEquivalents": 7105,
-   "shortTermInvestments": 528,
-   "longTermInvestments": 9465,
-   "debtCurrent": 138,
-   "debtNoncurrent": 10605,
-   "operatingLeaseLiabilities": 1559,
-   "noncontrollingInterest": 1042,
-   "preferredEquity": 0,
-   "sharesOutstanding": 2067.905,
-   "sharesDate": "2025-12-31",
-   "unvestedRSUs": 57.654,
-   "options": {
-    "count": 5.868,
-    "weightedExercisePrice": 48.72,
-    "weightedRemainingYears": 4.79,
-    "aggregateIntrinsicValue": 194
-   },
-   "convertibles": [
-    {
-     "name": "0.875% Convertible Senior Notes due 2028 (convert into Uber common stock)",
-     "principal": 1725,
-     "carrying": 1725,
-     "fairValue": 2200,
-     "conversionPrice": 72.54,
-     "maturity": "2028-12-01"
+  "ticker": "UBER",
+  "name": "Uber Technologies, Inc.",
+  "cik": "0001543151",
+  "currency": "USD",
+  "filerType": "domestic",
+  "shareBasis": "ordinary-common",
+  "adrRatio": 1,
+  "listedUnit": "common share",
+  "snapshots": {
+    "annual": {
+      "periodEnd": "2025-12-31",
+      "label": "FY ended 2025-12-31",
+      "form": "10-K",
+      "accession": "0001543151-26-000015",
+      "filedAt": "2026-02-13",
+      "acceptedAt": "2026-02-13T21:08:17.000Z",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+      "ttmComponents": null,
+      "cashAndEquivalents": 7105,
+      "shortTermInvestments": 528,
+      "marketableSecuritiesNoncurrent": null,
+      "longTermInvestments": 9465,
+      "nonmarketableEquityInvestments": 4397.0,
+      "equityMethodInvestments": 287.0,
+      "nolCarryforward": null,
+      "bookEquity": 27918.0,
+      "longTermDebtTotal": 10600.0,
+      "longTermDebtCurrent": 0.0,
+      "longTermDebtNoncurrent": 10521.0,
+      "commercialPaper": 0.0,
+      "shortTermBorrowings": null,
+      "financeLeaseLiabilityTotal": 222.0,
+      "financeLeaseLiabilityCurrent": 138.0,
+      "financeLeaseLiabilityNoncurrent": 84.0,
+      "operatingLeaseLiabilities": 1559,
+      "operatingLeaseLiabilityCurrent": 169.0,
+      "operatingLeaseLiabilityNoncurrent": 1390.0,
+      "noncontrollingInterest": 1042,
+      "preferredEquity": 0,
+      "unvestedRSUs": 57.654,
+      "preferredShares": 0.0,
+      "crossHoldings": 4684.0,
+      "sharesOutstanding": 2067.905,
+      "revenue": 52017,
+      "operatingIncome": 5565,
+      "debtCurrent": 138,
+      "debtNoncurrent": 10605,
+      "bookDebtExLeases": 10743,
+      "weightedDebtMaturityYears": null,
+      "leaseSchedule": {
+        "annualCommitments": [
+          265.0,
+          262.0,
+          232.0,
+          226.0,
+          194.0
+        ],
+        "thereafter": 1592.0,
+        "reportedLeaseExpense0": 288.0,
+        "assetLifeYears": null
+      },
+      "sharesDate": "2025-12-31",
+      "options": {
+        "count": 5.868,
+        "weightedExercisePrice": 48.72,
+        "weightedRemainingYears": 4.79,
+        "aggregateIntrinsicValue": 194
+      },
+      "convertibles": [
+        {
+          "name": "0.875% Convertible Senior Notes due 2028 (convert into Uber common stock)",
+          "principal": 1725,
+          "carrying": 1725,
+          "fairValue": 2200,
+          "conversionPrice": 72.54,
+          "maturity": "2028-12-01"
+        },
+        {
+          "name": "0.00% Exchangeable Senior Notes due 2028 (exchangeable into Aurora Innovation Class A shares, not Uber shares)",
+          "principal": 1150,
+          "carrying": 1125,
+          "fairValue": 1125,
+          "conversionPrice": 8.5,
+          "maturity": "2028-05-15"
+        }
+      ],
+      "otherClaims": [],
+      "carriedFrom": {},
+      "evidence": {
+        "revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Statements of Operations, Revenue, year ended Dec 31 2025 ($52,017m)",
+          "tag": "us-gaap:Revenues"
+        },
+        "operatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Statements of Operations, Income from operations, year ended Dec 31 2025 ($5,565m)",
+          "tag": "us-gaap:OperatingIncomeLoss"
+        },
+        "cashAndEquivalents": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets, Cash and cash equivalents, Dec 31 2025 ($7,105m); excludes restricted cash 631 current + 1,911 non-current",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue"
+        },
+        "shortTermInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets, Short-term investments, Dec 31 2025 ($528m)",
+          "tag": "us-gaap:ShortTermInvestments"
+        },
+        "longTermInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets: Investments $9,178m (non-marketable equity incl. Didi $3,011m + other $1,455m; marketable equity Grab $2,674m, Aurora $1,252m, other $667m; note receivable $119m, per the Dec 31 2025 column of the Investments table in the Jun 30 2026 10-Q Note 2) + Equity method investments $287m (Note 4). Excludes Restricted investments $8,874m (insurance collateral)."
+        },
+        "debtCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 6 Leases, finance lease table: Other current liabilities (finance leases) $138m at Dec 31 2025. No short-term debt line at Dec 31 2025 (current portion of long-term debt = 0, Note 8)."
+        },
+        "debtNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets, Long-term debt, net of current portion $10,521m (Note 8; incl. 2028 Convertible Notes 1,725 and 2028 Exchangeable Notes at fair value 1,125) + Note 6 finance lease liabilities in Other long-term liabilities $84m = $10,605m"
+        },
+        "operatingLeaseLiabilities": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets / Note 6 Leases: operating lease liabilities current $169m + non-current $1,390m = $1,559m"
+        },
+        "noncontrollingInterest": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets: Redeemable non-controlling interests $165m + Non-redeemable non-controlling interests $877m = $1,042m"
+        },
+        "preferredEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets: no Uber-level preferred stock (0). Freight Holding preferred stock sits inside non-controlling interests (Note 16)."
+        },
+        "sharesOutstanding": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Balance Sheets: 2,067,905 thousand shares issued and outstanding at Dec 31 2025. (10-K cover: 2,058,115,983 as of Feb 10 2026.)"
+        },
+        "unvestedRSUs": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 10 Stockholders' Equity, RSU Activity: Unvested and outstanding as of Dec 31 2025 = 57,654 thousand"
+        },
+        "options.count": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 10 Stock Option and SAR Activity: options outstanding Dec 31 2025 = 5,868 thousand (plus 16 thousand SARs)"
+        },
+        "options.weightedExercisePrice": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 10 Stock Option and SAR Activity: $48.72"
+        },
+        "options.weightedRemainingYears": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 10 Stock Option and SAR Activity: 4.79 years"
+        },
+        "options.aggregateIntrinsicValue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 10 Stock Option and SAR Activity: aggregate intrinsic value $194m"
+        },
+        "convertibles[0]": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 8 Long-Term Debt: 2028 Convertible Notes $1,725m, 0.875%, matures Dec 1 2028; fair value $2.2bn; initial conversion rate 13.7848 shares per $1,000 (~$72.54). Carrying value is NOT separately disclosed per note (only total unamortized discount of $79m across all notes), so carrying is set equal to principal."
+        },
+        "convertibles[1]": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Note 8 Long-Term Debt: 2028 Exchangeable Senior Notes, $1.15bn principal issued May 2025, matures May 15 2028; elected fair value option, balance $1,125m (Note 2 Level 2); exchange rate 117.6471 Aurora shares per $1,000 (~$8.50 per Aurora share)."
+        },
+        "nonmarketableEquityInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+          "tag": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "equityMethodInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:EquityMethodInvestments",
+          "tag": "us-gaap:EquityMethodInvestments",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "bookEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "longTermDebtTotal": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:LongTermDebt",
+          "tag": "us-gaap:LongTermDebt",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "longTermDebtCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:LongTermDebtCurrent",
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "longTermDebtNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:LongTermDebtNoncurrent",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "commercialPaper": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:CommercialPaper",
+          "tag": "us-gaap:CommercialPaper",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": false
+        },
+        "financeLeaseLiabilityTotal": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:FinanceLeaseLiability",
+          "tag": "us-gaap:FinanceLeaseLiability",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "financeLeaseLiabilityCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:FinanceLeaseLiabilityCurrent",
+          "tag": "us-gaap:FinanceLeaseLiabilityCurrent",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "financeLeaseLiabilityNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:FinanceLeaseLiabilityNoncurrent",
+          "tag": "us-gaap:FinanceLeaseLiabilityNoncurrent",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "operatingLeaseLiabilityCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "operatingLeaseLiabilityNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-5"
+        },
+        "preferredShares": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:PreferredStockSharesOutstanding",
+          "tag": "us-gaap:PreferredStockSharesOutstanding",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": null,
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": false
+        },
+        "crossHoldings": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "+",
+          "formula": "+",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "components": {
+            "nonmarketableEquityInvestments": {
+              "value": 4397.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+              "tag": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "equityMethodInvestments": {
+              "value": 287.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:EquityMethodInvestments",
+              "tag": "us-gaap:EquityMethodInvestments",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "bookDebtExLeases": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Funded debt including separately identified finance leases",
+          "formula": "Funded debt including separately identified finance leases",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "components": {
+            "debtCurrent": {
+              "value": 138,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "Note 6 Leases, finance lease table: Other current liabilities (finance leases) $138m at Dec 31 2025. No short-term debt line at Dec 31 2025 (current portion of long-term debt = 0, Note 8)."
+            },
+            "debtNoncurrent": {
+              "value": 10605,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "Consolidated Balance Sheets, Long-term debt, net of current portion $10,521m (Note 8; incl. 2028 Convertible Notes 1,725 and 2028 Exchangeable Notes at fair value 1,125) + Note 6 finance lease liabilities in Other long-term liabilities $84m = $10,605m"
+            }
+          },
+          "originalDocumentVerified": false
+        },
+        "leaseSchedule": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Undiscounted operating lease maturities and annual lease cost as reported",
+          "formula": "Undiscounted operating lease maturities and annual lease cost as reported",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "components": {
+            "NextTwelveMonths": {
+              "value": 265.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "YearTwo": {
+              "value": 262.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearTwo",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearTwo",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "YearThree": {
+              "value": 232.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearThree",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearThree",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "YearFour": {
+              "value": 226.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFour",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFour",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "YearFive": {
+              "value": 194.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFive",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueYearFive",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "AfterYearFive": {
+              "value": 1592.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive",
+              "tag": "us-gaap:LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": null,
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-5"
+            },
+            "operatingLeaseCost": {
+              "value": 288.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:OperatingLeaseCost",
+              "tag": "us-gaap:OperatingLeaseCost",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "interestExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:InterestExpenseNonoperating",
+          "tag": "us-gaap:InterestExpenseNonoperating",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "netIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:ProfitLoss",
+          "tag": "us-gaap:ProfitLoss",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "researchAndDevelopment": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:ResearchAndDevelopmentExpense",
+          "tag": "us-gaap:ResearchAndDevelopmentExpense",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "stockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "pretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "incomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "capitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "depreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "operatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        }
+      },
+      "note": "Finance lease liabilities at Dec 31 2025 ($222m: current 138 + non-current 84) are included in debt because they are disclosed (Note 6). Debt excluding finance leases = $10,521m (carrying; principal $10,600m; fair value $11.1bn). Noncontrolling interest = redeemable 165 + non-redeemable 877. Long-term investments = Investments 9,178 + equity-method 287; restricted investments ($8,874m) and restricted cash ($2,542m) are insurance collateral and excluded. 2.321m weighted-average \"other contingently issuable shares\" appear in diluted EPS (nature not described in the filing). Equity awards: 16 thousand SARs not modeled.",
+      "interestExpense": 440.0,
+      "netIncome": 10093.0,
+      "researchAndDevelopment": 3402.0,
+      "stockBasedCompensation": 1826.0,
+      "pretaxIncome": 5800.0,
+      "incomeTaxExpense": -4346.0,
+      "capitalExpenditure": 336.0,
+      "depreciationAmortization": 719.0,
+      "operatingCashFlow": 10099.0
     },
-    {
-     "name": "0.00% Exchangeable Senior Notes due 2028 (exchangeable into Aurora Innovation Class A shares, not Uber shares)",
-     "principal": 1150,
-     "carrying": 1125,
-     "fairValue": 1125,
-     "conversionPrice": 8.5,
-     "maturity": "2028-05-15"
+    "ttm": {
+      "periodEnd": "2026-09-30",
+      "label": "TTM through 2026-09-30",
+      "form": "10-Q",
+      "accession": "0001543151-26-000041",
+      "filedAt": "2026-11-04",
+      "acceptedAt": "2026-11-04T21:07:19.000Z",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+      "ttmComponents": {
+        "ytdStart": "2026-01-01",
+        "ytdEnd": "2026-09-30",
+        "priorYtdStart": "2025-01-01",
+        "priorYtdEnd": "2025-09-30",
+        "annualRevenue": 52017,
+        "ytdRevenue": 42160.0,
+        "priorYtdRevenue": 37651.0,
+        "annualOperatingIncome": 5565,
+        "ytdOperatingIncome": 5260.0,
+        "priorYtdOperatingIncome": 3791.0,
+        "annualInterestExpense": 440.0,
+        "ytdInterestExpense": 387.0,
+        "priorYtdInterestExpense": 325.0,
+        "annualNetIncome": 10093.0,
+        "ytdNetIncome": 3267.0,
+        "priorYtdNetIncome": 9776.0,
+        "annualResearchAndDevelopment": 3402.0,
+        "ytdResearchAndDevelopment": 3267.0,
+        "priorYtdResearchAndDevelopment": 2517.0,
+        "annualStockBasedCompensation": 1826.0,
+        "ytdStockBasedCompensation": 1614.0,
+        "priorYtdStockBasedCompensation": 1375.0,
+        "annualPretaxIncome": 5800.0,
+        "ytdPretaxIncome": 4628.0,
+        "priorYtdPretaxIncome": 5509.0,
+        "annualIncomeTaxExpense": -4346.0,
+        "ytdIncomeTaxExpense": 1278.0,
+        "priorYtdIncomeTaxExpense": -4306.0,
+        "annualCapitalExpenditure": 336.0,
+        "ytdCapitalExpenditure": 239.0,
+        "priorYtdCapitalExpenditure": 261.0,
+        "annualDepreciationAmortization": 719.0,
+        "ytdDepreciationAmortization": 584.0,
+        "priorYtdDepreciationAmortization": 534.0,
+        "annualOperatingCashFlow": 10099.0,
+        "ytdOperatingCashFlow": 7852.0,
+        "priorYtdOperatingCashFlow": 7216.0
+      },
+      "cashAndEquivalents": 9558.0,
+      "shortTermInvestments": 510.0,
+      "marketableSecuritiesNoncurrent": null,
+      "longTermInvestments": null,
+      "nonmarketableEquityInvestments": 4358.0,
+      "equityMethodInvestments": 3498.0,
+      "nolCarryforward": null,
+      "bookEquity": 28575.0,
+      "longTermDebtTotal": 15664.0,
+      "longTermDebtCurrent": null,
+      "longTermDebtNoncurrent": 15664.0,
+      "commercialPaper": 0.0,
+      "shortTermBorrowings": null,
+      "financeLeaseLiabilityTotal": null,
+      "financeLeaseLiabilityCurrent": null,
+      "financeLeaseLiabilityNoncurrent": null,
+      "operatingLeaseLiabilities": 2073.0,
+      "operatingLeaseLiabilityCurrent": 176.0,
+      "operatingLeaseLiabilityNoncurrent": 1897.0,
+      "noncontrollingInterest": null,
+      "preferredEquity": null,
+      "unvestedRSUs": null,
+      "preferredShares": null,
+      "crossHoldings": 7856.0,
+      "sharesOutstanding": 2039.285,
+      "debtCurrent": null,
+      "debtNoncurrent": 15664.0,
+      "bookBorrowingsKnown": 15664.0,
+      "bookDebtExLeases": null,
+      "weightedDebtMaturityYears": null,
+      "leaseSchedule": null,
+      "sharesDate": "2026-09-30",
+      "options": {
+        "count": 5.549,
+        "weightedExercisePrice": null,
+        "weightedRemainingYears": null,
+        "aggregateIntrinsicValue": null
+      },
+      "convertibles": [],
+      "otherClaims": [],
+      "carriedFrom": {},
+      "evidence": {
+        "cashAndEquivalents": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "shortTermInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:MarketableSecuritiesCurrent",
+          "tag": "us-gaap:MarketableSecuritiesCurrent",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "nonmarketableEquityInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+          "tag": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "equityMethodInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:EquityMethodInvestments",
+          "tag": "us-gaap:EquityMethodInvestments",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "bookEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "tag": "us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "longTermDebtTotal": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:LongTermDebt",
+          "tag": "us-gaap:LongTermDebt",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "longTermDebtNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:LongTermDebtNoncurrent",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "commercialPaper": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:CommercialPaper",
+          "tag": "us-gaap:CommercialPaper",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": false
+        },
+        "operatingLeaseLiabilities": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "+",
+          "formula": "+",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "operatingLeaseLiabilityCurrent": {
+              "value": 176.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+              "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "operatingLeaseLiabilityNoncurrent": {
+              "value": 1897.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+              "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "operatingLeaseLiabilityCurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "operatingLeaseLiabilityNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "crossHoldings": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "+",
+          "formula": "+",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "nonmarketableEquityInvestments": {
+              "value": 4358.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+              "tag": "us-gaap:EquitySecuritiesWithoutReadilyDeterminableFairValueAmount",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            },
+            "equityMethodInvestments": {
+              "value": 3498.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:EquityMethodInvestments",
+              "tag": "us-gaap:EquityMethodInvestments",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "sharesOutstanding": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:CommonStockSharesOutstanding",
+          "tag": "us-gaap:CommonStockSharesOutstanding",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "debtNoncurrent": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Reported funded debt components, excluding operating leases",
+          "formula": "Reported funded debt components, excluding operating leases",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "longTermDebtNoncurrent": {
+              "value": 15664.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:LongTermDebtNoncurrent",
+              "tag": "us-gaap:LongTermDebtNoncurrent",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "bookBorrowingsKnown": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Disclosed borrowings subtotal; funded debt coverage may be incomplete",
+          "formula": "Disclosed borrowings subtotal; funded debt coverage may be incomplete",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "longTermDebtTotal": {
+              "value": 15664.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:LongTermDebt",
+              "tag": "us-gaap:LongTermDebt",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-4"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "options.count": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingNumber",
+          "tag": "us-gaap:ShareBasedCompensationArrangementByShareBasedPaymentAwardOptionsOutstandingNumber",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": null,
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-4"
+        },
+        "annualRevenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Statements of Operations, Revenue, year ended Dec 31 2025 ($52,017m)",
+          "tag": "us-gaap:Revenues"
+        },
+        "ytdRevenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:Revenues",
+          "tag": "us-gaap:Revenues",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdRevenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:Revenues",
+          "tag": "us-gaap:Revenues",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "revenue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualRevenue": {
+              "value": 52017,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "Consolidated Statements of Operations, Revenue, year ended Dec 31 2025 ($52,017m)",
+              "tag": "us-gaap:Revenues"
+            },
+            "ytdRevenue": {
+              "value": 42160.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:Revenues",
+              "tag": "us-gaap:Revenues",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdRevenue": {
+              "value": 37651.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:Revenues",
+              "tag": "us-gaap:Revenues",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": false
+        },
+        "annualOperatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "Consolidated Statements of Operations, Income from operations, year ended Dec 31 2025 ($5,565m)",
+          "tag": "us-gaap:OperatingIncomeLoss"
+        },
+        "ytdOperatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:OperatingIncomeLoss",
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdOperatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:OperatingIncomeLoss",
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "operatingIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualOperatingIncome": {
+              "value": 5565,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "Consolidated Statements of Operations, Income from operations, year ended Dec 31 2025 ($5,565m)",
+              "tag": "us-gaap:OperatingIncomeLoss"
+            },
+            "ytdOperatingIncome": {
+              "value": 5260.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:OperatingIncomeLoss",
+              "tag": "us-gaap:OperatingIncomeLoss",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdOperatingIncome": {
+              "value": 3791.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:OperatingIncomeLoss",
+              "tag": "us-gaap:OperatingIncomeLoss",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": false
+        },
+        "annualInterestExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:InterestExpenseNonoperating",
+          "tag": "us-gaap:InterestExpenseNonoperating",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdInterestExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:InterestExpenseNonoperating",
+          "tag": "us-gaap:InterestExpenseNonoperating",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdInterestExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:InterestExpenseNonoperating",
+          "tag": "us-gaap:InterestExpenseNonoperating",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "interestExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualInterestExpense": {
+              "value": 440.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:InterestExpenseNonoperating",
+              "tag": "us-gaap:InterestExpenseNonoperating",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdInterestExpense": {
+              "value": 387.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:InterestExpenseNonoperating",
+              "tag": "us-gaap:InterestExpenseNonoperating",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdInterestExpense": {
+              "value": 325.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:InterestExpenseNonoperating",
+              "tag": "us-gaap:InterestExpenseNonoperating",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualNetIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:ProfitLoss",
+          "tag": "us-gaap:ProfitLoss",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdNetIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ProfitLoss",
+          "tag": "us-gaap:ProfitLoss",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdNetIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ProfitLoss",
+          "tag": "us-gaap:ProfitLoss",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "netIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualNetIncome": {
+              "value": 10093.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:ProfitLoss",
+              "tag": "us-gaap:ProfitLoss",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdNetIncome": {
+              "value": 3267.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:ProfitLoss",
+              "tag": "us-gaap:ProfitLoss",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdNetIncome": {
+              "value": 9776.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:ProfitLoss",
+              "tag": "us-gaap:ProfitLoss",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualResearchAndDevelopment": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:ResearchAndDevelopmentExpense",
+          "tag": "us-gaap:ResearchAndDevelopmentExpense",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdResearchAndDevelopment": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ResearchAndDevelopmentExpense",
+          "tag": "us-gaap:ResearchAndDevelopmentExpense",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdResearchAndDevelopment": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ResearchAndDevelopmentExpense",
+          "tag": "us-gaap:ResearchAndDevelopmentExpense",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "researchAndDevelopment": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualResearchAndDevelopment": {
+              "value": 3402.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:ResearchAndDevelopmentExpense",
+              "tag": "us-gaap:ResearchAndDevelopmentExpense",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdResearchAndDevelopment": {
+              "value": 3267.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:ResearchAndDevelopmentExpense",
+              "tag": "us-gaap:ResearchAndDevelopmentExpense",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdResearchAndDevelopment": {
+              "value": 2517.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:ResearchAndDevelopmentExpense",
+              "tag": "us-gaap:ResearchAndDevelopmentExpense",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualStockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdStockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdStockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:ShareBasedCompensation",
+          "tag": "us-gaap:ShareBasedCompensation",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "stockBasedCompensation": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualStockBasedCompensation": {
+              "value": 1826.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:ShareBasedCompensation",
+              "tag": "us-gaap:ShareBasedCompensation",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdStockBasedCompensation": {
+              "value": 1614.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:ShareBasedCompensation",
+              "tag": "us-gaap:ShareBasedCompensation",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdStockBasedCompensation": {
+              "value": 1375.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:ShareBasedCompensation",
+              "tag": "us-gaap:ShareBasedCompensation",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualPretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdPretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdPretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "pretaxIncome": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualPretaxIncome": {
+              "value": 5800.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+              "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdPretaxIncome": {
+              "value": 4628.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdPretaxIncome": {
+              "value": 5509.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "tag": "us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualIncomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdIncomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdIncomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:IncomeTaxExpenseBenefit",
+          "tag": "us-gaap:IncomeTaxExpenseBenefit",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "incomeTaxExpense": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualIncomeTaxExpense": {
+              "value": -4346.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:IncomeTaxExpenseBenefit",
+              "tag": "us-gaap:IncomeTaxExpenseBenefit",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdIncomeTaxExpense": {
+              "value": 1278.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:IncomeTaxExpenseBenefit",
+              "tag": "us-gaap:IncomeTaxExpenseBenefit",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdIncomeTaxExpense": {
+              "value": -4306.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:IncomeTaxExpenseBenefit",
+              "tag": "us-gaap:IncomeTaxExpenseBenefit",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualCapitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdCapitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdCapitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "capitalExpenditure": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualCapitalExpenditure": {
+              "value": 336.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdCapitalExpenditure": {
+              "value": 239.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdCapitalExpenditure": {
+              "value": 261.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualDepreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdDepreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdDepreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:DepreciationDepletionAndAmortization",
+          "tag": "us-gaap:DepreciationDepletionAndAmortization",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "depreciationAmortization": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualDepreciationAmortization": {
+              "value": 719.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:DepreciationDepletionAndAmortization",
+              "tag": "us-gaap:DepreciationDepletionAndAmortization",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdDepreciationAmortization": {
+              "value": 584.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:DepreciationDepletionAndAmortization",
+              "tag": "us-gaap:DepreciationDepletionAndAmortization",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdDepreciationAmortization": {
+              "value": 534.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:DepreciationDepletionAndAmortization",
+              "tag": "us-gaap:DepreciationDepletionAndAmortization",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        },
+        "annualOperatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001543151-26-000015",
+          "filedAt": "2026-02-13",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "ytdOperatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-1"
+        },
+        "priorYtdOperatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-09-30",
+          "originalDocumentVerified": true,
+          "contextRef": "c-7"
+        },
+        "operatingCashFlow": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+          "locator": "Annual + current YTD − prior-year YTD",
+          "formula": "Annual + current YTD − prior-year YTD",
+          "accession": "0001543151-26-000041",
+          "filedAt": "2026-11-04",
+          "components": {
+            "annualOperatingCashFlow": {
+              "value": 10099.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001543151-26-000015",
+              "filedAt": "2026-02-13",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-12-31",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "ytdOperatingCashFlow": {
+              "value": 7852.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2026-01-01",
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-1"
+            },
+            "priorYtdOperatingCashFlow": {
+              "value": 7216.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001543151-26-000041",
+              "filedAt": "2026-11-04",
+              "periodStart": "2025-01-01",
+              "periodEnd": "2025-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-7"
+            }
+          },
+          "originalDocumentVerified": true
+        }
+      },
+      "note": "SEC Company Facts, matched by filing accession, unit and period. Unmapped facts are unavailable pending filing-table review.",
+      "revenue": 56526.0,
+      "operatingIncome": 7034.0,
+      "interestExpense": 502.0,
+      "netIncome": 3584.0,
+      "researchAndDevelopment": 4152.0,
+      "stockBasedCompensation": 2065.0,
+      "pretaxIncome": 4919.0,
+      "incomeTaxExpense": 1238.0,
+      "capitalExpenditure": 314.0,
+      "depreciationAmortization": 769.0,
+      "operatingCashFlow": 10735.0
     }
-   ],
-   "otherClaims": [],
-   "carriedFrom": {},
-   "evidence": {
-    "revenue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Statements of Operations, Revenue, year ended Dec 31 2025 ($52,017m)",
-     "tag": "us-gaap:Revenues"
-    },
-    "operatingIncome": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Statements of Operations, Income from operations, year ended Dec 31 2025 ($5,565m)",
-     "tag": "us-gaap:OperatingIncomeLoss"
-    },
-    "cashAndEquivalents": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets, Cash and cash equivalents, Dec 31 2025 ($7,105m); excludes restricted cash 631 current + 1,911 non-current",
-     "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue"
-    },
-    "shortTermInvestments": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets, Short-term investments, Dec 31 2025 ($528m)",
-     "tag": "us-gaap:ShortTermInvestments"
-    },
-    "longTermInvestments": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets: Investments $9,178m (non-marketable equity incl. Didi $3,011m + other $1,455m; marketable equity Grab $2,674m, Aurora $1,252m, other $667m; note receivable $119m, per the Dec 31 2025 column of the Investments table in the Jun 30 2026 10-Q Note 2) + Equity method investments $287m (Note 4). Excludes Restricted investments $8,874m (insurance collateral)."
-    },
-    "debtCurrent": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 6 Leases, finance lease table: Other current liabilities (finance leases) $138m at Dec 31 2025. No short-term debt line at Dec 31 2025 (current portion of long-term debt = 0, Note 8)."
-    },
-    "debtNoncurrent": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets, Long-term debt, net of current portion $10,521m (Note 8; incl. 2028 Convertible Notes 1,725 and 2028 Exchangeable Notes at fair value 1,125) + Note 6 finance lease liabilities in Other long-term liabilities $84m = $10,605m"
-    },
-    "operatingLeaseLiabilities": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets / Note 6 Leases: operating lease liabilities current $169m + non-current $1,390m = $1,559m"
-    },
-    "noncontrollingInterest": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets: Redeemable non-controlling interests $165m + Non-redeemable non-controlling interests $877m = $1,042m"
-    },
-    "preferredEquity": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets: no Uber-level preferred stock (0). Freight Holding preferred stock sits inside non-controlling interests (Note 16)."
-    },
-    "sharesOutstanding": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Consolidated Balance Sheets: 2,067,905 thousand shares issued and outstanding at Dec 31 2025. (10-K cover: 2,058,115,983 as of Feb 10 2026.)"
-    },
-    "unvestedRSUs": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 10 Stockholders' Equity, RSU Activity: Unvested and outstanding as of Dec 31 2025 = 57,654 thousand"
-    },
-    "options.count": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 10 Stock Option and SAR Activity: options outstanding Dec 31 2025 = 5,868 thousand (plus 16 thousand SARs)"
-    },
-    "options.weightedExercisePrice": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 10 Stock Option and SAR Activity: $48.72"
-    },
-    "options.weightedRemainingYears": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 10 Stock Option and SAR Activity: 4.79 years"
-    },
-    "options.aggregateIntrinsicValue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 10 Stock Option and SAR Activity: aggregate intrinsic value $194m"
-    },
-    "convertibles[0]": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 8 Long-Term Debt: 2028 Convertible Notes $1,725m, 0.875%, matures Dec 1 2028; fair value $2.2bn; initial conversion rate 13.7848 shares per $1,000 (~$72.54). Carrying value is NOT separately disclosed per note (only total unamortized discount of $79m across all notes), so carrying is set equal to principal."
-    },
-    "convertibles[1]": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "Note 8 Long-Term Debt: 2028 Exchangeable Senior Notes, $1.15bn principal issued May 2025, matures May 15 2028; elected fair value option, balance $1,125m (Note 2 Level 2); exchange rate 117.6471 Aurora shares per $1,000 (~$8.50 per Aurora share)."
-    }
-   },
-   "note": "Finance lease liabilities at Dec 31 2025 ($222m: current 138 + non-current 84) are included in debt because they are disclosed (Note 6). Debt excluding finance leases = $10,521m (carrying; principal $10,600m; fair value $11.1bn). Noncontrolling interest = redeemable 165 + non-redeemable 877. Long-term investments = Investments 9,178 + equity-method 287; restricted investments ($8,874m) and restricted cash ($2,542m) are insurance collateral and excluded. 2.321m weighted-average \"other contingently issuable shares\" appear in diluted EPS (nature not described in the filing). Equity awards: 16 thousand SARs not modeled."
   },
-  "ttm": {
-   "periodEnd": "2026-06-30",
-   "label": "TTM through 2026-06-30",
-   "form": "10-Q",
-   "accession": "0001543151-26-000032",
-   "filedAt": "2026-08-05",
-   "acceptedAt": "2026-08-06T00:07:13.000Z",
-   "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-   "revenue": 55227,
-   "operatingIncome": 6700,
-   "ttmComponents": {
-    "annualRevenue": 52017,
-    "ytdRevenue": 27394,
-    "priorYtdRevenue": 24184,
-    "annualOperatingIncome": 5565,
-    "ytdOperatingIncome": 3813,
-    "priorYtdOperatingIncome": 2678,
-    "ytdStart": "2026-01-01",
-    "ytdEnd": "2026-06-30",
-    "priorYtdStart": "2025-01-01",
-    "priorYtdEnd": "2025-06-30"
-   },
-   "cashAndEquivalents": 4870,
-   "shortTermInvestments": 521,
-   "longTermInvestments": 12532,
-   "debtCurrent": 1997,
-   "debtNoncurrent": 10726,
-   "operatingLeaseLiabilities": 2008,
-   "noncontrollingInterest": 1083,
-   "preferredEquity": 0,
-   "sharesOutstanding": 2039.994,
-   "sharesDate": "2026-06-30",
-   "unvestedRSUs": 71.804,
-   "options": {
-    "count": 6.099,
-    "weightedExercisePrice": 51.44,
-    "weightedRemainingYears": 4.56,
-    "aggregateIntrinsicValue": 132
-   },
-   "convertibles": [
-    {
-     "name": "0.875% Convertible Senior Notes due 2028 (convert into Uber common stock)",
-     "principal": 1725,
-     "carrying": 1725,
-     "fairValue": 2100,
-     "conversionPrice": 72.54,
-     "maturity": "2028-12-01"
-    },
-    {
-     "name": "0.00% Exchangeable Senior Notes due 2028 (exchangeable into Aurora Innovation Class A shares, not Uber shares)",
-     "principal": 1150,
-     "carrying": 1324,
-     "fairValue": 1324,
-     "conversionPrice": 8.5,
-     "maturity": "2028-05-15"
-    }
-   ],
-   "otherClaims": [],
-   "carriedFrom": {},
-   "evidence": {
-    "revenue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "TTM = FY2025 10-K revenue 52,017 + six months ended Jun 30 2026 27,394 - six months ended Jun 30 2025 24,184 (Condensed Consolidated Statements of Operations)",
-     "tag": "us-gaap:Revenues"
-    },
-    "operatingIncome": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "TTM = FY2025 income from operations 5,565 + six months 2026 3,813 - six months 2025 2,678 (Condensed Consolidated Statements of Operations)",
-     "tag": "us-gaap:OperatingIncomeLoss"
-    },
-    "ttmComponents.annualRevenue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "10-K Consolidated Statements of Operations, FY2025 Revenue"
-    },
-    "ttmComponents.ytdRevenue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "10-Q Statements of Operations, Six Months Ended June 30 2026, Revenue $27,394m"
-    },
-    "ttmComponents.priorYtdRevenue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "10-Q Statements of Operations, Six Months Ended June 30 2025, Revenue $24,184m"
-    },
-    "ttmComponents.annualOperatingIncome": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-     "locator": "10-K Consolidated Statements of Operations, FY2025 Income from operations"
-    },
-    "ttmComponents.ytdOperatingIncome": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "10-Q Statements of Operations, Six Months Ended June 30 2026, Income from operations $3,813m"
-    },
-    "ttmComponents.priorYtdOperatingIncome": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "10-Q Statements of Operations, Six Months Ended June 30 2025, Income from operations $2,678m"
-    },
-    "cashAndEquivalents": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets, Cash and cash equivalents, Jun 30 2026 ($4,870m); excludes restricted cash 661 current + 1,646 non-current",
-     "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue"
-    },
-    "shortTermInvestments": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets, Short-term investments, Jun 30 2026 ($521m)",
-     "tag": "us-gaap:ShortTermInvestments"
-    },
-    "longTermInvestments": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Balance Sheet: Investments $8,759m (Note 2 Investments table: non-marketable Didi 1,900 + other 2,263; marketable Grab 2,020, Aurora 1,763, other 813) + Equity method investments $3,773m (Note 3: Delivery Hero 3,502, Careem Technologies 147, other 124) = $12,532m. Excludes restricted investments $9,486m (insurance collateral) and Delivery Hero total return swaps $1,504m (in other non-current assets, Note 2)."
-    },
-    "debtCurrent": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets, Short-term debt, Jun 30 2026 ($1,997m; 2026 Term Loan $2.0bn net of discount, due Dec 2026, Note 5)"
-    },
-    "debtNoncurrent": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets, Long-term debt, net of current portion, Jun 30 2026 ($10,726m); Note 5 total debt $12,723m = 1,997 + 10,726. Excludes finance leases (not disclosed at Jun 30 2026)."
-    },
-    "operatingLeaseLiabilities": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets: Operating lease liabilities current $178m + non-current $1,830m = $2,008m"
-    },
-    "noncontrollingInterest": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets: Redeemable non-controlling interests $180m + Non-redeemable non-controlling interests $903m = $1,083m (Note 13)"
-    },
-    "preferredEquity": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets: no Uber-level preferred stock (0). Freight Holding preferred is within non-controlling interests (Note 13)."
-    },
-    "sharesOutstanding": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Condensed Consolidated Balance Sheets: 2,039,994 thousand shares issued and outstanding at Jun 30 2026 (reported to the thousand). 10-Q cover: 2,042,560,121 as of Jul 31 2026."
-    },
-    "unvestedRSUs": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 7 Stockholders' Equity, RSU Activity: Unvested and outstanding as of Jun 30 2026 = 71,804 thousand"
-    },
-    "options.count": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 7 Stock Option and SAR Activity: options outstanding Jun 30 2026 = 6,099 thousand (plus 10 thousand SARs)"
-    },
-    "options.weightedExercisePrice": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 7 Stock Option and SAR Activity: $51.44"
-    },
-    "options.weightedRemainingYears": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 7 Stock Option and SAR Activity: 4.56 years"
-    },
-    "options.aggregateIntrinsicValue": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 7 Stock Option and SAR Activity: aggregate intrinsic value $132m"
-    },
-    "convertibles[0]": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 5 Debt: 2028 Convertible Notes $1,725m, 0.875%, due Dec 2028 (matures Dec 1 2028 per 10-K Note 8); fair value $2.1bn at Jun 30 2026; conversion rate 13.7848 per $1,000 (~$72.54). Carrying value is not separately disclosed (only total unamortized discount $76m), so carrying is set equal to principal."
-    },
-    "convertibles[1]": {
-     "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000032/uber-20260630.htm",
-     "locator": "Note 5 Debt and Note 2 Fair Value: 2028 Exchangeable Senior Notes, principal $1.15bn, fair value (= carrying) $1,324m at Jun 30 2026; exchange rate 117.6471 Aurora shares per $1,000 (~$8.50); about 61% of Uber's Aurora stake pledged as collateral (Note 2)."
-    }
-   },
-   "note": "Latest filed periodic report on or before 2026-10-21 is the Q2 2026 10-Q (Q3 10-Q not yet filed). Finance lease liabilities at Jun 30 2026 are NOT disclosed in the 10-Q (Dec 31 2025: $222m; H1 2026 principal payments $82m), so debt excludes them and is not strictly comparable with the annual base that includes them; excluded rather than estimated. NCI = redeemable 180 (Trendyol GO put/call from Q1 2031) + non-redeemable 903. Long-term investments exclude Delivery Hero total return swaps ($1,504m, in other non-current assets) - they are a DH-equity exposure financed with cash and could arguably be added. Post-period events not in this balance sheet: Getir delivery businesses acquired Jul 1 2026 (~$465m cash), Careem control Jul 30 2026, Delivery Hero takeover offer (EUR 41.50/share, EUR 14.2bn bridge) agreed Jul 16 2026, further debt financing in Aug-Sep 2026 (8-Ks). Redemption value of redeemable NCI is the carrying amount. Other contingently issuable shares of 2.321m (diluted-EPS weighted) are not described in the filing."
-  }
- },
- "notes": [
-  "Share counts and RSU/option counts are filed in thousands and converted to millions.",
-  "Insurance-related restricted cash and restricted investments are excluded from cash and investments (they collateralize insurance reserves).",
-  "Both convertible/exchangeable notes are included in debt at carrying value; the exchangeable note is exchangeable into Aurora shares, not Uber shares."
- ],
- "latestFilingCheck": {
-  "cutoff": "2026-10-21",
-  "checkedAt": "2026-10-21",
-  "sourceUrl": "https://data.sec.gov/submissions/CIK0001543151.json",
-  "latestPeriodicAccession": "0001543151-26-000032",
-  "latestAnnualAccession": "0001543151-26-000015"
- }
+  "notes": [
+    "Share counts and RSU/option counts are filed in thousands and converted to millions.",
+    "Insurance-related restricted cash and restricted investments are excluded from cash and investments (they collateralize insurance reserves).",
+    "Both convertible/exchangeable notes are included in debt at carrying value; the exchangeable note is exchangeable into Aurora shares, not Uber shares."
+  ],
+  "latestFilingCheck": {
+    "cutoff": "2026-10-21",
+    "checkedAt": "2026-10-21",
+    "sourceUrl": "https://data.sec.gov/submissions/CIK0001543151.json",
+    "latestPeriodicAccession": "0001543151-26-000032",
+    "latestAnnualAccession": "0001543151-26-000015"
+  },
+  "asOf": "2026-12-01",
+  "retrievedAt": "2026-12-01T22:06:46.740979+00:00"
 }

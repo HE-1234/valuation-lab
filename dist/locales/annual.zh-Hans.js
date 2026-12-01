@@ -1,4 +1,8 @@
 export default {
+  "damodaran.filingBase": "截至 {date} 的申报基期",
+  "damodaran.sources": "{ticker} · 研究与原始来源",
+  "damodaran.horizon": "预测期（年）",
+  "damodaran.horizonRange": "请输入 3 至 30 之间的整数预测年数。",
 "crdo.fundingGap": "CRDO 所需融资超出此零借款模型范围。模型最大现金缺口：{amount} 百万美元。不发布企业价值、普通股权益或每股价值。",
 "crdo.inputInvalid": "{label}：须为规定范围内的有限数值。",
   "samplingCountPolicy": "2026-10-18 应用设定：新设定和明确重置使用 5,000 次尝试情境。已储存次数保留，直到重置或选择「使用研究」。这只是数值抽样选择，不代表预测信心提高；有日期的研究档案保留原次数。",
@@ -623,5 +627,6 @@ export default {
   "period.authored26": "逐年模型第 7 年；截至 2027 年8月的滚动年度；并非会计年度 FY2027，再加 6 年",
   "period.authored27": "逐年模型第 8 年；截至 2027 年8月的滚动年度；并非会计年度 FY2027，再加 7 年",
   "period.authored28": "逐年模型第 9 年；截至 2027 年8月的滚动年度；并非会计年度 FY2027，再加 8 年",
-  "period.authored29": "逐年模型第 10 年；截至 2027 年8月的滚动年度；并非会计年度 FY2027，再加 9 年"
+  "period.authored29": "逐年模型第 10 年；截至 2027 年8月的滚动年度；并非会计年度 FY2027，再加 9 年",
+  "simulation.presetDefaults": "研究预设 {version} 提供初始分布。"
 };

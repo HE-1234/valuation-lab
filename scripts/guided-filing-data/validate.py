@@ -35,8 +35,10 @@ def check(t):
         s = snaps.get(kind)
         if not isinstance(s, dict): errs.append(f'snapshots.{kind} missing'); continue
         P = f'{kind}.'
-        for k in ['periodEnd', 'filedAt', 'sharesDate']:
+        for k in ['periodEnd', 'filedAt']:
             if not DATE.match(str(s.get(k, ''))): errs.append(P + k + ' must be YYYY-MM-DD')
+        if (s.get('sharesOutstanding') is not None or s.get('sharesDate') is not None) and not DATE.match(str(s.get('sharesDate', ''))):
+            errs.append(P + 'sharesDate must be YYYY-MM-DD if shares are known')
         if DATE.match(str(s.get('filedAt', ''))) and s['filedAt'] > CUTOFF: errs.append(P + 'filedAt after cutoff ' + CUTOFF)
         if DATE.match(str(s.get('periodEnd', ''))) and DATE.match(str(s.get('filedAt', ''))) and s['periodEnd'] > s['filedAt']:
             errs.append(P + 'periodEnd after filedAt')
@@ -52,7 +54,7 @@ def check(t):
                 else: warns.append(P + k + ' unknown; not zero-filled and may withhold valuation')
             elif not num(v): errs.append(P + k + ' must be a finite number or documented null')
             elif k in ('revenue', 'sharesOutstanding') and v <= 0: errs.append(P + k + ' must be positive')
-            elif k not in ('operatingIncome',) and v < 0: errs.append(P + k + ' cannot be negative')
+            elif k not in ('operatingIncome', 'noncontrollingInterest') and v < 0: errs.append(P + k + ' cannot be negative')
             ev = (s.get('evidence') or {}).get(k)
             if num(v) and v != 0 and not (isinstance(ev, dict) and str(ev.get('url', '')).startswith('http') and ev.get('locator')):
                 if k not in (s.get('carriedFrom') or {}):
@@ -68,7 +70,10 @@ def check(t):
         else:
             for i, c in enumerate(cv):
                 for k in ['principal', 'carrying']:
-                    if not num(c.get(k)): errs.append(P + f'convertibles[{i}].{k} must be a number')
+                    if c.get(k) is None and (c.get('evidence') or c.get('locator') or c.get('note')):
+                        warns.append(P + f'convertibles[{i}].{k} unavailable; no amount inferred')
+                    elif not num(c.get(k)):
+                        errs.append(P + f'convertibles[{i}].{k} must be a number or documented null')
                 if c.get('fairValue') is not None and not num(c['fairValue']): errs.append(P + f'convertibles[{i}].fairValue')
         oc = s.get('otherClaims')
         if not isinstance(oc, list): errs.append(P + 'otherClaims must be a list')
@@ -85,7 +90,12 @@ def check(t):
             else:
                 for a, b in [('Revenue', 'revenue'), ('OperatingIncome', 'operatingIncome')]:
                     parts = [tc.get('annual' + a), tc.get('ytd' + a), tc.get('priorYtd' + a)]
-                    if not all(num(x) for x in parts): errs.append(f'ttm.ttmComponents {a} parts must be numbers'); continue
+                    if not all(num(x) for x in parts):
+                        if s.get(b) is None and (s.get('note') or (s.get('evidence') or {}).get(b)):
+                            warns.append(f'ttm.ttmComponents {a} incomplete; valuation input withheld')
+                        else:
+                            errs.append(f'ttm.ttmComponents {a} parts must be numbers')
+                        continue
                     if num(s.get(b)) and abs(parts[0] + parts[1] - parts[2] - s[b]) > 0.011:
                         errs.append(f'ttm.{b} {s[b]} != annual + ytd - priorYtd = {parts[0] + parts[1] - parts[2]:.3f}')
                 annual = snaps.get('annual') or {}

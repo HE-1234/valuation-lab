@@ -250,12 +250,12 @@ def snapshot(t, d, kind, s):
     cash = sum(s[k] for k in ('cashAndEquivalents', 'shortTermInvestments')) if all(finite(s.get(k)) for k in ('cashAndEquivalents', 'shortTermInvestments')) else None
     debt = sum(s[k] for k in ('debtCurrent', 'debtNoncurrent')) if all(finite(s.get(k)) for k in ('debtCurrent', 'debtNoncurrent')) else None
     rsu = s.get('unvestedRSUs') or 0
-    shares = s['sharesOutstanding'] + rsu
+    shares = s['sharesOutstanding'] + rsu if finite(s.get('sharesOutstanding')) else None
     cur = d['currency']
     unit = d.get('listedUnit') or 'common share'
     basis = (f'Actual {"ordinary" if d.get("adrRatio", 1) != 1 else "common"} shares on {s["sharesDate"]}'
              + (f' plus {money(rsu)}m unvested restricted share units' if rsu else '')
-             + (f'; one US {unit} = {d["adrRatio"]:g} ordinary shares' if d.get('adrRatio', 1) != 1 else ''))
+             + (f'; one US {unit} = {d["adrRatio"]:g} ordinary shares' if d.get('adrRatio', 1) != 1 else '')) if shares is not None else 'Period-end share count unavailable.'
     label = f'Annual ended {pe}' if kind == 'annual' else f'TTM through {pe}'
     ev = s.get('evidence') or {}
     raw = {

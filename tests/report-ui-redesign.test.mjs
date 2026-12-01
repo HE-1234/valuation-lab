@@ -9,8 +9,8 @@ import {simulationDefaults,validateSimulationConfig} from '../dist/simulation.js
 import {simulationResearchDefaults,validateResearchSimulationConfig} from '../dist/research-simulation.js';
 import {studioResearchDraft} from '../dist/studio-research-presets.js';
 import {annualResearchSimulationAdapter} from '../dist/research-simulation-view.js';
-import {incrementalRecord} from '../dist/incremental-registry.js';
-import {incrementalResearchDraft} from '../dist/incremental-research.js';
+import {annualCasesFromUniverse,fetchReviewedAnnualCases} from '../dist/annual-company-library.js';
+import {calculateResearchOperating,researchDraftFor,setResearchDamodaranContext} from '../dist/research-model.js';
 import {REFERENCE_DEFAULT_TICKERS} from '../dist/research-reference-defaults.js';
 import {SIMULATION_COUNT_POLICY_NOTE} from '../dist/simulation-count-policy.js';
 import {matchGuidedMessage} from '../dist/guided-localization.js';
@@ -21,17 +21,16 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const bundle=()=>JSON.parse(read('dist/data/studio-research-presets-2026-10-17-v1.json'));
 const strip=s=>s.replace(/^import .*;\n/gm,'').replace(/^export /gm,'');
 const sha=s=>createHash('sha256').update(s).digest('hex');
+const data=name=>JSON.parse(read(`dist/data/${name}`));
 
 test('UI merge: all frozen research inputs and historical 4000-trial reports retain exact source hashes',()=>{
  const b=bundle();assert.ok(b.presets.every(p=>p.simulationConfig.trials===4000));
- const before=JSON.parse(read('tests/fixtures/report-ui-merge-v59.json'));
- assert.equal(Object.keys(before.files).some(p=>p.startsWith('dist/data/')||p.includes('research-prose')),false);
  const review=JSON.parse(read('dist/data/terminal-growth-review-2026-10-18-v1.json'));
  assert.equal(sha(read('dist/data/studio-research-presets-2026-10-17-v1.json')),review.sourceSHA256);
  assert.match(read('dist/data/studio-research-presets-2026-10-17-v1.html'),/4,000/);
 });
 
-test('UI merge: fresh 5000 counts are an explicit runtime policy; frozen preset objects are not mutated',()=>{
+test('UI merge: fresh 5000 counts are an explicit runtime policy; frozen preset objects are not mutated',async()=>{
  const b=bundle(),before=structuredClone(b);
  assert.equal(simulationDefaults().trials,5000);assert.equal(simulationResearchDefaults().trials,5000);
  for(const p of b.presets){
@@ -41,7 +40,18 @@ test('UI merge: fresh 5000 counts are an explicit runtime policy; frozen preset 
   assert.equal(d.researchPreset.samplingCountPolicy.originalTrialRationale,p.simulationRationale.trials);
   assert.equal(d.researchPreset.simulationRationale.trials,SIMULATION_COUNT_POLICY_NOTE);
  }
- for(const ticker of REFERENCE_DEFAULT_TICKERS){const r=incrementalRecord(ticker),d=incrementalResearchDraft({ticker,presetId:r.identity.version,incrementalResearch:r.identity,annualCase:r.annualCase});assert.equal(d.researchSimulationConfig.trials,5000);assert.equal(annualResearchSimulationAdapter(d).defaults().trials,5000);}
+ const universe=data('current-universe.json'),baseCases=data('company-base-cases.json'),referenceTables=data('damodaran-reference-tables.json');
+ const reviewedCases=await fetchReviewedAnnualCases(async path=>({ok:true,json:async()=>JSON.parse(read(`dist/${path}`))}));
+ const cases=annualCasesFromUniverse(universe,data('renewed-research-2026-10-17/cases.json'),{reviewedCases,baseCases,referenceTables});
+ for(const ticker of REFERENCE_DEFAULT_TICKERS){
+  const company=universe.companies.find(row=>row.ticker===ticker),snapshot=company.snapshots.find(row=>row.id===company.currentSnapshotId);
+  const draft=researchDraftFor(cases.find(row=>row.ticker===ticker));
+  setResearchDamodaranContext(draft,{company,snapshot,referenceTables});
+  const {damodaranContext,valuation}=calculateResearchOperating(draft);
+  const context={...damodaranContext,baseValuation:valuation};
+  assert.equal(simulationResearchDefaults(draft,context).trials,5000,ticker);
+  assert.equal(annualResearchSimulationAdapter(draft,context).defaults().trials,5000,ticker);
+ }
  assert.deepEqual(b,before);
 });
 

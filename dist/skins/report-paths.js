@@ -45,8 +45,9 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Kind = what the bars measure, where its fields live, and how a value is
    shown and typed. Margin and capital set years inside their own section;
    growth's year 1 is the headline input and later years come from "Set each
-   year's growth", capped at five by the growth model. */
+   year's growth" through the forecast horizon. */
 const yearField = name => (section, year) => section.querySelector(`input[data-${name}-year="${year}"]`);
+const setLimit = (section, kind) => typeof kind.maxSet === 'function' ? kind.maxSet(section) : kind.maxSet;
 const percent = {label: v => `${Number((v * 100).toFixed(1))}%`, toInput: v => String(Number((v * 100).toFixed(2))), fromInput: v => v / 100};
 const KINDS = {
   growth: {
@@ -55,11 +56,11 @@ const KINDS = {
     scope: '#editor-group-2',
     headline: '#g-growth',
     settleIsSlider: false,
-    maxSet: 5,
+    maxSet: section => Number(section.dataset.maxSet) || 30,
     minTop: .05,
     endLabel: 'stable',
     settleLink: {tab: '#group-5', input: '#g-terminalGrowth'},
-    field: (section, year) => document.querySelector(year === 1 ? '#editor-group-2 #g-growth' : `#editor-group-2 #growth-year-${year}`),
+    field: (section, year) => section.closest('#editor-group-2')?.querySelector(year === 1 ? '#g-growth' : `#growth-year-${year}`),
     yearly: () => true,
     place: (section, el) => section.closest('#editor-group-2')?.querySelector('#approved-growth-path')?.before(el),
     step: (fine) => fine ? .001 : .005,
@@ -222,7 +223,7 @@ function build(section, kind) {
     const press = state.press;
     state.press = null;
     if (!press || Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) return;
-    if (press.year <= kind.maxSet) extendTo(state.section, kind, press.year);
+    if (press.year <= setLimit(state.section, kind)) extendTo(state.section, kind, press.year);
   });
   state.move = e => {
     const d = state.drag;
@@ -273,7 +274,7 @@ function build(section, kind) {
 // Set every year up to `year` yourself. From another mode this first switches
 // to "Set each year", which starts from the path you already had.
 function extendTo(section, kind, year) {
-  const target = Math.min(kind.maxSet, year);
+  const target = Math.min(setLimit(section, kind), year);
   if (kind.name === 'growth') return extendGrowth(target);
   if (section.dataset.pathMode !== 'yearly') {
     const select = section.querySelector('select[id$="-mode"]');
@@ -294,11 +295,11 @@ function extendTo(section, kind, year) {
   });
 }
 
-// Growth: switch to "Set each year's growth" (it starts from your current
-// path), using five explicit years when the year you clicked needs them.
+// Growth starts from the current path and extends the explicit years to the
+// bar selected in the chart.
 function extendGrowth(target) {
   const mode = document.querySelector('#editor-group-2 #growth-path-mode');
-  if (!mode || mode.disabled) return;
+  if (!mode || mode.disabled || mode.value === 'full-explicit') return;
   if (!mode.value.startsWith('annual')) {
     const option = [...mode.options].find(o => o.value.startsWith('annual'));
     if (!option) return;
@@ -367,9 +368,10 @@ function paint(section) {
   }
 
   // Columns are rebuilt only when the calendar or the set years change.
-  const cols = el.querySelector('.rx-pp-cols'), key = `${span}|${setYears}|${getLocale?.()}`;
+  const limit = setLimit(section, kind);
+  const cols = el.querySelector('.rx-pp-cols'), key = `${span}|${limit}|${setYears}|${getLocale?.()}`;
   // A count preview only re-tints the columns; the knobs follow on release.
-  const previewing = section.dataset.previewSetYears !== undefined && state.key?.startsWith(`${span}|`) && state.key.endsWith(`|${getLocale?.()}`);
+  const previewing = section.dataset.previewSetYears !== undefined && state.key?.startsWith(`${span}|${limit}|`) && state.key.endsWith(`|${getLocale?.()}`);
   if (state.key !== key && previewing) {
     cols.querySelectorAll('.rx-pp-col').forEach((col, i) => col.classList.toggle('is-set', i + 1 <= setYears));
   } else if (state.key !== key) {
@@ -377,7 +379,7 @@ function paint(section) {
     const focused = el.contains(document.activeElement) && document.activeElement.dataset.year;
     cols.innerHTML = series.map((_, i) => {
       const n = i + 1, mine = n <= setYears;
-      return `<div class="rx-pp-col${mine ? ' is-set' : ''}" data-year="${n}" style="left:${(i / span) * 100}%;width:${100 / span}%"${mine || n > kind.maxSet ? '' : ` data-act="${copy('set')}"`}><i class="rx-pp-bar"></i><div class="rx-pp-head">${mine ? `<button type="button" class="rx-pp-knob" data-year="${n}" role="slider" aria-label="${copy('year', {n})}"></button>` : ''}<span class="rx-pp-val"></span></div><span class="rx-pp-yr">${n === 1 || n % 5 === 0 || n === setYears ? (getLocale?.() === 'zh-Hans' ? n : `Y${n}`) : ''}</span></div>`;
+      return `<div class="rx-pp-col${mine ? ' is-set' : ''}" data-year="${n}" style="left:${(i / span) * 100}%;width:${100 / span}%"${mine || n > limit ? '' : ` data-act="${copy('set')}"`}><i class="rx-pp-bar"></i><div class="rx-pp-head">${mine ? `<button type="button" class="rx-pp-knob" data-year="${n}" role="slider" aria-label="${copy('year', {n})}"></button>` : ''}<span class="rx-pp-val"></span></div><span class="rx-pp-yr">${n === 1 || n % 5 === 0 || n === setYears ? (getLocale?.() === 'zh-Hans' ? n : `Y${n}`) : ''}</span></div>`;
     }).join('');
     if (focused) cols.querySelector(`.rx-pp-knob[data-year="${focused}"]`)?.focus({preventScroll: true});
   }
@@ -421,7 +423,7 @@ function scan() {
   for (const kind of Object.values(KINDS)) {
     for (const section of document.querySelectorAll(`${kind.scope} ${kind.section}`)) {
       const state = charts.get(section);
-      if (!observed.has(section)) { observed.add(section); attrsObserver.observe(section, {attributes: true, attributeFilter: ['data-path', 'data-start', 'data-mature', 'data-set-years', 'data-preview-set-years']}); }
+      if (!observed.has(section)) { observed.add(section); attrsObserver.observe(section, {attributes: true, attributeFilter: ['data-path', 'data-start', 'data-mature', 'data-set-years', 'data-preview-set-years', 'data-max-set']}); }
       if (!section.hasAttribute('data-path')) { state?.el.remove(); charts.delete(section); continue; }
       if (!state || !state.el.isConnected) build(section, kind);
       paint(section);

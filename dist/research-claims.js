@@ -1,8 +1,7 @@
 import {correctedTsmDefinition} from './tsm-receipt-correction.js';
-import {incrementalRecord} from './incremental-registry.js';
-import {incrementalBridgeDefinition,calculateIncrementalBridge,incrementalBridgeSensitivity} from './incremental-research-claims.js';
 import {calculateCurrentCapitalScenario} from './current-capital-presets.js';
 // Standalone dated capital allocations for the October 17 research operating cases.
+// Studio equity valuations use the Damodaran bridge with their selected filing.
 // This module never computes operating EV, fetches prices, or mutates raw filings.
 // A conditional allocation is not a complete claim appraisal or current capital observation.
 const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -105,7 +104,7 @@ const definitions = [
 ].map(d=>({currency:'USD',...d,sourceUrl:sources[d.ticker],informationAsOf:'2026-10-17',moneyUnit:'millions',shareUnit:'millions',classification:'Source-dated conditional capital allocation; retrospective October 17 research, not information knowable at the capital date',claimCompleteness:'partial',shareBasis:d.ticker==='TSM'?'TWD ordinary share, issuer-rounded common count':'Dated common-share allocation; additional contingent claims remain as listed'}));
 
 const sharedOptions=[numberOption('assetValueFactor','Value factor on separately listed investment assets',1,0,1),numberOption('operatingCashReserve','Cash retained outside the equity allocation',0),numberOption('additionalClaimAllowance','Explicit additional unvalued-claim sensitivity',0),numberOption('additionalDilutionShares','Explicit additional dilution sensitivity, millions',0)];
-export function researchBridgeDefinition(ticker,draft){if(incrementalRecord(ticker))return incrementalBridgeDefinition(ticker);const d=definitions.find(x=>x.ticker===ticker);return d?correctedTsmDefinition(clone({...d,optionDefinitions:[...sharedOptions,...(d.options||[])]}),draft):null;}
+export function researchBridgeDefinition(ticker,draft){const d=definitions.find(x=>x.ticker===ticker);return d?correctedTsmDefinition(clone({...d,optionDefinitions:[...sharedOptions,...(d.options||[])]}),draft):null;}
 export function researchBridgeDefinitions(){return definitions.map(d=>researchBridgeDefinition(d.ticker));}
 export function researchBridgeOptionDefinitions(ticker){return researchBridgeDefinition(ticker)?.optionDefinitions||[];}
 function readOptions(d,options){
@@ -128,7 +127,7 @@ export function researchPreferredDividendSchedule(discountRate=.0625){
  return rows.sort((a,b)=>a.date.localeCompare(b.date)).map(row=>({...row,presentValue:row.amount/(1+discountRate)**((Date.parse(row.date)-Date.parse('2026-06-30'))/(365.25*86400000))}));
 }
 export function calculateResearchBridge(operatingCase,operatingEV,options={}){
- if(operatingCase?.incrementalResearch||incrementalRecord(operatingCase?.ticker))return calculateIncrementalBridge(operatingCase,operatingEV,options);
+ if(!finite(operatingEV))throw Error('Operating EV must be finite; negative values are supported.');
  // Opt-in current capital stays separate from every frozen source-date gate.
  // Invalid supplied scenarios fail closed; never fall back to old economics.
  if(Object.prototype.hasOwnProperty.call(operatingCase||{},'currentCapitalScenario')){
@@ -139,8 +138,14 @@ export function calculateResearchBridge(operatingCase,operatingEV,options={}){
   const result=calculateCurrentCapitalScenario(scenario,{enterprise:operatingEV,currency:operatingCase.currency,date:options.calculationDate||originOf(operatingCase),status:operatingCase.timing?.mode==='as-of-scenario'?'scenario':'origin'});
   return {...result,ticker:operatingCase.ticker,discountOrigin:originOf(operatingCase),informationAsOf:operatingCase.informationAsOf,referenceDate:scenario.asOf,sources:scenario.sources||[],unresolved:scenario.unresolved||[],provenance:operatingCase.currentCapitalProvenance||null};
  }
- const d=researchBridgeDefinition(operatingCase?.ticker,operatingCase);if(!d)throw Error('No source-dated research bridge for this company.');
- if(!finite(operatingEV))throw Error('Operating EV must be finite; negative values are supported.');
+ const d=researchBridgeDefinition(operatingCase?.ticker,operatingCase);
+ if(!d){
+  const message='The archived forecast has no dated claims bridge. Select a filing in Studio to value equity.';
+  return {status:'operating-only',eligible:false,ticker:operatingCase?.ticker,currency:operatingCase?.currency,
+   operatingEV,enterprise:operatingEV,equity:null,perShare:null,rawPerShare:null,flooredPerShare:null,
+   discountOrigin:originOf(operatingCase),calculationDate:options.calculationDate||originOf(operatingCase),
+   currentCapitalVerified:false,priceComparisonEligible:false,reasons:[message],warnings:[message],sources:[]};
+ }
  if(operatingCase.currency!==d.currency)throw Error('Operating EV currency must match the dated capital-reference currency.');
  const origin=originOf(operatingCase),calculationDate=options.calculationDate||origin;
  if(!validDate(origin)||!validDate(calculationDate))throw Error('A valid discount origin and calculation date are required.');
@@ -214,7 +219,6 @@ export function calculateResearchBridge(operatingCase,operatingEV,options={}){
  return {status:'conditional',eligible:true,modelId:`${d.ticker}-${d.bridgeVersion||RESEARCH_BRIDGE_VERSION}`,ticker:d.ticker,currency:d.currency,moneyUnit:'millions',operatingEV,enterprise:operatingEV,equity,rawPerShare,perShare:rawPerShare,flooredPerShare:Math.max(0,rawPerShare),equityFloor:Math.max(0,equity),allocationShares:shares,basicShares:d.shares,referenceDate:d.referenceDate,capitalReferenceDate:d.referenceDate,shareReferenceDate:d.shareDate,discountOrigin:origin,calculationDate,informationAsOf:d.informationAsOf,basisMismatch,classification:d.classification,claimCompleteness:d.claimCompleteness,securityBasis:d.shareBasis,rows,dividends,warrantClaim,assetTotal:sum('asset'),claimTotal:sum('claim'),warnings,unresolved:[...d.unresolved],sources:sourcesUsed,inputs:values,optionDefinitions:d.optionDefinitions,sourceCorrection:d.sourceCorrection||null,...(d.ticker==='LITE'?{allocationLabel:values.convertiblePremiumClaim===0?'June-dated principal-only convertible stress':d.allocationLabel,reviewPath:d.reviewPath,claimValuationMethod:'fixed-june-market-claims',claimRepricedPerTrial:false}:{}),currentCapitalVerified:false,priceComparisonEligible:false};
 }
 export function researchBridgeSensitivity(operatingCase,operatingEV,options={}){
- if(operatingCase?.incrementalResearch||incrementalRecord(operatingCase?.ticker))return incrementalBridgeSensitivity(operatingCase,operatingEV,options);
  if(Object.prototype.hasOwnProperty.call(operatingCase||{},'currentCapitalScenario'))return []; // Legacy option variants do not describe this separate scenario.
  const d=researchBridgeDefinition(operatingCase?.ticker,operatingCase);if(!d)return [];
  const variants=[['Source-date reference',{}],['No credit for separately listed investment assets',{assetValueFactor:0}]];

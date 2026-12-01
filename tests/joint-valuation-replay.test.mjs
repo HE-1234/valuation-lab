@@ -7,11 +7,12 @@ import {prepareJointAnnualPaths} from '../dist/joint-annual-path.js';
 import {ANNUAL_GROWTH_PATH,ANNUAL_METRIC_PATHS} from '../dist/annual-path-sampling.js';
 import {currentAnnualPathContext,createSeededRandom} from '../dist/simulation.js';
 import {draftFor,calculateCurrent,valueCurrentWithClaims} from '../dist/current-model.js';
-import {researchAnnualPathContext,researchStressDraft} from '../dist/research-simulation.js';
-import {researchDraftFor,calculateResearchOperating,researchDraftIssues} from '../dist/research-model.js';
+import {researchAnnualPathContext,researchStressDraft,simulateResearch} from '../dist/research-simulation.js';
+import {researchDraftFor,calculateResearchOperating} from '../dist/research-model.js';
 import {deriveAnnualGrowthHorizon,calculateDerivedReinvestment,DERIVED_CAPITAL_POLICY} from '../dist/annual-growth-horizon.js';
 import {fixedCapitalSettlement,operatingInvestment,scaleOperatingInvestment} from '../dist/fixed-capital-funding.js';
-import {incrementalRecords} from '../dist/incremental-registry.js';
+import {filedSimulationCompanies,studioAnnualSimulationFixture} from './studio-annual-simulation-fixture.mjs';
+import {valueDamodaranCompany} from '../dist/damodaran-engine.js';
 const original=JSON.parse(fs.readFileSync(new URL('../dist/data/renewed-research-2026-10-17/cases.json',import.meta.url))).companies;
 const near=(a,b,t=1e-11)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 const snapshot={ticker:'LESSON',currency:'USD',units:'millions',sourceUrl:'https://example.com/filing',periodEnd:'2024-12-31',filedAt:'2025-02-01',availableFrom:'2025-02-02',revenue:1000,ebit:200,cash:100,debt:200,shares:100,snapshotMode:'annual-reference',shareBasis:'period-end common',backtestEligible:false,raw:{}};
@@ -33,12 +34,22 @@ function trialDraft(d,path,capitalPolicy='fixed-schedule') {
  return result;
 }
 
-test('zero-uncertainty joint paths reproduce all 36 research operating values and reviewed rows exactly',()=>{
- const cases=[...original,...incrementalRecords.map(r=>r.annualCase)];assert.equal(cases.length,36);
- for(const company of cases) {
-  const d=researchDraftFor(company),before=structuredClone(d),context=researchAnnualPathContext(d),sampler=prepareJointAnnualPaths(context,config(context));
-  const path=sampler.sample(()=>{throw Error('No randomness at zero uncertainty');}),replay=trialDraft(d,path),value=calculateResearchOperating(replay),base=calculateResearchOperating(d);
-  assert.deepEqual(replay.annual,d.annual,company.ticker);assert.equal(value.enterprise,base.enterprise,company.ticker);assert.deepEqual(d,before);assert.deepEqual(researchDraftIssues(replay),[]);
+test('zero-uncertainty joint paths reproduce all filed Studio companies with the canonical engine',()=>{
+ for (const {ticker} of filedSimulationCompanies) {
+  const {draft,damodaranContext}=studioAnnualSimulationFixture(ticker);
+  const before=structuredClone(draft);
+  const config=structuredClone(draft.researchSimulationConfig);
+  config.trials=2;
+  config.jointAnnual.annualPath.innovationSD=0;
+  for (const metric of Object.values(config.jointAnnual.annualMetrics)) metric.innovationSD=0;
+  const value=simulateResearch(draft,config,damodaranContext);
+  const base=damodaranContext.baseValuation;
+  assert.equal(value.valuationEngine,'damodaran-fcff',ticker);
+  assert.equal(value.accepted,2,ticker);
+  assert.equal(value.bridgeCoverage.complete,base.equityBridge.perShare!==null,ticker);
+  assert.ok(value.draws.every(enterprise=>enterprise===base.forecast.goingConcernEV),ticker);
+  assert.ok(value.scenarios.every(row=>row.perShare===base.equityBridge.perShare),ticker);
+  assert.deepEqual(draft,before);
  }
 });
 
@@ -70,30 +81,27 @@ test('derived-horizon joint paths apply revenue-responsive capital first, then o
  assert.deepEqual(d.terminal,researchDraftFor(company).terminal);
 });
 
-test('joint capital factors preserve fixed funding and operating-cash policies in incremental companies',()=>{
- for(const ticker of ['LRCX','ASML','FN','SNPS']) {
-  const record=incrementalRecords.find(r=>r.identity.ticker===ticker),d=researchDraftFor(record.annualCase),context=researchAnnualPathContext(d),c=config(context,.005),p=prepareJointAnnualPaths(context,c),rng=createSeededRandom('source-joint-'+ticker);
-  for(let t=0;t<12;t++) {
-   const path=p.sample(rng),replay=trialDraft(d,path,'revenue-scaled'),value=calculateResearchOperating(replay);
-   replay.annual.forEach((r,i)=>{
-    const base=d.annual[i],fixed=fixedCapitalSettlement(d,r.year);
-    near(r.reinvestment,operatingInvestment(d,base)*(r.revenue/base.revenue)*path.metricPaths.investmentFactor[i]+fixed);
-    if(fixed)assert.equal(value.rows[i].fixedOpeningFunding,fixed);
-   });
-   if(ticker==='FN')value.rows.forEach((r,i)=>{
-    const next=replay.annual[i+1]?.revenue??r.revenue*(1+replay.terminal.growth);
-    near(r.changeRequiredOperatingCash,.03*(next-r.revenue));near(r.reinvestment,replay.annual[i].reinvestment+r.changeRequiredOperatingCash);
-   });
-   assert.deepEqual(replay.fixedCapitalFunding,d.fixedCapitalFunding);assert.deepEqual(replay.annualFundingPolicy,d.annualFundingPolicy);assert.deepEqual(replay.openingStub,d.openingStub);assert.deepEqual(replay.bridgeInputs,d.bridgeInputs);assert.deepEqual(researchDraftIssues(replay),[]);
-  }
+test('sampled annual investment factors replay after the selected revenue response',()=>{
+ const {draft,damodaranContext}=studioAnnualSimulationFixture('GOOG');
+ const config=structuredClone(draft.researchSimulationConfig);
+ config.trials=12;
+ config.capitalPolicy='revenue-scaled';
+ config.jointAnnual.annualPath.innovationSD=0.01;
+ config.jointAnnual.annualMetrics.investmentFactor.innovationSD=0.02;
+ const result=simulateResearch(draft,config,damodaranContext);
+ assert.equal(result.accepted,12);
+ const {snapshot,options,config:baseConfig,baseValuation}=damodaranContext;
+ const baseRows=baseValuation.forecast.rows;
+ for (const trial of result.scenarios) {
+  let revenue=snapshot.revenue;
+  const invested=trial.growthPath.map((growth,index)=>{
+   revenue*=1+growth;
+   return baseRows[index].reinvestment * (revenue/baseRows[index].revenue) * trial.metricPaths.investmentFactor[index];
+  });
+  const replay=valueDamodaranCompany(snapshot,{...baseConfig,
+   operating:{...baseConfig.operating,growth:trial.growthPath,directReinvestment:invested},
+  },options);
+  near(trial.enterprise,replay.forecast.goingConcernEV);
+  near(trial.perShare,replay.equityBridge.perShare);
  }
-});
-
-test('direct investment terminal context must use operating investment, excluding fixed funding',()=>{
- const record=incrementalRecords.find(r=>r.identity.ticker==='ASML'),d=researchDraftFor(record.annualCase),context=researchAnnualPathContext(d);
- // Adapter correction is explicit here; the canonical file remains untouched.
- context.terminals.reinvestment=operatingInvestment(d,d.annual.at(-1));
- const c=config(context);c.annualMetrics={reinvestment:settings(d.annual.length,0)};c.loadings={growth:0,reinvestment:0};
- const path=prepareJointAnnualPaths(context,c).sample(()=>{throw Error('No draws');}),replay=trialDraft(d,path);
- assert.deepEqual(replay.annual,d.annual);assert.equal(calculateResearchOperating(replay).enterprise,calculateResearchOperating(d).enterprise);
 });

@@ -1,120 +1,162 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {incrementalRecord} from '../dist/incremental-registry.js';
-import {incrementalResearchDraft} from '../dist/incremental-research.js';
-import {calculateResearchOperating} from '../dist/research-model.js';
-import {fixedCapitalSettlement,scaleOperatingInvestment} from '../dist/fixed-capital-funding.js';
-import {operatingCashChange} from '../dist/fn-operating-cash.js';
-import {deriveAnnualGrowthHorizon} from '../dist/annual-growth-horizon.js';
-import {researchStressDraft,simulationResearchDefaults,simulateResearch} from '../dist/research-simulation.js';
-import {annualResearchSimulationAdapter} from '../dist/research-simulation-view.js';
-import {annualLabel} from '../dist/annual-localization.js';
-import {setLocale,t} from '../dist/i18n.js';
-import en from '../dist/locales/annual.en.js';
-import zh from '../dist/locales/annual.zh-Hans.js';
-const draft=ticker=>{const r=incrementalRecord(ticker);return incrementalResearchDraft({ticker,presetId:r.identity.version,incrementalResearch:r.identity,annualCase:r.annualCase});};
-const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b)),`${a} != ${b}`);
-const annualConfig=d=>{const c={...simulationResearchDefaults(d),method:'annual-path',trials:3,seed:'capital-policy-copy'};c.annualPath.innovationSD=.01;return c;};
-const scope=locale=>{setLocale(locale);return t('annualMetrics.scopeResearch');};
+import { DERIVED_CAPITAL_POLICY } from '../dist/annual-growth-horizon.js';
+import { valueDamodaranCompany } from '../dist/damodaran-engine.js';
+import { getLocale, setLocale } from '../dist/i18n.js';
+import { simulateResearch, simulationResearchDefaults } from '../dist/research-simulation.js';
+import { annualResearchSimulationAdapter } from '../dist/research-simulation-view.js';
 
-for(const ticker of ['KLAC','AMAT','LRCX','ASML'])test(`${ticker} fixed schedule and factor 1 keep edited investment despite changed revenue`,()=>{
- const d=draft(ticker);d.annual[1].reinvestment+=1;
- const r=simulateResearch(d,annualConfig(d));assert.equal(r.accepted,3);
- for(const trial of r.scenarios){
-  assert.ok(trial.metricPaths.investmentFactor.every(x=>x===1));
-  const replay=researchStressDraft(d,{},'fixed-schedule',trial.growthPath);
-  assert.ok(replay.annual.some((row,i)=>row.revenue!==d.annual[i].revenue));
-  assert.deepEqual(replay.annual.map(row=>row.reinvestment),d.annual.map(row=>row.reinvestment));
-  near(trial.enterprise,calculateResearchOperating(replay).enterprise);
- }
- const text=scope('en');assert.match(text,/With fixed-schedule and factor 1, edited pre-reserve investment stays fixed/);assert.doesNotMatch(text,/does not freeze investment dollars/);
-});
+function annualCase() {
+  const snapshot = {
+    ticker: 'CAPITAL-FIXTURE', currency: 'USD', periodEnd: '2025-12-31', revenue: 1000,
+    operatingIncome: 150, interestExpense: 10, bookDebtExLeases: 100,
+    bookEquity: 300, cashTotal: 80, sharesOutstanding: 100, unvestedRSUs: 0,
+  };
+  const config = {
+    mode: 'full-explicit', horizonYears: 5,
+    wacc: { mode: 'scalar-override', wacc1: 0.10, waccTerminal: 0.09, riskFreeRate: 0.04, marketDebtOverride: 100 },
+    operating: {
+      growth: [0.12, 0.10, 0.08, 0.04, 0.025], margin: 0.15, taxRate: 0.25, salesCapital: 2,
+      directReinvestment: [30, -6, 20, 21, 18],
+    },
+    terminal: { growth: 0.025, margin: 0.15, taxRate: 0.25 },
+  };
+  const options = {};
+  const baseValuation = valueDamodaranCompany(snapshot, config, options);
+  const context = { snapshot, config, options, baseValuation };
+  const draft = {
+    schemaVersion: 1, ticker: snapshot.ticker, currency: snapshot.currency,
+    caseId: 'capital-policy-fixture', annual: baseValuation.forecast.rows,
+  };
+  const settings = {
+    ...simulationResearchDefaults(draft, context), method: 'annual-path', trials: 4, seed: 'capital-policy',
+    annualPath: { fixedYears: [1], innovationSD: 0.03, persistence: 0.5 },
+    annualMetrics: { investmentFactor: { fixedYears: [1], innovationSD: 0, persistence: 0.5 } },
+  };
+  return { context, draft, settings };
+}
 
-for(const ticker of ['KLAC','AMAT','LRCX','ASML','FN'])test(`${ticker} revenue-scaled response preserves selected fixed funding before its active factor`,()=>{
- const d=draft(ticker),c={...annualConfig(d),capitalPolicy:'revenue-scaled'},result=simulateResearch(d,c);
- assert.equal(result.accepted,3);
- for(const trial of result.scenarios){
-  const replay=researchStressDraft(d,{},'revenue-scaled',trial.growthPath);
-  assert.ok(replay.annual.some((row,i)=>row.reinvestment!==d.annual[i].reinvestment));
-  for(const [i,row]of replay.annual.entries()){
-   const fixed=fixedCapitalSettlement(d,row.year),operating=d.annual[i].reinvestment-fixed;
-   near(row.reinvestment,fixed+operating*row.revenue/d.annual[i].revenue);
-   near(scaleOperatingInvestment(d,row,2),fixed+2*(row.reinvestment-fixed));
+function revenuePath(revenue0, growth) {
+  return growth.map(rate => {
+    revenue0 *= 1 + rate;
+    return revenue0;
+  });
+}
+
+function replay(context, growth, directReinvestment) {
+  const { snapshot, config, options } = context;
+  return valueDamodaranCompany(snapshot, {
+    ...config,
+    operating: { ...config.operating, growth, directReinvestment },
+  }, options).forecast.goingConcernEV;
+}
+
+const near = (actual, expected) => assert.ok(
+  Math.abs(actual - expected) <= 1e-9 * Math.max(1, Math.abs(expected)),
+  `expected ${expected}, received ${actual}`,
+);
+
+for (const capitalPolicy of ['fixed-schedule', 'revenue-scaled']) {
+  test(`annual ${capitalPolicy} preserves the authored sign and applies its selected revenue response`, () => {
+    const { context, draft, settings } = annualCase();
+    const rows = context.baseValuation.forecast.rows;
+    const fixed = rows.map(row => row.reinvestment);
+    const result = simulateResearch(draft, { ...settings, capitalPolicy }, context);
+    assert.equal(result.valuationEngine, 'damodaran-fcff');
+    assert.equal(result.accepted, settings.trials);
+    for (const scenario of result.scenarios) {
+      assert.ok(scenario.metricPaths.investmentFactor.every(factor => factor === 1));
+      const revenues = revenuePath(context.snapshot.revenue, scenario.growthPath);
+      assert.ok(revenues.some((revenue, i) => Math.abs(revenue - rows[i].revenue) > 1e-9));
+      const cash = capitalPolicy === 'fixed-schedule' ? fixed
+        : fixed.map((amount, i) => amount * revenues[i] / rows[i].revenue);
+      assert.ok(cash[1] < 0);
+      near(scenario.enterprise, replay(context, scenario.growthPath, cash));
+      if (capitalPolicy === 'revenue-scaled') {
+        assert.notEqual(scenario.enterprise, replay(context, scenario.growthPath, fixed));
+      }
+    }
+  });
+}
+
+test('annual investment factors replace the single multiplier and preserve signed investment', () => {
+  const { context, draft, settings } = annualCase();
+  const annualMetrics = structuredClone(settings.annualMetrics);
+  annualMetrics.investmentFactor.innovationSD = 0.08;
+  const annual = { ...settings, annualMetrics };
+  const changed = structuredClone(annual);
+  changed.drivers.investmentMultiplier.value = 2;
+  const base = simulateResearch(draft, annual, context);
+  const varied = simulateResearch(draft, changed, context);
+  assert.equal(varied.accepted, settings.trials);
+  assert.equal(varied.inputDistributions.investmentMultiplier.active, false);
+  assert.deepEqual(varied.enterprise.draws, base.enterprise.draws);
+  for (const scenario of varied.scenarios) {
+    const cash = context.config.operating.directReinvestment.map((amount, i) => amount * scenario.metricPaths.investmentFactor[i]);
+    assert.ok(cash[1] < 0);
+    near(scenario.enterprise, replay(context, scenario.growthPath, cash));
   }
- }
- assert.match(scope('en'),/revenue-responsive policies may change it/);
- assert.match(scope('en'),/Selected fixed funding stays outside factors/);
+  const legacyConfig = { method: 'legacy', trials: settings.trials, seed: settings.seed };
+  const legacyBase = simulateResearch(draft, legacyConfig, context);
+  const legacyChanged = simulateResearch(draft, { ...legacyConfig, drivers: changed.drivers }, context);
+  assert.notEqual(legacyChanged.inputDistributions.investmentMultiplier.active, false);
+  near(legacyBase.enterprise.median, context.baseValuation.forecast.goingConcernEV);
+  const doubled = context.config.operating.directReinvestment.map(amount => 2 * amount);
+  near(legacyChanged.enterprise.median, replay(context, context.config.operating.growth, doubled));
+  assert.notEqual(legacyChanged.enterprise.median, legacyBase.enterprise.median);
 });
 
-test('annual factors replace the scalar multiplier; scalar mode keeps its own multiplier active',()=>{
- for(const policy of ['fixed-schedule','revenue-scaled']){
-  const d=draft('KLAC'),annual={...annualConfig(d),capitalPolicy:policy};
-  const changed=structuredClone(annual);changed.drivers.investmentMultiplier.value=2;
-  const a=simulateResearch(d,annual),b=simulateResearch(d,changed);
-  assert.deepEqual(a.enterprise.draws,b.enterprise.draws);
-  assert.equal(b.inputDistributions.investmentMultiplier.active,false);
-  const legacy={...annual,method:'legacy'},legacyChanged={...changed,method:'legacy'};
-  const c=simulateResearch(d,legacy),e=simulateResearch(d,legacyChanged);
-  assert.notDeepEqual(c.enterprise.draws,e.enterprise.draws);
-  assert.notEqual(e.inputDistributions.investmentMultiplier.active,false);
-  const adapter=annualResearchSimulationAdapter(d);
-  for(const config of [annual,legacy]){
-   const html=adapter.relationshipsMarkup(config);
-   assert.match(html,/For factor-based inputs: annual factors apply afterward when active; otherwise the scalar multiplier applies/);
-   assert.doesNotMatch(html,/your investment multiplier/);
+test('direct annual dollars require the fixed-schedule policy', () => {
+  const { context, draft, settings } = annualCase();
+  const fixedYears = context.config.operating.directReinvestment.map((_, i) => i + 1);
+  const annualMetrics = { reinvestment: { fixedYears, innovationSD: 0, persistence: 0.5 } };
+  const valid = simulateResearch(draft, { ...settings, annualMetrics }, context);
+  assert.equal(valid.accepted, settings.trials);
+  assert.equal(valid.inputDistributions.investmentMultiplier.active, false);
+  for (const scenario of valid.scenarios) {
+    assert.deepEqual(scenario.metricPaths.reinvestment, context.config.operating.directReinvestment);
+    near(scenario.enterprise, replay(context, scenario.growthPath, scenario.metricPaths.reinvestment));
   }
- }
+  assert.throws(() => simulateResearch(draft, { ...settings, annualMetrics, capitalPolicy: 'revenue-scaled' }, context), /requires the fixed-schedule policy/);
 });
 
-test('derived-horizon relationships identify conditional annual/scalar factors without replacing fixed obligations',()=>{
- const source=draft('KLAC'),d=deriveAnnualGrowthHorizon(source,incrementalRecord('KLAC').annualCase,{growthMaturityYear:15}),a=annualResearchSimulationAdapter(d),config=annualConfig(d);
- for(const method of ['annual-path','legacy']){
-  setLocale('en');const html=a.relationshipsMarkup({...config,method});
-  assert.match(html,/For factor-based inputs: annual factors apply afterward when active; otherwise the scalar multiplier applies/);
-  assert.match(html,/Selected fixed funding is protected/);
-  assert.match(html,/Explicit releases are retained without amplification/);
-  assert.doesNotMatch(html,/optional investment multiplier/);
- }
-});
-
-test('FN fixed pre-reserve investment still has revenue-derived operating-cash funding',()=>{
- const d=draft('FN'),baseline=calculateResearchOperating(d),r=simulateResearch(d,annualConfig(d));
- assert.equal(r.accepted,3);
- for(const trial of r.scenarios){
-  const replay=researchStressDraft(d,{},'fixed-schedule',trial.growthPath),o=calculateResearchOperating(replay);
-  assert.deepEqual(replay.annual.map(row=>row.reinvestment),d.annual.map(row=>row.reinvestment));
-  assert.ok(o.rows.some((row,i)=>row.reinvestment!==baseline.rows[i].reinvestment));
-  for(const [i,row]of o.rows.entries()){
-   near(row.reinvestment,replay.annual[i].reinvestment+operatingCashChange(replay,i));
-   near(row.fixedOpeningFunding,fixedCapitalSettlement(d,row.year));
+test('derived-horizon capital response preserves the spending floor and signed releases', () => {
+  const { context, draft, settings } = annualCase();
+  const derivedDraft = { ...draft, schemaVersion: 2, derivedForecast: { marginalSalesCapital: 2 } };
+  const result = simulateResearch(derivedDraft, settings, context);
+  const rows = context.baseValuation.forecast.rows;
+  assert.equal(result.accepted, settings.trials);
+  assert.equal(result.method.capitalPolicy, DERIVED_CAPITAL_POLICY);
+  for (const scenario of result.scenarios) {
+    const revenues = [context.snapshot.revenue, ...revenuePath(context.snapshot.revenue, scenario.growthPath)];
+    const cash = rows.map((row, i) => {
+      const spend = Math.max(0, row.reinvestment);
+      const release = Math.min(0, row.reinvestment);
+      const scale = Math.max(1, revenues[i + 1] / row.revenue);
+      const extraGrowth = Math.max(0, revenues[i + 1] - revenues[i] - Math.max(0, row.deltaRevenue) * scale);
+      return release + spend * scale + extraGrowth / derivedDraft.derivedForecast.marginalSalesCapital;
+    });
+    near(scenario.enterprise, replay(context, scenario.growthPath, cash));
   }
- }
- setLocale('en');const html=annualResearchSimulationAdapter(d).relationshipsMarkup(annualConfig(d));
- assert.match(html,/pre-reserve investment excluding the fixed opening payable/);
- assert.match(html,/Required-cash changes are derived separately from the same sampled revenue path/);
- assert.match(html,/fixed 3% reserve policy can fund cash growth or release cash/);
- assert.match(html,/opening payable settlement remains fixed/);
- assert.match(scope('en'),/required operating-cash changes are derived separately/);
+  const markup = annualResearchSimulationAdapter(derivedDraft, context).relationshipsMarkup(result.config);
+  assert.match(markup, /id="mc-capital-policy" disabled/);
+  assert.match(markup, /Committed spending floor plus growth/);
 });
 
-test('English and Simplified scope, relationships and result explanation keep the same conditional distinctions',()=>{
- const d=draft('KLAC'),r=simulateResearch(d,annualConfig(d));
- assert.match(r.method.capitalDescription,/At factor 1, fixed-schedule retains edited pre-reserve investment; revenue-responsive policies may change it/);
- assert.match(r.method.capitalDescription,/Selected fixed funding is not multiplied/);
- assert.match(r.method.capitalDescription,/scalar investment multiplier is inactive/);
- try{
-  assert.match(scope('zh-Hans'),/固定计划且系数为 1/);
-  assert.match(scope('zh-Hans'),/响应收入的政策则可能改变该金额/);
-  assert.match(scope('zh-Hans'),/所需经营现金变化另行推导/);
-  assert.match(scope('zh-Hans'),/标量投资倍数不启用/);
-  for(const key of ['copy.117dfa8850c4','simulation.derived']){
-   assert.match(en[key],/For factor-based inputs: annual factors apply afterward when active; otherwise the scalar multiplier applies/);
-   assert.match(zh[key],/随后应用启用的年度系数；未启用时则使用标量倍数/);
-   assert.match(zh[key],/所选固定资金支出不受缩放影响/);
+test('English and Simplified Chinese explain the same annual capital response', () => {
+  const { context, draft, settings } = annualCase();
+  const adapter = annualResearchSimulationAdapter(draft, context);
+  const result = simulateResearch(draft, { ...settings, capitalPolicy: 'revenue-scaled' }, context);
+  const previous = getLocale();
+  try {
+    setLocale('en');
+    assert.match(adapter.relationshipsMarkup(result.config), /value="revenue-scaled" selected/);
+    assert.ok(adapter.relationshipsMarkup(result.config).includes(result.method.capitalDescription));
+    assert.ok(adapter.summaryMarkup(result).includes(result.method.capitalDescription));
+    setLocale('zh-Hans');
+    assert.match(adapter.relationshipsMarkup(result.config), /年度再投资按所选的逐年计划或收入变化计算/);
+    assert.match(adapter.summaryMarkup(result), /并采用抽样得到的投资假设/);
+  } finally {
+    setLocale(previous);
   }
-  const translated=annualLabel(r.method.capitalDescription);
-  assert.match(translated,/系数为 1 时，固定计划保留编辑后的储备前投资/);
-  assert.match(translated,/所需经营现金变化另行推导/);
-  setLocale('en');assert.equal(annualLabel(r.method.capitalDescription),r.method.capitalDescription);
- }finally{setLocale('en');}
 });

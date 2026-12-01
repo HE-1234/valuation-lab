@@ -1,56 +1,175 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {currentSnapshot,draftFor,calculateCurrent,claimsDefinition,claimsSensitivity} from '../dist/current-model.js';
-import {guidedBasesFor} from '../dist/guided-bases.js';
-import {simulateCurrent} from '../dist/simulation.js';
-const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
-const u=read('../dist/data/current-universe.json'),cases=read('../dist/data/company-base-cases.json'),h=read('../dist/data/company-history.json');
-const near=(a,b)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),`${a} != ${b}`);
-function fixture(t,mode='ttm') {const c=u.companies.find(c=>c.ticker===t),r=guidedBasesFor(c).find(r=>r.snapshotMode===mode),s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
-test('Meta latest selected TTM is explicitly provisional and independently reconciles annual plus nine-month flows',()=>{
- const {c,r,s}=fixture('META');assert.equal(r.id,'META-TTM-2026-09-30');assert.equal(c.currentSnapshotId,r.id);
- assert.equal(r.provisionalEarningsRelease,true);assert.match(r.sourceForm,/8-K.*not yet filed/);assert.match(r.fiscalLabel,/Provisional/);
- near(s.revenue,200966+181712-141073);near(s.ebit,83276+54635-58531);
- near(r.facts.netIncome,60458+52481-37690);near(r.facts.capitalExpenditure,69691+83055-48308);
- assert.equal(guidedBasesFor(c).length,2);assert.equal(h.companies.META.annual.at(-1).period,'FY2025');
- assert.ok(c.snapshots.some(x=>x.id==='META-TTM-2026-06-30'),'previous full-quarter evidence retained');
+import {
+  calculateCurrent, calculateGuidedDamodaran, claimsDefinition, claimsSensitivity,
+  currentSnapshot, draftFor, guidedDamodaranContext,
+} from '../dist/current-model.js';
+import { guidedBasesFor } from '../dist/guided-bases.js';
+import { simulateCurrent } from '../dist/simulation.js';
+
+const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url)));
+const universe = read('../dist/data/current-universe.json');
+const cases = read('../dist/data/company-base-cases.json');
+const history = read('../dist/data/company-history.json');
+const referenceTables = read('../dist/data/damodaran-reference-tables.json');
+const metaFiling = read('../scripts/guided-filing-data/META.json').snapshots.ttm;
+const metaSettlement = cases.companies.META.normalization;
+
+const near = (actual, expected) => assert.ok(
+  Number.isFinite(actual) && Number.isFinite(expected) && Math.abs(actual - expected) < 1e-8 * Math.max(1, Math.abs(expected)),
+  `${actual} != ${expected}`,
+);
+
+function fixture(ticker, mode = 'ttm') {
+  const company = universe.companies.find(row => row.ticker === ticker);
+  const raw = guidedBasesFor(company).find(row => row.snapshotMode === mode);
+  const snapshot = currentSnapshot(company, raw);
+  const draft = draftFor(company, raw, { baseCases: cases });
+  draft.cutoff = universe.asOf;
+  return { company, raw, snapshot, draft };
+}
+
+function canonicalContext(company, raw, draft) {
+  return guidedDamodaranContext(company, raw, draft, {
+    referenceTables,
+    historyAnnualRows: history.companies[company.ticker].annual,
+  });
+}
+
+test('Meta uses the filed September TTM and reconciles annual plus nine-month flows', () => {
+  const { company, raw } = fixture('META');
+  assert.equal(raw.id, 'META-TTM-2026-09-30');
+  assert.equal(company.currentSnapshotId, raw.id);
+  assert.equal(raw.sourceForm, '10-Q');
+  assert.equal(raw.accession, '0001628280-26-066773');
+  assert.equal(raw.filedAt, '2026-10-22');
+  assert.equal(raw.sourceUrl, 'https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm');
+  assert.equal(raw.sourceUrl, metaFiling.sourceUrl);
+  assert.notEqual(raw.provisionalEarningsRelease, true);
+  assert.equal(raw.backtestEligible, false);
+  const components = raw.ttmComponents;
+  assert.deepEqual(
+    [components.ytdStart, components.ytdEnd, components.priorYtdStart, components.priorYtdEnd],
+    ['2026-01-01', '2026-09-30', '2025-01-01', '2025-09-30'],
+  );
+  near(raw.revenue, 200966 + 181712 - 141073);
+  near(raw.EBIT, 83276 + 54635 - 58531);
+  near(raw.facts.netIncome, 60458 + 52481 - 37690);
+  near(raw.facts.capitalExpenditure, 69691 + 83055 - 48308);
+  near(raw.interestExpense, 1165 + 2170 - 668);
+  assert.equal(guidedBasesFor(company).length, 2);
+  assert.equal(history.companies.META.annual.at(-1).period, 'FY2025');
+  assert.ok(company.snapshots.some(row => row.id === 'META-TTM-2026-06-30'));
 });
-test('Meta one-time expense, normalization and cash-claim proxy are distinct and counted once',()=>{
- const {r,s,d}=fixture('META');near(r.facts.operatingIncome,79380);near(d.normalizationDelta,9890);near(d.assumptions.otherClaims,9890);
- near(s.ebit+d.normalizationDelta,89270);assert.equal(r.legalSettlementEvidence.actualUnpaidBalance,null);
- near(r.legalSettlementEvidence.agreementMaximum,18590);near(r.legalSettlementEvidence.quarterEBITExCharge,12988+9890);
- const v=calculateCurrent(s,d),noClaim=calculateCurrent(s,{...d,assumptions:{...d.assumptions,otherClaims:0}});
- near(noClaim.perShare-v.perShare,9890/s.shares);
- const maxClaim=calculateCurrent(s,{...d,assumptions:{...d.assumptions,otherClaims:18590}});
- near(v.perShare-maxClaim.perShare,(18590-9890)/s.shares);
- const gaap=calculateCurrent(s,{...d,normalizationDelta:0,adjustmentReason:'',adjustmentSource:''});assert.ok(gaap.perShare<v.perShare);
- const annual=fixture('META','annual-reference');near(annual.d.normalizationDelta,0);near(annual.d.assumptions.otherClaims,0);
+
+test('Meta one-time expense normalization and analyst settlement claims each apply once', () => {
+  const { company, raw, draft } = fixture('META');
+  const before = structuredClone(raw);
+  const value = candidate => calculateGuidedDamodaran(canonicalContext(company, raw, candidate), candidate).damodaran;
+  const noClaim = {
+    ...draft,
+    ...metaSettlement,
+    damodaran: { ...draft.damodaran, bridge: { ...draft.damodaran?.bridge, otherClaims: 0 } },
+  };
+  const claim = amount => value({
+    ...noClaim,
+    damodaran: { ...noClaim.damodaran, bridge: { ...noClaim.damodaran.bridge, otherClaims: amount } },
+  });
+
+  const normalized = value(noClaim);
+  const gaap = value({ ...noClaim, normalizationDelta: 0 });
+  near(normalized.cleanBase.ebitReported, 79380);
+  near(normalized.cleanBase.ebitAdj - gaap.cleanBase.ebitAdj, 9890);
+  near(normalized.cleanBase.ebitAdj, 79380 + normalized.cleanBase.leaseEbitDelta + normalized.cleanBase.rdEbitDelta + 9890);
+  near(normalized.cleanBase.sbcKeptInEbit, 20427 + 21053 - 14537);
+  const expenseProxy = claim(9890);
+  const grossLimit = claim(18590);
+  near(normalized.forecast.goingConcernEV, expenseProxy.forecast.goingConcernEV);
+  near(normalized.equityBridge.commonEquity - expenseProxy.equityBridge.commonEquity, 9890);
+  near(expenseProxy.equityBridge.commonEquity - grossLimit.equityBridge.commonEquity, 18590 - 9890);
+  near(normalized.equityBridge.rawPerShare - expenseProxy.equityBridge.rawPerShare, 9890 / normalized.equityBridge.shares);
+  assert.deepEqual(raw, before);
 });
-test('Meta source gaps remain null, restricted cash is excluded and future Class C shares are not prematurely issued',()=>{
- const {c,r,s}=fixture('META');near(s.cash,11222+71227);near(r.facts.restrictedCashCurrent+r.facts.restrictedCashNoncurrent,13132);
- for(const k of ['periodEndShares','unvestedNonOptionAwards','shares','financeLeaseLiabilityTotal','debt','dilutedShares'])assert.equal(r.facts[k],null,k);
- near(s.shares,2548+146.464);near(s.debt,80922+1184);assert.equal(r.sharesDate,'2026-06-30');
- assert.equal(r.guidedModelProxies.shares.sourceDate,'2026-06-30');assert.match(c.guidedEarningsUpdate.split,/January 19, 2027/);
- assert.match(r.reviewRequired.join(' '),/not.*September liability|not a September liability/);
+
+test('Meta excludes restricted cash and values the disclosed existing common classes', () => {
+  const { company, raw, draft } = fixture('META');
+  const result = calculateGuidedDamodaran(canonicalContext(company, raw, draft), draft).damodaran;
+  near(result.cleanBase.cashTotal, 11222 + 71227);
+  near(result.cleanBase.bookDebtExLeases, 2747 + 80922);
+  near(result.cleanBase.operatingLeaseLiabilities, 2522 + 28651);
+  assert.equal(metaFiling.financeLeaseLiabilityTotal, null);
+  assert.equal(raw.facts.dilutedShares, null);
+  assert.equal(raw.unvestedRSUs, null);
+  assert.equal(raw.sharesDate, '2026-09-30');
+  assert.equal(raw.sharesDate, metaFiling.sharesDate);
+  const shareEvidence = metaFiling.evidence.sharesOutstanding;
+  const classes = shareEvidence.components;
+  assert.match(shareEvidence.locator, /Condensed Consolidated Balance Sheets/);
+  assert.deepEqual(Object.keys(classes).sort(), ['Class A', 'Class B']);
+  near(classes['Class A'].value, 2214);
+  near(classes['Class B'].value, 342);
+  near(result.equityBridge.basicShares, 2214 + 342);
+  assert.ok(result.equityBridge.warnings.includes('missing-unvested-rsus'));
+  assert.match(company.guidedEarningsUpdate.split, /January 19, 2027/);
+
+  const annual = fixture('META', 'annual-reference');
+  assert.equal(annual.raw.sharesDate, '2025-12-31');
+  near(annual.raw.sharesOutstanding, 2187 + 343);
 });
-test('Snowflake annual and TTM have eight real history rows and mutually exclusive debt/conversion allocation',()=>{
- assert.equal(h.companies.SNOW.annual.length,8);assert.ok(h.companies.SNOW.coverage.shortfallReason);
- for(const mode of ['annual-reference','ttm']){
-  const {s,d}=fixture('SNOW',mode),def=claimsDefinition(s),v=calculateCurrent(s,d);
-  assert.ok(s.ebit<0);near(d.normalizationDelta,0);near(d.assumptions.targetMargin,.25);
-  const cv=def.convertibleScenarios;assert.equal(cv.length,2);near(s.debt,cv.reduce((n,x)=>n+x.carrying,0));
-  assert.equal(v.claimsBridge.conversionChoice,'principal-only');near(v.claimsBridge.allocationShares,def.commonShares+def.employeeAwardShares);
-  const converted=calculateCurrent(s,{...d,claims:{...d.claims,convertibleCase:'if-converted'}});
-  near(converted.claimsBridge.allocationShares-v.claimsBridge.allocationShares,cv.reduce((n,x)=>n+x.conversionShares,0));
-  near(def.cappedCalls.reduce((n,x)=>n+x.shares*(x.cap-x.strike),0),985.77);
-  const high={...d,assumptions:{...d.assumptions,otherAssets:d.assumptions.otherAssets+150000}},hv=calculateCurrent(s,high);
-  assert.equal(hv.claimsBridge.conversionChoice,'if-converted');assert.ok(hv.claimsBridge.rows.some(x=>x.label==='Capped-call asset scenario'&&x.amount>0));
-  assert.ok(claimsSensitivity(s,d).every(x=>Number.isFinite(x.perShare)));
- }
- const {s,d}=fixture('SNOW');near(s.revenue,4683.946+2937.744-2187.043);near(s.shares,352.455+24.964+.1);
- near(d.assumptions.otherAssets,1984.482+370.178);
+
+test('Snowflake dated claim archives retain eight history rows and mutually exclusive debt and conversion paths', () => {
+  assert.equal(history.companies.SNOW.annual.length, 8);
+  assert.ok(history.companies.SNOW.coverage.shortfallReason);
+  for (const mode of ['annual-reference', 'ttm']) {
+    const { snapshot, draft } = fixture('SNOW', mode);
+    const def = claimsDefinition(snapshot);
+    const value = calculateCurrent(snapshot, draft);
+    assert.ok(snapshot.ebit < 0);
+    near(draft.normalizationDelta, 0);
+    near(draft.assumptions.targetMargin, .25);
+    const convertibles = def.convertibleScenarios;
+    assert.equal(convertibles.length, 2);
+    near(snapshot.debt, convertibles.reduce((sum, item) => sum + item.carrying, 0));
+    assert.equal(value.claimsBridge.conversionChoice, 'principal-only');
+    near(value.claimsBridge.allocationShares, def.commonShares + def.employeeAwardShares);
+    const converted = calculateCurrent(snapshot, { ...draft, claims: { ...draft.claims, convertibleCase: 'if-converted' } });
+    near(
+      converted.claimsBridge.allocationShares - value.claimsBridge.allocationShares,
+      convertibles.reduce((sum, item) => sum + item.conversionShares, 0),
+    );
+    near(def.cappedCalls.reduce((sum, item) => sum + item.shares * (item.cap - item.strike), 0), 985.77);
+    const high = { ...draft, assumptions: { ...draft.assumptions, otherAssets: draft.assumptions.otherAssets + 150000 } };
+    const highValue = calculateCurrent(snapshot, high);
+    assert.equal(highValue.claimsBridge.conversionChoice, 'if-converted');
+    assert.ok(highValue.claimsBridge.rows.some(row => row.label === 'Capped-call asset scenario' && row.amount > 0));
+    assert.ok(claimsSensitivity(snapshot, draft).every(row => Number.isFinite(row.perShare)));
+  }
+  const { snapshot, draft } = fixture('SNOW');
+  near(snapshot.revenue, 4683.946 + 2937.744 - 2187.043);
+  near(snapshot.shares, 352.455 + 24.964 + .1);
+  near(draft.assumptions.otherAssets, 1984.482 + 370.178);
 });
-test('Meta normalization and Snowflake claim allocations survive deterministic simulation',()=>{
- for(const t of ['META','SNOW']){const {s,d}=fixture(t),v=calculateCurrent(s,d),sim=simulateCurrent(s,d,{trials:5,seed:'meta-snow'});assert.equal(sim.accepted,5);for(const n of sim.draws)near(n,v.perShare);}
+
+test('Meta normalization and Snowflake filed claims survive deterministic Studio simulation', () => {
+  for (const ticker of ['META', 'SNOW']) {
+    const { company, raw, snapshot, draft } = fixture(ticker);
+    const candidate = ticker === 'META' ? {
+      ...draft,
+      ...metaSettlement,
+      damodaran: { ...draft.damodaran, bridge: { ...draft.damodaran?.bridge, otherClaims: metaSettlement.normalizationDelta } },
+    } : draft;
+    const context = canonicalContext(company, raw, candidate);
+    const value = calculateGuidedDamodaran(context, candidate);
+    if (ticker === 'SNOW') {
+      const { cleanBase, equityBridge } = value.damodaran;
+      near(cleanBase.cashTotal, 1707.187 + 637.508 + 1984.482);
+      near(equityBridge.crossHoldings, 352.284 + 5.397);
+      assert.equal(equityBridge.otherNonOpAssets, 0);
+      assert.equal(equityBridge.pricedConvertibles.length, 2);
+    }
+    const simulation = simulateCurrent(snapshot, candidate, { trials: 5, seed: 'meta-snow' }, context);
+    assert.equal(simulation.accepted, 5);
+    for (const draw of simulation.draws) near(draw, value.perShare);
+  }
 });

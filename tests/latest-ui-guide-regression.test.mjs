@@ -6,7 +6,7 @@ const linked=h=>h.root.querySelector('.rx-mcg li.is-linked')?.dataset.k;
 const pointer=(h,type,target,relatedTarget=null)=>h.document.dispatch(type,{target,relatedTarget});
 
 test('newer keyboard focus supersedes a pending or settled setting hover',async()=>{
- const h=guideFixture({research:true,ticker:'UMC',finePointer:true});
+ const h=guideFixture({research:true,ticker:'AAPL',finePointer:true});
  try{
   h.get('#mc-tab-growthPremium').click();await h.flush();
   const sd=h.get('#mc-annual-innovation-sd'),rho=h.get('#mc-annual-persistence');assert.ok(sd&&rho);
@@ -27,7 +27,7 @@ test('guide Edit opens closed terminal settings before focusing their real contr
 });
 
 test('guide hover resets on guide entry, root exit and destruction before same-root remount',async()=>{
- const h=guideFixture({research:true,ticker:'UMC',finePointer:true});
+ const h=guideFixture({research:true,ticker:'AAPL',finePointer:true});
  try{
   h.get('#mc-tab-growthPremium').click();await h.flush();const sd=h.get('#mc-annual-innovation-sd');
   pointer(h,'pointerover',sd);await h.flush();assert.equal(linked(h),'sd');
@@ -38,7 +38,7 @@ test('guide hover resets on guide entry, root exit and destruction before same-r
 });
 
 for(const phone of [false,true])test(`new Sampling guide ${phone?'phone':'desktop'} follows current, edited, invalid, rerun and canceled state across both languages`,async()=>{
- const h=guideFixture({research:true,ticker:'UMC',phone,asyncRun:true,configMutate:c=>{c.trials=37;}});
+ const h=guideFixture({research:true,ticker:'AAPL',phone,asyncRun:true,configMutate:c=>{c.trials=37;}});
  try{
   h.get('#mc-tab-sampling').click();await h.flush();let guide=h.root.querySelector('.rx-mcg');assert.equal(guide.hidden,false);assert.match(guide.textContent,/400-scenario preview/);assert.equal(h.root.mcState.latest,null);assert.equal(h.get('#mc-export').disabled,true);
   assert.ok(guide.querySelectorAll('details').every(d=>!d.open),'New sections start folded');

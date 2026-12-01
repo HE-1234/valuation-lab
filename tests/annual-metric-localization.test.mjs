@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {annualMetricMessagePairs,annualMetricMessageKeys} from '../dist/annual-metric-messages.js';
-import {setLocale,t,bindText} from '../dist/i18n.js';
+import {getLocale,setLocale,t,bindText} from '../dist/i18n.js';
 import {translateSimulationError,simulationErrorDescriptor} from '../dist/simulation-error-i18n.js';
 import {annualLabel,annualTextHTML} from '../dist/annual-localization.js';
 import {renderAnnualMetricPanel,renderAnnualPathControls} from '../dist/annual-path-view.js';
+import {annualResearchSimulationAdapter} from '../dist/research-simulation-view.js';
 const numeric=s=>s.match(/\d+(?:\.\d+)?/g)||[];
 test('all new authored metric messages translate exactly and preserve numbers and English source',()=>{
  for(const [en,zh]of Object.entries(annualMetricMessagePairs)){
@@ -37,6 +38,20 @@ test('metric control markup uses whole-message units and growth guidance follows
 test('full metric engine disclosures avoid stale unchanged-scalar description and capital policy is localized',()=>{
  const guided=fs.readFileSync(new URL('../dist/simulation.js',import.meta.url),'utf8');
  assert.match(guided,/metricSamplers\?'Annual operating primitives use separate Gaussian AR\(1\)/);
- const adapter=fs.readFileSync(new URL('../dist/research-simulation-view.js',import.meta.url),'utf8');assert.match(adapter,/annualTextHTML\(r.method.capitalDescription\)/);
- assert.ok(Object.keys(annualMetricMessageKeys).some(s=>s.includes('At factor 1, fixed-schedule retains edited pre-reserve investment; revenue-responsive policies may change it')));
+ const capitalDescription=Object.keys(annualMetricMessageKeys).find(message=>message.includes('At factor 1, fixed-schedule retains edited pre-reserve investment; revenue-responsive policies may change it'));
+ assert.ok(capitalDescription);
+ const draft={caseId:'capital-disclosure',ticker:'AAPL',currency:'USD'};
+ const result={method:{capitalDescription},bridgeCoverage:{accepted:7,total:7}};
+ const archive=annualResearchSimulationAdapter(draft);
+ const studio=annualResearchSimulationAdapter(draft,{snapshot:{currency:'USD'}});
+ const previous=getLocale();
+ try{
+  for(const locale of ['en','zh-Hans']){
+   setLocale(locale);
+   assert.ok(archive.summaryMarkup(result).includes(annualTextHTML(capitalDescription)));
+   const studioSummary=studio.summaryMarkup(result);
+   assert.match(studioSummary,/data-i18n="simulation\.dmAnnualInvestment"/);
+   assert.ok(studioSummary.includes(t('simulation.dmAnnualInvestment')));
+  }
+ }finally{setLocale(previous);}
 });

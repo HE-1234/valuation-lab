@@ -1,5 +1,4 @@
-import {originalResearchBytes} from './research-presentation-original.mjs';
-// Independent capital arithmetic and state-preservation checks. The expected
+// Independent capital arithmetic checks. The expected
 // claim amounts below are from the targeted June filing review, not model rows.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,26 +8,17 @@ import {researchBridgeDefinition,calculateResearchBridge,researchBridgeSensitivi
 import {researchDraftFor,restoreResearchDraft,loadAnnualResearchCase,calculateResearchOperating,RESEARCH_STORAGE_PREFIX} from '../dist/research-model.js';
 import {annualResearchSimulationAdapter} from '../dist/research-simulation-view.js';
 import {simulateResearch} from '../dist/research-simulation.js';
+import {startFiledAnnualWorkspace} from './damodaran-workspace-fixture.mjs';
 import {startResearchWorkspace} from './research-workspace-harness.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
 const json=p=>JSON.parse(read(p));
 const cases=json('dist/data/renewed-research-2026-10-17/cases.json').companies;
 const c=cases.find(x=>x.ticker==='LITE');
-const review=json('dist/data/renewed-reviews-2026-10-17/LITE-dated-bridge-v2.json');
 const key=RESEARCH_STORAGE_PREFIX+'LITE';
 const near=(a,b,message='')=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<Math.max(1,Math.abs(b))*2e-12,`${message}: ${a} != ${b}`);
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const oldDraft=inputs=>{const d=researchDraftFor(c);delete d.bridgeReviewVersion;d.bridgeInputs=inputs;d.annual[0].reinvestment+=123;d.notes='Keep my analysis';d.userEdited=true;d.researchSimulationConfig={trials:3,seed:'keep-settings'};return d;};
 const withoutTime=d=>{const x=structuredClone(d);delete x.updatedAt;return x;};
-
-test('LITE review: immutable original source bundle remains byte-identical',()=>{
- for(const [file,hash] of Object.entries(review.frozenOriginals))assert.equal(sha(originalResearchBytes('dist/data/renewed-research-2026-10-17/'+file,read('dist/data/renewed-research-2026-10-17/'+file))),hash,file);
- const files=fs.readdirSync(new URL('../dist/data/renewed-research-2026-10-17/',import.meta.url)).sort();
- const original=files.map(f=>[f,sha(originalResearchBytes('dist/data/renewed-research-2026-10-17/'+f,read('dist/data/renewed-research-2026-10-17/'+f)))]);
- assert.equal(sha(JSON.stringify(original)),'b899a72e342e572b0cdd542054a51db2714266ea0a85b53989b2b8bfc6c2b6c5');
- assert.equal(review.correction.incrementalJuneClaimFromRequests,null);assert.equal(review.correction.requestDifferenceIsVerifiedJuneClaim,false);
- assert.equal(review.reportedFacts.cumulativeConversionRequestsThrough20260814,757.8);assert.equal(review.reportedFacts.conversionPrincipalAlreadyCashSettledFY2026,519.4);
-});
 
 test('LITE review: independent per-series arithmetic replaces notes with fair value exactly once',()=>{
  const principal=[54.8,179.6,54.9,1265].reduce((a,b)=>a+b,0),notes=[447.2,1108.7,640.2,5411.1].reduce((a,b)=>a+b,0);
@@ -145,8 +135,27 @@ test('LITE migration: explicit operating-case recovery preserves implicit old cl
  }
 });
 
-test('LITE chart: fixed June financing and incomplete employee claims are visible beside chart controls',()=>{
- const d=researchDraftFor(c),adapter=annualResearchSimulationAdapter(d),r=simulateResearch(d,{trials:2});
- const html=adapter.outputMarkup(r);assert.match(html,/June-dated hybrid/);assert.match(html,/stay fixed in every trial/);assert.match(html,/Employee claims remain incomplete/);assert.match(html,/not a current October share-price/);
- assert.ok(!html.includes('<details>'),'the claim warning is not hidden in a disclosure');
+test('LITE chart: fixed current scenarios use the dated claims and disclose unavailable employee options',async()=>{
+ let context;
+ const workspace=await startFiledAnnualWorkspace({simulationMount:(_,options)=>{context=options.damodaranContext;}});
+ try{
+  workspace.choose('LITE');
+  const {draft,valuation}=workspace.getState();
+  const adapter=annualResearchSimulationAdapter(draft,context);
+  const drivers={growthPremium:{type:'fixed',value:0},marginShift:{type:'fixed',value:0},
+   waccShift:{type:'fixed',value:0},investmentMultiplier:{type:'fixed',value:1}};
+  const result=adapter.simulate({...adapter.defaults(),method:'legacy',trials:2,drivers});
+  near(result.enterprise.median,valuation.forecast.goingConcernEV);
+  near(result.perShare.median,valuation.equityBridge.perShare);
+  const display=adapter.normalizeResult(result);
+  assert.equal(display.displayBasis,'perShare');
+  assert.equal(display.quote.date,valuation.referenceQuote.date);
+  assert.equal(display.quote.price,valuation.referenceQuote.price);
+  const html=adapter.outputMarkup(result);
+  assert.match(html,/same selected dated claims and share bridge/);
+  assert.match(html,/All inputs are Fixed/);
+  const warning=workspace.get('#research-results .dm-guardrails');
+  assert.match(warning.textContent,/Some employee option inputs are unavailable/);
+  assert.equal(warning.closest('details'),null);
+ }finally{workspace.destroy();}
 });

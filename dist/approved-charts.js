@@ -6,17 +6,19 @@ const number=(value,digits=1)=>displayNumber(value,digits);
 const percent=v=>finite(v)?number(v*100)+'%':'Unavailable';
 const url=s=>/^https?:\/\//.test(s||'')?s:null;
 
-export function growthChartData(rows,{stableYear,explicitYears=1,mode='annual'}={}){
+export function growthChartData(rows,{stableYear,forecastYears,explicitYears=1,fadeStartYear,mode='annual'}={}){
  stableYear=stableYear??rows.at(-1)?.year;
- if(!Number.isInteger(stableYear)||stableYear<1)return null;
+ forecastYears=forecastYears??stableYear;
+ if(!Number.isInteger(stableYear)||stableYear<1||!Number.isInteger(forecastYears)||forecastYears<1)return null;
  const explicit=mode==='annual'||mode==='maintain'?Math.max(1,explicitYears):1;
- const years=rows.filter(r=>r.year<=stableYear).map(r=>({year:r.year,value:r.growth,kind:r.year===stableYear?'stable':r.year<=explicit?(mode==='maintain'&&r.year>1?'held':'input'):'fade'}));
- if(years.length!==stableYear||years.some((r,i)=>r.year!==i+1||!finite(r.value)))return null;
+ const kind=year=>mode==='full-explicit'?'input':year>=stableYear?'stable':year<=explicit?(mode==='maintain'&&year>1?'held':'input'):year<=(fadeStartYear??0)?'held':'fade';
+ const years=rows.filter(r=>r.year<=forecastYears).map(r=>({year:r.year,value:r.growth,kind:kind(r.year)}));
+ if(years.length!==forecastYears||years.some((r,i)=>r.year!==i+1||!finite(r.value)))return null;
  const all=years.map(r=>r.value*100),lo=Math.min(0,...all),hi=Math.max(0,...all);
  // A common rounded scale across sequential rows supports negative and zero rates.
  const magnitude=Math.max(10,hi-lo),step=magnitude<=50?10:magnitude<=100?20:50;
  const min=Math.floor(lo/step)*step,max=Math.max(min+step,Math.ceil(hi/step)*step);
- return {years,min,max,zero:(0-min)/(max-min)*100,stableYear};
+ return {years,min,max,zero:(0-min)/(max-min)*100,stableYear,forecastYears};
 }
 function element(document,tag,className,text){const e=document.createElement(tag);e.className=className;if(text!==undefined)e.textContent=text;return e;}
 const charts=new WeakMap();
@@ -26,10 +28,10 @@ export function updateGrowthChart(host,rows,options={}){
  if(!host)return;
  const data=growthChartData(rows||[],options),document=host.ownerDocument;
  if(!data){host.setAttribute('data-state','unavailable');host.setAttribute('aria-label','Growth path unavailable until the model inputs are valid.');for(const c of host.querySelectorAll('[data-growth-year]'))c.hidden=true;let note=host.querySelector('.approved-chart-message');if(!note){note=element(document,'p','approved-chart-message');host.appendChild(note);}note.hidden=false;note.textContent='Correct the model inputs to see the complete growth path.';return;}
- host.setAttribute('data-state','current');host.setAttribute('data-identity',options.identity||'');host.setAttribute('aria-label',`Every forecast year from year 1 to stable growth in year ${data.stableYear}. Values are annual revenue growth percentages.`);
+ host.setAttribute('data-state','current');host.setAttribute('data-identity',options.identity||'');host.setAttribute('aria-label',`Every forecast year from year 1 to year ${data.forecastYears}. Values are annual revenue growth percentages.`);
  let state=charts.get(host);if(!state){host.innerHTML='<div class="approved-plot-heading"><b>Your complete growth path · %</b><span data-growth-endpoint></span></div><p class="approved-scale-note" data-growth-scale></p><div class="approved-growth-bars" role="list" aria-label="Projected annual revenue growth"></div><div class="approved-growth-key"><span class="is-input">Editable assumptions</span><span class="is-fade">Calculated path</span><span class="is-stable">Stable endpoint</span></div><p class="approved-chart-message" hidden></p>';state={bars:host.querySelector('.approved-growth-bars'),columns:new Map()};charts.set(host,state);const Observer=document.defaultView?.ResizeObserver||globalThis.ResizeObserver;if(typeof Observer==='function'){state.observer=new Observer(()=>layoutGrowth(host,state));state.observer.observe(state.bars);}}
  state.count=data.years.length;layoutGrowth(host,state);
- host.querySelector('.approved-chart-message').hidden=true;host.querySelector('[data-growth-endpoint]').textContent=`Year 1 → Year ${data.stableYear}`;host.querySelector('[data-growth-scale]').textContent=`Common scale: ${number(data.min)}% to ${number(data.max)}% · zero baseline shown`;
+ host.querySelector('.approved-chart-message').hidden=true;host.querySelector('[data-growth-endpoint]').textContent=`Year 1 → Year ${data.forecastYears}`;host.querySelector('[data-growth-scale]').textContent=`Common scale: ${number(data.min)}% to ${number(data.max)}% · zero baseline shown`;
  const retained=new Set(data.years.map(r=>r.year));for(const [year,col] of state.columns)if(!retained.has(year)){col.remove();state.columns.delete(year);}
  for(const point of data.years){let col=state.columns.get(point.year);if(!col){col=element(document,'div','approved-growth-column');col.setAttribute('data-growth-year',point.year);col.setAttribute('role','listitem');col.innerHTML='<div class="approved-growth-track"><span class="approved-growth-value"></span><span class="approved-growth-bar"></span></div><span class="approved-growth-year"></span>';state.columns.set(point.year,col);state.bars.appendChild(col);}col.hidden=false;col.className=`approved-growth-column is-${point.kind}`;const value=point.value*100,height=Math.abs(value)/(data.max-data.min)*100,bottom=value>=0?data.zero:data.zero-height;col.setAttribute('aria-label',`Year ${point.year}: ${number(value,3)} percent, ${point.kind==='stable'?'stable endpoint':point.kind==='input'?'editable assumption':point.kind==='held'?'held assumption':'calculated path'}`);col.setAttribute('style',`--growth-zero:${data.zero}%;`);col.querySelector('.approved-growth-bar').setAttribute('style',`height:${height}%;bottom:${bottom}%;`);col.querySelector('.approved-growth-value').textContent=number(value,1);col.querySelector('.approved-growth-value').setAttribute('style',`bottom:${value>=0?data.zero+height:data.zero}%;`);col.querySelector('.approved-growth-year').textContent='Y'+point.year;}
 }

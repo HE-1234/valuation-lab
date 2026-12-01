@@ -1,40 +1,175 @@
 {
-  "asOf": "2026-10-17",
-  "retrievedAt": "2026-10-17T05:18:59.184699+00:00",
+  "asOf": "2026-12-01",
+  "retrievedAt": "2026-12-01T22:10:13+00:00",
   "riskFreeReference": {
-    "observationDate": "2026-10-16",
-    "percentPerYear": 5.09,
-    "decimal": 0.0509,
+    "observationDate": "2026-12-01",
+    "publishedAt": "2026-12-01T20:46:43.083Z",
+    "percentPerYear": 5.06,
+    "decimal": 0.0506,
     "currency": "USD",
     "instrument": "US Treasury 10-year par yield / constant maturity",
-    "sourceURL": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202610&type=daily_treasury_yield_curve",
-    "rawSourceSHA256": "92ed3641cab423ed4797a1d00446935d9ee9f2f6358b1cb082fc09ef49135e95",
-    "sourceHTTPDate": "Sat, 17 Oct 2026 05:18:59 GMT",
-    "selectedColumn": "bc-10year",
-    "selectionRule": "Latest available published observation on or before 2026-10-17.",
-    "classification": "Observed market-reference input; a Treasury rate is not company WACC.",
+    "sourceURL": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+    "csvSourceURL": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/current-month/par-yield-curve/csv/current-month.csv",
+    "rawSourceSHA256": "742921e8bbabceca87d5a5c0f3c65158318c508bb4172f619750f88d2e38859d",
+    "sourceHTTPDate": "Tue, 01 Dec 2026 22:07:20 GMT",
+    "selectedColumn": "10 Yr",
+    "selectionRule": "Latest published observation available at retrieval, on or before 2026-12-01.",
+    "classification": "Observed government yield before any sovereign spread adjustment.",
     "crossCheck": {
-      "sourceURL": "https://fred.stlouisfed.org/data/DGS10",
-      "latestAvailableObservationDate": "2026-10-15",
-      "percentPerYear": 5.1,
-      "status": "FRED one observation behind Treasury at retrieval; Treasury Oct 15 also 5.10."
+      "sourceURL": "https://fred.stlouisfed.org/series/DGS10",
+      "latestAvailableObservationDate": "2026-11-30",
+      "percentPerYear": 4.93
     }
   },
   "equityRiskPremiumReference": {
-    "referenceDate": "2026-01-01",
-    "publishedAt": "2026-01-23T11:26:00.003-05:00",
-    "updatedAt": "2026-03-03T16:52:05.317-05:00",
-    "percentPerYear": 4.23,
-    "decimal": 0.0423,
-    "sourceURL": "https://aswathdamodaran.blogspot.com/2026/01/data-update-2-for-2026-equities-get.html",
-    "estimator": "Damodaran January 2026 implied US ERP using Treasury as risk-free anchor",
-    "classification": "Dated model/forecast-dependent estimate, not current October ERP or an observed realized return.",
-    "pairedJanuaryTreasuryPercent": 4.18,
-    "alternativeDefaultAdjustedRiskFreePercent": 3.95,
-    "alternativeDefaultAdjustedERPPercent": 4.46,
-    "caution": "Do not mix default-adjusted ERP and unadjusted risk-free conventions or silently apply this January premium to October. Analyst must choose and disclose consistent inputs."
+    "referenceDate": "2026-12-01",
+    "publishedAt": "2026-12-01",
+    "percentPerYear": 4.62,
+    "decimal": 0.0462,
+    "sourceURL": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+    "estimator": "Damodaran implied U.S. ERP, trailing 12-month adjusted payout",
+    "classification": "Dated model estimate. The Treasury input in the model has its own observation basis.",
+    "pairedTreasuryPercent": 4.96,
+    "alternativeDefaultAdjustedRiskFreePercent": 4.74,
+    "alternativeDefaultAdjustedERPPercent": 4.84,
+    "pairedSovereignDefaultSpreadPercent": 0.22,
+    "caution": "The implied ERP uses a 4.96% Treasury anchor. Its unadjusted convention pairs with an unadjusted USD yield. The observed Dec 1 Treasury close was 5.06%."
+  },
+  "sovereignYieldReferences": {
+    "USD": {
+      "observationDate": "2026-12-01",
+      "publishedAt": "2026-12-01T20:46:43.083Z",
+      "percentPerYear": 5.06,
+      "decimal": 0.0506,
+      "currency": "USD",
+      "instrument": "US Treasury 10-year par yield / constant maturity",
+      "sourceURL": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "csvSourceURL": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/current-month/par-yield-curve/csv/current-month.csv",
+      "rawSourceSHA256": "742921e8bbabceca87d5a5c0f3c65158318c508bb4172f619750f88d2e38859d",
+      "sourceHTTPDate": "Tue, 01 Dec 2026 22:07:20 GMT",
+      "selectedColumn": "10 Yr",
+      "selectionRule": "Latest published observation available at retrieval, on or before 2026-12-01.",
+      "classification": "Observed government yield before any sovereign spread adjustment.",
+      "crossCheck": {
+        "sourceURL": "https://fred.stlouisfed.org/series/DGS10",
+        "latestAvailableObservationDate": "2026-11-30",
+        "percentPerYear": 4.93
+      }
+    },
+    "EUR": {
+      "observationDate": "2026-12-01",
+      "percentPerYear": 3.28,
+      "decimal": 0.0328,
+      "currency": "EUR",
+      "instrument": "Current German federal 10-year benchmark Bund",
+      "sourceURL": "https://api.statistiken.bundesbank.de/rest/download/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&lang=en&startPeriod=2026-11-23&endPeriod=2026-12-01",
+      "rawSourceSHA256": "7356434bb6c60ce471cc5d4d1ab3e6317e3f27193c589b51914158a32df1e99c",
+      "series": "BBSSY.D.REN.EUR.A630.000000WT1010.A"
+    },
+    "TWD": {
+      "observationDate": "2026-12-01",
+      "percentPerYear": 1.93,
+      "decimal": 0.0193,
+      "currency": "TWD",
+      "instrument": "Taipei Exchange benchmark 10-year government bond, volume-weighted EBTS yield",
+      "sourceURL": "https://www.tpex.org.tw/storage/bond_zone/tradeinfo/govbond/2026/202612/Curve.20261201-E.xls",
+      "rawSourceSHA256": "81798d909c45d91c9ab0f16efd5b4e38372c8418b317caada542adc3739a5ba2",
+      "locator": "Treasury Yield Curve, row 4, A15109R"
+    }
+  },
+  "foreignExchangeReferences": {
+    "EUR": {
+      "observationDate": "2026-12-01",
+      "usdPerCurrencyUnit": 1.0907,
+      "sourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata"
+    },
+    "TWD": {
+      "observationDate": "2026-12-01",
+      "currencyUnitsPerUsd": 32.943,
+      "usdPerCurrencyUnit": 0.030355462465,
+      "sourceURL": "https://www.cbc.gov.tw/en/lp-700-2.html"
+    }
+  },
+  "corporateSpreadReferences": {
+    "US corporate": {
+      "observationDate": "2026-11-30",
+      "spread": 0.0096,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
+    },
+    "AAA": {
+      "observationDate": "2026-11-30",
+      "spread": 0.0048,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLC0A1CAAA"
+    },
+    "AA": {
+      "observationDate": "2026-11-30",
+      "spread": 0.007,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLC0A2CAA"
+    },
+    "A": {
+      "observationDate": "2026-11-30",
+      "spread": 0.008,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLC0A3CA"
+    },
+    "BBB": {
+      "observationDate": "2026-11-30",
+      "spread": 0.0121,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLC0A4CBBB"
+    },
+    "BB": {
+      "observationDate": "2026-11-30",
+      "spread": 0.0213,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLH0A1HYBB"
+    },
+    "B": {
+      "observationDate": "2026-11-30",
+      "spread": 0.0395,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLH0A2HYB"
+    },
+    "CCC and lower": {
+      "observationDate": "2026-11-30",
+      "spread": 0.1371,
+      "sourceURL": "https://fred.stlouisfed.org/series/BAMLH0A3HYC"
+    }
+  },
+  "historicalReferences": {
+    "2026-10-17": {
+      "riskFreeReference": {
+        "observationDate": "2026-10-16",
+        "percentPerYear": 5.09,
+        "decimal": 0.0509,
+        "currency": "USD",
+        "instrument": "US Treasury 10-year par yield / constant maturity",
+        "sourceURL": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202610&type=daily_treasury_yield_curve",
+        "rawSourceSHA256": "92ed3641cab423ed4797a1d00446935d9ee9f2f6358b1cb082fc09ef49135e95",
+        "sourceHTTPDate": "Sat, 17 Oct 2026 05:18:59 GMT",
+        "selectedColumn": "bc-10year",
+        "selectionRule": "Latest available published observation on or before 2026-10-17.",
+        "classification": "Observed market-reference input; a Treasury rate is not company WACC.",
+        "crossCheck": {
+          "sourceURL": "https://fred.stlouisfed.org/data/DGS10",
+          "latestAvailableObservationDate": "2026-10-15",
+          "percentPerYear": 5.1,
+          "status": "FRED one observation behind Treasury at retrieval; Treasury Oct 15 also 5.10."
+        }
+      },
+      "equityRiskPremiumReference": {
+        "referenceDate": "2026-01-01",
+        "publishedAt": "2026-01-23T11:26:00.003-05:00",
+        "updatedAt": "2026-03-03T16:52:05.317-05:00",
+        "percentPerYear": 4.23,
+        "decimal": 0.0423,
+        "sourceURL": "https://aswathdamodaran.blogspot.com/2026/01/data-update-2-for-2026-equities-get.html",
+        "estimator": "Damodaran January 2026 implied US ERP using Treasury as risk-free anchor",
+        "classification": "Dated model/forecast-dependent estimate, not current October ERP or an observed realized return.",
+        "pairedJanuaryTreasuryPercent": 4.18,
+        "alternativeDefaultAdjustedRiskFreePercent": 3.95,
+        "alternativeDefaultAdjustedERPPercent": 4.46,
+        "caution": "Do not mix default-adjusted ERP and unadjusted risk-free conventions or silently apply this January premium to October. Analyst must choose and disclose consistent inputs."
+      }
+    }
   },
   "beta": null,
   "WACC": null,
-  "guidance": "Use references separately from analyst judgments. Company beta, debt spread, marginal tax, market-value capital weights, geography/country risk and valuation currency still require choices. Never silently set WACC."
+  "guidance": "Observed yields, exchange rates, model estimates and analyst judgments retain their own dates and sources."
 }

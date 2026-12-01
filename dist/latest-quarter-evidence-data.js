@@ -1,5 +1,4 @@
-// Dated evidence from each company's latest filed quarter, with en/zh-Hans pairs. No imports, so
-// incremental-messages.js can register the pairs without an import cycle.
+// Archived quarter evidence and en/zh-Hans copy from the October 2026 research packages.
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 
 export const LATEST_QUARTER_EVIDENCE=freeze({

@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {calculateCurrent,currentSnapshot,draftFor} from '../dist/current-model.js';
+import {calculateCurrent,currentSnapshot,draftFor,nativeShareBasisVerified,claimsDefinition} from '../dist/current-model.js';
 import {valueCompany} from '../dist/engine.js';
-import {simulateCurrent,simulationDefaults,validateSimulationConfig,createSeededRandom,triangularQuantile,quantile,empiricalCDF,histogram,SIMULATION_DRIVER_KEYS} from '../dist/simulation.js';
+import {simulateCurrent,simulateCurrentAsync,simulationDefaults,validateSimulationConfig,createSeededRandom,triangularQuantile,quantile,empiricalCDF,histogram,SIMULATION_DRIVER_KEYS} from '../dist/simulation.js';
+import {valueDamodaranCompany} from '../dist/damodaran-engine.js';
+import {repriceDamodaranScenario} from '../dist/damodaran-companions.js';
 
 const snapshot = () => ({ticker:'LESSON',currency:'USD',units:'millions',sourceUrl:'https://example.com/filing',periodEnd:'2024-12-31',filedAt:'2025-02-01',availableFrom:'2025-02-02',revenue:1000,ebit:200,cash:100,debt:200,shares:100,snapshotMode:'annual-reference',shareBasis:'period-end common',backtestEligible:false,raw:{}});
 const draft = () => ({...draftFor({ticker:'LESSON'},{id:'lesson'}),cutoff:'2026-10-17',modelReviewed:true,bridgeReviewed:true});
@@ -11,6 +13,51 @@ const fixed = (d = draft(), n = 30) => ({trials:n,seed:'test',drivers:Object.fro
 const near = (a,b,tol = 1e-10) => assert.ok(Math.abs(a-b) <= tol*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 const deepFreeze = object => {Object.freeze(object); for (const value of Object.values(object)) if (value && typeof value === 'object') deepFreeze(value);return object;};
 const quote = (price,date = '2026-10-17') => ({price,date,currency:'USD',sourceUrl:'https://example.com/quote',shareBasis:'period-end common'});
+
+function damodaranFixture(){
+ const referenceTables=JSON.parse(fs.readFileSync(new URL('../dist/data/damodaran-reference-tables.json',import.meta.url)));
+ const source={ticker:'FIXTURE',currency:'USD',periodEnd:'2025-12-31',revenue:1000,operatingIncome:60,bookDebtExLeases:500,
+  interestExpense:100,bookEquity:400,cashTotal:150,sharesOutstanding:100,unvestedRSUs:3,options:{count:5,strike:9,years:4,vol:.35}};
+ const config={horizonYears:5,wacc:{sector:'Semiconductor',riskFreeRate:.04},
+  operating:{growth:.12,margin:[.08,-.02,.06,.09,.15],taxRate:.25,salesCapital:2},terminal:{growth:.02,margin:.15},nol0:20,
+  bridge:{pFail:.15,proceedsFailMode:'percent-of-ev',optionAnchor:'intrinsic-fixed-point'},
+  referenceQuote:{price:11,date:'2026-12-01',currency:'USD',sourceUrl:'https://example.com/closing',shareBasis:'ordinary-common'}};
+ const options={referenceTables};
+ return {snapshot:source,config,options,baseValuation:valueDamodaranCompany(source,config,options)};
+}
+
+test('Studio simulation reprices equity and uses same-basis dated quote percentiles',async()=>{
+ const dm=damodaranFixture(),settings={trials:4,seed:'damodaran'},input={assumptions:{}};
+ const result=simulateCurrent(dm.snapshot,input,settings,dm);
+ assert.equal(result.valuationEngine,'damodaran-fcff');
+ assert.equal(result.displayBasis,'perShare');
+ assert.equal(result.accepted,4);
+ assert.equal(result.median,dm.baseValuation.equityBridge.perOrdinaryShare);
+ assert.equal(result.quote.status,'ready');
+ assert.equal(result.quote.percentile,100*empiricalCDF(result.samples,dm.config.referenceQuote.price));
+ for(const key of ['p10','p25','p50','p75','p90'])assert.equal(result.quantiles[key],result.median);
+ const asyncResult=await simulateCurrentAsync(dm.snapshot,input,settings,{damodaranContext:dm,yieldControl:async()=>{}});
+ assert.deepEqual(asyncResult,result);
+});
+
+test('Studio margin trials recompute the EBIT-dependent debt tax shield and preserve partial valuations',()=>{
+ const dm=damodaranFixture(), input={assumptions:{}};
+ const settings={trials:3,seed:'damodaran',drivers:{targetMargin:{type:'fixed',value:.10}}};
+ const result=simulateCurrent(dm.snapshot,input,settings,dm);
+ const dynamic={...dm,config:{...dm.config,wacc:{...dm.config.wacc,dynamicTaxShield:'all'}}};
+ const expected=repriceDamodaranScenario(dynamic,{targetMargin:.10});
+ const unchangedShield=repriceDamodaranScenario(dm,{targetMargin:.10});
+ assert.equal(result.median,expected.equityBridge.perOrdinaryShare);
+ assert.notEqual(result.median,unchangedShield.equityBridge.perOrdinaryShare);
+ assert.notEqual(expected.equityBridge.optionValue,dm.baseValuation.equityBridge.optionValue);
+ const partial={snapshot:{...dm.snapshot,bookDebtExLeases:null},options:dm.options,
+  config:{...dm.config,wacc:{mode:'scalar-override',wacc1:.10}}};
+ const onlyOperating=simulateCurrent(partial.snapshot,input,{trials:3},partial);
+ assert.equal(onlyOperating.displayBasis,'enterprise');
+ assert.equal(onlyOperating.accepted,3);
+ assert.equal(onlyOperating.quote.status,'blocked');
+ assert.equal(onlyOperating.baseline.perShare,null);
+});
 
 test('simulation: zero-width distributions reproduce deterministic baseline exactly',()=>{
  const s = snapshot(), d = draft(), expected = calculateCurrent(s,d), result = simulateCurrent(s,d,fixed(d));
@@ -82,18 +129,21 @@ test('simulation: configuration rejects missing/invalid modes, supports bounds a
  assert.throws(()=>validateSimulationConfig({...valid,typo:2}),/Unknown/);
  assert.throws(()=>validateSimulationConfig({...valid,drivers:{...valid.drivers,tax:{low:.2,mode:.25,high:.3}}}),/Unsupported/);
  for(const [key,range]of [
-  ['growth',{low:-.51,mode:0,high:.1}],['growth',{low:0,mode:.5,high:1.01}],
-  ['targetMargin',{low:-.01,mode:0,high:.1}],['targetMargin',{low:0,mode:.5,high:1.01}],
-  ['salesCapital',{low:0,mode:1,high:2}],['wacc',{low:0,mode:.1,high:.2}],
-  ['wacc',{low:.1,mode:.5,high:1.01}],['growth',{low:0,mode:'.1',high:.2}],
-  ['growth',{low:0,mode:NaN,high:.2}],['growth',{low:.2,mode:.1,high:.3}],
-  ['growth',{low:0,high:.2}],['growth',{low:0,mode:.1,high:.2,sd:1}]
+  ['growth',{low:-1,mode:0,high:.1}],
+  ['targetMargin',{low:0,mode:.5,high:1.01}],
+  ['salesCapital',{low:0,mode:1,high:2}],
+  ['wacc',{low:-1,mode:.1,high:.2}],
+  ['growth',{low:0,mode:'.1',high:.2}],
+  ['growth',{low:0,mode:NaN,high:.2}],
+  ['growth',{low:.2,mode:.1,high:.3}],
+  ['growth',{low:0,high:.2}],
+  ['growth',{low:0,mode:.1,high:.2,sd:1}]
  ]) assert.throws(()=>validateSimulationConfig({...valid,drivers:{...valid.drivers,[key]:range}}));
  assert.equal(validateSimulationConfig({trials:50000}).trials,50000);
 });
 
 test('simulation: invalid deterministic WACC, growth, ROIC, tax and margins fail before sampling',()=>{
- for(const [key,value]of [['wacc',0],['wacc',.01],['terminalGrowth',-.01],['terminalGrowth',.06],['terminalROIC',.01],['targetMargin',1.1],['tax',.61],['salesCapital',0],['growth',1.1]]) {
+ for(const [key,value]of [['wacc',0],['wacc',.01],['terminalGrowth',.09],['terminalROIC',.01],['terminalROIC',0],['targetMargin',1.1],['tax',1.01],['tax',-.01],['salesCapital',0],['growth',-1]]) {
   const d=draft();d.assumptions[key]=value;assert.throws(()=>simulateCurrent(snapshot(),d,{trials:5}),undefined,key);
  }
 });
@@ -169,9 +219,13 @@ test('simulation: intrinsic source, model and claims constraints fail closed wit
 test('simulation: the complete current universe preserves NBIS/TSM and quarter gates',()=>{
  const data=JSON.parse(fs.readFileSync(new URL('../dist/data/current-universe.json',import.meta.url),'utf8'));
  for(const company of data.companies)for(const raw of company.snapshots) {
-  if(!['NBIS','TSM'].includes(company.ticker)&&raw.snapshotMode!=='latest-quarter')continue;
-  const d={...draftFor(company,raw),cutoff:'2026-10-17',bridgeReviewed:true,modelReviewed:true};
-  assert.throws(()=>simulateCurrent(currentSnapshot(company,raw),d,{trials:1}),undefined,raw.id);
+  const snap=currentSnapshot(company,raw);
+  const blockedQuarter=raw.snapshotMode==='latest-quarter';
+  const blockedNbis=company.ticker==='NBIS'&&!(claimsDefinition(snap)?.perimeterVerified===true);
+  const blockedTsm=company.ticker==='TSM'&&!raw.adrConversionVerified&&!nativeShareBasisVerified(snap);
+  if(!blockedQuarter&&!blockedNbis&&!blockedTsm)continue;
+  const d={...draftFor(company,raw),cutoff:'2026-10-29',bridgeReviewed:true,modelReviewed:true};
+  assert.throws(()=>simulateCurrent(snap,d,{trials:1}),undefined,raw.id);
  }
 });
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build additive current-research history from cached SEC primary data, never frozen cases.
 Run: python3 scripts/build-company-history.py [source cache] [output JSON]
-No network, guessed facts, zero-filled financials, or mutations of original datasets.
+Append newly filed fiscal years without rebuilding reviewed history:
+    python3 scripts/build-company-history.py --refresh --cache DIR --as-of YYYY-MM-DD
+No network, guessed facts, zero-filled financials, or mutations of frozen cases.
 """
-import datetime as dt, hashlib, json, pathlib, statistics, sys
-from lxml import html
+import argparse, datetime as dt, hashlib, json, pathlib, statistics, sys
 P=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/workspace/shared/valuation-data/current-universe-v5')
 OUT=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else pathlib.Path(__file__).parents[1]/'dist/data/company-history.json')
 ASOF='2026-10-17'
@@ -64,20 +65,29 @@ def day(s): return dt.date.fromisoformat(s)
 def isannual(r): return bool(r.get('start')) and 330<=(day(r['end'])-day(r['start'])).days<=380
 
 def inline_rows(path):
- root=html.fromstring(path.read_bytes()); contexts={}; rows=[]
+ try:
+  from lxml import html
+ except ImportError:
+  from xml.etree import ElementTree
+  root=ElementTree.parse(path).getroot()
+ else:
+  root=html.fromstring(path.read_bytes())
+ def local_name(e):return str(e.tag).rsplit('}',1)[-1].rsplit(':',1)[-1].lower()
+ contexts={}; rows=[]
  for e in root.iter():
-  if str(e.tag).split(':')[-1]=='context':
-   vals={str(x.tag).split(':')[-1]:''.join(x.itertext()) for x in e.iter()}
-   contexts[e.get('id')]={'start':vals.get('startdate'),'end':vals.get('enddate',vals.get('instant')),'dim':any(str(x.tag).split(':')[-1] in ['explicitmember','typedmember'] for x in e.iter())}
+  if local_name(e)=='context':
+   vals={local_name(x):''.join(x.itertext()) for x in e.iter()}
+   contexts[e.get('id')]={'start':vals.get('startdate'),'end':vals.get('enddate',vals.get('instant')),'dim':any(local_name(x) in ['explicitmember','typedmember'] for x in e.iter())}
  for e in root.iter():
-  if str(e.tag).split(':')[-1]!='nonfraction': continue
-  c=contexts.get(e.get('contextref'),{})
+  if local_name(e)!='nonfraction': continue
+  ref=e.get('contextRef',e.get('contextref'))
+  c=contexts.get(ref,{})
   if c.get('dim'): continue
   try:
    s=''.join(e.itertext()).replace(',','').replace('$','').replace('(','').replace(')','').strip()
    v=(0 if s in ['—','–','-'] else float(s))*10**int(e.get('scale','0'))*(-1 if e.get('sign')=='-' else 1)
   except (ValueError,TypeError): continue
-  rows.append((e.get('name'),c.get('start'),c.get('end'),v,e.get('contextref')))
+  rows.append((e.get('name'),c.get('start'),c.get('end'),v,ref))
  return rows
 
 def sources(*facts):
@@ -254,7 +264,155 @@ def normalize_foreign(t,company,source_ledger):
  derive_metrics(rows)
  return {'ticker':t,'name':company['name'],'currency':company['currency'],'annual':rows[1:] if base else rows,'baseObservation':rows[0] if base else None,'accountingBasis':company.get('accountingBasis','Issuer annual reporting basis'),'backtestEligible':False,'cautions':company.get('cautions',[]),'structuralBreak':company.get('structuralBreak'),'coverage':company.get('coverage'),'primarySources':{k:{a:v for a,v in e.items() if a!='originalFile'} for k,e in source_ledger.items()}}
 
+
+def annual_refresh_row(company, facts, metadata, document_facts):
+    accession = metadata['accessionNumber']
+    period_end = metadata['reportDate']
+    currency = company['currency']
+    filing_date = metadata['filingDate']
+    source_url = metadata['sourceUrl']
+
+    def pick(tags, flow=False, period_start=None):
+        for tag in tags:
+            unit = 'shares' if 'Shares' in tag else currency
+            candidates = [entry for entry in facts.get(tag, {}).get('units', {}).get(unit, [])
+                          if entry.get('accn') == accession and entry.get('filed') == filing_date
+                          and entry.get('end') == period_end
+                          and (isannual(entry) if flow else not entry.get('start'))
+                          and (period_start is None or entry.get('start') == period_start)]
+            contexts = {(entry.get('start'), entry['val']) for entry in candidates}
+            if len(contexts) != 1:
+                continue
+            start, raw_value = next(iter(contexts))
+            qualified_tag = 'us-gaap:' + tag
+            doc_match = next((context for name, doc_start, doc_end, doc_value, context in document_facts
+                              if name == qualified_tag and doc_start == start and doc_end == period_end
+                              and doc_value == raw_value), None)
+            return {'value': raw_value / 1e6, 'rawValue': raw_value,
+                    'unit': 'million shares' if unit == 'shares' else f'{unit} millions',
+                    'tag': qualified_tag, 'locator': qualified_tag, 'periodStart': start,
+                    'periodEnd': period_end, 'filedAt': filing_date, 'accession': accession,
+                    'sourceUrl': source_url, 'sourceType': 'SEC standardized Company Facts / annual filing',
+                    'originalDocumentVerified': doc_match is not None, 'contextRef': doc_match}
+        return {'value': None, 'reason': 'No unambiguous mapped annual fact for this accession.',
+                'filedAt': filing_date, 'accession': accession, 'sourceUrl': source_url}
+
+    revenue = pick(FLOW['revenue'], flow=True)
+    if revenue['value'] is None:
+        raise ValueError(f'{company["ticker"]} {accession} is missing comparable full-year revenue')
+    start = revenue['periodStart']
+    fields = {key: pick(tags, flow=True, period_start=start) for key, tags in FLOW.items()}
+    fields.update({key: pick(tags) for key, tags in BAL.items()})
+    fields['revenue'] = revenue
+    if company['ticker'] == 'QCOM':
+        fields['debtCurrent'] = pick(['DebtCurrent'])  # Balance-sheet subtotal includes commercial paper.
+
+    def combine(key, parts, formula, operation):
+        if not all(fields[part]['value'] is not None for part in parts):
+            fields[key] = {'value': None, 'reason': 'At least one required source component is unavailable.'}
+            return
+        fields[key] = {'value': operation(*(fields[part]['value'] for part in parts)),
+                       'unit': f'{currency} millions', 'formula': formula, 'components': parts,
+                       'sourceUrls': sources(*(fields[part] for part in parts)), 'filedAt': filing_date,
+                       'sourceType': 'Derived from mapped SEC facts', 'reason': None}
+
+    debt_mappings = [
+        ('debtAndFinanceLeases',), ('longTermDebtAndFinanceLeasesCurrent', 'longTermDebtAndFinanceLeasesNoncurrent'),
+        ('longTermDebtCurrent', 'longTermDebtNoncurrent'), ('longTermDebtTotal',),
+    ]
+    if company['ticker'] == 'QCOM':
+        debt_mappings = [('debtCurrent', 'longTermDebtNoncurrent')]
+    debt_components = next((list(parts) for parts in debt_mappings
+                            if all(fields[part]['value'] is not None for part in parts)), [])
+    if debt_components and company['ticker'] == 'AAPL' and fields['commercialPaper']['value'] is not None:
+        debt_components.append('commercialPaper')
+    if debt_components:
+        combine('mappedDebt', debt_components, ' + '.join(debt_components), lambda *values: sum(values))
+        fields['mappedDebt']['note'] = 'Mapped annual funded-debt proxy. Classification of additional borrowings and finance leases depends on the issuer subtotal.'
+    else:
+        fields['mappedDebt'] = {'value': None, 'reason': 'No unambiguous debt subtotal for this accession.'}
+    combine('bookCapitalProxy', ['bookEquity', 'mappedDebt', 'cashAndEquivalents'],
+            'Book equity + mapped debt − cash and cash equivalents', lambda equity, debt, cash: equity + debt - cash)
+    previous = company['annual'][-1] if company['annual'] else company.get('baseObservation')
+    row = {'period': 'FY' + period_end[:4], 'periodStart': start, 'periodEnd': period_end,
+           'currency': currency, 'periodType': 'annual', 'facts': fields, 'metrics': {},
+           'filing': {'form': metadata['form'], 'accession': accession, 'filedAt': filing_date,
+                      'sourceUrl': source_url}}
+    previous_context = {k: previous[k] for k in ('periodStart', 'periodEnd', 'facts')} if previous else None
+    derive_metrics(([previous_context] if previous_context else []) + [row])
+    return row
+
+
+def refresh_existing_history(cache, path, cutoff):
+    history = json.loads(path.read_text())
+    if cutoff < history['asOf']:
+        raise ValueError('Refresh cutoff precedes the existing history cutoff')
+    changed = []
+    errors = []
+    annual_forms = {'10-K', '10-K/A', '20-F', '20-F/A', '40-F', '40-F/A'}
+    for ticker, company in history['companies'].items():
+        submission_path = cache / f'{ticker}-submissions.json'
+        if not submission_path.exists():
+            errors.append(f'{ticker}: missing SEC submissions')
+            continue
+        submissions = json.loads(submission_path.read_text())
+        recent = submissions['filings']['recent']
+        last_period = company['annual'][-1]['periodEnd'] if company['annual'] else ''
+        period_submissions = {}
+        columns = ('form', 'reportDate', 'filingDate', 'accessionNumber', 'primaryDocument')
+        for values in zip(*(recent[column] for column in columns), strict=True):
+            form, end, filed, accession, document = values
+            if form in annual_forms and last_period < end and end <= filed <= cutoff:
+                metadata = dict(zip(columns, values, strict=True))
+                metadata['sourceUrl'] = f'https://www.sec.gov/Archives/edgar/data/{int(submissions["cik"])}/{accession.replace("-", "")}/{document}'
+                period_submissions.setdefault(end, []).append(metadata)
+        if not period_submissions:
+            continue
+        company_facts = cache / f'{ticker}-facts.json'
+        if not company_facts.exists():
+            errors.append(f'{ticker}: missing SEC Company Facts for new annual period')
+            continue
+        facts = json.loads(company_facts.read_text())['facts'].get('us-gaap', {})
+        for end, filings in sorted(period_submissions.items()):
+            for metadata in sorted(filings, key=lambda f: f['filingDate'], reverse=True):
+                documents = (cache / f'{ticker}-{metadata["accessionNumber"]}.htm',
+                             cache / f'{ticker}-{metadata["primaryDocument"]}')
+                document = next((path for path in documents if path.is_file()), None)
+                document_facts = inline_rows(document) if document else []
+                try:
+                    row = annual_refresh_row(company, facts, metadata, document_facts)
+                except ValueError:
+                    continue  # Some amendments omit the actual financial statements.
+                company['annual'].append(row)
+                if len(company['annual']) > HISTORY_YEARS:
+                    company['baseObservation'] = company['annual'].pop(0)
+                describe_coverage(ticker, company)
+                changed.append((ticker, end, metadata['accessionNumber']))
+                break
+            else:
+                errors.append(f'{ticker} {end}: no mapped annual statement for the identified filing')
+    if errors:
+        raise ValueError('\n'.join(errors))
+    if changed:
+        history['asOf'] = cutoff
+        temp = path.with_suffix('.tmp')
+        temp.write_text(json.dumps(history, ensure_ascii=False, indent=2) + '\n')
+        temp.replace(path)
+        for ticker, end, accession in changed:
+            print(f'{ticker} {end} {accession}')
+    print(f'Added {len(changed)} annual observations')
+
+
 if __name__=='__main__':
+ if '--refresh' in sys.argv:
+  parser = argparse.ArgumentParser(description='Append newer fiscal years from a local SEC data cache.')
+  parser.add_argument('--refresh', action='store_true')
+  parser.add_argument('--cache', required=True, type=pathlib.Path)
+  parser.add_argument('--as-of', required=True, type=dt.date.fromisoformat)
+  parser.add_argument('--output', type=pathlib.Path, default=pathlib.Path(__file__).parents[1]/'dist/data/company-history.json')
+  args = parser.parse_args()
+  refresh_existing_history(args.cache, args.output, args.as_of.isoformat())
+  sys.exit(0)
  companies={t:build_company(t) for t in TICKERS}
  foreign=pathlib.Path(__file__).with_name('foreign-history-source.json')
  if not foreign.exists():foreign=pathlib.Path('/workspace/shared/valuation-data/foreign-assumption-history.json')

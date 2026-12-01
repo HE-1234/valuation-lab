@@ -3,19 +3,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {startStudio} from './v7-runtime-harness.mjs';
-import {calculateCurrent,currentSnapshot} from '../dist/current-model.js';
 import {growthChartData,updateProfitChart,renderApprovedEvidence} from '../dist/approved-charts.js';
 import {assumptionEvidence} from '../dist/assumption-history.js';
 import {distributionPreviewData} from '../dist/distribution-view.js';
 import {fixture} from './v7-simulation-harness.mjs';
 const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
-function current(h){const d=h.state(),c=h.library.companies.find(c=>c.ticker==='AAPL'),r=c.snapshots.find(r=>r.id===d.snapshotId);return calculateCurrent(currentSnapshot(c,r),d);}
+function current(h){h.flush();return h.mounts.at(-1).options.damodaranContext.baseValuation.forecast;}
 test('approved growth uses every exact model year through the stable endpoint in each supported path',async()=>{
  const h=await startStudio();
  for(const mode of ['legacy','immediate','maintain3','maintain5','annual3','annual5']){
   h.change('#growth-path-mode',mode);
-  for(const horizon of mode==='legacy'?[10]:[10,15,20]){
-   if(mode!=='legacy')h.change('#growth-maturity',String(horizon));
+  for(const horizon of mode==='legacy'?[10]:[10,12,15,20]){
+   if(mode!=='legacy')h.change('#guided-horizon',String(horizon));
    const value=current(h),columns=h.get('#approved-growth-path').querySelectorAll('[data-growth-year]');
    assert.equal(columns.length,horizon);assert.deepEqual(columns.map(n=>+n.dataset.growthYear),Array.from({length:horizon},(_,i)=>i+1));
    for(const [i,col]of columns.entries())assert.match(col.getAttribute('aria-label'),new RegExp(`Year ${i+1}:`));
@@ -24,18 +23,31 @@ test('approved growth uses every exact model year through the stable endpoint in
    else if(mode.startsWith('maintain'))assert.equal(columns[1].className,'approved-growth-column is-held');
    else assert.equal(columns[1].className,'approved-growth-column is-input');
    assert.ok(Math.abs(value.rows[horizon-1].growth-h.state().assumptions.terminalGrowth)<1e-12);
-   const d=growthChartData(value.rows,{stableYear:horizon,explicitYears:h.state().operatingProfile?.explicitYears});
-   assert.deepEqual(d.years.map(r=>r.value),value.rows.slice(0,horizon).map(r=>r.growth));
+   const chart=h.get('.growth-path-controls');
+   assert.equal(+chart.dataset.maxSet,horizon);
+   assert.deepEqual(JSON.parse(chart.dataset.path),value.rows.map(r=>Number(r.growth.toPrecision(10))));
   }
  }
 });
 test('approved growth keeps year identity through edits, rapid edits and horizon changes',async()=>{
- const h=await startStudio();h.change('#growth-path-mode','annual5');h.change('#growth-maturity','15');
+ const h=await startStudio();h.change('#growth-path-mode','annual5');h.change('#guided-horizon','15');
  const host=h.get('#approved-growth-path'),year5=h.get('[data-growth-year="5"]'),year6=h.get('[data-growth-year="6"]'),end15=h.get('[data-growth-year="15"]'),input=h.get('#growth-year-5');
  input.focus();const old=year6.querySelector('.approved-growth-bar').getAttribute('style');h.input('#growth-year-5','25');h.input('#growth-year-5','15');
  assert.equal(h.get('#growth-year-5'),input);assert.equal(h.focus(),input);assert.equal(h.get('[data-growth-year="5"]'),year5);assert.equal(h.get('[data-growth-year="6"]'),year6);assert.notEqual(year6.querySelector('.approved-growth-bar').getAttribute('style'),old);
- h.change('#growth-maturity','20');assert.equal(h.get('#approved-growth-path'),host);assert.equal(h.get('[data-growth-year="15"]'),end15);assert.equal(end15.className,'approved-growth-column is-fade');
- h.change('#growth-maturity','10');assert.equal(h.get('[data-growth-year="6"]'),year6);assert.equal(h.get('[data-growth-year="15"]'),null);
+ h.change('#guided-horizon','20');assert.equal(h.get('#approved-growth-path'),host);assert.equal(h.get('[data-growth-year="15"]'),end15);assert.equal(end15.className,'approved-growth-column is-fade');
+ h.change('#guided-horizon','10');assert.equal(h.get('[data-growth-year="6"]'),year6);assert.equal(h.get('[data-growth-year="15"]'),null);
+});
+test('approved growth chart shows the authored years, held rates and stable plateau independently of horizon',async()=>{
+ const h=await startStudio();h.change('#guided-horizon','12');h.change('#growth-path-mode','annual3');
+ h.input('#growth-year-3','15');h.change('#growth-maturity','9');h.change('#growth-fade-start','6');
+ const value=current(h),columns=h.get('#approved-growth-path').querySelectorAll('[data-growth-year]');
+ const kinds=columns.map(col=>col.className.replace('approved-growth-column is-',''));
+ assert.deepEqual(kinds,['input','input','input','held','held','held','fade','fade','stable','stable','stable','stable']);
+ assert.deepEqual(value.rows.slice(2,6).map(r=>r.growth),[.15,.15,.15,.15]);
+ assert.deepEqual(value.rows.slice(8).map(r=>r.growth),Array(4).fill(h.state().assumptions.terminalGrowth));
+ h.change('#growth-path-mode','full-explicit');h.input('#growth-year-12','10');
+ assert.equal(h.get('[data-growth-year="12"]').className,'approved-growth-column is-input');
+ assert.equal(current(h).rows[11].growth,.10);
 });
 test('approved growth signed common scale, zero and invalid/missing years are honest',()=>{
  const rows=[{year:1,growth:-.3},{year:2,growth:0},{year:3,growth:.025}],data=growthChartData(rows,{stableYear:3});
@@ -63,7 +75,7 @@ test('approved condensed history visibly retains actual comparability and range 
   assert.ok(html.includes(encode(e.summary)));
   if(e.coverage?.comparabilityNote)assert.ok(html.includes(encode(e.coverage.comparabilityNote)));
   if(e.range?.label)assert.ok(html.includes(encode(e.range.label)));
-  for(const r of e.series.slice(-5))if(r.rangeEligible===false||r.comparabilityNote){assert.match(html,/Comparability note/);assert.ok(html.includes(encode(r.comparabilityNote||'Excluded from the descriptive range.')));}
+  for(const r of e.series.slice(-5))if(r.rangeEligible===false||r.comparabilityNote){assert.match(html,/Comparability note/);assert.ok(html.includes(encode(r.comparabilityNote||r.detail||'Excluded from the descriptive range.')));}
  }
 });
 test('approved distribution shapes preserve bin identity and reflect current normalized driver density',()=>{

@@ -13,14 +13,18 @@ test('Guided offers the newest annual and later TTM, never YTD or duplicate acco
   assert.equal(bases[0].snapshotMode,'annual-reference',c.ticker);
   assert.equal(bases[0].periodEnd,c.snapshots.filter(s=>s.snapshotMode==='annual-reference').map(s=>s.periodEnd).sort().at(-1));
   if(bases.length===2){assert.equal(bases[1].snapshotMode,'ttm');assert.ok(bases[1].periodEnd>bases[0].periodEnd);}
+  assert.equal(bases.at(-1).id,c.currentSnapshotId,c.ticker);
  }
  const tsm=guidedBasesFor(universe.companies.find(c=>c.ticker==='TSM'));
  assert.ok(tsm.every(s=>!s.id.endsWith('-TIFRS')));
- for(const t of ['MSFT','COHR','LITE','MU'])assert.equal(guidedBasesFor(universe.companies.find(c=>c.ticker===t)).length,1,t);
+ for(const [ticker,expected] of Object.entries({MSFT:'MSFT-TTM-2026-09-30',COHR:'COHR-TTM-2026-09-30',LITE:'LITE-TTM-2026-09-26',MU:'MU-CURRENT-2026-09-03'})){
+  assert.equal(guidedBasesFor(universe.companies.find(c=>c.ticker===ticker)).at(-1).id,expected,ticker);
+ }
 });
 
 test('Native TWD share evidence never accepts a weighted average or unmatched denominator',()=>{
- const c=universe.companies.find(c=>c.ticker==='TSM'),raw=guidedBasesFor(c)[0];
+ const c=universe.companies.find(c=>c.ticker==='TSM'),raw=c.snapshots.find(s=>s.id==='TSM-ANNUAL-REFERENCE-2025-12-31');
+ assert.deepEqual({currency:c.referenceQuote.currency,date:c.referenceQuote.date},{currency:'TWD',date:'2026-12-01'});
  const snapshot=currentSnapshot(c,raw);
  assert.equal(nativeShareBasisVerified(snapshot),true);
  const wrong=structuredClone(snapshot);

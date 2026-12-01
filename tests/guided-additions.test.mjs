@@ -10,15 +10,32 @@ const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
 const u=read('../dist/data/current-universe.json'),cases=read('../dist/data/company-base-cases.json'),history=read('../dist/data/company-history.json');
 const tickers=['MA','SPGI','DUOL','RDDT','HOOD','RKLB','NKE','CMG','CRWD','PANW','BAM','APP','COST','QCOM'];
 const near=(a,b,tol=1e-7)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<tol*Math.max(1,Math.abs(b)),`${a} != ${b}`);
-function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),r=guidedBasesFor(c).find(r=>r.snapshotMode===mode)||guidedBasesFor(c)[0],s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
-test('fourteen requested additions offer 26 dated bases without duplicate MCD or MRVL',()=>{
+function reviewedBases(c){
+ const record=cases.companies[c.ticker];
+ const ids=[record.snapshotId,...Object.keys(record.bySnapshot??{})];
+ return ids.map(id=>{const base=c.snapshots.find(row=>row.id===id);assert.ok(base,id);assert.ok(base.filedAt<='2026-10-21',id);return base;});
+}
+function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),bases=reviewedBases(c),r=bases.find(r=>r.snapshotMode===mode)||bases[0],s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
+test('fourteen requested additions retain 26 reviewed October bases beside the latest filings',()=>{
  assert.equal(u.companies.length,56);let bases=0;
  for(const t of [...tickers,'MCD','MRVL'])assert.equal(u.companies.filter(c=>c.ticker===t).length,1,t);
- for(const t of tickers){const {c}=fixture(t);for(const r of guidedBasesFor(c)){const d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';assert.equal(d.assumptionProvenance.kind,'researched-base-case',r.id);assert.ok(Number.isFinite(calculateCurrent(currentSnapshot(c,r),d).perShare),r.id);bases++;}}
- assert.equal(bases,26);for(const t of ['COST','PANW'])assert.equal(guidedBasesFor(fixture(t).c).length,1);
+ for(const t of tickers){const {c}=fixture(t);for(const r of reviewedBases(c)){const d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';assert.equal(d.assumptionProvenance.kind,'researched-base-case',r.id);assert.ok(Number.isFinite(calculateCurrent(currentSnapshot(c,r),d).perShare),r.id);bases++;}assert.equal(guidedBasesFor(c).at(-1).id,c.currentSnapshotId);}
+ assert.equal(bases,26);for(const t of ['COST','PANW'])assert.equal(reviewedBases(fixture(t).c).length,1);
 });
-test('all new TTM flows recompute from the dated annual and comparable YTD components',()=>{
- for(const t of tickers){const source=read(`../scripts/guided-filing-data/${t}.json`);for(const [kind,s]of Object.entries(source.snapshots)){assert.ok(s.filedAt<='2026-10-21');if(kind!=='ttm')continue;const x=s.ttmComponents;near(s.revenue,x.annualRevenue+x.ytdRevenue-x.priorYtdRevenue);near(s.operatingIncome,x.annualOperatingIncome+x.ytdOperatingIncome-x.priorYtdOperatingIncome);}}
+test('refreshed TTM flows recompute from the dated annual and comparable YTD components',()=>{
+ for(const t of tickers){
+  const c=u.companies.find(row=>row.ticker===t),source=read(`../scripts/guided-filing-data/${t}.json`);
+  const {annual,ttm}=source.snapshots;
+  for(const row of [annual,ttm])assert.ok(row.filedAt<=u.asOf,t);
+  const x=ttm.ttmComponents;
+  near(ttm.revenue,x.annualRevenue+x.ytdRevenue-x.priorYtdRevenue);
+  near(ttm.operatingIncome,x.annualOperatingIncome+x.ytdOperatingIncome-x.priorYtdOperatingIncome);
+  const latest=guidedBasesFor(c).at(-1);
+  const reported=latest.snapshotMode==='ttm'?ttm:annual;
+  assert.equal(latest.accession,reported.accession,t);
+  near(latest.revenue,reported.revenue);
+  near(latest.EBIT,reported.operatingIncome);
+ }
 });
 function equityOracle(s,d){const a=d.assumptions;let revenue=s.revenue,disc=1,pv=0;const start=s.ebit/s.revenue;for(let y=1;y<=10;y++){const g=a.growth+(a.terminalGrowth-a.growth)*(y-1)/9,next=revenue*(1+g),earnings=next*(start+(a.targetMargin-start)*y/10);const tax=Math.max(0,earnings)*a.tax,newEquity=Math.max(0,(next-revenue)/a.salesCapital);disc*=1+a.wacc;pv+=(earnings-tax-newEquity)/disc;revenue=next;}const terminalIncome=revenue*(1+a.terminalGrowth)*a.targetMargin*(1-a.tax);return (pv+terminalIncome*(1-a.terminalGrowth/a.terminalROIC)/(a.wacc-a.terminalGrowth)/disc+s.cash+a.otherAssets-s.debt-a.otherClaims)/s.shares;}
 test('HOOD and BAM use shareholder earnings, required equity and cost of equity with an independent cash-flow oracle',()=>{
@@ -38,10 +55,10 @@ test('RKLB keeps preferred, future forward shares, proceeds and convertible alte
  const variants=claimsSensitivity(s,high);assert.ok(variants.every(x=>Number.isFinite(x.perShare)));assert.ok(variants.find(x=>x.changes.forwardProceeds==='maximum').perShare>highValue.perShare);
 });
 test('RKLB capped-call and conversion allocation matches 324 independent closed-form cases',()=>{
- const source=read('../scripts/guided-filing-data/RKLB.json'),meta=read('../scripts/guided-filing-data/additions/RKLB.json');
+ const meta=read('../scripts/guided-filing-data/additions/RKLB.json');
  function exact(E,N,C,method){if(method==='omit')return Math.max(0,E/N);if(method==='maximum-payoff')return Math.max(0,(E+C.shares*(C.cap-C.strike))/N);if(E<=0)return 0;let p=E/N;if(p<=C.strike)return p;p=(E-C.shares*C.strike)/(N-C.shares);if(p<=C.cap)return p;return (E+C.shares*(C.cap-C.strike))/N;}
  let count=0;
- for(const kind of ['annual','ttm']){const s=source.snapshots[kind],p=meta.claimsPolicy[kind],snap={cash:s.cashAndEquivalents+s.shortTermInvestments,debt:(s.debtCurrent??meta.modelProxies[kind].debtCurrent.value)+s.debtNoncurrent},def={commonShares:s.sharesOutstanding,employeeAwardShares:s.unvestedRSUs,commonEquivalentShares:p.commonEquivalentShares,fixedClaims:p.fixedClaims,optionTranches:[],convertibleScenarios:p.convertibleScenarios,cappedCalls:p.cappedCalls,forwardSettlement:p.forwardSettlement,cautions:[],sources:[]};
+ for(const kind of ['annual','ttm']){const s=fixture('RKLB',kind==='annual'?'annual-reference':'ttm').r.facts,p=meta.claimsPolicy[kind],snap={cash:s.cashAndEquivalents+s.shortTermInvestments,debt:(s.debtCurrent??meta.modelProxies[kind].debtCurrent.value)+s.debtNoncurrent},def={commonShares:s.periodEndShares,employeeAwardShares:s.unvestedNonOptionAwards,commonEquivalentShares:p.commonEquivalentShares,fixedClaims:p.fixedClaims,optionTranches:[],convertibleScenarios:p.convertibleScenarios,cappedCalls:p.cappedCalls,forwardSettlement:p.forwardSettlement,cautions:[],sources:[]};
   for(const EV of [-4000,-2500,-1500,0,1000,2000,3000,5000,15000])for(const method of ['intrinsic','omit','maximum-payoff'])for(const forward of ['minimum','maximum'])for(const choice of ['holder-choice','principal-only','if-converted']){
    const c={...resolvedDefaults(def),cappedCallTreatment:method,forwardProceeds:forward,convertibleCase:choice},v={enterprise:EV,assumptions:{otherAssets:s.longTermInvestments,otherClaims:0}},got=valueResolvedClaims(v,snap,{claims:c},def);
    const N=def.commonShares+def.employeeAwardShares+def.commonEquivalentShares+(p.forwardSettlement?.shares||0),F=p.forwardSettlement?.[forward==='maximum'?'presentValueMax':'presentValueMin']||0,before=EV+snap.cash+s.longTermInvestments-snap.debt-p.fixedClaims+F,cv=p.convertibleScenarios[0];

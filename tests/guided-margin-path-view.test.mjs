@@ -10,5 +10,7 @@ test('Guided phases keep scalar terminal source, precision, actual peak chart, a
 });
 test('Guided phase timing edits keep input mounted and growth-independent terminal date',async()=>{
  const h=await startStudio();h.step(3);h.change('#guided-margin-mode','phased');const el=h.get('#guided-margin-terminalYear');el.focus();h.input('#guided-margin-terminalYear','18');assert.equal(h.get('#guided-margin-terminalYear'),el);assert.equal(h.focus(),el);assert.equal(h.state().marginPath.terminalYear,18);
- h.step(2);h.change('#growth-path-mode','maintain5');h.change('#growth-maturity','20');assert.equal(h.state().marginPath.terminalYear,18);h.step(3);assert.match(h.get('#guided-margin-chart').textContent,/Year 20/);
+ h.step(2);h.change('#growth-path-mode','maintain5');h.change('#guided-horizon','20');h.change('#growth-maturity','15');
+ assert.equal(h.state().assumptions.years,20);assert.equal(h.state().damodaran.growth.maturityYear,15);
+ assert.equal(h.state().marginPath.terminalYear,18);h.step(3);assert.match(h.get('#guided-margin-chart').textContent,/Year 20/);
 });

@@ -17,7 +17,8 @@ function claimsFor(entry,id){
 
 /** The two filed bases for a company, newest annual report and newest TTM. */
 export function filedBasesFor(ticker,{universe,cases}){
- const company=universe?.companies?.find(c=>c.ticker===ticker);if(!company)return [];
+ const company=Array.isArray(universe?.companies)?universe.companies.find(row=>row?.ticker===ticker):null;
+ if(!Array.isArray(company?.snapshots))return [];
  const entry=cases?.companies?.[ticker],usable=s=>finite(s.revenue)&&s.revenue>0&&/^\d{4}-\d{2}-\d{2}$/.test(s.periodEnd||'');
  const pick=mode=>company.snapshots.filter(s=>s.snapshotMode===mode&&usable(s)).sort((a,b)=>(b.periodEnd>a.periodEnd)-(b.periodEnd<a.periodEnd)||(finite(b.cash)-finite(a.cash)))[0];
  const annual=pick('annual-reference'),ttm=pick('ttm');

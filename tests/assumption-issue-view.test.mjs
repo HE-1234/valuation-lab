@@ -3,12 +3,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {startStudio} from './v7-runtime-harness.mjs';
+import {guidedBasesFor} from '../dist/guided-bases.js';
 const css=fs.readFileSync(new URL('../dist/style.css',import.meta.url),'utf8')+'\n'+fs.readFileSync(new URL('../dist/studio.css',import.meta.url),'utf8');
-const errorText=h=>h.get('.valuation-unavailable')?.querySelector('p')?.textContent;
 const checkIssue=h=>{
- const message=errorText(h),issue=h.get('#assumption-issue');
- assert.equal(issue.hidden,!message);
- assert.equal(h.get('#assumption-issue-message').textContent,message||'');
+ const blocked=h.get('.valuation-unavailable'),issue=h.get('#assumption-issue');
+ const message=h.get('#assumption-issue-message').textContent;
+ assert.equal(issue.hidden,!blocked);
+ if(!blocked){assert.equal(message,'');return;}
+ const guardrails=blocked.querySelectorAll('[data-severity="error"]');
+ if(guardrails.length){
+  assert.deepEqual([...new Set(message.match(/G-\d\d/g))],guardrails.map(badge=>badge.querySelector('b').textContent));
+ }else{
+  assert.equal(message,blocked.querySelector('p').textContent);
+ }
 };
 
 test('assumption issue: nearby hidden feedback adds no controls or duplicate live region',async()=>{
@@ -33,7 +40,7 @@ test('assumption issue: invalid editing and recovery mirror the existing result 
  h.step(5);const wacc=h.get('#g-wacc');wacc.focus();h.input('#g-wacc','1');checkIssue(h);
  assert.equal(issue.hidden,false);assert.match(h.get('#assumption-issue-message').textContent,/WACC|growth/i);
  h.input('#g-wacc','10');checkIssue(h);assert.equal(h.get('#g-wacc'),wacc);assert.equal(h.focus(),wacc);
- assert.equal(h.app.querySelectorAll('[type="checkbox"]').length,0);
+ assert.equal(issue.querySelectorAll('[type="checkbox"]').length,0);
 });
 
 test('assumption issue: category navigation retains the current issue and saved user values',async()=>{
@@ -52,19 +59,25 @@ test('assumption issue: all company baselines mirror existing source/model gates
  const h=await startStudio();
  for(const company of h.library.companies){
   h.change('#current-company',company.ticker);
-  for(const snapshot of company.snapshots){h.change('#current-snapshot',snapshot.id);checkIssue(h);}
+  for(const snapshot of guidedBasesFor(company)){h.change('#current-snapshot',snapshot.id);checkIssue(h);}
  }
- for(const ticker of ['TSM','NBIS']){h.change('#current-company',ticker);checkIssue(h);assert.equal(h.get('#assumption-issue').hidden,false);assert.equal(h.get('#simulation-lab').innerHTML,'');}
+ for(const ticker of ['TSM','NBIS']){
+  h.change('#current-company',ticker);checkIssue(h);
+  assert.ok(Number.isFinite(JSON.parse(h.get('#guided-results').getAttribute('data-bridge')).perShare));
+ }
  h.change('#current-company','AAPL');checkIssue(h);assert.equal(h.get('#assumption-issue').hidden,true);
+ const bridge=JSON.parse(h.get('#guided-results').getAttribute('data-bridge'));
+ assert.ok(Number.isFinite(bridge.enterprise));assert.equal(bridge.perShare,null);
 });
 
-test('assumption issue: AAOI and Alphabet claims keep their existing validation and recovery',async()=>{
+test('assumption issue: shared claim editor preserves focus, validates and recovers',async()=>{
  const h=await startStudio();
- for(const [ticker,key]of [['AAOI','noteFairValue'],['GOOG','noncontrollingClaim']]){
+ for(const ticker of ['AAOI','GOOG']){
   h.change('#current-company',ticker);h.step(6);checkIssue(h);assert.equal(h.get('#assumption-issue').hidden,true);
-  const input=h.get('#claim-'+key),prior=input.value;input.focus();h.input('#claim-'+key,'-1');checkIssue(h);
-  assert.equal(h.get('#assumption-issue').hidden,false);assert.equal(h.get('#claim-'+key),input);assert.equal(h.focus(),input);assert.equal(h.get('#simulation-lab').innerHTML,'');
-  h.input('#claim-'+key,prior);h.flush();checkIssue(h);assert.equal(h.get('#assumption-issue').hidden,true);assert.ok(h.get('.claims-result-note'));
+  const input=h.get('#g-otherClaims'),prior=input.value;input.focus();h.input('#g-otherClaims','-1');checkIssue(h);
+  assert.equal(h.get('#assumption-issue').hidden,false);assert.equal(h.get('#g-otherClaims'),input);assert.equal(h.focus(),input);assert.equal(h.get('#simulation-lab').innerHTML,'');
+  h.input('#g-otherClaims',prior);h.flush();checkIssue(h);assert.equal(h.get('#assumption-issue').hidden,true);
+  assert.equal(h.get('#g-otherClaims'),input);assert.equal(h.focus(),input);
  }
 });
 

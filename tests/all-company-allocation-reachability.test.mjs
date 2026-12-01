@@ -1,23 +1,83 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {calculateResearchOperating,researchTimingResult} from '../dist/research-model.js';import {calculateResearchBridge} from '../dist/research-claims.js';
-import {createAnalystAllocationState,getAnalystAllocationDefinition,calculateAnalystAllocation} from '../dist/analyst-conditional-allocation.js';
-import {simulateResearch} from '../dist/research-simulation.js';
-import {allocateNvmiCommon} from '../dist/nvmi-conditional-allocation.js';
-import {startResearchWorkspace} from './research-workspace-harness.mjs';
-import {incrementalPackages} from '../dist/incremental-registry.js';
-test('all30 researched operating values remain finite; exactly5 need explicit unknown claims and NVMI existing opt-in works',async()=>{
- const w=await startResearchWorkspace({catalogBundle:JSON.parse(fs.readFileSync(new URL('../dist/data/atlas-company-catalog-v1.json',import.meta.url))),incrementalBundle:incrementalPackages});
- const tickers=w.root.querySelectorAll('[data-research-company]').map(x=>x.getAttribute('data-research-company'));
- assert.equal(tickers.length,36);assert.deepEqual(tickers.slice(-6),['CEVA','RMBS','UMC','MCD','UBER','NFLX']);
- const priorTickers=tickers.filter(t=>t!=='CEVA'&&t!=='RMBS'&&t!=='UMC'&&t!=='MCD'&&t!=='UBER'&&t!=='NFLX');
- let defaultCommon=0,unknownGroups=0,conditionalReachable=0;assert.equal(priorTickers.length,30);
- for(const ticker of priorTickers){w.choose(ticker);const d=structuredClone(w.getState().draft),operating=calculateResearchOperating(d),timing=researchTimingResult(d,operating);assert.ok(Number.isFinite(operating.enterprise),d.ticker);const bridge=calculateResearchBridge(d,timing.enterprise,{...(d.bridgeInputs||{}),calculationDate:timing.date});
-  const definition=getAnalystAllocationDefinition(d.ticker);
-  if(definition){unknownGroups++;assert.equal(bridge.perShare,null,d.ticker);const state=createAnalystAllocationState(d.ticker),blank=calculateAnalystAllocation(d,timing,state);assert.equal(blank.status,'incomplete',d.ticker);assert.ok(blank.missing.length>0);assert.ok(definition.fields.filter(f=>f.default===null).every(f=>blank.missing.includes(f.key)));assert.ok(definition.fields.every(f=>f.label.length===2&&f.provenance.length===2));
-   // Synthetic test values only: never persisted or loaded as research defaults.
-   for(const key of blank.missing)state.inputs[key]=1;const explicit=calculateAnalystAllocation(d,timing,state);assert.ok(['analyst-conditional','no-positive-common'].includes(explicit.status),JSON.stringify({ticker:d.ticker,errors:explicit.errors}));assert.ok(Number.isFinite(explicit.signedResidualPerShare));conditionalReachable++;const config={...d.researchSimulationConfig,trials:3,seed:'allocation-EV-only-'+d.ticker};const originalMC=simulateResearch(d,config),conditionalMC=simulateResearch({...d,analystConditionalAllocation:state},config);assert.deepEqual(conditionalMC,originalMC,d.ticker+' optional allocation cannot alter Monte Carlo');assert.equal(conditionalMC.perShare.accepted,0,d.ticker);assert.equal(calculateResearchBridge(d,timing.enterprise,{...(d.bridgeInputs||{}),calculationDate:timing.date}).perShare,null);
-  }else if(d.ticker==='NVMI'){assert.equal(bridge.perShare,null);const optional=allocateNvmiCommon(operating.enterprise);assert.ok(Math.abs(optional.perShare-154.26720189007807)<1e-8);conditionalReachable++;}
-  else{assert.ok(Number.isFinite(bridge.perShare),d.ticker);defaultCommon++;}
- }
- w.destroy();assert.equal(defaultCommon,24);assert.equal(unknownGroups,5);assert.equal(conditionalReachable,6);
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { annualCasesFromUniverse, fetchReviewedAnnualCases } from '../dist/annual-company-library.js';
+import {
+  calculateGuidedDamodaran,
+  defaultDamodaranGrowth,
+  guidedDamodaranContext,
+  safeDraft,
+} from '../dist/current-model.js';
+import { calculateResearchOperating, researchDraftFor, setResearchDamodaranContext } from '../dist/research-model.js';
+
+const read = path => JSON.parse(readFileSync(new URL(path, new URL('../dist/', import.meta.url))));
+const data = name => read(`data/${name}.json`);
+const universe = data('current-universe');
+const referenceTables = data('damodaran-reference-tables');
+const history = data('company-history');
+const baseCases = data('company-base-cases');
+const missingBridgeFacts = ['missing-market-debt', 'missing-cash', 'missing-primary-shares'];
+
+function assertValuation(company, snapshot, horizon, valuation) {
+  const ticker = company.ticker;
+  const { cleanBase, forecast, equityBridge, guardrails, referenceQuote } = valuation;
+  assert.ok(Math.abs(cleanBase.revenue0 - snapshot.revenue) <= Math.abs(snapshot.revenue) * 1e-10, ticker);
+  assert.equal(forecast.rows.length, horizon, ticker);
+  assert.ok(Number.isFinite(forecast.goingConcernEV), ticker);
+  assert.equal(equityBridge.goingConcernEV, forecast.goingConcernEV, ticker);
+  assert.equal(guardrails.hasBlockingErrors, false, ticker);
+  assert.equal(referenceQuote.date, company.referenceQuote.date, ticker);
+  assert.equal(referenceQuote.currency, company.currency, ticker);
+  if (equityBridge.perShare === null) {
+    assert.ok(equityBridge.warnings.some(warning => missingBridgeFacts.includes(warning)), ticker);
+    assert.equal(equityBridge.rawPerShare, null, ticker);
+    return false;
+  }
+  assert.ok(Number.isFinite(equityBridge.perShare) && equityBridge.perShare >= 0, ticker);
+  return true;
+}
+
+function checkUniverse(valuationFor) {
+  assert.equal(universe.companies.length, 56);
+  const outcomes = universe.companies.map(company => {
+    const snapshot = company.snapshots.find(row => row.id === company.currentSnapshotId);
+    assert.ok(snapshot, company.ticker);
+    const original = structuredClone(snapshot);
+    const { valuation, horizon } = valuationFor(company, snapshot, history.companies[company.ticker]?.annual);
+    const complete = assertValuation(company, snapshot, horizon, valuation);
+    assert.deepEqual(snapshot, original, company.ticker);
+    return complete;
+  });
+  assert.ok(outcomes.includes(true) && outcomes.includes(false));
+}
+
+test('every Guided company reaches the unified forecast and withholds incomplete per-share bridges', () => {
+  checkUniverse((company, snapshot, historyAnnualRows) => {
+    const draft = safeDraft(null, company, snapshot, { baseCases });
+    draft.cutoff = universe.asOf;
+    draft.assumptions.terminalGrowth = defaultDamodaranGrowth(company, referenceTables, draft.assumptions.terminalGrowth);
+    const context = guidedDamodaranContext(company, snapshot, draft, { referenceTables, historyAnnualRows });
+    const result = calculateGuidedDamodaran(context, draft);
+    return { valuation: result.damodaran, horizon: draft.assumptions.years };
+  });
+});
+
+test('every Year-by-year company uses the same current filing and its explicit analyst schedule', async () => {
+  const originalCases = data('renewed-research-2026-10-17/cases');
+  const reviewedCases = await fetchReviewedAnnualCases(async path => ({ ok: true, json: async () => read(path) }));
+  const cases = new Map(annualCasesFromUniverse(universe, originalCases, { reviewedCases, baseCases, referenceTables })
+    .map(annualCase => [annualCase.ticker, annualCase]));
+  checkUniverse((company, snapshot, historyAnnualRows) => {
+    const annualCase = cases.get(company.ticker);
+    assert.ok(annualCase, company.ticker);
+    const draft = researchDraftFor(annualCase);
+    setResearchDamodaranContext(draft, { snapshot, company, historyAnnualRows, referenceTables });
+    const { valuation } = calculateResearchOperating(draft);
+    assert.ok(valuation, company.ticker);
+    for (const [index, row] of draft.annual.entries()) {
+      assert.ok(Math.abs(valuation.forecast.rows[index].revenue - row.revenue) <= Math.abs(row.revenue) * 1e-10, company.ticker);
+      assert.equal(valuation.forecast.rows[index].reinvestment, row.reinvestment, company.ticker);
+    }
+    return { valuation, horizon: draft.annual.length };
+  });
 });

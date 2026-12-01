@@ -35,8 +35,8 @@ function choices(h) {
 }
 function reveal(node){for(let n=node.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;}
 
-for(const phone of [false,true])test(`Edit opens UMC terminal disclosure and focuses shipped checked radio (${phone?'phone':'desktop'})`,async()=>{
- const h=guideFixture({research:true,ticker:'UMC',phone});
+for(const phone of [false,true])test(`Edit opens AAPL terminal disclosure and focuses shipped checked radio (${phone?'phone':'desktop'})`,async()=>{
+ const h=guideFixture({research:true,ticker:'AAPL',phone});
  try{
   h.get('#mc-tab-taxTerminal').click();await h.flush();
   const api=choices(h),field=h.get('#mc-terminal-growth-type'),section=field.closest('details');
@@ -62,7 +62,7 @@ for(const phone of [false,true])test(`Edit opens UMC terminal disclosure and foc
 });
 
 for(const phone of [false,true])test(`Legacy terminal guide keeps context without an unavailable Edit (${phone?'phone':'desktop'})`,async()=>{
- const h=guideFixture({research:true,ticker:'UMC',phone});
+ const h=guideFixture({research:true,ticker:'AAPL',phone});
  try{
   h.get('#mc-tab-growthPremium').click();await h.flush();
   h.get('#mc-growth-method').value='legacy';h.get('#mc-growth-method').dispatch('change');await h.flush();
@@ -88,7 +88,7 @@ for(const phone of [false,true])test(`Legacy terminal guide keeps context withou
 });
 
 async function terminalFixture(){
- const h=guideFixture({research:true,ticker:'UMC'});
+ const h=guideFixture({research:true,ticker:'AAPL'});
  h.get('#mc-tab-taxTerminal').click();await h.flush();
  const api=choices(h),field=h.get('#mc-terminal-growth-type'),section=field.closest('details');
  const group=api.buildChoice(field),chosen=group.querySelector('[aria-checked="true"]');

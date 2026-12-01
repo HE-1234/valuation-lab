@@ -1,11 +1,8 @@
-import {reverseMethodologyDocumentation} from './simulation-methodology-preservation.mjs';
 // Synthetic-DOM recovery and presentation checks; not browser geometry or AT certification.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {preservedV87Fs as fs} from './guided-company-preservation.mjs';
-import {execFileSync} from 'node:child_process';
 import {startResearchWorkspace} from './research-workspace-harness.mjs';
-import {incrementalPackages} from '../dist/incremental-registry.js';
+import {startFiledAnnualWorkspace} from './damodaran-workspace-fixture.mjs';
 import {setLocale,clearTranslationDiagnostics,getMissingTranslations} from '../dist/i18n.js';
 import {localizeAnnualPresentation} from '../dist/annual-localization.js';
 
@@ -13,7 +10,6 @@ const menu=h=>h.get('.research-action-menu');
 const summary=h=>menu(h).querySelector('summary');
 const edit=h=>h.get('[data-research-action="undo-edit"]');
 const undo=h=>h.get('[data-research-action="undo"]');
-const catalogBundle=JSON.parse(fs.readFileSync(new URL('../dist/data/atlas-company-catalog-v1.json',import.meta.url)));
 const enhanceDOM=root=>{
  const proto=Object.getPrototypeOf(root),query=proto.querySelectorAll;
  proto.querySelectorAll=function(selector){return [...new Set(selector.split(',').flatMap(part=>query.call(this,part.trim())))];};
@@ -59,10 +55,10 @@ test('case recovery: operating-only reload uses the same visible recovery cue an
  }finally{h.destroy();}
 });
 
-test('case recovery: named incremental scenarios expose the cue without changing full-case recovery',async()=>{
- const h=await startResearchWorkspace({catalogBundle,incrementalBundle:incrementalPackages});try{
+test('case recovery: named company reloads expose the cue without changing full-case recovery',async()=>{
+ const h=await startFiledAnnualWorkspace();try{
   for(const ticker of ['KLAC','AMAT','LRCX','ASML','FN','CDNS','SNPS']){
-   h.choose(ticker);const prior=h.getState().draft,button=h.get('[data-research-action="incremental-alternative"]')||h.get('[data-research-action="incremental-downside"]');assert.ok(button,ticker);
+   h.choose(ticker);h.input('#annual-year-revenue','612345.678901');const prior=h.getState().draft,button=h.get('[data-research-action="load"]');assert.ok(button,ticker);
    button.click();assert.equal(summary(h).textContent,'Case actions · Undo available',ticker);assert.equal(edit(h).disabled,true);assert.equal(undo(h).disabled,false);
    h.action('undo');assert.deepEqual(h.getState().draft,prior,ticker);assert.equal(summary(h).textContent,'Case actions');
   }
@@ -79,14 +75,4 @@ test('case recovery: live bilingual wording preserves disclosure, input nodes, f
   setLocale('en');assert.equal(node.textContent,'Case actions · Undo available');h.action('undo');setLocale('zh-Hans');assert.equal(summary(h).textContent,'案例操作');assert.equal(undo(h).disabled,true);
   assert.deepEqual(getMissingTranslations().filter(x=>x.key.startsWith('annual.')),[]);
  }finally{setLocale('en');h.destroy();}
-});
-
-test('case recovery: every V53 shipped byte is unchanged after reversing four wording substitutions and exact evidence/simulation-focus hooks',()=>{
- const cwd=new URL('..',import.meta.url),baseline='b687a7f',hooks=JSON.parse(fs.readFileSync(new URL('./fixtures/reference-defaults-reviewed-hooks.json',import.meta.url))).files;
- const files=execFileSync('git',['ls-tree','-r','--name-only',baseline,'dist'],{cwd,encoding:'utf8'}).trim().split('\n');let count=0;
- for(const path of files){let actual=reverseMethodologyDocumentation(path,fs.readFileSync(new URL('../'+path,import.meta.url)));const approved=(hooks[path]||[]).filter(h=>['case-recovery-discoverability','evidence-focus-recovery','simulation-focus-continuity','simulation-replay-focus','learn-question-visibility'].includes(h.change));
-  if(approved.length){let source=actual.toString();for(const h of approved){assert.equal(source.split(h.reviewedAdditiveLine).length-1,1,path);source=source.replace(h.reviewedAdditiveLine,h.originalLine);if(h.change==='case-recovery-discoverability')count++;}actual=Buffer.from(source);}
-  assert.deepEqual(actual,execFileSync('git',['show',baseline+':'+path],{cwd,maxBuffer:20e6}),path);
- }
- assert.equal(count,4);assert.ok(files.length>150);
 });
