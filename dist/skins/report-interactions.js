@@ -5,8 +5,8 @@
 const root = document.documentElement;
 // The few words this layer writes itself, in both languages.
 const COPY = {
-  en: {full: 'Full history ↗', you: 'You {v}', same: 'same as you', above: 'you are {v} above', below: 'you are {v} below', pts: ' pts', fallback: 'Reported history'},
-  'zh-Hans': {full: '完整历史资料 ↗', you: '你 {v}', same: '与你的假设相同', above: '你的假设高出 {v}', below: '你的假设低了 {v}', pts: ' 个百分点', fallback: '申报历史资料'}
+  en: {full: 'Full history ↗', you: 'You {v}', same: 'same as you', above: 'you are {v} above', below: 'you are {v} below', pts: ' pts', fallback: 'Reported history', counted: 'already counted in the bridge below', extraOnly: 'Context only · enter extra items, not this balance'},
+  'zh-Hans': {full: '完整历史资料 ↗', you: '你 {v}', same: '与你的假设相同', above: '你的假设高出 {v}', below: '你的假设低了 {v}', pts: ' 个百分点', fallback: '申报历史资料', counted: '已计入下方来源调节', extraOnly: '仅供参考 · 只输入额外项目，勿重复输入此余额'}
 };
 // This file also runs as a plain script in tests, so it reads the page language rather than importing i18n.
 const say = (k, v = '') => (COPY[document.documentElement.lang] || COPY.en)[k].replace('{v}', v);
@@ -203,7 +203,9 @@ function drawHistory(card) {
     (help || card.lastElementChild)?.after(strip);
   }
   const W = 240, H = 64, pad = 2;
-  const lo = Math.min(0, ...vals, user), hi = Math.max(0, ...vals, user);
+  const bridgeExtra = !!card.querySelector('#g-otherAssets, #g-otherClaims');
+  const scaled = bridgeExtra ? vals : [...vals, user];
+  const lo = Math.min(0, ...scaled), hi = Math.max(0, ...scaled);
   const y = v => pad + (H - pad * 2) * (1 - (v - lo) / ((hi - lo) || 1));
   const bw = W / points.length;
   const bars = points.map((p, i) => {
@@ -213,6 +215,24 @@ function drawHistory(card) {
   const uy = y(user).toFixed(1);
   const dec = decimals(input.step || 1);
   const above = user - latest.value;
+  // Bridge extras (other assets / other claims) are added on top of the cash and
+  // debt the source bridge already counts, so the reported balance is context,
+  // not a target: no "you" line and no above/below comparison.
+  if (bridgeExtra) {
+    strip.classList.add('is-context');
+    strip.innerHTML = `
+    <span class="rx-history-head"><span>${measure}</span><span class="rx-history-open">${historyButton ? say('full') : ''}</span></span>
+    <span class="rx-history-plot">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" x2="${W}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" class="rx-zero"/>
+        ${bars}
+      </svg>
+    </span>
+    <span class="rx-history-foot"><span>${short(points[0].label)}</span><span>${short(latest.label)} <b>${display(latest.value)}${unit}</b> · ${say('counted')}</span></span>
+    <span class="rx-history-note">${say('extraOnly')}</span>`;
+    return;
+  }
+  strip.classList.remove('is-context');
   strip.innerHTML = `
     <span class="rx-history-head"><span>${measure}</span><span class="rx-history-open">${historyButton ? say('full') : ''}</span></span>
     <span class="rx-history-plot">

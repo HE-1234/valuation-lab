@@ -378,6 +378,9 @@
   & .rx-history:hover .rx-history-open { opacity: 1; translate: 0 0; }
   & .rx-history-foot b { color: var(--ink); font-weight: 650; }
   & .rx-history-foot > :last-child { text-align: right; }
+  /* Bridge extras: the balance is already counted, so it reads as quiet context. */
+  & .rx-history.is-context rect.is-latest { fill: var(--history-mark-strong); opacity: .75; }
+  & .rx-history-note { display: block; padding-top: 6px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.4; color: var(--muted); }
   & .rx-history-plot { position: relative; display: block; height: 64px; }
   & .rx-history svg { display: block; width: 100%; height: 100%; overflow: visible; }
   & .rx-history rect { fill: var(--history-mark-strong); opacity: .55; transition: opacity 160ms; }
