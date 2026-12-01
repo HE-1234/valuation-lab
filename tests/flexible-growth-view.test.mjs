@@ -35,9 +35,11 @@ test('flexible view: the default holds five years and horizon stays independent 
  assert.match(h.get('#growth-scale').textContent,/In year 9/);
  assert.match(h.get('#growth-scale').textContent,/Forecast net reinvestment totals/);
  assert.match(h.get('#growth-scale').textContent,/Mature marginal ROIC/);
+ // A maturity year (up to 15) past the horizon extends the forecast to reach it.
  h.change('#growth-maturity',13);
- assert.equal(h.get('#growth-maturity').value,'9');
- assert.equal(h.state().assumptions.years,12);
+ assert.equal(h.get('#growth-maturity').value,'13');
+ assert.equal(h.state().assumptions.years,13);
+ assert.equal(h.state().damodaran.growth.maturityYear??h.state().assumptions.years,13);
 });
 
 test('flexible view: explicit annual inputs preserve focus, enforce bounds, clear stale outputs and persist',async()=>{

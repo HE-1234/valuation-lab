@@ -96,7 +96,10 @@ test('approved supplemental controls stay below charts and retain their original
  assert.ok(h.get('#editor-group-2').children.indexOf(h.get('#approved-growth-path'))<h.get('#editor-group-2').children.indexOf(growth));
  input.focus();h.input('#g-growth','17');assert.equal(h.get('#g-growth'),input);assert.equal(h.focus(),input);assert.equal(h.state().assumptions.growth,.17);
  h.change('#growth-path-mode','annual5');assert.equal(h.get('#g-hint-growth').parentNode,h.get('#approved-growth-explanations'));assert.ok(h.get('#growth-year-5'));
- h.step(3);assert.equal(h.get('[data-slider="tax"]').parentNode,h.get('#approved-profit-explanations'));assert.ok(h.get('#g-tax'));
+ // The tax slider, help and evidence actions stay inside the tax card itself.
+ h.step(3);let taxCard=h.get('#g-tax');while(taxCard&&taxCard.tagName!=='ARTICLE')taxCard=taxCard.parentNode;
+ assert.ok(taxCard);assert.equal(h.get('[data-slider="tax"]').parentNode,taxCard);assert.equal(h.get('#g-hint-tax').parentNode,taxCard);
+ assert.equal(h.get('[data-evidence="why-tax"]').parentNode.parentNode,taxCard);
 });
 test('margin timing updates retain screen-reader units, descriptions and focused input nodes',async()=>{
  const h=await startStudio();h.change('#growth-path-mode','annual5');h.step(3);
