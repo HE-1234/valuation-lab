@@ -38,7 +38,7 @@ function assertValuation(company, snapshot, horizon, valuation) {
 }
 
 function checkUniverse(valuationFor) {
-  assert.equal(universe.companies.length, 56);
+  assert.equal(universe.companies.length, 57);
   const outcomes = universe.companies.map(company => {
     const snapshot = company.snapshots.find(row => row.id === company.currentSnapshotId);
     assert.ok(snapshot, company.ticker);
@@ -48,10 +48,10 @@ function checkUniverse(valuationFor) {
     assert.deepEqual(snapshot, original, company.ticker);
     return complete;
   });
-  assert.ok(outcomes.includes(true) && outcomes.includes(false));
+  assert.ok(outcomes.every(Boolean));
 }
 
-test('every Guided company reaches the unified forecast and withholds incomplete per-share bridges', () => {
+test('every Guided company reaches the unified forecast and computes per-share equity', () => {
   checkUniverse((company, snapshot, historyAnnualRows) => {
     const draft = safeDraft(null, company, snapshot, { baseCases });
     draft.cutoff = universe.asOf;

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "2026-10-21.1",
-  "asOf": "2026-10-29",
+  "asOf": "2026-11-05",
   "classification": "Assistant-authored educational base-case judgments, not company guidance, analyst consensus, investment recommendations or price targets.",
   "units": {
     "rates": "decimal fractions",
@@ -1161,6 +1161,27 @@
       "title": "Amazon Q3 2026 earnings release · provisional TTM",
       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
       "publishedAt": "2026-10-29"
+    },
+    "guided-addition-V-annual": {
+      "title": "Visa Inc. FY2026 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+      "publishedAt": "2026-11-05",
+      "retrievedAt": "2026-12-01",
+      "classification": "issuer filing"
+    },
+    "guided-addition-V-context-0": {
+      "title": "Visa FY2026 earnings release furnished with the SEC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000126/q42026earningsrelease.htm",
+      "publishedAt": "2026-10-27",
+      "retrievedAt": "2026-12-01",
+      "classification": "issuer-reported results and reconciliations"
+    },
+    "guided-addition-V-context-1": {
+      "title": "Visa FY2026 earnings presentation and FY2027 outlook",
+      "url": "https://s1.q4cdn.com/050606653/files/content_files/4Q26-Earnings-Deck_vFINAL.pdf#page=21",
+      "publishedAt": "2026-10-27",
+      "retrievedAt": "2026-12-01",
+      "classification": "issuer presentation, slides 13 and 20"
     }
   },
   "companies": {
@@ -11717,6 +11738,63 @@
           }
         }
       }
+    },
+    "V": {
+      "ticker": "V",
+      "name": "Visa Inc.",
+      "snapshotId": "V-CURRENT-2026-09-30",
+      "asOf": "2026-11-05",
+      "currency": "USD",
+      "summary": "Global payments network earning service, data processing, cross-border and value-added fees. Client incentives reduce reported net revenue.",
+      "classification": "Dated filing evidence with explicit analyst assumptions",
+      "assumptions": {
+        "growth": 0.11,
+        "targetMargin": 0.64,
+        "tax": 0.19,
+        "salesCapital": 3,
+        "wacc": 0.085,
+        "terminalGrowth": 0.025,
+        "terminalROIC": 0.085,
+        "years": 10,
+        "otherClaims": 0,
+        "otherAssets": 0
+      },
+      "rationale": {
+        "growth": "Visa's FY2026 net revenue rose 15% and Q4 net revenue rose 13%. Management expects low-double-digit FY2027 net revenue growth in nominal dollars. The 11% starting estimate uses the lower FY2027 outlook as its anchor and fades as the business matures.",
+        "targetMargin": "The 64% mature margin sits between FY2026's 61.2% reported operating margin and the 67.5% margin implied by Visa's adjusted operating expenses. It allows for operating leverage and continued spending on technology, compensation, client incentives and legal matters.",
+        "tax": "The 19% normalized tax assumption is above FY2026's 16.3% reported and 17.9% adjusted effective tax rates. It allows for changes in the geographic earnings mix and for the expiration of favorable tax items.",
+        "salesCapital": "Each $3 of incremental sales requires $1 of additional operating capital in this scenario. The estimate reflects an asset-light network while allowing for investment in software, infrastructure, client incentives and working capital. FY2026 cash purchases of property, equipment and technology were $1.671 billion.",
+        "wacc": "The 8.5% scalar is an editable fallback for the payments network. The Studio calculates a bottom-up WACC when matched equity, debt and peer inputs are available.",
+        "terminalGrowth": "The 2.5% nominal USD terminal growth rate assumes a mature global payment network and remains below the USD risk-free rate for this case.",
+        "terminalROIC": "Stable growth earns the mature WACC in the default no-moat case. The 8.5% scalar input matches the fallback discount rate.",
+        "years": "The initial 10-year horizon lets revenue growth fade toward its stable rate. The historical base retains stock-based compensation as an operating expense.",
+        "otherClaims": "Use the mapped filing claims and economic share count. The scenario adds zero discretionary claims.",
+        "otherAssets": "Use the filing's mapped unrestricted cash and qualifying investments. The scenario adds zero discretionary assets. Restricted settlement collateral and litigation escrow need separate treatment."
+      },
+      "sourceIds": [
+        "guided-addition-V-annual",
+        "guided-addition-V-context-0",
+        "guided-addition-V-context-1"
+      ],
+      "builtBy": "guided-additions-v1",
+      "modelLimits": [
+        "This September 30 filing-based case excludes BioCatch operations and the previously announced $2.4 billion acquisition price. Visa completed the transaction on December 1, after the valuation baseline.",
+        "Reported FY2026 EBIT includes litigation and severance provisions. The starting EBIT follows the as-filed baseline and the margin forecast accounts for ongoing legal and operating costs.",
+        "The default uses Damodaran’s broad nonbank financial services peer group. Its mature leverage is a sector proxy and differs materially from Visa’s current debt weight."
+      ],
+      "reportedAnchors": [
+        {
+          "periodEnd": "2026-09-30",
+          "snapshotId": "V-CURRENT-2026-09-30",
+          "sourceIds": [
+            "guided-addition-V-annual"
+          ],
+          "currency": "USD",
+          "revenue": 45903,
+          "operatingIncome": 28110,
+          "operatingMargin": 0.6123782759296778
+        }
+      ]
     }
   },
   "revision": {

@@ -19,7 +19,8 @@ FLOW={
 'incomeTaxExpense':['IncomeTaxExpenseBenefit'],
 'capitalExpenditure':['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets'],
 'depreciationAmortization':['DepreciationDepletionAndAmortization','DepreciationDepletionAndAmortizationPropertyPlantAndEquipment','DepreciationAmortizationAndAccretionNet','Depreciation'],
-'researchAndDevelopment':['ResearchAndDevelopmentExpense'],
+'researchAndDevelopment':['ResearchAndDevelopmentExpense','ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost',
+                          'ResearchAndDevelopmentExpenseSoftwareExcludingAcquiredInProcessCost'],
 'stockBasedCompensation':['ShareBasedCompensation'],
 'operatingCashFlow':['NetCashProvidedByUsedInOperatingActivities'],
 'dilutedShares':['WeightedAverageNumberOfDilutedSharesOutstanding'],
@@ -51,7 +52,7 @@ BAL={
 COMPANY_NOTES={
 'AAPL':['Share repurchases reduce book equity; book-capital returns can look unusually high. The cash-only capital proxy does not deduct Apple’s marketable securities.'],
 'MSFT':['Cloud/AI capital spending may precede revenue by years; cash capex omits assets acquired through finance leases. Acquisitions change the capital base.'],
-'AMZN':['Retail, AWS and advertising have different margins and capital needs. Leases and the timing of fulfillment/data-center investment matter.'],
+'AMZN':['Retail, AWS and advertising have different margins and capital needs. Leases and the timing of fulfillment/data-center investment matter.','The book-capital proxy includes separately disclosed commercial paper and working-capital borrowings where verified in the debt notes. Lease liabilities remain outside the proxy.'],
 'GOOG':['Cloud, advertising and other businesses have different economics. The book-capital proxy does not capitalize expensed R&D or fully strip investments.'],
 'META':['Advertising funds large AI and Reality Labs investments. Capital spending and depreciation can lag economic investment; accounting tax charges can be nonrecurring.'],
 'NVDA':['Fabless economics, exceptional AI growth and customer concentration make a short historical range a weak steady-state anchor. Expensed R&D is not capitalized.'],
@@ -101,6 +102,35 @@ def sources(*facts):
 def derived(value,formula,components,reason=None,**extra):
  return {'value':value,'formula':formula,'components':components,'reason':reason,**extra}
 
+def apply_amazon_debt_review(facts, period_end, cutoff):
+    debt = facts.get('mappedDebt', {})
+    if debt.get('value') is None:
+        return
+    review_path = pathlib.Path(__file__).with_name('amzn-history-debt-review.json')
+    review = json.loads(review_path.read_text()).get(period_end, {})
+    components = list(debt['components'])
+    applied = False
+    for field, source in review.items():
+        if source['filedAt'] > cutoff:
+            continue
+        multiplier = source['multiplierToMillions']
+        facts[field] = {
+            'value': float(source['reportedTableValue']) * multiplier,
+            'unit': 'USD millions', 'periodEnd': period_end,
+            'sourceType': 'Annual Form 10-K debt note', 'originalDocumentVerified': True,
+            **source,
+        }
+        if field not in components:
+            components.append(field)
+        applied = True
+    if not applied:
+        return
+    debt.update(value=sum(facts[field]['value'] for field in components),
+                components=components, formula=' + '.join(components),
+                sourceUrls=sources(*(facts[field] for field in components)),
+                filedAt=max(facts[field].get('filedAt', '') for field in components),
+                note='Carrying value of long-term debt plus separately disclosed short-term borrowings. The secured revolving credit facility is already included in long-term debt. Lease liabilities remain outside this proxy.')
+
 def build_company(t):
  fp=P/f'{t}-facts.json'; raw=json.load(open(fp)); facts=raw['facts']['us-gaap']; sub=json.load(open(P/f'{t}-submissions.json'))['filings']['recent']; docs={a:sub['primaryDocument'][i] for i,a in enumerate(sub['accessionNumber'])}; retrieval=json.load(open(P/f'{t}-retrieval.json'))[0]
  review_path=pathlib.Path(__file__).with_name('aaoi-history-debt-review.json')
@@ -142,8 +172,8 @@ def build_company(t):
   elif t=='MU' and val('debtAndFinanceLeases') is not None:debtparts=['debtAndFinanceLeases']
   elif t=='AVGO' and val('longTermDebtAndFinanceLeasesNoncurrent') is not None and val('longTermDebtAndFinanceLeasesCurrent') is not None:debtparts=['longTermDebtAndFinanceLeasesNoncurrent','longTermDebtAndFinanceLeasesCurrent']
   elif val('longTermDebtTotal') is not None:debtparts=['longTermDebtTotal']
-  # Only add explicitly separate commercial paper to Apple. No zero filling or automatic overlapping short-term tag sums.
-  if t=='AAPL' and debtparts and val('commercialPaper') is not None:debtparts+=['commercialPaper']
+  # Apple and Alphabet report commercial paper separately from the mapped long-term debt.
+  if t in ('AAPL', 'GOOG') and debtparts and val('commercialPaper') is not None:debtparts+=['commercialPaper']
   review=None;debt_reason=None
   if t=='AAOI' and end>='2019-01-01':
    review=aaoi_review.get('periods',{}).get(end)
@@ -157,6 +187,7 @@ def build_company(t):
    setderived('mappedDebt',debtparts,' + '.join(debtparts),lambda:sum(val(x) for x in debtparts),note)
    if review:fs['mappedDebt']['mappingReview']={'reviewed':True,'sourceUrl':review['sourceUrl'],'expectedCarryingValueMillions':review['mappedDebtMillions'],'scope':'Original annual balance sheet and separate convertible-note disclosures; explicitly corrects the prior bank-only mapping.'}
   else:fs['mappedDebt']={'value':None,'reason':debt_reason or 'No unambiguous mapped debt subtotal available; not assumed zero.'}
+  if t=='AMZN':apply_amazon_debt_review(fs,end,ASOF)
   setderived('bookCapitalProxy',['bookEquity','mappedDebt','cashAndEquivalents'],'Book equity + mapped debt − cash and cash equivalents',lambda:val('bookEquity')+val('mappedDebt')-val('cashAndEquivalents'),'Unadjusted cash-only book-capital proxy. Securities are not deducted; R&D/leases not restated; preferred/minority and debt completeness require review.')
   row={'period':'FY'+end[:4],'periodStart':fs['revenue'].get('periodStart'),'periodEnd':end,'currency':'USD','periodType':'annual','facts':fs,'metrics':{}}
   observations.append(row)
@@ -324,13 +355,15 @@ def annual_refresh_row(company, facts, metadata, document_facts):
         debt_mappings = [('debtCurrent', 'longTermDebtNoncurrent')]
     debt_components = next((list(parts) for parts in debt_mappings
                             if all(fields[part]['value'] is not None for part in parts)), [])
-    if debt_components and company['ticker'] == 'AAPL' and fields['commercialPaper']['value'] is not None:
+    if debt_components and company['ticker'] in ('AAPL', 'GOOG') and fields['commercialPaper']['value'] is not None:
         debt_components.append('commercialPaper')
     if debt_components:
         combine('mappedDebt', debt_components, ' + '.join(debt_components), lambda *values: sum(values))
         fields['mappedDebt']['note'] = 'Mapped annual funded-debt proxy. Classification of additional borrowings and finance leases depends on the issuer subtotal.'
     else:
         fields['mappedDebt'] = {'value': None, 'reason': 'No unambiguous debt subtotal for this accession.'}
+    if company['ticker'] == 'AMZN':
+        apply_amazon_debt_review(fields, period_end, filing_date)
     combine('bookCapitalProxy', ['bookEquity', 'mappedDebt', 'cashAndEquivalents'],
             'Book equity + mapped debt − cash and cash equivalents', lambda equity, debt, cash: equity + debt - cash)
     previous = company['annual'][-1] if company['annual'] else company.get('baseObservation')

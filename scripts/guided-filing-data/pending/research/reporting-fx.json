@@ -1,0 +1,54 @@
+{
+  "EUR": {
+    "observationDate": "2026-12-01",
+    "usdPerCurrencyUnit": 1.0907,
+    "sourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata"
+  },
+  "TWD": {
+    "observationDate": "2026-12-01",
+    "currencyUnitsPerUsd": 32.943,
+    "usdPerCurrencyUnit": 0.030355462465,
+    "sourceURL": "https://www.cbc.gov.tw/en/lp-700-2.html"
+  },
+  "CNY": {
+    "observationDate": "2026-12-01",
+    "currencyUnitsPerUsd": 6.664619051985,
+    "usdPerCurrencyUnit": 0.150046085485,
+    "sourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.CNY.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata",
+    "crossRateSourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata",
+    "method": "Same-date ECB USD/EUR divided by CNY/EUR, both 2:15 p.m. CET observations."
+  },
+  "CNYRiskFree": {
+    "yield10Y": 0.015626,
+    "sovereignDefaultSpread": 0.005614592162,
+    "isAAA": false,
+    "observationDate": "2026-12-01",
+    "sourceUrl": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/more?locale=en_US",
+    "sovereignRating": "A1",
+    "sovereignDefaultSpreadDate": "2026-07-01",
+    "sovereignDefaultSpreadSourceUrl": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx"
+  },
+  "HKD": {
+    "observationDate": "2026-12-01",
+    "currencyUnitsPerUsd": 7.837718896122,
+    "usdPerCurrencyUnit": 0.127588143088,
+    "sourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.HKD.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata",
+    "crossRateSourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata",
+    "method": "Same-date ECB USD/EUR divided by HKD/EUR, both 2:15 p.m. CET observations."
+  },
+  "JPY": {
+    "observationDate": "2026-12-01",
+    "currencyUnitsPerUsd": 159.869808379939,
+    "usdPerCurrencyUnit": 0.006255089752,
+    "sourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.JPY.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata",
+    "crossRateSourceURL": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-12-01&endPeriod=2026-12-01&format=csvdata",
+    "method": "Same-date ECB USD/EUR divided by JPY/EUR, both 2:15 p.m. CET observations."
+  },
+  "CNYOfficialFixing": {
+    "observationDate": "2026-12-01",
+    "cnyPerUsd": 6.7069,
+    "cnyPerHkd": 0.85603,
+    "basis": "CFETS official central parity fixing, separate from the ECB reference cross rate.",
+    "sourceURL": "https://www.chinamoney.org.cn/english/bmkcpr/index.html?tab=2"
+  }
+}

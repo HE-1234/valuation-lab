@@ -100,11 +100,17 @@ The validator checks structure, evidence presence and TTM arithmetic. An `OK` re
 alone does **not** establish newest-filing coverage or complete claims valuation.
 Check the SEC submissions index and the filed documents separately.
 
-Unknown numeric facts and unvalued claims remain `null` with an evidence locator
-or explanation. Never use zero to make validation or valuation pass. A missing
-cash/debt component propagates to the Guided bridge and withholds the value.
-Earlier disclosed award/lease figures require `carriedFrom` with their actual date;
-they are not current-period verified facts.
+Unknown numeric filing facts remain `null` with an evidence locator or
+explanation. Record earlier disclosed award or lease figures in `carriedFrom`
+with their actual dates.
+
+`../damodaran-input-review.json` records additional inputs by ticker and period
+end. Each entry has a source URL, locator, and value. Use `reported` for disclosed
+amounts and calculations from disclosed components. Use `estimated` for earlier
+observations carried forward, incomplete balances, and other proxies. Give each
+estimate a calculation method or a reason for the assumption. The universe
+builder places estimates in the modeled inputs, retains the underlying filing
+facts, and exposes the estimate's basis in the snapshot's Model limits notes.
 
 Historical sources live in `history/<TICKER>.json`. Each `years` entry contains
 `fiscalYear`, `periodStart`, `periodEnd` and sourced fact objects. Include `revenue`

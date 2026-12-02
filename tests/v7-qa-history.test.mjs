@@ -9,7 +9,7 @@ const near=(a,b,label)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.a
 const day=(a,b)=>(Date.parse(a)-Date.parse(b))/864e5;
 
 test('v7 QA: history is additive, dated, unit-explicit and never claims point-in-time eligibility',()=>{
- const data=load();assert.deepEqual(Object.keys(data.companies).sort(),[...REQUIRED_TICKERS,...['AMAT','AMD','ARM','ASML','CAMT','CDNS','CEVA','CRDO','FN','KEYS','KLAC','LRCX','MCD','MRVL','NFLX','NVMI','ONTO','RMBS','SNDK','SNPS','UBER','UMC','MA','SPGI','DUOL','RDDT','HOOD','RKLB','NKE','CMG','CRWD','PANW','BAM','APP','COST','QCOM','ORCL','DELL','ALAB','ADBE','SNOW','BE']].sort());
+ const data=load();assert.deepEqual(Object.keys(data.companies).sort(),[...REQUIRED_TICKERS,...['AMAT','AMD','ARM','ASML','CAMT','CDNS','CEVA','CRDO','FN','KEYS','KLAC','LRCX','MCD','MRVL','NFLX','NVMI','ONTO','RMBS','SNDK','SNPS','UBER','UMC','MA','SPGI','DUOL','RDDT','HOOD','RKLB','NKE','CMG','CRWD','PANW','BAM','APP','COST','QCOM','ORCL','DELL','ALAB','ADBE','SNOW','BE','V']].sort());
  assert.match(data.classification,/latest-reported/i);assert.match(data.classification,/not.*backtest/i);
  assert.match(data.methodology.rangeWarning,/not.*recommend|descriptive/i);
  assert.match(data.methodology.capitalProxy,/not.*adjusted|proxy/i);

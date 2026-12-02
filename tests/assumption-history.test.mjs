@@ -5,7 +5,7 @@ import {assumptionEvidence,formatEvidenceValue,historyRange,assumptionHistoryKey
 const data=JSON.parse(readFileSync(new URL('../dist/data/company-history.json',import.meta.url)));
 const market=JSON.parse(readFileSync(new URL('../dist/data/current-market-references.json',import.meta.url)));
 const tickers=['AAPL','MSFT','AMZN','GOOG','META','NVDA','TSLA','COHR','LITE','AAOI','NBIS','MU','AVGO','TSM'];
-tickers.push(...['AMAT','AMD','ARM','ASML','CAMT','CDNS','CEVA','CRDO','FN','KEYS','KLAC','LRCX','MCD','MRVL','NFLX','NVMI','ONTO','RMBS','SNDK','SNPS','UBER','UMC','MA','SPGI','DUOL','RDDT','HOOD','RKLB','NKE','CMG','CRWD','PANW','BAM','APP','COST','QCOM','ORCL','DELL','ALAB','ADBE','SNOW','BE']);
+tickers.push(...['AMAT','AMD','ARM','ASML','CAMT','CDNS','CEVA','CRDO','FN','KEYS','KLAC','LRCX','MCD','MRVL','NFLX','NVMI','ONTO','RMBS','SNDK','SNPS','UBER','UMC','MA','SPGI','DUOL','RDDT','HOOD','RKLB','NKE','CMG','CRWD','PANW','BAM','APP','COST','QCOM','ORCL','DELL','ALAB','ADBE','SNOW','BE','V']);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 test('all requested tickers have explicit evidence records and no backtest eligibility',()=>{assert.deepEqual(Object.keys(data.companies).sort(),tickers.sort());for(const c of Object.values(data.companies)){assert.equal(c.backtestEligible,false);assert.ok(Array.isArray(c.annual));}});
 test('annual observations are real full fiscal years, never quarter or YTD',()=>{for(const c of Object.values(data.companies))for(const r of c.annual){const days=(Date.parse(r.periodEnd)-Date.parse(r.periodStart))/86400000;assert.ok(days>=330&&days<=380,`${c.ticker} ${r.period}`);assert.equal(r.periodType,'annual');}});

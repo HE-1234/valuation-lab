@@ -161,10 +161,15 @@ function field(k,label,help,scale=100,unit='%',min=0,max=100,step=.5){
  const assumption=k==='otherAssets'||k==='otherClaims'?guidedAdditionalAmount(draft,k):draft.assumptions[k];
  const value=Number.isFinite(assumption)?Math.round(assumption*scale*1e6)/1e6:'';
  const helpText=help.startsWith('guided.')?localizedText(help):esc(help);
+ const capitalReturn=k==='salesCapital'?`<section class="economic-insight" aria-labelledby="guided-marginal-roic-label" aria-describedby="guided-marginal-roic-method">
+  <strong id="guided-marginal-roic-label">${localizedText('damodaran.impliedMarginalRoic')}</strong><br>
+  <small id="guided-marginal-roic-method">${localizedText('damodaran.impliedMarginalRoicMethod')}</small>
+  <div id="guided-marginal-roic"></div>
+ </section>`:'';
  // Currency amounts can exceed the generic USD-sized slider range (for example TWD).
  if(unit==='m'&&Number.isFinite(value))max=Math.max(max,Math.ceil(value/step)*step);
  const unitDescription=unit==='%'?'Percent':unit==='×'?'Times':unit==='m'?`${snapshot.currency} millions`:unit;
- return `<article class="driver-card${unit==='m'?' driver-card--amount':''}"><div class="driver-top"><label for="g-${k}">${label}<span class="assumption-tag">Your assumption</span></label><div class="driver-number"><input id="g-${k}" type="number" inputmode="decimal" data-assumption="${k}" data-scale="${scale}" ${precisionInputAttributes(assumption,scale)} step="any" aria-describedby="g-hint-${k}"><span>${unit}</span></div></div><input class="driver-range" type="range" data-slider="${k}" data-scale="${scale}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${esc(label)}" aria-describedby="g-hint-${k}"><p class="driver-help" id="g-hint-${k}"><span class="sr-only">${esc(unitDescription)}. </span>${k==='targetMargin'?`<span data-visible-help="targetMargin">${helpText}</span>`:helpText}</p><div class="field-evidence-actions"><button type="button" class="text-button" data-evidence="why-${k}">Why this assumption?</button><button type="button" class="text-button" data-evidence="history-${k}">View history</button></div><div hidden><div data-evidence-source="history-${k}">${historyPanel(k)}</div><div data-evidence-source="why-${k}">${researchRationale(k)||`<p>${helpText}</p><p>This is your editable forward-looking judgment. No researched value is available for this exact field.</p>`}</div></div></article>`;
+ return `<article class="driver-card${unit==='m'?' driver-card--amount':''}"><div class="driver-top"><label for="g-${k}">${label}<span class="assumption-tag">Your assumption</span></label><div class="driver-number"><input id="g-${k}" type="number" inputmode="decimal" data-assumption="${k}" data-scale="${scale}" ${precisionInputAttributes(assumption,scale)} step="any" aria-describedby="g-hint-${k}"><span>${unit}</span></div></div><input class="driver-range" type="range" data-slider="${k}" data-scale="${scale}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${esc(label)}" aria-describedby="g-hint-${k}"><p class="driver-help" id="g-hint-${k}"><span class="sr-only">${esc(unitDescription)}. </span>${k==='targetMargin'?`<span data-visible-help="targetMargin">${helpText}</span>`:helpText}</p>${capitalReturn}<div class="field-evidence-actions"><button type="button" class="text-button" data-evidence="why-${k}">Why this assumption?</button><button type="button" class="text-button" data-evidence="history-${k}">View history</button></div><div hidden><div data-evidence-source="history-${k}">${historyPanel(k)}</div><div data-evidence-source="why-${k}">${researchRationale(k)||`<p>${helpText}</p><p>This is your editable forward-looking judgment. No researched value is available for this exact field.</p>`}</div></div></article>`;
 }
 function note(k,label,placeholder='What evidence supports this? What would change your mind?'){return `<details class="research-note"><summary>${label} <span>Optional note</span></summary><label class="sr-only" for="note-${k}">${label}</label><textarea id="note-${k}" data-note="${k}" placeholder="${esc(placeholder)}">${esc(draft.notes[k]||'')}</textarea></details>`}
 function sourceEvidence(){
@@ -493,6 +498,12 @@ function refreshCapitalDiagnostics(value,error=''){
  app.querySelectorAll('[data-capital-prefix="guided"]').forEach(el=>el.setAttribute('aria-invalid',String(issues.length>0)));
  if(!host)return;const open=$('#guided-capital-annual-detail')?.open;
  const diagnostic=value?capitalEfficiencyDiagnostics({rows:value.rows,annualPath:value.operatingProfile?.annualPath,defaultSalesCapital:draft.assumptions.salesCapital,anchorRevenue:snapshot.revenue,anchorDate:snapshot.periodEnd,currency:snapshot.currency}):null;
+ const readout=$('#guided-marginal-roic');
+ if(readout){
+  readout.innerHTML=diagnostic?.rows.length?`<div class="yearly-path-grid" role="list">${diagnostic.rows.map(row=>
+   `<div class="yearly-path-cell" role="listitem"><small>${localizedText('damodaran.impliedMarginalRoicYear',{year:row.year})}</small><strong>${pc(row.marginalReturnProxy)}</strong></div>`
+  ).join('')}</div>`:`<div role="status">${localizedText('damodaran.empty')}</div>`;
+ }
  host.innerHTML=capitalEfficiencyPanelHTML(diagnostic,{ticker:company.ticker,currency:snapshot.currency,earlySalesCapital:draft.assumptions.salesCapital,capitalPath:draft.capitalPath,forecastRows:value?.rows||[],error});
  const detail=$('#guided-capital-annual-detail');if(detail&&open)detail.open=true;
 }

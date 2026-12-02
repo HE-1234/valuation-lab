@@ -17,7 +17,7 @@ function reviewedBases(c){
 }
 function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),bases=reviewedBases(c),r=bases.find(r=>r.snapshotMode===mode)||bases[0],s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
 test('fourteen requested additions retain 26 reviewed October bases beside the latest filings',()=>{
- assert.equal(u.companies.length,56);let bases=0;
+ assert.equal(u.companies.length,57);let bases=0;
  for(const t of [...tickers,'MCD','MRVL'])assert.equal(u.companies.filter(c=>c.ticker===t).length,1,t);
  for(const t of tickers){const {c}=fixture(t);for(const r of reviewedBases(c)){const d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';assert.equal(d.assumptionProvenance.kind,'researched-base-case',r.id);assert.ok(Number.isFinite(calculateCurrent(currentSnapshot(c,r),d).perShare),r.id);bases++;}assert.equal(guidedBasesFor(c).at(-1).id,c.currentSnapshotId);}
  assert.equal(bases,26);for(const t of ['COST','PANW'])assert.equal(reviewedBases(fixture(t).c).length,1);

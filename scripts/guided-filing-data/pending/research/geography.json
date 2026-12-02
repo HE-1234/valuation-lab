@@ -1,0 +1,2244 @@
+{
+  "asOf": "2026-12-01",
+  "description": "Latest annual geographic revenue based on issuer disclosures through the cutoff. Amounts are in millions of reporting currency. Model weights are separate assumptions and can use regional reference proxies.",
+  "companies": {
+    "AMKR": {
+      "ticker": "AMKR",
+      "form": "10-K",
+      "filedAt": "2026-02-20",
+      "accession": "0001047127-26-000014",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 6707.981,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 4397.109,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-499",
+          "factId": "f-1833",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "United States",
+          "reportedWeight": 0.6555040928112349
+        },
+        {
+          "reportedRegion": "Europe, Middle East and Africa",
+          "amountMillions": 852.805,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-487",
+          "factId": "f-1821",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "us-gaap:EMEAMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.12713288842052475
+        },
+        {
+          "reportedRegion": "Asia Pacific (excluding Japan)",
+          "amountMillions": 733.454,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-490",
+          "factId": "f-1824",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "amkr:AsiaPacificExcludingJapanMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.1093405005172197
+        },
+        {
+          "reportedRegion": "Japan",
+          "amountMillions": 724.613,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-493",
+          "factId": "f-1827",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:JP"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Japan",
+          "reportedWeight": 0.1080225182510207
+        }
+      ],
+      "breakdownRevenueMillions": 6707.981,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 6707.981,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.6555040928112349
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.12713288842052475
+        },
+        {
+          "region": "Asia",
+          "weight": 0.1093405005172197
+        },
+        {
+          "region": "Japan",
+          "weight": 0.1080225182510207
+        }
+      ],
+      "riskMappingNote": "Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Item 8, consolidated notes, geographic net sales",
+      "consolidatedFactId": "f-54",
+      "note": "Net sales by geographic area are based on the location of the headquarters of the entity that purchases our services."
+    },
+    "APLD": {
+      "ticker": "APLD",
+      "form": "10-K",
+      "filedAt": "2026-07-29",
+      "accession": "0001144879-26-000048",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+      "periodStart": "2025-06-01",
+      "periodEnd": "2026-05-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 611.311,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:Revenues",
+      "coverage": "unavailable",
+      "breakdown": null,
+      "breakdownRevenueMillions": null,
+      "reconciliationDifferenceMillions": null,
+      "weightDenominatorMillions": null,
+      "reconciliationMethod": null,
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 1
+        }
+      ],
+      "riskMappingNote": "Model proxy only: uses the U.S. operating footprint described in the Form 10-K. There is no reported 100% U.S. revenue fact.",
+      "filingLocator": "Note 19, Business Segments",
+      "consolidatedFactId": "f-182",
+      "note": "The U.S. operating footprint may be an explicit proxy if needed. A numerical customer-geography breakdown cannot be established from the filing.",
+      "geographicDisclosure": "The filing describes operating U.S. data centers and does not provide numeric revenue by customer geography."
+    },
+    "ASX": {
+      "ticker": "ASX",
+      "form": "20-F",
+      "filedAt": "2026-04-01",
+      "accession": "0001193125-26-135585",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "TWD",
+      "consolidatedRevenueMillions": 645387.71,
+      "consolidatedContextRef": "P01_01_2025To12_31_2025",
+      "consolidatedRevenueTag": "ifrs-full:Revenue",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 365789.167,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "P01_01_2025To12_31_2025_USifrsfullGeographicalAreasAxis",
+          "factId": "ixv-121920",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "country:US"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "United States",
+          "reportedWeight": 0.5667742991263345
+        },
+        {
+          "reportedRegion": "Taiwan",
+          "amountMillions": 115968.173,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "P01_01_2025To12_31_2025_TWifrsfullGeographicalAreasAxis",
+          "factId": "ixv-121924",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "country:TW"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Taiwan",
+          "reportedWeight": 0.17968760669458672
+        },
+        {
+          "reportedRegion": "Asia",
+          "amountMillions": 97824.93,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "P01_01_2025To12_31_2025_AsiaMemberifrsfullGeographicalAreasAxis",
+          "factId": "ixv-121928",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "srt:AsiaMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.15157544602143105
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 64908.598,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "P01_01_2025To12_31_2025_EuropeMemberifrsfullGeographicalAreasAxis",
+          "factId": "ixv-121932",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "srt:EuropeMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.10057303074457367
+        },
+        {
+          "reportedRegion": "Others",
+          "amountMillions": 896.842,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "P01_01_2025To12_31_2025_OtherGeographicalAreasMemberifrsfullGeographicalAreasAxis",
+          "factId": "ixv-121936",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "asx:OtherGeographicalAreasMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.001389617413074073
+        }
+      ],
+      "breakdownRevenueMillions": 645387.71,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 645387.71,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.5667742991263345
+        },
+        {
+          "region": "Taiwan",
+          "weight": 0.17968760669458672
+        },
+        {
+          "region": "Asia",
+          "weight": 0.15157544602143105
+        },
+        {
+          "region": "Europe",
+          "weight": 0.10057303074457367
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.001389617413074073
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Consolidated financial statements, segment information, geographical information",
+      "consolidatedFactId": "ixv-116053",
+      "note": "Uses the reporting currency TWD. The separate USD presentation is a convenience translation."
+    },
+    "BABA": {
+      "ticker": "BABA",
+      "form": "20-F",
+      "filedAt": "2026-05-20",
+      "accession": "0001193125-26-231755",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "reportedCurrency": "CNY",
+      "consolidatedRevenueMillions": 1023670.0,
+      "consolidatedContextRef": "C_bdc06c77-8884-4f62-88e4-3a439b51cc00",
+      "consolidatedRevenueTag": "us-gaap:Revenues",
+      "coverage": "unavailable",
+      "breakdown": null,
+      "breakdownRevenueMillions": null,
+      "reconciliationDifferenceMillions": null,
+      "weightDenominatorMillions": null,
+      "reconciliationMethod": null,
+      "modelRevenueByRegion": [
+        {
+          "region": "China",
+          "weight": 1
+        }
+      ],
+      "riskMappingNote": "Model proxy only: the filing’s qualitative description supports China as the dominant geography. No numeric 100% share is reported.",
+      "filingLocator": "Note 29, Segment information, p. F-77",
+      "consolidatedFactId": "F_fb68c738-4f0e-4281-80fd-0cfa8e4f9074",
+      "note": "China and International e-commerce segment totals describe business lines. They do not measure the consolidated domestic versus foreign revenue split.",
+      "geographicDisclosure": "Consolidated notes say that substantially all of the Company’s revenue was derived within the PRC and present no geographical breakdown.",
+      "secondarySourceUrl": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R40.htm"
+    },
+    "CRM": {
+      "ticker": "CRM",
+      "form": "10-K",
+      "filedAt": "2026-03-02",
+      "accession": "0001108524-26-000060",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+      "periodStart": "2025-02-01",
+      "periodEnd": "2026-01-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 41525.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "Americas",
+          "amountMillions": 27193.0,
+          "periodStart": "2025-02-01",
+          "periodEnd": "2026-01-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-97",
+          "factId": "f-489",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AmericasMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": null,
+          "reportedWeight": 0.6548585189644792
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 10017.0,
+          "periodStart": "2025-02-01",
+          "periodEnd": "2026-01-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-100",
+          "factId": "f-492",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.24122817579771222
+        },
+        {
+          "reportedRegion": "Asia Pacific",
+          "amountMillions": 4315.0,
+          "periodStart": "2025-02-01",
+          "periodEnd": "2026-01-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-103",
+          "factId": "f-495",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaPacificMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.10391330523780855
+        }
+      ],
+      "breakdownRevenueMillions": 41525.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 41525.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.6090184226369657
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.045840096327513506
+        },
+        {
+          "region": "Europe",
+          "weight": 0.24122817579771222
+        },
+        {
+          "region": "Asia",
+          "weight": 0.10391330523780855
+        }
+      ],
+      "riskMappingNote": "Model separates the United States using the supplemental issuer disclosure and applies the Rest of World proxy to the remaining Americas revenue. Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Item 8, Revenue Recognition, revenues by geographical region",
+      "consolidatedFactId": "f-141",
+      "note": "The region of the contracting entity can differ from the customer location. The filing estimates that 93% of Americas revenue is attributable to the United States.",
+      "supplementalDisclosures": [
+        {
+          "reportedRegion": "United States",
+          "reportedShareOfAmericas": 0.93,
+          "approximate": true,
+          "filingLocator": "Item 8, Revenue Recognition, paragraph under geographical revenue table"
+        }
+      ],
+      "weightPrecision": "United States and remainder rely on approximate reported 93% of Americas"
+    },
+    "CRWV": {
+      "ticker": "CRWV",
+      "form": "10-K",
+      "filedAt": "2026-03-02",
+      "accession": "0001769628-26-000104",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 5131.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 4801.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-379",
+          "factId": "f-1602",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.9356850516468525
+        },
+        {
+          "reportedRegion": "Foreign",
+          "amountMillions": 330.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-382",
+          "factId": "f-1605",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "us-gaap:NonUsMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.06431494835314754
+        }
+      ],
+      "breakdownRevenueMillions": 5131.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 5131.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.9356850516468525
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.06431494835314754
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Consolidated financial statements, revenue disaggregation by geography",
+      "consolidatedFactId": "f-198",
+      "note": null
+    },
+    "CSCO": {
+      "ticker": "CSCO",
+      "form": "10-K",
+      "filedAt": "2026-09-02",
+      "accession": "0000858877-26-000132",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+      "periodStart": "2025-07-27",
+      "periodEnd": "2026-07-25",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 63325.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete_with_issuer_rounding",
+      "breakdown": [
+        {
+          "reportedRegion": "Americas",
+          "amountMillions": 37799.0,
+          "periodStart": "2025-07-27",
+          "periodEnd": "2026-07-25",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-490",
+          "factId": "f-2115",
+          "dimensions": {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "csco:AmericasSegmentMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": null,
+          "reportedWeight": 0.5968954299971576
+        },
+        {
+          "reportedRegion": "EMEA",
+          "amountMillions": 16613.0,
+          "periodStart": "2025-07-27",
+          "periodEnd": "2026-07-25",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-493",
+          "factId": "f-2118",
+          "dimensions": {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "csco:EuropeMiddleEastAndAfricaSegmentMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.26234090263083093
+        },
+        {
+          "reportedRegion": "APJC",
+          "amountMillions": 8914.0,
+          "periodStart": "2025-07-27",
+          "periodEnd": "2026-07-25",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-496",
+          "factId": "f-2121",
+          "dimensions": {
+            "srt:ConsolidationItemsAxis": "us-gaap:OperatingSegmentsMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "csco:AsiaPacificJapanAndChinaSegmentMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.1407636673720115
+        }
+      ],
+      "breakdownRevenueMillions": 63326.0,
+      "reconciliationDifferenceMillions": 1.0,
+      "weightDenominatorMillions": 63326.0,
+      "reconciliationMethod": "Regional amounts divided by the sum of rounded geographic rows. The unaltered source values differ from consolidated revenue by a rounding amount.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.5432207939866721
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.05367463601048542
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.26234090263083093
+        },
+        {
+          "region": "Asia",
+          "weight": 0.1407636673720115
+        }
+      ],
+      "riskMappingNote": "Model separates the United States using the supplemental issuer disclosure and applies the Rest of World proxy to the remaining Americas revenue. Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Note 19: Segment Information and Major Customers, geographic segments",
+      "consolidatedFactId": "f-144",
+      "note": "Amounts are reported in $1m increments. The filing identifies $34.4 billion of U.S. revenue within the Americas at lower precision and states amounts may not sum due to rounding.",
+      "supplementalDisclosures": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 34400.0,
+          "periodStart": "2025-07-27",
+          "periodEnd": "2026-07-25",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-523",
+          "factId": "f-2172",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-8",
+          "approximate": true,
+          "filingLocator": "Note 19, text immediately after the geographic segment table; issuer reports to $0.1bn"
+        }
+      ]
+    },
+    "ETN": {
+      "ticker": "ETN",
+      "form": "10-K",
+      "filedAt": "2026-02-26",
+      "accession": "0001551182-26-000007",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551182/000155118226000007/etn-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 27448.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 17122.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-513",
+          "factId": "f-2324",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.6237977266103177
+        },
+        {
+          "reportedRegion": "Canada",
+          "amountMillions": 1083.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-516",
+          "factId": "f-2327",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:CA"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Canada",
+          "reportedWeight": 0.03945642669775576
+        },
+        {
+          "reportedRegion": "Latin America",
+          "amountMillions": 1461.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-519",
+          "factId": "f-2330",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:LatinAmericaMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Latin America",
+          "reportedWeight": 0.0532279218886622
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 5078.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-522",
+          "factId": "f-2333",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.1850043719032352
+        },
+        {
+          "reportedRegion": "Asia Pacific",
+          "amountMillions": 2704.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-525",
+          "factId": "f-2336",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaPacificMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.09851355290002915
+        }
+      ],
+      "breakdownRevenueMillions": 27448.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 27448.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.6237977266103177
+        },
+        {
+          "region": "Canada",
+          "weight": 0.03945642669775576
+        },
+        {
+          "region": "Latin America",
+          "weight": 0.0532279218886622
+        },
+        {
+          "region": "Europe",
+          "weight": 0.1850043719032352
+        },
+        {
+          "region": "Asia",
+          "weight": 0.09851355290002915
+        }
+      ],
+      "riskMappingNote": "Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Note 18, Business Segment and Geographic Region Information",
+      "consolidatedFactId": "f-67",
+      "note": null
+    },
+    "GEV": {
+      "ticker": "GEV",
+      "form": "10-K",
+      "filedAt": "2026-01-29",
+      "accession": "0001996810-26-000015",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 38068.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete_with_issuer_rounding",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 17341.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-588",
+          "factId": "f-2611",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.4555149859465707
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 7594.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-591",
+          "factId": "f-2614",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.19947989177546036
+        },
+        {
+          "reportedRegion": "Asia",
+          "amountMillions": 4629.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-594",
+          "factId": "f-2617",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.12159499855525494
+        },
+        {
+          "reportedRegion": "Americas excluding U.S.",
+          "amountMillions": 3116.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-597",
+          "factId": "f-2620",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "gev:AmericasExcludingU.S.Member"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.08185137513462397
+        },
+        {
+          "reportedRegion": "Middle East and Africa",
+          "amountMillions": 5389.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-600",
+          "factId": "f-2623",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "gev:MiddleEastAndAfricaMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.14155874858809006
+        }
+      ],
+      "breakdownRevenueMillions": 38069.0,
+      "reconciliationDifferenceMillions": 1.0,
+      "weightDenominatorMillions": 38069.0,
+      "reconciliationMethod": "Regional amounts divided by the sum of rounded geographic rows. The unaltered source values differ from consolidated revenue by a rounding amount.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.4555149859465707
+        },
+        {
+          "region": "Europe",
+          "weight": 0.19947989177546036
+        },
+        {
+          "region": "Asia",
+          "weight": 0.12159499855525494
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.08185137513462397
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.14155874858809006
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights. The available EMEA regional aggregate approximates the different reported region for risk estimation.",
+      "filingLocator": "Note 24, Revenues by Geography",
+      "consolidatedFactId": "f-59",
+      "note": "Amounts are reported in $1m increments. Uses the detailed rows and excludes the non-U.S. subtotal."
+    },
+    "GFS": {
+      "ticker": "GFS",
+      "form": "20-F",
+      "filedAt": "2026-02-27",
+      "accession": "0001709048-26-000022",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000022/gfs-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 6791.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "ifrs-full:Revenue",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 3395.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:RevenueFromContractsWithCustomers",
+          "contextRef": "c-620",
+          "factId": "f-1924",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.4999263731409218
+        },
+        {
+          "reportedRegion": "Europe, the Middle East and Africa",
+          "amountMillions": 1710.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:RevenueFromContractsWithCustomers",
+          "contextRef": "c-623",
+          "factId": "f-1927",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "gfs:EuropeTheMiddleEastAndAfricaMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.2518038580474157
+        },
+        {
+          "reportedRegion": "Other",
+          "amountMillions": 1686.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:RevenueFromContractsWithCustomers",
+          "contextRef": "c-626",
+          "factId": "f-1930",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "gfs:OtherGeographicalAreaMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.2482697688116625
+        }
+      ],
+      "breakdownRevenueMillions": 6791.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 6791.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.4999263731409218
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.2518038580474157
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.2482697688116625
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Note 31, Operating Segments Information, revenue by geography",
+      "consolidatedFactId": "f-134",
+      "note": null,
+      "secondarySourceUrl": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000022/R137.htm"
+    },
+    "HPE": {
+      "ticker": "HPE",
+      "form": "10-K",
+      "filedAt": "2025-12-18",
+      "accession": "0001645590-25-000130",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1645590/000164559025000130/hpe-20251031.htm",
+      "periodStart": "2024-11-01",
+      "periodEnd": "2025-10-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 34296.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:Revenues",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 13402.0,
+          "periodStart": "2024-11-01",
+          "periodEnd": "2025-10-31",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-146",
+          "factId": "f-817",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.3907744343363658
+        },
+        {
+          "reportedRegion": "Americas excluding United States",
+          "amountMillions": 2446.0,
+          "periodStart": "2024-11-01",
+          "periodEnd": "2025-10-31",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-149",
+          "factId": "f-820",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "hpe:AmericasExcludingUnitedStatesMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.07132027058549102
+        },
+        {
+          "reportedRegion": "Europe, Middle East, and Africa",
+          "amountMillions": 11510.0,
+          "periodStart": "2024-11-01",
+          "periodEnd": "2025-10-31",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-155",
+          "factId": "f-826",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "us-gaap:EMEAMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.3356076510380219
+        },
+        {
+          "reportedRegion": "Asia Pacific and Japan",
+          "amountMillions": 6938.0,
+          "periodStart": "2024-11-01",
+          "periodEnd": "2025-10-31",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-158",
+          "factId": "f-829",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "hpe:AsiaPacificandJapanMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.2022976440401213
+        }
+      ],
+      "breakdownRevenueMillions": 34296.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 34296.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.3907744343363658
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.07132027058549102
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.3356076510380219
+        },
+        {
+          "region": "Asia",
+          "weight": 0.2022976440401213
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights. Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Disaggregation of Revenue, Net Revenue by Geography",
+      "consolidatedFactId": "f-70",
+      "note": "Uses the U.S. and non-U.S. Americas rows and excludes the overlapping Americas subtotal."
+    },
+    "INTC": {
+      "ticker": "INTC",
+      "form": "10-K",
+      "filedAt": "2026-01-23",
+      "accession": "0000050863-26-000011",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+      "periodStart": "2024-12-29",
+      "periodEnd": "2025-12-27",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 52853.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 15757.0,
+          "periodStart": "2024-12-29",
+          "periodEnd": "2025-12-27",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-89",
+          "factId": "f-575",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.2981287722551227
+        },
+        {
+          "reportedRegion": "China (including Hong Kong)",
+          "amountMillions": 12694.0,
+          "periodStart": "2024-12-29",
+          "periodEnd": "2025-12-27",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-92",
+          "factId": "f-578",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "intc:ChinaIncludingHongKongMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "China",
+          "reportedWeight": 0.24017558132934744
+        },
+        {
+          "reportedRegion": "Singapore",
+          "amountMillions": 9535.0,
+          "periodStart": "2024-12-29",
+          "periodEnd": "2025-12-27",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-95",
+          "factId": "f-581",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:SG"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Singapore",
+          "reportedWeight": 0.18040603182411594
+        },
+        {
+          "reportedRegion": "Taiwan",
+          "amountMillions": 7672.0,
+          "periodStart": "2024-12-29",
+          "periodEnd": "2025-12-27",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-98",
+          "factId": "f-584",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:TW"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Taiwan",
+          "reportedWeight": 0.14515732314154353
+        },
+        {
+          "reportedRegion": "Other countries",
+          "amountMillions": 7195.0,
+          "periodStart": "2024-12-29",
+          "periodEnd": "2025-12-27",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-101",
+          "factId": "f-587",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "intc:OtherCountriesMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.1361322914498704
+        }
+      ],
+      "breakdownRevenueMillions": 52853.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 52853.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.2981287722551227
+        },
+        {
+          "region": "China",
+          "weight": 0.24017558132934744
+        },
+        {
+          "region": "Singapore",
+          "weight": 0.18040603182411594
+        },
+        {
+          "region": "Taiwan",
+          "weight": 0.14515732314154353
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.1361322914498704
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights. The China country rate is used as a proxy for China including Hong Kong because the split is not disclosed.",
+      "filingLocator": "Revenue by country, based on customer billing location",
+      "consolidatedFactId": "f-59",
+      "note": null
+    },
+    "IREN": {
+      "ticker": "IREN",
+      "form": "10-K",
+      "filedAt": "2026-08-27",
+      "accession": "0001878848-26-000052",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 707.007,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "Australia",
+          "amountMillions": 578.212,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-85",
+          "factId": "f-693",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:AU"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Australia",
+          "reportedWeight": 0.8178306579708546
+        },
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 0.0,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-88",
+          "factId": "f-696",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "United States",
+          "reportedWeight": 0.0
+        },
+        {
+          "reportedRegion": "Canada",
+          "amountMillions": 128.795,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:Revenues",
+          "contextRef": "c-91",
+          "factId": "f-699",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:CA"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Canada",
+          "reportedWeight": 0.1821693420291454
+        }
+      ],
+      "breakdownRevenueMillions": 707.007,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 707.007,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "Australia",
+          "weight": 0.8178306579708546
+        },
+        {
+          "region": "United States",
+          "weight": 0.0
+        },
+        {
+          "region": "Canada",
+          "weight": 0.1821693420291454
+        }
+      ],
+      "riskMappingNote": null,
+      "filingLocator": "Note 3, Segment Reporting, Entity-wide disclosures; Note 4, Revenue",
+      "consolidatedFactId": "f-168",
+      "note": "The FY2026 filing assigns all Bitcoin Mining revenue to Australia and all AI Cloud Services revenue to Canada. Apply its reported attribution basis for these figures."
+    },
+    "MXL": {
+      "ticker": "MXL",
+      "form": "10-K",
+      "filedAt": "2026-01-29",
+      "accession": "0001288469-26-000011",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1288469/000128846926000011/mxl-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 467.641,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "Asia",
+          "amountMillions": 384.684,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-231",
+          "factId": "f-1209",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaMember",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.8226053746356714
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 62.105,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-237",
+          "factId": "f-1215",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.13280486527058147
+        },
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 18.966,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-243",
+          "factId": "f-1221",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "United States",
+          "reportedWeight": 0.04055675186735124
+        },
+        {
+          "reportedRegion": "Rest of world",
+          "amountMillions": 1.886,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-249",
+          "factId": "f-1227",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "mxl:RestOfWorldMember",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.004033008226395888
+        }
+      ],
+      "breakdownRevenueMillions": 467.641,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 467.641,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "Asia",
+          "weight": 0.8226053746356714
+        },
+        {
+          "region": "Europe",
+          "weight": 0.13280486527058147
+        },
+        {
+          "region": "United States",
+          "weight": 0.04055675186735124
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.004033008226395888
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Consolidated notes, Concentration of Risk, geographic net revenue",
+      "consolidatedFactId": "f-137",
+      "note": null
+    },
+    "NOW": {
+      "ticker": "NOW",
+      "form": "10-K",
+      "filedAt": "2026-01-29",
+      "accession": "0001373715-26-000007",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 13278.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "North America",
+          "amountMillions": 8348.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-296",
+          "factId": "f-1293",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:NorthAmericaMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "North America",
+          "reportedWeight": 0.6287091429432143
+        },
+        {
+          "reportedRegion": "EMEA",
+          "amountMillions": 3402.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-299",
+          "factId": "f-1296",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "us-gaap:EMEAMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.2562132851333032
+        },
+        {
+          "reportedRegion": "Asia Pacific and other",
+          "amountMillions": 1528.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-302",
+          "factId": "f-1299",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "now:AsiaPacificAndOtherMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.11507757192348245
+        }
+      ],
+      "breakdownRevenueMillions": 13278.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 13278.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "North America",
+          "weight": 0.6287091429432143
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.2562132851333032
+        },
+        {
+          "region": "Asia",
+          "weight": 0.11507757192348245
+        }
+      ],
+      "riskMappingNote": "Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Consolidated notes, Revenues by geography",
+      "consolidatedFactId": "f-148",
+      "note": null
+    },
+    "SAP": {
+      "ticker": "SAP",
+      "form": "20-F",
+      "filedAt": "2026-02-26",
+      "accession": "0001104659-26-020058",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1000184/000110465926020058/sap-20251231x20f.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "EUR",
+      "consolidatedRevenueMillions": 36800.0,
+      "consolidatedContextRef": "Duration_1_1_2025_To_12_31_2025_P_orp6IsMUWOKT0vA-CvoQ",
+      "consolidatedRevenueTag": "ifrs-full:Revenue",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "Germany",
+          "amountMillions": 5828.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "Duration_1_1_2025_To_12_31_2025_ifrs-full_GeographicalAreasAxis_ifrs-full_CountryOfDomicileMember_qLiEex7e4EeChAf_GpFRqw",
+          "factId": "Tc_RxnB2ZUfSkC8jC5ti9mnUg_2_2",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "ifrs-full:CountryOfDomicileMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Germany",
+          "reportedWeight": 0.15836956521739132
+        },
+        {
+          "reportedRegion": "EMEA excluding Germany",
+          "amountMillions": 11197.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "Duration_1_1_2025_To_12_31_2025_ifrs-full_GeographicalAreasAxis_sap_EuropeMiddleEastAndAfricaExcludingGermanyMember_vsw8qm_QYkqAeCbsHNt2lw",
+          "factId": "Tc_pW4gZ1f25UaOtRvyE_2o5Q_3_2",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "sap:EuropeMiddleEastAndAfricaExcludingGermanyMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.3042663043478261
+        },
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 11537.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "Duration_1_1_2025_To_12_31_2025_ifrs-full_GeographicalAreasAxis_country_US_gc2_kLyvtEGetsO-wly9dw",
+          "factId": "Tc_YuRBP8kSaECorzy2hY8ECg_5_2",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.31350543478260867
+        },
+        {
+          "reportedRegion": "Americas excluding United States",
+          "amountMillions": 2962.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "Duration_1_1_2025_To_12_31_2025_ifrs-full_GeographicalAreasAxis_sap_AmericasExcludingUnitedStatesMember_Jo2DDlEdDEalwNhKmLB4dQ",
+          "factId": "Tc_pwGp53mWNEKXopTLTCF_Yg_6_2",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "sap:AmericasExcludingUnitedStatesMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.0804891304347826
+        },
+        {
+          "reportedRegion": "Japan",
+          "amountMillions": 1569.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "Duration_1_1_2025_To_12_31_2025_ifrs-full_GeographicalAreasAxis_country_JP_a0Q3elz-3UaPthw2fKRGoA",
+          "factId": "Tc_-CuDIvlS1U2HHE8-Z-ISbA_8_2",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "country:JP"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Japan",
+          "reportedWeight": 0.042635869565217394
+        },
+        {
+          "reportedRegion": "APJ excluding Japan",
+          "amountMillions": 3707.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "ifrs-full:Revenue",
+          "contextRef": "Duration_1_1_2025_To_12_31_2025_ifrs-full_GeographicalAreasAxis_sap_AsiaPacificExcludingJapanMember_N5Yn7gBsTkmtmySdwKvyRg",
+          "factId": "Tc_R76D0-Bz5UeXQDYSyv6FVw_9_2",
+          "dimensions": {
+            "ifrs-full:GeographicalAreasAxis": "sap:AsiaPacificExcludingJapanMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.10073369565217391
+        }
+      ],
+      "breakdownRevenueMillions": 36800.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 36800.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "Germany",
+          "weight": 0.15836956521739132
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.3042663043478261
+        },
+        {
+          "region": "United States",
+          "weight": 0.31350543478260867
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.0804891304347826
+        },
+        {
+          "region": "Japan",
+          "weight": 0.042635869565217394
+        },
+        {
+          "region": "Asia",
+          "weight": 0.10073369565217391
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights. Asia is the regional reference proxy for the differently scoped reported Asia Pacific group. The available EMEA regional aggregate approximates the different reported region for risk estimation.",
+      "filingLocator": "Consolidated statements, geographical data, total revenue",
+      "consolidatedFactId": "Tc_H5EF1gHM30au--kdE2qeHw_8_4",
+      "note": "Uses the detailed rows and excludes the overlapping Americas, EMEA and APJ subtotals."
+    },
+    "SMCI": {
+      "ticker": "SMCI",
+      "form": "10-K",
+      "filedAt": "2026-08-31",
+      "accession": "0001375365-26-000022",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+      "periodStart": "2025-07-01",
+      "periodEnd": "2026-06-30",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 39063.072,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 27690.067,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-100",
+          "factId": "f-584",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "United States",
+          "reportedWeight": 0.7088553352895542
+        },
+        {
+          "reportedRegion": "Asia",
+          "amountMillions": 6063.327,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-103",
+          "factId": "f-587",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.15521889829862845
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 2674.494,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-106",
+          "factId": "f-590",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.06846604383802687
+        },
+        {
+          "reportedRegion": "Other countries",
+          "amountMillions": 2635.184,
+          "periodStart": "2025-07-01",
+          "periodEnd": "2026-06-30",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-109",
+          "factId": "f-593",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "smci:OtherCountriesMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.06745972257379042
+        }
+      ],
+      "breakdownRevenueMillions": 39063.072,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 39063.072,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.7088553352895542
+        },
+        {
+          "region": "Asia",
+          "weight": 0.15521889829862845
+        },
+        {
+          "region": "Europe",
+          "weight": 0.06846604383802687
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.06745972257379042
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Revenue recognition, net sales by geographic region",
+      "consolidatedFactId": "f-146",
+      "note": null
+    },
+    "SPCX": {
+      "ticker": "SPCX",
+      "form": "424B4",
+      "filedAt": "2026-06-12",
+      "accession": "0001628280-26-042639",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 18674,
+      "consolidatedContextRef": null,
+      "consolidatedRevenueTag": null,
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "USA",
+          "amountMillions": 12966,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": null,
+          "contextRef": null,
+          "dimensions": null,
+          "riskRegion": "United States",
+          "reportedWeight": 0.694334368640891
+        },
+        {
+          "reportedRegion": "Ireland",
+          "amountMillions": 1827,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": null,
+          "contextRef": null,
+          "dimensions": null,
+          "riskRegion": "Ireland",
+          "reportedWeight": 0.0978365642069187
+        },
+        {
+          "reportedRegion": "Canada",
+          "amountMillions": 764,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": null,
+          "contextRef": null,
+          "dimensions": null,
+          "riskRegion": "Canada",
+          "reportedWeight": 0.04091249866124023
+        },
+        {
+          "reportedRegion": "All Other",
+          "amountMillions": 3117,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": null,
+          "contextRef": null,
+          "dimensions": null,
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.16691656849095
+        }
+      ],
+      "breakdownRevenueMillions": 18674,
+      "reconciliationDifferenceMillions": 0,
+      "weightDenominatorMillions": 18674,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.694334368640891
+        },
+        {
+          "region": "Ireland",
+          "weight": 0.0978365642069187
+        },
+        {
+          "region": "Canada",
+          "weight": 0.04091249866124023
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.16691656849095
+        }
+      ],
+      "riskMappingNote": "All Other has an unreported country composition. The model uses the Rest of World reference as a proxy.",
+      "filingLocator": "424B4 Note 19, Segment Reporting, geographic revenue table, page F-60",
+      "note": "Recast post-common-control-company financial statements. Geography follows the country in which the transaction originated."
+    },
+    "SVCO": {
+      "ticker": "SVCO",
+      "form": "10-K",
+      "filedAt": "2026-03-12",
+      "accession": "0001628280-26-017378",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1943289/000162828026017378/svco-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 63.064,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 23.327,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-186",
+          "factId": "f-981",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US",
+            "us-gaap:StatementBusinessSegmentsAxis": "svco:ReportableSegmentMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "United States",
+          "reportedWeight": 0.3698940758594444
+        },
+        {
+          "reportedRegion": "China",
+          "amountMillions": 12.305,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-188",
+          "factId": "f-983",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:CN",
+            "us-gaap:StatementBusinessSegmentsAxis": "svco:ReportableSegmentMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "China",
+          "reportedWeight": 0.19511924394266142
+        },
+        {
+          "reportedRegion": "Japan",
+          "amountMillions": 6.133,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-190",
+          "factId": "f-985",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:JP",
+            "us-gaap:StatementBusinessSegmentsAxis": "svco:ReportableSegmentMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Japan",
+          "reportedWeight": 0.09725041227958899
+        },
+        {
+          "reportedRegion": "South Korea",
+          "amountMillions": 7.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-192",
+          "factId": "f-987",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:KR",
+            "us-gaap:StatementBusinessSegmentsAxis": "svco:ReportableSegmentMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "South Korea",
+          "reportedWeight": 0.11099835088164405
+        },
+        {
+          "reportedRegion": "Taiwan",
+          "amountMillions": 6.818,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-194",
+          "factId": "f-989",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:TW",
+            "us-gaap:StatementBusinessSegmentsAxis": "svco:ReportableSegmentMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Taiwan",
+          "reportedWeight": 0.1081123937587213
+        },
+        {
+          "reportedRegion": "All other countries",
+          "amountMillions": 7.481,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-196",
+          "factId": "f-991",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "svco:AllOtherCountriesMember",
+            "us-gaap:StatementBusinessSegmentsAxis": "svco:ReportableSegmentMember"
+          },
+          "sourceDecimals": "-3",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.11862552327793986
+        }
+      ],
+      "breakdownRevenueMillions": 63.064,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 63.064,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.3698940758594444
+        },
+        {
+          "region": "China",
+          "weight": 0.19511924394266142
+        },
+        {
+          "region": "Japan",
+          "weight": 0.09725041227958899
+        },
+        {
+          "region": "South Korea",
+          "weight": 0.11099835088164405
+        },
+        {
+          "region": "Taiwan",
+          "weight": 0.1081123937587213
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.11862552327793986
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Consolidated notes, revenue by customer location",
+      "consolidatedFactId": "f-148",
+      "note": null
+    },
+    "TSEM": {
+      "ticker": "TSEM",
+      "form": "20-F",
+      "filedAt": "2026-04-30",
+      "accession": "0001178913-26-002318",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/928876/000117891326002318/zk2635149.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 1566.104,
+      "consolidatedContextRef": "C_20250101to20251231",
+      "consolidatedRevenueTag": "us-gaap:Revenues",
+      "coverage": "complete_reported_percentages",
+      "breakdown": [
+        {
+          "amountMillions": null,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:ConcentrationRiskPercentage1",
+          "contextRef": "C_20250101to20251231_srtStatementGeographicalAxis_countryUS_usgaapConcentrationRiskByBenchmarkAxis_usgaapSalesRevenueNetMember_usgaapConcentrationRiskByTypeAxis_usgaapGeographicConcentrationRiskMember",
+          "factId": "FFact_1259",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember",
+            "us-gaap:ConcentrationRiskByTypeAxis": "us-gaap:GeographicConcentrationRiskMember"
+          },
+          "sourceDecimals": "2",
+          "reportedRegion": "USA",
+          "reportedWeight": 0.42,
+          "riskRegion": "United States"
+        },
+        {
+          "amountMillions": null,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:ConcentrationRiskPercentage1",
+          "contextRef": "C_20250101to20251231_srtStatementGeographicalAxis_countryJP_usgaapConcentrationRiskByBenchmarkAxis_usgaapSalesRevenueNetMember_usgaapConcentrationRiskByTypeAxis_usgaapGeographicConcentrationRiskMember",
+          "factId": "FFact_1262",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:JP",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember",
+            "us-gaap:ConcentrationRiskByTypeAxis": "us-gaap:GeographicConcentrationRiskMember"
+          },
+          "sourceDecimals": "2",
+          "reportedRegion": "Japan",
+          "reportedWeight": 0.13,
+          "riskRegion": "Japan"
+        },
+        {
+          "amountMillions": null,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:ConcentrationRiskPercentage1",
+          "contextRef": "C_20250101to20251231_srtStatementGeographicalAxis_tsemAsiaOtherJapanAndTaiwanMember_usgaapConcentrationRiskByBenchmarkAxis_usgaapSalesRevenueNetMember_usgaapConcentrationRiskByTypeAxis_usgaapGeographicConcentrationRiskMember",
+          "factId": "FFact_1265",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "tsem:AsiaOtherJapanAndTaiwanMember",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember",
+            "us-gaap:ConcentrationRiskByTypeAxis": "us-gaap:GeographicConcentrationRiskMember"
+          },
+          "sourceDecimals": "2",
+          "reportedRegion": "Asia (other than Japan)",
+          "reportedWeight": 0.39,
+          "riskRegion": "Asia"
+        },
+        {
+          "amountMillions": null,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:ConcentrationRiskPercentage1",
+          "contextRef": "C_20250101to20251231_srtStatementGeographicalAxis_srtEuropeMember_usgaapConcentrationRiskByBenchmarkAxis_usgaapSalesRevenueNetMember_usgaapConcentrationRiskByTypeAxis_usgaapGeographicConcentrationRiskMember",
+          "factId": "FFact_1268",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember",
+            "us-gaap:ConcentrationRiskByBenchmarkAxis": "us-gaap:SalesRevenueNetMember",
+            "us-gaap:ConcentrationRiskByTypeAxis": "us-gaap:GeographicConcentrationRiskMember"
+          },
+          "sourceDecimals": "2",
+          "reportedRegion": "Europe",
+          "reportedWeight": 0.06,
+          "riskRegion": "Europe"
+        }
+      ],
+      "breakdownRevenueMillions": null,
+      "reconciliationDifferenceMillions": null,
+      "weightDenominatorMillions": null,
+      "reconciliationMethod": "Issuer-reported whole percentages sum to 100%. The issuer does not report regional dollar amounts.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.42
+        },
+        {
+          "region": "Japan",
+          "weight": 0.13
+        },
+        {
+          "region": "Asia",
+          "weight": 0.39
+        },
+        {
+          "region": "Europe",
+          "weight": 0.06
+        }
+      ],
+      "riskMappingNote": "Uses Asia as a proxy for the disclosed Asia excluding Japan group because mixed-country weights are unavailable.",
+      "filingLocator": "Note 14(A), Revenue by Geographic Area as Percentage of Total Revenue",
+      "consolidatedFactId": "F20230320063421815_0",
+      "note": "Revenue is attributed using the headquarters of the customer that issues the purchase order. The visible label for Asia excludes Japan. The underlying XBRL extension identifier still mentions Taiwan, so the visible filing label governs."
+    },
+    "TT": {
+      "ticker": "TT",
+      "form": "10-K",
+      "filedAt": "2026-02-05",
+      "accession": "0001628280-26-005731",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026005731/tt-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 21321.9,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "Americas",
+          "amountMillions": 17168.8,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-89",
+          "factId": "f-1210",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AmericasMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": null,
+          "reportedWeight": 0.805219047083046
+        },
+        {
+          "reportedRegion": "EMEA",
+          "amountMillions": 2802.1,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-90",
+          "factId": "f-1219",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "us-gaap:EMEAMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.13141886980053372
+        },
+        {
+          "reportedRegion": "Asia Pacific",
+          "amountMillions": 1351.0,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-91",
+          "factId": "f-1228",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaPacificMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.0633620831164202
+        }
+      ],
+      "breakdownRevenueMillions": 21321.9,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 21321.9,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.75
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.05521904708304598
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.13141886980053372
+        },
+        {
+          "region": "Asia",
+          "weight": 0.0633620831164202
+        }
+      ],
+      "riskMappingNote": "Model separates the United States using the supplemental issuer disclosure and applies the Rest of World proxy to the remaining Americas revenue. Asia is the regional reference proxy for the differently scoped reported Asia Pacific group.",
+      "filingLocator": "Note 18, Segment Information, Net Revenues",
+      "consolidatedFactId": "f-62",
+      "note": "Item 1A separately identifies approximately 75% of total FY2025 net revenues as earned inside the United States.",
+      "supplementalDisclosures": [
+        {
+          "reportedRegion": "United States",
+          "reportedShareOfConsolidated": 0.75,
+          "approximate": true,
+          "filingLocator": "Item 1A, Global operations risk"
+        }
+      ],
+      "weightPrecision": "United States and remainder rely on approximate reported 75% of consolidated revenue"
+    },
+    "VRT": {
+      "ticker": "VRT",
+      "form": "10-K",
+      "filedAt": "2026-02-13",
+      "accession": "0001674101-26-000008",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
+      "periodStart": "2025-01-01",
+      "periodEnd": "2025-12-31",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 10229.9,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "United States",
+          "amountMillions": 6013.6,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-404",
+          "factId": "f-1561",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "United States",
+          "reportedWeight": 0.5878454334841984
+        },
+        {
+          "reportedRegion": "Europe",
+          "amountMillions": 1474.6,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-407",
+          "factId": "f-1564",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:EuropeMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "Europe",
+          "reportedWeight": 0.1441460815843752
+        },
+        {
+          "reportedRegion": "Asia Pacific",
+          "amountMillions": 2020.3,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-410",
+          "factId": "f-1567",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "srt:AsiaMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "Asia",
+          "reportedWeight": 0.19748971153188202
+        },
+        {
+          "reportedRegion": "Latin America and Canada",
+          "amountMillions": 436.9,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-413",
+          "factId": "f-1570",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "vrt:LatinAmericaAndCanadaMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.042708139864514806
+        },
+        {
+          "reportedRegion": "Middle East/Africa",
+          "amountMillions": 284.5,
+          "periodStart": "2025-01-01",
+          "periodEnd": "2025-12-31",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-416",
+          "factId": "f-1573",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "vrt:MiddleEastAndAfricaMember"
+          },
+          "sourceDecimals": "-5",
+          "riskRegion": "EMEA",
+          "reportedWeight": 0.027810633535029668
+        }
+      ],
+      "breakdownRevenueMillions": 10229.9,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 10229.9,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.5878454334841984
+        },
+        {
+          "region": "Europe",
+          "weight": 0.1441460815843752
+        },
+        {
+          "region": "Asia",
+          "weight": 0.19748971153188202
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.042708139864514806
+        },
+        {
+          "region": "EMEA",
+          "weight": 0.027810633535029668
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights. Asia is the regional reference proxy for the differently scoped reported Asia Pacific group. The available EMEA regional aggregate approximates the different reported region for risk estimation.",
+      "filingLocator": "Consolidated notes, sales by destination",
+      "consolidatedFactId": "f-72",
+      "note": "Uses the geographical sales-by-destination table rather than the broader regional business segments.",
+      "secondarySourceUrl": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/R96.htm"
+    },
+    "V": {
+      "ticker": "V",
+      "form": "10-K",
+      "filedAt": "2026-11-05",
+      "accession": "0001403161-26-000134",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+      "periodStart": "2025-10-01",
+      "periodEnd": "2026-09-30",
+      "reportedCurrency": "USD",
+      "consolidatedRevenueMillions": 45903.0,
+      "consolidatedContextRef": "c-1",
+      "consolidatedRevenueTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "coverage": "complete",
+      "breakdown": [
+        {
+          "reportedRegion": "U.S.",
+          "amountMillions": 17423.0,
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-118",
+          "factId": "f-692",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "country:US"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "United States",
+          "reportedWeight": 0.3795612487201272
+        },
+        {
+          "reportedRegion": "International",
+          "amountMillions": 28480.0,
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "sourceTag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "contextRef": "c-121",
+          "factId": "f-695",
+          "dimensions": {
+            "srt:StatementGeographicalAxis": "us-gaap:NonUsMember"
+          },
+          "sourceDecimals": "-6",
+          "riskRegion": "Rest of World",
+          "reportedWeight": 0.6204387512798728
+        }
+      ],
+      "breakdownRevenueMillions": 45903.0,
+      "reconciliationDifferenceMillions": 0.0,
+      "weightDenominatorMillions": 45903.0,
+      "reconciliationMethod": "Regional amounts divided by consolidated revenue.",
+      "modelRevenueByRegion": [
+        {
+          "region": "United States",
+          "weight": 0.3795612487201272
+        },
+        {
+          "region": "Rest of World",
+          "weight": 0.6204387512798728
+        }
+      ],
+      "riskMappingNote": "Rest of World is the aggregate reference proxy for the respective foreign, residual or mixed region with unpublished country weights.",
+      "filingLocator": "Item 7, Net Revenue by Geography; Note 3, Revenues",
+      "consolidatedFactId": "f-188",
+      "note": "Note 14 separately gives the rounded U.S. share and states that no foreign country accounted for 10% or more of total revenue. Exact amounts are in MD&A and the revenue note.",
+      "secondarySourceUrl": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/R24.htm"
+    }
+  }
+}

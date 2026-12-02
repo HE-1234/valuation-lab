@@ -25,7 +25,8 @@ FLOWS = {
     'interestExpense': ('InterestExpenseNonoperating', 'InterestExpense', 'InterestExpenseDebt', 'InterestExpenseOperating',
                         'InterestExpenseBorrowings'),
     'netIncome': ('ProfitLoss', 'NetIncomeLoss'),
-    'researchAndDevelopment': ('ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost'),
+    'researchAndDevelopment': ('ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost',
+                               'ResearchAndDevelopmentExpenseSoftwareExcludingAcquiredInProcessCost'),
     'stockBasedCompensation': ('ShareBasedCompensation',),
     'pretaxIncome': ('IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest',
                      'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments'),
@@ -315,6 +316,9 @@ def dated_balance(filing, existing=None):
             continue
         if isinstance(value, (float, int)) and not isinstance(value, bool) and evidence:
             result[key] = (value, evidence)
+    if (existing or {}).get('totalLeaseLiabilities') is not None and existing.get('operatingLeaseLiabilities') is None:
+        # Preserve a reviewed combined lease balance when the filing tags it as operating only.
+        result['operatingLeaseLiabilities'] = (None, None)
     for key, debt in funded_debt(filing, result).items():
         if result.get(key, (None, None))[0] is None:
             result[key] = debt

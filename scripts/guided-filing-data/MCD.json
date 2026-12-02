@@ -485,7 +485,7 @@
       "financeLeaseLiabilityTotal": null,
       "financeLeaseLiabilityCurrent": null,
       "financeLeaseLiabilityNoncurrent": null,
-      "operatingLeaseLiabilities": 14715.0,
+      "operatingLeaseLiabilities": null,
       "operatingLeaseLiabilityCurrent": 686.0,
       "operatingLeaseLiabilityNoncurrent": 14029.0,
       "noncontrollingInterest": null,
@@ -548,40 +548,6 @@
           "periodEnd": "2026-09-30",
           "originalDocumentVerified": true,
           "contextRef": "c-2"
-        },
-        "operatingLeaseLiabilities": {
-          "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
-          "locator": "+",
-          "formula": "+",
-          "accession": "0000063908-26-000083",
-          "filedAt": "2026-11-06",
-          "components": {
-            "operatingLeaseLiabilityCurrent": {
-              "value": 686.0,
-              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
-              "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
-              "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
-              "accession": "0000063908-26-000083",
-              "filedAt": "2026-11-06",
-              "periodStart": null,
-              "periodEnd": "2026-09-30",
-              "originalDocumentVerified": true,
-              "contextRef": "c-2"
-            },
-            "operatingLeaseLiabilityNoncurrent": {
-              "value": 14029.0,
-              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
-              "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
-              "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
-              "accession": "0000063908-26-000083",
-              "filedAt": "2026-11-06",
-              "periodStart": null,
-              "periodEnd": "2026-09-30",
-              "originalDocumentVerified": true,
-              "contextRef": "c-2"
-            }
-          },
-          "originalDocumentVerified": true
         },
         "operatingLeaseLiabilityCurrent": {
           "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
@@ -1368,6 +1334,40 @@
             }
           },
           "originalDocumentVerified": true
+        },
+        "totalLeaseLiabilities": {
+          "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+          "locator": "September 30, 2026 balance sheet, lease liability. The FY2025 10-K lease note shows this balance-sheet line combines finance and operating leases.",
+          "formula": "+",
+          "accession": "0000063908-26-000083",
+          "filedAt": "2026-11-06",
+          "components": {
+            "operatingLeaseLiabilityCurrent": {
+              "value": 686.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+              "locator": "us-gaap:OperatingLeaseLiabilityCurrent",
+              "tag": "us-gaap:OperatingLeaseLiabilityCurrent",
+              "accession": "0000063908-26-000083",
+              "filedAt": "2026-11-06",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-2"
+            },
+            "operatingLeaseLiabilityNoncurrent": {
+              "value": 14029.0,
+              "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+              "locator": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+              "tag": "us-gaap:OperatingLeaseLiabilityNoncurrent",
+              "accession": "0000063908-26-000083",
+              "filedAt": "2026-11-06",
+              "periodStart": null,
+              "periodEnd": "2026-09-30",
+              "originalDocumentVerified": true,
+              "contextRef": "c-2"
+            }
+          },
+          "originalDocumentVerified": true
         }
       },
       "note": "SEC Company Facts, matched by filing accession, unit and period. Unmapped facts are unavailable pending filing-table review.",
@@ -1381,7 +1381,8 @@
       "incomeTaxExpense": 2429.0,
       "capitalExpenditure": 3460.0,
       "depreciationAmortization": 464.0,
-      "operatingCashFlow": 10951.0
+      "operatingCashFlow": 10951.0,
+      "totalLeaseLiabilities": 14715.0
     }
   },
   "notes": [

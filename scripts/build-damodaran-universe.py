@@ -21,7 +21,7 @@ SECTORS = {
     'Education': 'DUOL',
     'Electronics (General)': 'COHR FN KEYS LITE AAOI',
     'Entertainment': 'NFLX',
-    'Financial Svcs. (Non-bank & Insurance)': 'MA',
+    'Financial Svcs. (Non-bank & Insurance)': 'MA V',
     'Green & Renewable Energy': 'BE',
     'Information Services': 'SPGI',
     'Investments & Asset Management': 'BAM',
@@ -42,6 +42,8 @@ ALIASES = {
     'bookDebtExLeases': ('bookDebtExLeases', 'debt', 'mappedDebt'),
     'bookBorrowingsKnown': ('bookBorrowingsKnown',),
     'operatingLeaseLiabilities': ('operatingLeaseLiabilities', 'operatingLeaseLiabilityTotal'),
+    'totalLeaseLiabilities': ('totalLeaseLiabilities',),
+    'reportedLeaseExpense0': ('reportedLeaseExpense0',),
     'bookEquity': ('bookEquity',),
     'noncontrollingInterest': ('noncontrollingInterest',),
     'preferredEquity': ('preferredEquity',),
@@ -88,6 +90,103 @@ def facts_with_evidence(snapshot, filing, history):
                 break
         else:
             yield output, None, None
+
+
+def apply_input_review(snapshot, review, cutoff):
+    if not review or review['periodEnd'] != snapshot['periodEnd'] or review.get('availableAt', snapshot['filedAt']) > cutoff:
+        return
+
+    estimates = {}
+    evidence_map = snapshot['damodaranEvidence']
+    for status in ('reported', 'estimated'):
+        for field, entry in review.get(status, {}).items():
+            if status == 'estimated' and field in review.get('reported', {}):
+                continue
+            value = entry['value']
+            evidence = entry['evidence']
+            url = evidence.get('sourceUrl') or evidence.get('url') or review.get('sourceUrl')
+            if not (isinstance(url, str) and url.startswith('https://') and evidence.get('locator')):
+                raise ValueError(f"{snapshot['id']} {field} requires a source URL and locator")
+            if (evidence.get('filedAt') or snapshot['filedAt']) > cutoff:
+                continue
+
+            parent, _, child = field.partition('.')
+            target = snapshot
+            if child:
+                if parent not in ('options', 'damodaranMeta'):
+                    raise ValueError(f"Unsupported reviewed field: {field}")
+                if snapshot.get(parent) is None:
+                    snapshot[parent] = {}
+                target = snapshot[parent]
+            key = child or parent
+            original = target.get(key)
+            if original is not None and original != value and entry.get('replaces') != original:
+                continue
+            scalar = field in ALIASES or parent == 'options' and child != 'tranches'
+            if value is None or scalar and not finite(value):
+                raise ValueError(f"{snapshot['id']} {field} has an invalid reviewed value")
+            proof = {**evidence, 'sourceUrl': url, 'status': status}
+            if field not in ALIASES:
+                proof['priorValue'] = original
+            elif status == 'reported':
+                proof['priorFact'] = {
+                    'present': field in snapshot['facts'],
+                    'value': snapshot['facts'].get(field),
+                    'evidence': snapshot['factEvidence'].get(field),
+                }
+            target[key] = value
+            evidence_map[field] = proof
+            if status == 'reported' and field in ALIASES:
+                snapshot['facts'][field] = value
+                snapshot['factEvidence'][field] = proof
+            if status == 'estimated':
+                method = evidence.get('method', evidence['locator'])
+                labels = estimates.setdefault(method, [])
+                label = entry.get('label', field)
+                if label not in labels:
+                    labels.append(label)
+
+    notes = [note for note in snapshot.get('reviewRequired', []) if not note.startswith('Model estimate: ')]
+    snapshot['reviewRequired'] = notes + [f'Model estimate: {", ".join(labels)}. {method}' for method, labels in estimates.items()]
+
+
+def clear_input_review(snapshot):
+    # Restore the source inputs before applying the current review.
+    for field, proof in snapshot.get('damodaranEvidence', {}).items():
+        if 'priorValue' in proof:
+            parent, _, child = field.partition('.')
+            target = snapshot.get(parent) if child else snapshot
+            target[child or parent] = proof['priorValue']
+        prior = proof.get('priorFact')
+        if prior:
+            if prior['present']:
+                snapshot['facts'][field] = prior['value']
+            else:
+                snapshot['facts'].pop(field, None)
+            if prior['evidence'] is not None:
+                snapshot['factEvidence'][field] = prior['evidence']
+            else:
+                snapshot['factEvidence'].pop(field, None)
+    if 'reviewRequired' in snapshot:
+        snapshot['reviewRequired'] = [note for note in snapshot['reviewRequired'] if not note.startswith('Model estimate: ')]
+
+
+def remove_resolved_limit_notes(snapshot, quote):
+    stale = set()
+    if quote:
+        stale.add('No verified current market quote; price-dependent conclusions require a dated same-basis quote.')
+    debt = snapshot.get('bookDebtExLeases')
+    if finite(debt) and (debt == 0 or finite(snapshot.get('interestExpense'))) and (
+        finite(snapshot.get('cashTotal')) or (
+            finite(snapshot.get('cashAndEquivalents')) and finite(snapshot.get('shortTermInvestments'))
+        )
+    ):
+        stale.add('A cash or debt component is not disclosed for this base. The equity bridge is withheld rather than treating the missing amount as zero.')
+    if finite(snapshot.get('marketableSecuritiesNoncurrent')):
+        stale.add('Noncurrent investments exist but their separate carrying amount is unavailable. No value is added for this unquantified asset; this is an omission, not a reported zero.')
+    for field in ('reviewRequired', 'valuationBlockers'):
+        if field in snapshot:
+            snapshot[field] = [note for note in snapshot[field] if note not in stale]
 
 
 def latest_source_updates(company, source, make_snapshot, cutoff):
@@ -150,6 +249,7 @@ def build(cutoff):
     reference_tables = read(DATA / 'damodaran-reference-tables.json', {})
     fx_to_usd = {'USD': 1, **reference_tables.get('macro', {}).get('fxToUsd', {})}
     quotes = read(ROOT / 'scripts/damodaran-reference-quotes.json', {})
+    reviews = read(ROOT / 'scripts/damodaran-input-review.json', {})
     make_snapshot = runpy.run_path(str(ROOT / 'scripts/build-guided-reviewed-cases.py'))['snapshot']
     filings = ROOT / 'scripts/guided-filing-data'
     sources = []
@@ -158,6 +258,8 @@ def build(cutoff):
         source = read(filings / f'{ticker}.json')
         if source:
             sources.append(source)
+        for snapshot in company['snapshots']:
+            clear_input_review(snapshot)
         latest_source_updates(company, source, make_snapshot, cutoff)
         if (source or {}).get('latestFilingCheck'):
             company['latestFilingCheck'] = source['latestFilingCheck']
@@ -206,6 +308,10 @@ def build(cutoff):
                         snapshot[key] = filing[key]
                 if 'rsusIncludedInShares' in filing:
                     snapshot['unvestedRSUsIncludedInShares'] = filing['rsusIncludedInShares']
+            review = reviews.get(ticker, {}).get(snapshot['periodEnd'])
+            apply_input_review(snapshot, review, cutoff)
+            snapshot['missingFields'] = sorted(key for key, value in snapshot['facts'].items() if value is None)
+            remove_resolved_limit_notes(snapshot, company['referenceQuote'])
             split = (company['referenceQuote'] or {}).get('split')
             if split and snapshot['periodEnd'] < split['effectiveDate'] <= cutoff and finite(split.get('ratio')):
                 snapshot['shareBasisAdjustment'] = dict(split)

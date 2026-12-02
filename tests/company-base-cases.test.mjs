@@ -26,7 +26,7 @@ const archivedOperating=t=>{
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 
 test('base-case ledger retains the fourteen October operating hypotheses within the full universe',()=>{
- assert.equal(ledger.schemaVersion,1);assert.equal(Object.keys(ledger.companies).length,56);
+ assert.equal(ledger.schemaVersion,1);assert.equal(Object.keys(ledger.companies).length,57);
  assert.deepEqual(Object.keys(original).sort(),[...REQUIRED_TICKERS].sort());
  const tuples=new Set();
  for(const [t,c] of Object.entries(original)){

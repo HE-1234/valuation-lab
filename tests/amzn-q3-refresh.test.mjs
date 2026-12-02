@@ -57,13 +57,13 @@ test('Amazon September cash, ownership and funded debt come from the September f
  near(snapshot.cash, 55783 + 58443);
  near(raw.sharesOutstanding, 10811);
  assert.equal(raw.sharesDate, '2026-09-30');
- assert.equal(raw.unvestedRSUs, null);
+ assert.equal(raw.unvestedRSUs, 223.3);
  assert.equal(raw.factEvidence.periodEndShares.originalDocumentVerified, true);
  near(raw.facts.debtCurrent, 6827 + 380 + 1866);
  near(raw.facts.debtNoncurrent, 173125 + 12629);
  near(raw.bookDebtExLeases, 194827);
  near(raw.operatingLeaseLiabilities, 100288);
- near(raw.crossHoldings, 143700 + 395);
+ near(raw.crossHoldings, 143700 + 395 + 146200 + 4300);
  assert.equal(raw.marketableSecuritiesNoncurrent, null);
  assert.equal(raw.guidedDebtProxy, undefined);
  assert.equal(draft.assumptions.otherAssets, 0);
@@ -94,7 +94,7 @@ test('Amazon deterministic simulation uses the current bridge and adds filed cro
  const { equityBridge, cleanBase, referenceQuote } = value.damodaran;
  assert.equal(cleanBase.revenue0, 797455);
  assert.equal(equityBridge.basicShares, 10811);
- assert.equal(equityBridge.crossHoldings, 144095);
+ assert.equal(equityBridge.crossHoldings, 294595);
  assert.equal(equityBridge.otherNonOpAssets, 0);
  assert.equal(referenceQuote.date, '2026-12-01');
 
@@ -106,5 +106,5 @@ test('Amazon deterministic simulation uses the current bridge and adds filed cro
 
  const noHoldings = { ...draft, damodaran: { bridge: { crossHoldings: 0 } } };
  const noHoldingsValue = calculateGuidedDamodaran(makeContext(noHoldings), noHoldings);
- near(value.rawPerShare - noHoldingsValue.rawPerShare, 144095 / 10811);
+ near(value.rawPerShare - noHoldingsValue.rawPerShare, 294595 / equityBridge.shares);
 });

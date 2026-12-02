@@ -212,7 +212,7 @@ test('current filing data refresh independently from the frozen Historical teach
  assert.equal(createHash('sha256').update(read('data/companies.json')).digest('hex'),historicalHash);
  const universe=JSON.parse(read('data/current-universe.json'));
  const references=JSON.parse(read('data/current-market-references.json'));
- assert.equal(universe.companies.length,56);
+ assert.equal(universe.companies.length,57);
  for(const company of universe.companies){
   const snapshot=company.snapshots.find(row=>row.id===company.currentSnapshotId);
   assert.ok(snapshot?.sourceUrl,company.ticker);

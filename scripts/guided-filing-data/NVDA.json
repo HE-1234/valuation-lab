@@ -18,7 +18,7 @@
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
       "ttmComponents": null,
       "cashAndEquivalents": 10605.0,
-      "shortTermInvestments": null,
+      "shortTermInvestments": 39065,
       "marketableSecuritiesNoncurrent": null,
       "longTermInvestments": null,
       "nonmarketableEquityInvestments": 22251.0,
@@ -36,15 +36,15 @@
       "operatingLeaseLiabilities": 2944.0,
       "operatingLeaseLiabilityCurrent": 372.0,
       "operatingLeaseLiabilityNoncurrent": 2572.0,
-      "noncontrollingInterest": null,
-      "preferredEquity": null,
-      "unvestedRSUs": null,
-      "preferredShares": null,
+      "noncontrollingInterest": 0,
+      "preferredEquity": 0,
+      "unvestedRSUs": 189,
+      "preferredShares": 0,
       "sharesOutstanding": 24304.0,
       "debtCurrent": 999.0,
       "debtNoncurrent": 7469.0,
       "bookDebtExLeases": 8468.0,
-      "weightedDebtMaturityYears": null,
+      "weightedDebtMaturityYears": 11.3353,
       "leaseSchedule": {
         "annualCommitments": [
           493.0,
@@ -491,9 +491,108 @@
           "periodEnd": "2026-01-25",
           "originalDocumentVerified": true,
           "contextRef": "c-1"
+        },
+        "unvestedRSUs": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Note 3, Stock-Based Compensation, Equity Award Activity, closing RSUs, PSUs and market-based PSUs outstanding, in millions of shares",
+          "periodEnd": "2026-01-25"
+        },
+        "preferredShares": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Consolidated Balance Sheets: preferred stock, none issued or outstanding",
+          "periodEnd": "2026-01-25"
+        },
+        "preferredEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Consolidated Balance Sheets: preferred stock balance is zero",
+          "periodEnd": "2026-01-25"
+        },
+        "noncontrollingInterest": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Consolidated Balance Sheets and Statements of Shareholders’ Equity: consolidated assets less consolidated liabilities reconcile to shareholders’ equity, with no separate noncontrolling equity",
+          "periodEnd": "2026-01-25"
+        },
+        "shortTermInvestments": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Note 7, Cash Equivalents and Marketable Securities: marketable debt securities portion of the current marketable securities line; publicly-held equities are in the separate cross-holdings input",
+          "periodEnd": "2026-01-25",
+          "formula": "Total current marketable securities less current publicly-held equity securities",
+          "components": [
+            51951,
+            12886
+          ]
+        },
+        "crossHoldingsQuotedMarketValue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Note 7, Cash Equivalents and Marketable Securities: Level 1 publicly-held equity market value, including $4,840 million reported in other assets",
+          "periodEnd": "2026-01-25",
+          "components": [
+            12886,
+            4840
+          ]
+        },
+        "crossHoldingsUnquotedBookValue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Consolidated Balance Sheets and Note 8, Non-marketable Equity Securities: closing carrying balance",
+          "periodEnd": "2026-01-25"
+        },
+        "crossHoldings": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Note 7, Cash Equivalents and Marketable Securities: Level 1 publicly-held equity market value, including $4,840 million reported in other assets; Consolidated Balance Sheets and Note 8, Non-marketable Equity Securities: closing carrying balance",
+          "periodEnd": "2026-01-25",
+          "formula": "Public issuer securities at disclosed fair value plus non-marketable holdings at carrying value",
+          "componentEvidenceFields": [
+            "crossHoldingsQuotedMarketValue",
+            "crossHoldingsUnquotedBookValue"
+          ]
+        },
+        "weightedDebtMaturityYears": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "locator": "Note 11, Debt, Notes Outstanding: each series’ face amount and expected remaining term in years",
+          "periodEnd": "2026-01-25",
+          "formula": "Sum of note face amounts times disclosed remaining terms, divided by sum of face amounts",
+          "principalAndTermYears": [
+            [
+              1000,
+              0.6
+            ],
+            [
+              1250,
+              2.4
+            ],
+            [
+              1500,
+              4.2
+            ],
+            [
+              1250,
+              5.4
+            ],
+            [
+              1000,
+              14.2
+            ],
+            [
+              2000,
+              24.2
+            ],
+            [
+              500,
+              34.2
+            ]
+          ]
         }
       },
-      "note": "SEC Company Facts, matched by filing accession, unit and period. Unmapped facts are unavailable pending filing-table review.",
+      "note": "SEC Company Facts, matched by filing accession, unit and period. Note 13 discloses operating loss carryforwards by separate federal, state and foreign tax jurisdictions. No consolidated model NOL is assigned by adding overlapping jurisdictions.",
       "revenue": 215938.0,
       "operatingIncome": 130387.0,
       "interestExpense": 259.0,
@@ -504,7 +603,11 @@
       "incomeTaxExpense": 21383.0,
       "capitalExpenditure": 6042.0,
       "depreciationAmortization": 2843.0,
-      "operatingCashFlow": 102718.0
+      "operatingCashFlow": 102718.0,
+      "unvestedRSUsIncludedInShares": false,
+      "crossHoldingsQuotedMarketValue": 17726,
+      "crossHoldingsUnquotedBookValue": 22251,
+      "crossHoldings": 39977
     },
     "ttm": {
       "periodEnd": "2026-07-26",
@@ -572,17 +675,48 @@
       "operatingLeaseLiabilities": 5494.0,
       "operatingLeaseLiabilityCurrent": 509.0,
       "operatingLeaseLiabilityNoncurrent": 4985.0,
-      "noncontrollingInterest": null,
-      "preferredEquity": null,
-      "unvestedRSUs": null,
-      "preferredShares": null,
-      "sharesOutstanding": 24100.0,
+      "noncontrollingInterest": 0,
+      "preferredEquity": 0,
+      "unvestedRSUs": 168,
+      "preferredShares": 0,
+      "sharesOutstanding": 24147,
       "debtCurrent": 1000.0,
       "debtNoncurrent": 32366.0,
       "bookDebtExLeases": 33366.0,
-      "weightedDebtMaturityYears": null,
-      "leaseSchedule": null,
-      "sharesDate": "2026-08-21",
+      "weightedDebtMaturityYears": 10.6448,
+      "leaseSchedule": {
+        "annualCommitments": null,
+        "reportedLeaseExpense0": 631,
+        "assetLifeYears": null,
+        "reportedWeightedRemainingTermYears": 10.9,
+        "fiscalCommitments": [
+          {
+            "period": "Remainder of fiscal 2027",
+            "payments": 354
+          },
+          {
+            "period": "Fiscal 2028",
+            "payments": 718
+          },
+          {
+            "period": "Fiscal 2029",
+            "payments": 715
+          },
+          {
+            "period": "Fiscal 2030",
+            "payments": 648
+          },
+          {
+            "period": "Fiscal 2031",
+            "payments": 586
+          },
+          {
+            "period": "Fiscal 2032 and thereafter",
+            "payments": 4186
+          }
+        ]
+      },
+      "sharesDate": "2026-07-26",
       "options": {
         "count": null,
         "weightedExercisePrice": null,
@@ -705,14 +839,9 @@
         },
         "sharesOutstanding": {
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
-          "locator": "dei:EntityCommonStockSharesOutstanding",
-          "tag": "dei:EntityCommonStockSharesOutstanding",
-          "accession": "0001045810-26-000075",
-          "filedAt": "2026-08-26",
-          "periodStart": null,
-          "periodEnd": "2026-08-21",
-          "originalDocumentVerified": true,
-          "contextRef": "c-2"
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Condensed Consolidated Statements of Shareholders’ Equity: Common Stock Outstanding, balances at July 26, 2026, in millions of shares",
+          "periodEnd": "2026-07-26"
         },
         "debtCurrent": {
           "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
@@ -1682,9 +1811,140 @@
             }
           },
           "originalDocumentVerified": true
+        },
+        "unvestedRSUs": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Note 2, Stock-Based Compensation, Equity Award Activity, closing RSUs, PSUs and market-based PSUs outstanding, in millions of shares",
+          "periodEnd": "2026-07-26"
+        },
+        "preferredShares": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Condensed Consolidated Balance Sheets: preferred stock, none issued or outstanding",
+          "periodEnd": "2026-07-26"
+        },
+        "preferredEquity": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Condensed Consolidated Balance Sheets: preferred stock balance is zero",
+          "periodEnd": "2026-07-26"
+        },
+        "noncontrollingInterest": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Condensed Consolidated Balance Sheets and Statements of Shareholders’ Equity: consolidated assets less consolidated liabilities reconcile to shareholders’ equity, with no separate noncontrolling equity",
+          "periodEnd": "2026-07-26"
+        },
+        "crossHoldingsQuotedMarketValue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Note 5, Cash Equivalents and Marketable Securities: Level 1 and Level 2 publicly-held equity fair values, including $4,957 million reported in other assets",
+          "periodEnd": "2026-07-26",
+          "components": [
+            36934,
+            10806
+          ]
+        },
+        "crossHoldingsUnquotedBookValue": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Condensed Consolidated Balance Sheets, Non-marketable Securities line, including equity method investments described in Note 6",
+          "periodEnd": "2026-07-26"
+        },
+        "crossHoldings": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Note 5, Cash Equivalents and Marketable Securities: Level 1 and Level 2 publicly-held equity fair values, including $4,957 million reported in other assets; Condensed Consolidated Balance Sheets, Non-marketable Securities line, including equity method investments described in Note 6",
+          "periodEnd": "2026-07-26",
+          "formula": "Public issuer securities at disclosed fair value plus non-marketable holdings at carrying value",
+          "componentEvidenceFields": [
+            "crossHoldingsQuotedMarketValue",
+            "crossHoldingsUnquotedBookValue"
+          ]
+        },
+        "weightedDebtMaturityYears": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Note 9, Debt, Notes Outstanding: each series’ face amount and expected remaining term in years",
+          "periodEnd": "2026-07-26",
+          "formula": "Sum of note face amounts times disclosed remaining terms, divided by sum of face amounts",
+          "principalAndTermYears": [
+            [
+              1000,
+              0.1
+            ],
+            [
+              3500,
+              1.9
+            ],
+            [
+              1250,
+              1.9
+            ],
+            [
+              3500,
+              2.9
+            ],
+            [
+              1500,
+              3.7
+            ],
+            [
+              4000,
+              4.9
+            ],
+            [
+              1250,
+              4.9
+            ],
+            [
+              3500,
+              6.9
+            ],
+            [
+              4000,
+              9.9
+            ],
+            [
+              1000,
+              13.7
+            ],
+            [
+              3000,
+              19.9
+            ],
+            [
+              2000,
+              23.7
+            ],
+            [
+              3500,
+              29.9
+            ],
+            [
+              500,
+              33.7
+            ]
+          ]
+        },
+        "leaseSchedule": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "locator": "Note 14, Leases: as-filed fiscal obligations start with a half year. The model retains the reported lease liability as PV rather than discounting the stub as a full year. Operating lease cost uses the 10-K Note 17 and comparable 10-Q amounts.",
+          "periodEnd": "2026-07-26",
+          "formula": "FY 2026 operating lease cost + H1 FY 2027 cost − H1 FY 2026 cost",
+          "components": [
+            462,
+            379,
+            210
+          ],
+          "supportingSourceUrls": [
+            "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+          ]
         }
       },
-      "note": "SEC Company Facts, matched by filing accession, unit and period. Unmapped facts are unavailable pending filing-table review.",
+      "note": "SEC Company Facts, matched by filing accession, unit and period. Unmapped facts are unavailable pending filing-table review. The July 2026 10-Q does not disclose an updated gross operating loss carryforward by jurisdiction.",
       "revenue": 302970.0,
       "operatingIncome": 197579.0,
       "interestExpense": 464.0,
@@ -1695,9 +1955,34 @@
       "incomeTaxExpense": 36863.0,
       "capitalExpenditure": 7354.0,
       "depreciationAmortization": 3687.0,
-      "operatingCashFlow": 134360.0
+      "operatingCashFlow": 134360.0,
+      "unvestedRSUsIncludedInShares": false,
+      "crossHoldingsQuotedMarketValue": 47740,
+      "crossHoldingsUnquotedBookValue": 51157,
+      "crossHoldings": 98897
     }
   },
   "asOf": "2026-12-01",
-  "retrievedAt": "2026-12-01T22:06:03.727346+00:00"
+  "retrievedAt": "2026-12-01T23:12:38.932815+00:00",
+  "latestFilingCheck": {
+    "checkedThrough": "2026-12-01",
+    "sourceUrl": "https://data.sec.gov/submissions/CIK0001045810.json",
+    "latestQuarterlyReport": {
+      "periodEnd": "2026-07-26",
+      "filedAt": "2026-08-26",
+      "accession": "0001045810-26-000075",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+    },
+    "newerFurnishedFinancials": {
+      "form": "8-K",
+      "periodEnd": "2026-10-25",
+      "filedAt": "2026-11-17",
+      "accession": "0001045810-26-000088",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    "note": "The November 17 earnings 8-K furnished October 25 quarter results. EDGAR showed no October 25 Form 10-Q as of December 1, so the current valuation stays anchored to the July 26 Form 10-Q."
+  },
+  "notes": [
+    "The November 17 earnings 8-K furnished October 25 quarter results. EDGAR showed no October 25 Form 10-Q as of December 1, so the current valuation stays anchored to the July 26 Form 10-Q."
+  ]
 }
