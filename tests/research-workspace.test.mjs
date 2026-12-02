@@ -190,7 +190,8 @@ test('renewed workspace: runtime actions never read or overwrite legacy Studio a
  const storage=new Map(legacy),h=await startResearchWorkspace({storage});
  h.input(h.field('annual','revenue',0),'600000');h.input('#research-notes','Annual only');h.action('load');h.action('undo');h.action('normalize');h.action('export');h.select('GOOG');h.select('AAPL');
  for(const [name,value]of legacy)assert.equal(storage.get(name),value,name);
- const annualKey=name=>name.startsWith(RESEARCH_STORAGE_PREFIX)||/^valuation-lab-annual-base-v1:[A-Z0-9.-]+$/.test(name);
+ // The per-company stable-growth link is shared with Guided by design; it is not a legacy namespace.
+ const annualKey=name=>name.startsWith(RESEARCH_STORAGE_PREFIX)||/^valuation-lab-annual-base-v1:[A-Z0-9.-]+$/.test(name)||/^valuation-lab:terminal-growth:[A-Z0-9.-]+$/.test(name);
  assert.deepEqual(h.reads.filter(name=>!annualKey(name)),[]);assert.deepEqual(h.writes.filter(({key:name})=>!annualKey(name)),[]);
 });
 

@@ -11,6 +11,7 @@ import {prepareFlowTables} from './document-flow.js';
 import {currentSnapshot,calculateGuidedDamodaran,defaultDamodaranGrowth,guidedAdditionalAmount,guidedDamodaranContext,safeDraft,freezeCurrent,researchCaseFor,loadResearchedBaseCase,markDraftEdited,fetchBaseCases,currentClaimsEvidence,independentGrowthProfile} from './current-model.js';
 import {bindDamodaranStudio,damodaranCompanionsHTML,damodaranEditorHTML,damodaranGuardrailsHTML} from './damodaran-studio.js';
 import {localizedText,t} from './i18n.js';
+import {linkedTerminalGrowth,shareTerminalGrowth,onSharedTerminalGrowth} from './terminal-growth-link.js';
 import {assumptionEvidence,formatEvidenceValue} from './assumption-history.js';
 import {renderHistorySeries,renderHistoryCoverage} from './history-view.js';
 import {createContextualEvidencePanel} from './contextual-evidence.js';
@@ -56,6 +57,7 @@ function choose(ticker,id){
  snapshot=currentSnapshot(company,raw);let saved;try{saved=defaultBase?structuredClone(saveDefault.draft):JSON.parse(sessionDrafts.get(key())||localStorage.getItem(key())||'null')}catch{}
  draft=safeDraft(saved,company,raw,{baseCases});
  if(!saved)draft.assumptions.terminalGrowth=defaultDamodaranGrowth(company,referenceTables,draft.assumptions.terminalGrowth);
+ const linkedGrowth=linkedTerminalGrowth(company.ticker);if(linkedGrowth!==null)draft.assumptions.terminalGrowth=linkedGrowth;
  firstMount=true;currentView=workspaceViews.get(key())||'inputs';store();render();
 }
 function modelContext(candidate=draft){
@@ -74,6 +76,14 @@ function publishDamodaranDetails(){
   if(activeField)host.querySelector(`[data-dm-field="${activeField}"]`)?.focus({preventScroll:true});
  }
 }
+// Stable growth set in Year-by-year for the same company replaces this draft's value.
+onSharedTerminalGrowth('guided',({ticker,value})=>{
+ if(!draft||company?.ticker!==ticker||draft.assumptions.terminalGrowth===value)return;
+ draft.assumptions.terminalGrowth=value;markDraftEdited(draft,'terminalGrowth');
+ const input=$('#g-terminalGrowth'),range=$('[data-slider="terminalGrowth"]');
+ if(input&&input!==document.activeElement)setPrecisionInput(input,value,100);if(range)range.value=String(value*100);
+ store();refreshDiagnostics();renderResults(true);
+});
 function guidedDamodaranChange(path,value){
  rememberEdit('damodaran:'+path);
  const scalarKey={'terminal.growth':'terminalGrowth','terminal.roic':'terminalROIC','wacc.wacc1':'wacc','operating.marginalTax':'tax'}[path];
@@ -83,6 +93,7 @@ function guidedDamodaranChange(path,value){
    ? defaultDamodaranGrowth(company,referenceTables,baseline) : baseline;
   const scalarValue=value??eligible??draft.assumptions[scalarKey];
   draft.assumptions[scalarKey]=scalarValue;
+  if(scalarKey==='terminalGrowth')shareTerminalGrowth(company.ticker,scalarValue,'guided');
   const input=$('#g-'+scalarKey),range=$('[data-slider="'+scalarKey+'"]');
   if(input)setPrecisionInput(input,scalarValue,100);
   if(range)range.value=String(scalarValue*100);
@@ -451,6 +462,7 @@ function updateAssumption(k,value,scale,fromRange){
  if(k==='wacc')draft.damodaran={...draft.damodaran,wacc:{...draft.damodaran?.wacc,mode:'scalar-override',wacc1:draft.assumptions[k]}};
  if(k==='terminalROIC')draft.damodaran={...draft.damodaran,terminal:{...draft.damodaran?.terminal,moatMode:'durable-moat',roic:draft.assumptions[k]}};
  markDraftEdited(draft,k);
+ if(k==='terminalGrowth')shareTerminalGrowth(company.ticker,draft.assumptions[k],'guided');
  const mate=fromRange?$('#g-'+k):$('[data-slider="'+k+'"]');if(mate&&value!==''){if(fromRange)setPrecisionInput(mate,draft.assumptions[k],Number(scale));else mate.value=value;}
  store();refreshDiagnostics();renderResults(true);
 }

@@ -28,6 +28,7 @@ import {researchBridgeDefinition,calculateResearchBridge,researchBridgeSensitivi
 import {RESEARCH_PATH,RESEARCH_VERSION,RESEARCH_STORAGE_PREFIX,researchDraftFor,restoreResearchDraft,loadAnnualResearchCase,calculateResearchOperating,terminalNormalizedDraft,researchTimingResult,exportResearchCase,researchDamodaranContext,setResearchDamodaranContext,researchStorageKey} from './research-model.js';
 import {researchTextHTML} from './research-summaries.js';
 import {fetchStudioPresets,studioPresetFor,STUDIO_PRESETS_PATH} from './studio-research-presets.js';
+import * as terminalGrowthLink from './terminal-growth-link.js';
 import {bindDamodaranStudio,damodaranAnnualLedgerHTML,damodaranCompanionsHTML,damodaranEditorHTML,damodaranGuardrailsHTML} from './damodaran-studio.js';
 import {annualCasesFromUniverse,fetchReviewedAnnualCases,reviewedAnnualPreset} from './annual-company-library.js';
 
@@ -412,6 +413,8 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
  const session=new Map(),startingDrafts=new Map(),undo=new Map(),undoRaw=new Map(),undoErrors=new Map(),undoNavigation=new Map();let c,d,identityError=null,retainedRaw=null,storageOkay=true,releaseSimulation=()=>{},simulationGeneration=0;
  const key=()=>researchStorageKey(c);
  const undoKey=()=>researchStorageKey(c,true);
+ // The page's own storage shares stable growth with Guided; injected storage (tests) gets its own link.
+ const {linkedTerminalGrowth,shareTerminalGrowth,onSharedTerminalGrowth}=storage===globalThis.localStorage?terminalGrowthLink:terminalGrowthLink.createTerminalGrowthLink({storage});
  const read=k=>{if(session.has(k))return session.get(k);try{return storage?.getItem(k)??null;}catch{storageOkay=false;return null;}};
  const write=(k,value)=>{session.set(k,value);try{storage?.setItem(k,value);}catch{storageOkay=false;}};
  const save=({stamp=true}={})=>{if(stamp&&d&&typeof d==='object')d.updatedAt=new Date().toISOString();write(key(),JSON.stringify(d));write(RESEARCH_STORAGE_PREFIX+'selection',c.ticker);const state=root.querySelector('#research-save-state');if(state)annualSetText(state,storageOkay?'Annual draft saved on this device':'Storage unavailable · export before leaving');};
@@ -469,6 +472,7 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
   if(raw!==null&&(saved===null||typeof saved!=='object'||Array.isArray(saved))){retainedRaw=raw;d=saved;identityError='Saved annual draft is an unsupported JSON value. It has been retained for export.';render();return;}
   const preset=studioPresetFor(presets,c.ticker);
   const restored=raw===null&&preset?{draft:studioResearchDraft(preset,presets),error:null}:restoreResearchDraft(saved,c);d=raw===null&&!filed?.referenceTables?applyTsmReceiptCorrection(restored.draft):restored.draft;identityError=restored.error;if(d?.marginPath?.inputText&&identityError){const identityProbe=structuredClone(d);delete identityProbe.marginPath;if(Object.hasOwn(d.marginPath.inputText,'terminalMargin'))identityProbe.terminal.margin=d.marginPath.generatedMargins?.at(-1);if(!restoreResearchDraft(identityProbe,c).error)identityError=null;}if(identityError)retainedRaw=raw;
+  if(!identityError&&d?.terminal){const linked=linkedTerminalGrowth(c.ticker);if(linked!==null&&(d.terminal.growth!==linked||(d.damodaran?.terminal?.growth!==undefined&&d.damodaran.terminal.growth!==linked)))applyLinkedGrowth(linked);}
   if(!identityError&&!filed?.referenceTables)applyAllocationDefault(d);
   if(!identityError&&!startingDrafts.has(c.ticker))startingDrafts.set(c.ticker,structuredClone(d));render();if(!identityError){if(raw===null)save();else write(RESEARCH_STORAGE_PREFIX+'selection',c.ticker);}
  }
@@ -636,12 +640,23 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
    for(const part of parts)target=target[part]??={};
    if(value===null)delete target[field];else target[field]=value;
    if(path==='terminal.growth'&&finite(value)){
-    d.terminal.growth=value;
+    d.terminal.growth=value;shareTerminalGrowth(c.ticker,value,'annual');
     for(const control of root.querySelectorAll('[data-research-input="terminal"][data-field="growth"]'))setPrecisionInput(control,value,100);
    }
    d.userEdited=true;save();updateResults();activeEdit=null;
   }
  }):()=>{};
+ // Stable growth is shared with Guided: the latest edit in either view wins.
+ function applyLinkedGrowth(value){
+  d.terminal.growth=value;d.userEdited=true;
+  if(d.damodaran?.terminal)d.damodaran.terminal.growth=value;
+ }
+ const releaseLinkedGrowth=onSharedTerminalGrowth('annual',({ticker,value})=>{
+  if(!d?.terminal||identityError||c?.ticker!==ticker)return;
+  applyLinkedGrowth(value);
+  for(const control of root.querySelectorAll('[data-research-input="terminal"][data-field="growth"]'))if(control!==root.ownerDocument?.activeElement)setPrecisionInput(control,value,100);
+  save();updateResults();
+ });
  function updateResults(){
   updateDamodaranState();
   syncAnnualFieldIssues(root,d,Boolean(damodaranState));
@@ -743,6 +758,7 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
     if(field==='wacc'){const risk=overrides.wacc??={};risk.mode='scalar-override';risk.waccTerminal=value;}
     else{const terminal=overrides.terminal??={};terminal[field]=value;if(field==='roic')terminal.moatMode='durable-moat';}
    }
+   if(group==='terminal'&&field==='growth'&&finite(value))shareTerminalGrowth(c.ticker,value,'annual');
    if(group==='annual'||group==='terminal')d.userEdited=true;save();syncYearEditor(editingProxy);updateResults();
   };});
   const exactFocus=el=>{el.onfocus=()=>{activeEdit=null;el.value=el.dataset.raw;};el.onblur=()=>{activeEdit=null;const raw=el.dataset.raw;if(raw!==''&&finite(Number(raw)))el.value=num(Number(raw),Number(el.dataset.displayDigits));};};
@@ -803,7 +819,7 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
  };
  const releaseLocale=onLocaleChange(refreshLocalizedPresentation);
  choose(read(RESEARCH_STORAGE_PREFIX+'selection')||'AAPL');
- return {choose,useResearch,selectView,selectMobile,selectEditor,getDirectory:()=>structuredClone(entries),setPresentation(callback){presentation=callback;present();},openCompany(ticker){if(!library.companies.some(row=>row.ticker===ticker))throw Error('No reviewed annual case for this company.');choose(ticker);navigate('renewed');},getState:()=>({company:structuredClone(c),draft:structuredClone(d),identityError,readiness:pendingCompany?'research-pending':'ready',catalogCompany:structuredClone(pendingCompany),valuation:structuredClone(damodaranState?.value??null)}),destroy(){releaseDamodaran?.();releaseLocale();releaseAnnualPresentation(root);cancelMotion(root);evidence?.destroy();viewAnimation?.cancel?.();clearSimulation();root.innerHTML='';}};
+ return {choose,useResearch,selectView,selectMobile,selectEditor,getDirectory:()=>structuredClone(entries),setPresentation(callback){presentation=callback;present();},openCompany(ticker){if(!library.companies.some(row=>row.ticker===ticker))throw Error('No reviewed annual case for this company.');choose(ticker);navigate('renewed');},getState:()=>({company:structuredClone(c),draft:structuredClone(d),identityError,readiness:pendingCompany?'research-pending':'ready',catalogCompany:structuredClone(pendingCompany),valuation:structuredClone(damodaranState?.value??null)}),destroy(){releaseDamodaran?.();releaseLinkedGrowth();releaseLocale();releaseAnnualPresentation(root);cancelMotion(root);evidence?.destroy();viewAnimation?.cancel?.();clearSimulation();root.innerHTML='';}};
 }
 
 if(typeof document!=='undefined'){
