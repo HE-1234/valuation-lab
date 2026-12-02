@@ -126,3 +126,20 @@ main>footer{font-size:9px;padding:23px 0;margin:0;letter-spacing:.8px;color:var(
 
 /* Equity amounts need room for six digits and decimals; wrap rather than squeeze the label. */
 .driver-card--amount .driver-top{flex-wrap:wrap;gap:10px 15px}.driver-card--amount .driver-top>label{flex:1 1 10rem;min-width:0}.driver-card--amount .driver-number{flex:0 1 auto;min-width:0;max-width:100%;margin-left:auto}.driver-card--amount .driver-number input{width:10ch;max-width:100%;min-width:0}.driver-card--amount .driver-number>span{flex:none}
+/* "How it's calculated": formula, then the same formula with the live numbers. */
+.field-formula{margin:2px 0 0}
+.formula-toggle{display:inline-flex;align-items:center;gap:6px}
+.formula-glyph{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:13px;line-height:1;letter-spacing:-.02em}
+.formula-toggle[aria-expanded="true"]{color:var(--accent)}
+.formula-box{grid-column:1/-1;margin:10px 0 4px;padding:12px 14px 10px;border-radius:6px;background:var(--soft);font-size:13px;line-height:1.5;color:var(--ink)}
+.formula-box[hidden]{display:none}
+.formula-steps{list-style:none;margin:0;padding:0;counter-reset:formula}
+.formula-steps>li{counter-increment:formula;position:relative;padding:0 0 10px 26px;margin:0 0 10px;border-bottom:1px solid var(--line)}
+.formula-steps>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:4px}
+.formula-steps>li::before{content:counter(formula);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--line);font-size:11px;line-height:17px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.formula-label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.formula-eq{display:block;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.formula-plug{display:block;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--muted);overflow-wrap:anywhere}
+.formula-plug b{color:var(--ink);font-weight:650}
+.formula-note{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.formula-status{margin:8px 0 0;font-size:11.5px;color:var(--muted)}

@@ -12,6 +12,7 @@ import {currentSnapshot,calculateGuidedDamodaran,defaultDamodaranGrowth,guidedAd
 import {bindDamodaranStudio,damodaranCompanionsHTML,damodaranEditorHTML,damodaranGuardrailsHTML} from './damodaran-studio.js';
 import {localizedText,t} from './i18n.js';
 import {linkedTerminalGrowth,shareTerminalGrowth,onSharedTerminalGrowth} from './terminal-growth-link.js';
+import {FORMULA_FIELDS,formulaToggleHTML,formulaBoxHTML,formulaBodyHTML,formulaToggleLabel} from './formula-view.js';
 import {assumptionEvidence,formatEvidenceValue} from './assumption-history.js';
 import {renderHistorySeries,renderHistoryCoverage} from './history-view.js';
 import {createContextualEvidencePanel} from './contextual-evidence.js';
@@ -34,6 +35,7 @@ const workspaceViews=new Map(),inputUndo=new Map(),historySelections=new Map(),f
 const defaultHistoryField={0:'bridge',1:'normalizationDelta',2:'growth',3:'targetMargin',4:'salesCapital',5:'wacc',6:'otherClaims',7:'growth'};
 let activeEvidenceName=null;
 let currentView='inputs',mobileView='inputs',beforeEvidenceMobile='result',activeEdit=null;
+let formulaValue=null;const openFormulas=new Set();
 // Saved default versions open once per company per launch; later visits keep session edits.
 let guidedDefaults=new Map();const launchedCompanies=new Set();
 const app=$('#guided-app'),sessionDrafts=new Map(),undoBaseCases=new Map(),undoOperatingPaths=new Map();
@@ -169,7 +171,7 @@ function field(k,label,help,scale=100,unit='%',min=0,max=100,step=.5){
  // Currency amounts can exceed the generic USD-sized slider range (for example TWD).
  if(unit==='m'&&Number.isFinite(value))max=Math.max(max,Math.ceil(value/step)*step);
  const unitDescription=unit==='%'?'Percent':unit==='×'?'Times':unit==='m'?`${snapshot.currency} millions`:unit;
- return `<article class="driver-card${unit==='m'?' driver-card--amount':''}"><div class="driver-top"><label for="g-${k}">${label}<span class="assumption-tag">Your assumption</span></label><div class="driver-number"><input id="g-${k}" type="number" inputmode="decimal" data-assumption="${k}" data-scale="${scale}" ${precisionInputAttributes(assumption,scale)} step="any" aria-describedby="g-hint-${k}"><span>${unit}</span></div></div><input class="driver-range" type="range" data-slider="${k}" data-scale="${scale}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${esc(label)}" aria-describedby="g-hint-${k}"><p class="driver-help" id="g-hint-${k}"><span class="sr-only">${esc(unitDescription)}. </span>${k==='targetMargin'?`<span data-visible-help="targetMargin">${helpText}</span>`:helpText}</p>${capitalReturn}<div class="field-evidence-actions"><button type="button" class="text-button" data-evidence="why-${k}">Why this assumption?</button><button type="button" class="text-button" data-evidence="history-${k}">View history</button></div><div hidden><div data-evidence-source="history-${k}">${historyPanel(k)}</div><div data-evidence-source="why-${k}">${researchRationale(k)||`<p>${helpText}</p><p>This is your editable forward-looking judgment. No researched value is available for this exact field.</p>`}</div></div></article>`;
+ return `<article class="driver-card${unit==='m'?' driver-card--amount':''}"><div class="driver-top"><label for="g-${k}">${label}<span class="assumption-tag">Your assumption</span></label><div class="driver-number"><input id="g-${k}" type="number" inputmode="decimal" data-assumption="${k}" data-scale="${scale}" ${precisionInputAttributes(assumption,scale)} step="any" aria-describedby="g-hint-${k}"><span>${unit}</span></div></div><input class="driver-range" type="range" data-slider="${k}" data-scale="${scale}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${esc(label)}" aria-describedby="g-hint-${k}"><p class="driver-help" id="g-hint-${k}"><span class="sr-only">${esc(unitDescription)}. </span>${k==='targetMargin'?`<span data-visible-help="targetMargin">${helpText}</span>`:helpText}</p>${capitalReturn}${FORMULA_FIELDS.includes(k)?`<div class="field-formula">${formulaToggleHTML(k)}${formulaBoxHTML(k)}</div>`:''}<div class="field-evidence-actions"><button type="button" class="text-button" data-evidence="why-${k}">Why this assumption?</button><button type="button" class="text-button" data-evidence="history-${k}">View history</button></div><div hidden><div data-evidence-source="history-${k}">${historyPanel(k)}</div><div data-evidence-source="why-${k}">${researchRationale(k)||`<p>${helpText}</p><p>This is your editable forward-looking judgment. No researched value is available for this exact field.</p>`}</div></div></article>`;
 }
 function note(k,label,placeholder='What evidence supports this? What would change your mind?'){return `<details class="research-note"><summary>${label} <span>Optional note</span></summary><label class="sr-only" for="note-${k}">${label}</label><textarea id="note-${k}" data-note="${k}" placeholder="${esc(placeholder)}">${esc(draft.notes[k]||'')}</textarea></details>`}
 function sourceEvidence(){
@@ -366,13 +368,34 @@ function arrangeApprovedGuided(){
  // The bottom-up WACC builder belongs under the WACC slider and terminal discipline under the stable-growth and ROIC sliders.
  const risk=$('#editor-group-5'),cards=risk?[...risk.querySelectorAll(':scope > article.driver-card')]:[];
  if(cards.length){cards[0].after(risk.querySelector('[data-guided-damodaran-part="risk"]'));cards.at(-1).after(risk.querySelector('[data-guided-damodaran-part="terminal"]'));}
+ // "How it's calculated" joins the card's Why/History chips; the open formula
+ // sits directly under that row. Growth keeps its own row because its
+ // Why/History chips live in the growth-method disclosure.
+ for(const wrap of app.querySelectorAll('.field-formula')){
+  const card=wrap.parentElement,toggle=wrap.querySelector('[data-formula]'),box=wrap.querySelector('[data-formula-box]');
+  const actions=card&&toggle?card.querySelector(`[data-evidence="why-${toggle.dataset.formula}"]`)?.parentElement:null;
+  if(!box)continue;
+  // The box is a direct child of the card so it can span the card's full width.
+  if(!actions||actions.parentElement!==card){card.insertBefore(box,wrap.nextSibling);continue;}
+  actions.insertBefore(toggle,actions.children?.[0]??actions.firstChild??null);card.insertBefore(box,actions.nextSibling);wrap.remove();
+ }
 }
+// Open formulas stay open across edits and re-renders and show live numbers.
+function setFormulaOpen(k,open){
+ const box=app.querySelector(`[data-formula-box="${k}"]`),toggle=app.querySelector(`[data-formula="${k}"]`);if(!box||!toggle)return;
+ if(open)openFormulas.add(k);else openFormulas.delete(k);
+ box.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+ const label=toggle.querySelector('[data-formula-label]');if(label)label.innerHTML=formulaToggleLabel(open);
+ if(open)box.innerHTML=formulaBodyHTML(k,{draft,snapshot,value:formulaValue});
+}
+function refreshFormulas(){for(const k of openFormulas){const box=app.querySelector(`[data-formula-box="${k}"]`);if(box&&!box.hidden)box.innerHTML=formulaBodyHTML(k,{draft,snapshot,value:formulaValue});}}
 function rememberEdit(field){if(activeEdit!==field||!inputUndo.has(key())){inputUndo.set(key(),structuredClone(draft));if(field.startsWith('marginPath:')||field.startsWith('capitalPath:')||field==='targetMargin'&&draft.marginPath?.enabled||field==='salesCapital'&&draft.capitalPath?.enabled)fullInputUndo.add(key());else fullInputUndo.delete(key());}activeEdit=field;const button=$('#undo-input');if(button)button.disabled=false;}
 function bindWorkspace(){
  const shell=app.querySelector('.screen-workspace');
  app.querySelector('.workspace-main').appendChild(app.querySelector('.workspace-evidence-host'));
  evidencePanel=createContextualEvidencePanel({host:app.querySelector('.workspace-evidence-host'),id:'guided-evidence',onOpen:()=>{shell.dataset.evidenceOpen='true';},onClose:()=>{shell.dataset.evidenceOpen='false';activeEvidenceName=null;if(mobileView==='evidence')setMobileView(beforeEvidenceMobile);}});
  app.querySelectorAll('[data-evidence]').forEach(button=>button.onclick=()=>openEvidence(button.dataset.evidence,button));
+ app.querySelectorAll('[data-formula]').forEach(button=>{button.onclick=()=>setFormulaOpen(button.dataset.formula,!openFormulas.has(button.dataset.formula));if(openFormulas.has(button.dataset.formula))setFormulaOpen(button.dataset.formula,true);});
  app.querySelectorAll('[data-workspace-view]').forEach(button=>{button.onclick=()=>setWorkspaceView(button.dataset.workspaceView);button.onkeydown=e=>{const ids=['inputs','result','simulation','tables'],i=ids.indexOf(currentView);let n;if(e.key==='ArrowRight')n=(i+1)%ids.length;else if(e.key==='ArrowLeft')n=(i+ids.length-1)%ids.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=ids.length-1;else return;e.preventDefault();setWorkspaceView(ids[n]);$('#guided-view-'+ids[n]).focus({preventScroll:true});};});
  app.querySelectorAll('[data-mobile-view]').forEach(button=>{if(button.tagName==='BUTTON'||button.tag==='button')button.onclick=()=>{if(button.dataset.mobileView==='evidence'){beforeEvidenceMobile=mobileView;openEvidence('case',button);}else{evidencePanel.close({restoreFocus:false});setMobileView(button.dataset.mobileView);}};});
  $('#undo-input').onclick=()=>{const prior=inputUndo.get(key());if(!prior)return;const full=fullInputUndo.has(key()),retained=full?{}:{notes:draft.notes,quote:draft.quote,simulationConfig:draft.simulationConfig,step:draft.step};draft={...structuredClone(prior),...retained};inputUndo.delete(key());fullInputUndo.delete(key());activeEdit=null;store({preserveTimestamp:full});render();$('#undo-input')?.focus({preventScroll:true});};
@@ -601,7 +624,7 @@ function renderResults(edit=false,refreshSimulation=true){
   context=modelContext();
   v=calculateGuidedDamodaran(context,draft);
  }catch(e){
-  damodaranState={context:context??damodaranState.context,value:null};
+  damodaranState={context:context??damodaranState.context,value:null};formulaValue=null;refreshFormulas();
   if(context)publishDamodaranDetails();
   pathData(results,{'data-bridge':'null','data-sensitivity':'null'});refreshApprovedCharts(null);refreshCapitalDiagnostics(null,e.message);showAssumptionIssue(e.message,e.guardrails?.errors);
   if(visual)visual.innerHTML='<p class="error">Correct the highlighted inputs to see the operating path.</p>';
@@ -614,7 +637,7 @@ function renderResults(edit=false,refreshSimulation=true){
   updateGuidedQuote(context?.config.referenceQuote,null);prepareFlowTables(app);return;
  }
  const value=v.damodaran,{cleanBase,forecast,equityBridge,waccSchedule}=value;
- damodaranState={context,value};publishDamodaranDetails();
+ damodaranState={context,value};publishDamodaranDetails();formulaValue=v;refreshFormulas();
  showAssumptionIssue();refreshApprovedCharts(v);refreshCapitalDiagnostics(v);
  if(visual)visual.innerHTML=cashflowVisual(v);
  const partial=!Number.isFinite(v.perShare),equityFloor=!partial&&v.equity<0;

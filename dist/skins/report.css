@@ -236,6 +236,8 @@
   & body .guided-screen .workspace-editor .driver-card:has(> .rx-history) { grid-template-columns: minmax(0, 1fr) 224px; }
   & body .guided-screen .workspace-editor .driver-card > * { grid-column: 1; }
   & body .guided-screen .workspace-editor .driver-card > .rx-history { grid-column: 2; grid-row: 1 / span 5; align-self: start; margin-top: 0; }
+  /* An open formula spans the card, below the control and its history strip. */
+  & body .guided-screen .workspace-editor .driver-card > .formula-box { grid-column: 1 / -1; }
   & body .guided-screen .workspace-editor .driver-top { align-items: flex-end; gap: 20px; }
   & body .guided-screen .workspace-editor .driver-top label {
     font-size: 17px !important; font-weight: 600; letter-spacing: -.012em; color: var(--ink); max-width: 70%;
@@ -411,6 +413,17 @@
   & body :is(.field-evidence-actions, .annual-evidence-actions) .text-button:is([data-evidence^="why"], [data-annual-evidence]:not([data-annual-evidence="history"])), & body .historical-field-evidence.text-button {
     --rx-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='6.5' fill='none' stroke='black' stroke-width='1.6'/><rect x='7.2' y='7' width='1.6' height='4.6' rx='.8'/><circle cx='8' cy='4.9' r='1'/></svg>");
   }
+  /* The formula chip carries its own ƒx glyph instead of a mask icon. */
+  & body .formula-toggle.text-button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 11px !important;
+    border-radius: 99px; font-size: 12.5px !important; font-weight: 550; text-decoration: none;
+    color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow 160ms, color 160ms, background-color 160ms;
+  }
+  & body .formula-toggle.text-button::before { display: none; }
+  & body .formula-toggle.text-button:hover, & body .formula-toggle.text-button[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  & body .formula-box { border-radius: var(--sk-r-md); }
+  & body .formula-eq { font-family: var(--sk-num); font-weight: 550; letter-spacing: -.01em; }
   & body :is(.field-evidence-actions, .annual-evidence-actions) .text-button:is([data-evidence^="history"], [data-annual-evidence="history"]) {
     --rx-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1.5' y='8' width='2.6' height='6' rx='.6'/><rect x='5.3' y='5' width='2.6' height='9' rx='.6'/><rect x='9.1' y='9' width='2.6' height='5' rx='.6'/><rect x='12.9' y='2.5' width='2.6' height='11.5' rx='.6'/></svg>");
   }
