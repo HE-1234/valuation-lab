@@ -10,13 +10,14 @@ const key = name => `damodaran.${name}`;
 const label = (name, params) => localizedText(key(name), params);
 const number = value => displayNumber(value);
 const percent = value => Number.isFinite(value) ? `${number(value * 100)}%` : number(value);
-const asValue = (value, isPct) => isPct ? percent(value) : number(value);
+// Large amounts (currency millions) read best without decimals.
+const asValue = (value, isPct) => isPct ? percent(value) : finite(value) && Math.abs(value) >= 1000 ? displayNumber(value, 0) : number(value);
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const fields = names => `<div class="dm-fields">${names.filter(Boolean).join('')}</div>`;
 const fact = (name, value, isPct = false, sign = '', mark = '') => [name, asValue(value, isPct), sign, mark];
 // A ledger is a quiet two-column list; a bridge row can carry a +, − or = sign.
 const ledger = (rows, classes = '') => `<dl class="dm-ledger${classes ? ` ${classes}` : ''}">${rows.map(([name, value, sign = '', mark = '']) =>
-  `<div${mark ? ` data-mark="${mark}"` : ''}><dt>${sign ? `<span class="dm-sign" aria-hidden="true">${sign}</span>` : ''}${label(name)}</dt><dd>${esc(value ?? '—')}</dd></div>`).join('')}</dl>`;
+  `<div${mark ? ` data-mark="${mark}"` : ''}><dt>${sign ? `<span class="dm-sign" aria-hidden="true">${sign}</span>` : ''}${label(name)}</dt><dd>${value?.html ?? esc(value ?? '—')}</dd></div>`).join('')}</dl>`;
 const group = (name, contents) => `<section class="dm-group"><h4 class="dm-group-title">${label(name)}</h4>${contents}</section>`;
 const lede = name => `<p class="dm-lede">${label(name)}</p>`;
 const micro = (name, params) => `<p class="dm-note">${label(name, params)}</p>`;
@@ -27,7 +28,7 @@ const card = (name, body, { hint = '', open = false, props = '', classes = '' } 
 const hint = parts => parts.filter(Boolean).map(part => `<span>${part}</span>`).join('');
 const optionName = (entries, value) => {
   const found = entries.find(([id]) => String(id) === String(value ?? ''));
-  return found ? (found[1] in en ? t(key(found[1])) : found[1]) : '';
+  return found ? (found[1] in en ? label(found[1]) : esc(found[1])) : '';
 };
 
 function field(name, path, value, { scale = 1, min, max, step = 'any', wide = false } = {}) {
@@ -149,7 +150,7 @@ export function damodaranEditorHTML(step, context, value, part) {
     const stats = wacc ? ledger([
       fact('marketYield', rates?.yield10Y, true), fact('sovereignSpread', rates?.sovereignDefaultSpread, true),
       fact('erpFirm', wacc.erpFirm, true), fact('pureBeta', wacc.betaPureFirm), fact('leveredBeta', wacc.betaLevered),
-      ['rating', wacc.syntheticRating], ['ratingTier', wacc.marketCapTier === 'large' ? t(key('tierLarge')) : wacc.marketCapTier === 'small' ? t(key('tierSmall')) : null],
+      ['rating', wacc.syntheticRating], ['ratingTier', wacc.marketCapTier === 'large' ? { html: label('tierLarge') } : wacc.marketCapTier === 'small' ? { html: label('tierSmall') } : null],
       fact('taxShield', wacc.effectiveTaxShield, true), fact('marketDebt', wacc.marketValueDebtTotal), fact('marketEquity', wacc.marketValueEquity),
       fact('discountInitial', wacc.wacc1, true, '', 'total'), fact('discountTerminal', wacc.waccTerminal, true, '', 'total'),
     ]) : '';
@@ -157,7 +158,7 @@ export function damodaranEditorHTML(step, context, value, part) {
     const moat = terminal.moatMode ?? 'no-moat';
     const waccHint = hint([
       wacc && finite(wacc.wacc1) ? label('hintWacc', { initial: percent(wacc.wacc1), terminal: percent(wacc.waccTerminal) }) : '',
-      scalar ? t(key('scalar')) : wacc?.syntheticRating ? label('hintRating', { rating: wacc.syntheticRating }) : '',
+      scalar ? label('scalar') : wacc?.syntheticRating ? label('hintRating', { rating: wacc.syntheticRating }) : '',
     ]);
     const riskCard = () => card('risk', `${lede('riskLede')}${group('groupMethod', fields([
       selector('riskMode', 'wacc.mode', [['bottom-up', 'bottomUp'], ['scalar-override', 'scalar']], riskMode),
@@ -178,7 +179,7 @@ export function damodaranEditorHTML(step, context, value, part) {
       field('maturity', 'wacc.maturityYear', inputs.maturityYear ?? wacc?.maturityYear ?? horizon, { ...numberOfYears, min: 1 }),
       field('betaMature', 'wacc.matureBeta', inputs.matureBeta ?? wacc?.matureBeta ?? 1, { min: 0 }),
       field('debtWeightMature', 'wacc.matureDebtWeight', inputs.matureDebtWeight ?? wacc?.matureDebtWeight, rate),
-    ]))}${stats ? group('groupResult', stats) : ''}`, { hint: waccHint });
+    ]))}${stats ? group('groupResult', stats + units) : ''}`, { hint: waccHint });
     const terminalCard = () => card('terminal', `${lede('terminalLede')}${fields([
       field('terminalGrowth', 'terminal.growth', growth, signedRate),
       selector('moat', 'terminal.moatMode', MOAT, moat),

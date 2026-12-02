@@ -2322,7 +2322,8 @@
   & body .dm-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin: 0; }
   & body .dm-ledger > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
   & body .dm-ledger dt { display: flex; align-items: baseline; gap: 6px; min-width: 0; font: 450 13px/1.4 var(--sk-ui); color: var(--muted); }
-  & body .dm-ledger dd { margin: 0; font: 600 14px/1.35 var(--sk-num); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; white-space: nowrap; }
+  /* Proportional digits: this face's tabular figures read like a typewriter. */
+  & body .dm-ledger dd { margin: 0; font: 600 14px/1.35 var(--sk-num); letter-spacing: -.01em; font-variant-numeric: proportional-nums; color: var(--ink); text-align: right; white-space: nowrap; }
   & body .dm-ledger > div[data-mark="wide"] { grid-column: 1 / -1; }
   & body .dm-ledger > div[data-mark="wide"] dd { white-space: normal; font-weight: 500; }
   & body .dm-ledger > div[data-mark="total"] dd { color: var(--accent); }
