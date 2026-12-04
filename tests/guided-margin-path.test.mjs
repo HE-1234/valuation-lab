@@ -11,8 +11,11 @@ function context(ticker='AMZN'){
  const company=universe.companies.find(c=>c.ticker===ticker),entry=research.companies[ticker];
  const review=[entry,...Object.values(entry.bySnapshot||{})].find(c=>c.asOf===archiveCutoff&&Array.isArray(c.stressIllustrations));
  assert.ok(review,`${ticker} archived research case`);
- const raw=company.snapshots.find(s=>s.id===review.snapshotId),snapshot=currentSnapshot(company,raw),draft=draftFor(company,raw,{baseCases:research});
- draft.cutoff=archiveCutoff;return {company,raw,snapshot,draft};
+ const raw=company.snapshots.find(s=>s.id===review.snapshotId),snapshot=currentSnapshot(company,raw);
+ // Start with the earlier Guided case so each test authors its own margin path
+ // and can exercise the scalar, staged or older flexible calendars in isolation.
+ const draft=loadResearchedBaseCase({...draftFor(company,raw),cutoff:archiveCutoff},company,raw,research,{includeAnnualDetail:false});
+ return {company,raw,snapshot,draft};
 }
 function path(draft,extra={}){draft.marginPath={enabled:true,interimMargin:.3,interimYear:3,declineStartYear:7,terminalYear:18,...extra};draft.assumptions.targetMargin=.16;return draft;}
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10*Math.max(1,Math.abs(b)),`${a} != ${b}`);
@@ -72,10 +75,10 @@ test('Guided margin: all legacy, v1 and v2 growth modes hold terminal margin thr
  }
 });
 
-test('Guided margin: authored phase edits stay dirty, research reload clears them, disabling retains current scalars',()=>{
+test('Guided margin: authored phase edits stay dirty, earlier-case reload clears them, disabling retains current scalars',()=>{
  const {company,raw,snapshot:s,draft:d}=context();path(d);const before=structuredClone(d),restored=safeDraft(d,company,raw,{baseCases:research});assert.equal(restored.assumptionProvenance.userEdited,true);
  const generic=draftFor(company,raw);generic.marginPath={enabled:false};assert.equal(isUntouchedGenericDraft(generic,company,raw),false);
- const loaded=loadResearchedBaseCase(d,company,raw,research);assert.equal(loaded.marginPath,undefined);assert.deepEqual(d,before);assert.deepEqual(calculateCurrent(s,loaded),calculateCurrent(s,context().draft));
+ const loaded=loadResearchedBaseCase(d,company,raw,research,{includeAnnualDetail:false});assert.equal(loaded.marginPath,undefined);assert.deepEqual(d,before);assert.deepEqual(calculateCurrent(s,loaded),calculateCurrent(s,context().draft));
  const disabled=structuredClone(d);disabled.marginPath.enabled=false;const simple=structuredClone(disabled);delete simple.marginPath;
  assert.deepEqual(disabled.assumptions,d.assumptions);assert.deepEqual(calculateCurrent(s,disabled),calculateCurrent(s,simple));assert.equal(disabled.marginPath.interimMargin,.3);
 });

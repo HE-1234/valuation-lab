@@ -1,7 +1,7 @@
 import {mountDocumentFlow} from './document-flow.js';
 // View navigation is separate from all model and saved-draft identities.
 export const workspacePages={
- current:{section:'studio',label:'Guided valuation'},renewed:{section:'studio',label:'Year-by-year'},workbench:{section:'studio',label:'Historical'},
+ current:{section:'studio',label:'Guided valuation'},workbench:{section:'studio',label:'Historical'},
  history:{section:'research',label:'Research library'},data:{section:'research',label:'Sources'},learn:{section:'learn',label:'Learn'}
 };
 const sectionLabels={studio:'Studio',research:'Research',learn:'Learn'};
@@ -9,7 +9,10 @@ export function mountWorkspaceNavigation({document=globalThis.document,window=gl
  const releaseDocumentFlow=mountDocumentFlow(document);
  const last={studio:'current',research:'history',learn:'learn'};let current='current',active=true;
  function show(page,{record=true,animate=true,reason='programmatic'}={}){
+  const retired=page==='renewed';
+  if(retired)page='current';
   if(!active||!Object.hasOwn(workspacePages,page))return false;
+  if(retired&&location.hash==='#renewed')history.replaceState(history.state,'','#current');
   const info=workspacePages[page],changed=page!==current;current=page;last[info.section]=page;
   if(document.body)document.body.dataset.workspacePage=page;
   document.querySelectorAll('.page').forEach(el=>el.classList.toggle('hidden',el.id!==page));
@@ -27,6 +30,6 @@ export function mountWorkspaceNavigation({document=globalThis.document,window=gl
  document.querySelectorAll('[data-page-link]').forEach(el=>el.onclick=e=>{e.preventDefault();show(el.dataset.pageLink,{reason:'explicit'});});
  const onLocation=()=>show(location.hash?location.hash.slice(1):'current',{record:false,animate:false,reason:'history'});
  window.addEventListener('popstate',onLocation);window.addEventListener('hashchange',onLocation);
- show(Object.hasOwn(workspacePages,location.hash.slice(1))?location.hash.slice(1):'current',{record:false,animate:false,reason:'initial'});
+ if(!show(location.hash.slice(1),{record:false,animate:false,reason:'initial'}))show('current',{record:false,animate:false,reason:'initial'});
  return {show,getPage:()=>current,destroy(){active=false;releaseDocumentFlow();window.removeEventListener('popstate',onLocation);window.removeEventListener('hashchange',onLocation);}};
 }

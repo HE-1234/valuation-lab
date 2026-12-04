@@ -834,6 +834,7 @@
     min-height: 44px; padding: 8px 12px; border-radius: 9px; cursor: pointer; color: var(--ink);
   }
   & body .rx-results [role="option"].is-active { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  & body .rx-results [role="option"][aria-disabled="true"] { cursor: default; }
   & body .rx-results [role="option"].is-current .rx-tk { color: var(--accent); }
   & body .rx-results [role="option"].is-current .rx-nm { font-weight: 650; }
   & body .rx-results .rx-tk { font: 650 13px/1.2 var(--sk-ui); letter-spacing: .02em; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }

@@ -5,7 +5,7 @@ import {createQuizDeck} from './learn-deck.js';
 import {mountQuizView,quizCopy} from './learn-quiz-view.js';
 const mounted=new WeakMap();
 /** Explicit Learn activations draw; initial/history/programmatic navigation only ensures a set exists. */
-export function mountLearningWorkspace(root,lessons,{window=globalThis.window,initialPage='renewed',loader=loadQuestionBank,storage,rng=Math.random}={}){
+export function mountLearningWorkspace(root,lessons,{window=globalThis.window,initialPage='current',loader=loadQuestionBank,storage,rng=Math.random}={}){
  if(!root?.querySelector)throw new TypeError('A learning workspace root is required.');
  mounted.get(root)?.destroy();
  let active=true,quiz=null,loading=null,pendingDraws=0,status='idle',page=initialPage;

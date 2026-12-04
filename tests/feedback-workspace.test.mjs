@@ -15,13 +15,13 @@ function navigationFixture(hash=''){
  Object.defineProperty(Object.getPrototypeOf(document.root),'classList',{get(){const el=this;return {contains:name=>(el.attrs.class||'').split(/\s+/).includes(name),toggle(name,yes){const names=new Set((el.attrs.class||'').split(/\s+/).filter(Boolean));if(yes)names.add(name);else names.delete(name);el.attrs.class=[...names].join(' ');}};}});
  const events=[],listeners=new Map(),enters=[],location={hash},entries=[hash];let index=0;
  const window={addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),dispatchEvent:event=>events.push(event),scrollTo(){throw Error('Navigation must not force scroll');}};
- const history={pushState(_s,_t,hash){entries.splice(++index);entries.push(hash);location.hash=hash;},back(){if(index){location.hash=entries[--index];listeners.get('popstate')?.();}},forward(){if(index+1<entries.length){location.hash=entries[++index];listeners.get('popstate')?.();}}};
+ const history={pushState(_s,_t,hash){entries.splice(++index);entries.push(hash);location.hash=hash;},replaceState(_s,_t,hash){entries[index]=hash;location.hash=hash;},back(){if(index){location.hash=entries[--index];listeners.get('popstate')?.();}},forward(){if(index+1<entries.length){location.hash=entries[++index];listeners.get('popstate')?.();}}};
  const nav=mountWorkspaceNavigation({document,window,history,location,enter:el=>enters.push(el.id)});
  return {document,window,history,location,events,listeners,enters,nav,get:s=>document.querySelector(s)};
 }
-test('feedback navigation: three primary destinations keep six distinct route IDs and model modes',()=>{
+test('feedback navigation: three primary destinations keep five active routes',()=>{
  const h=navigationFixture();assert.deepEqual(h.document.querySelectorAll('[data-primary]').map(x=>x.textContent),['Studio','Research','Learn']);
- assert.deepEqual(Object.keys(workspacePages).sort(),['current','data','history','learn','renewed','workbench']);
+ assert.deepEqual(Object.keys(workspacePages).sort(),['current','data','history','learn','workbench']);
  assert.equal(h.nav.getPage(),'current');assert.equal(h.get('#breadcrumb').textContent,'Studio / Guided valuation');
  for(const page of Object.keys(workspacePages)){
   h.nav.show(page);assert.equal(h.nav.getPage(),page);const visible=h.document.querySelectorAll('.page').filter(x=>!x.classList.contains('hidden'));assert.deepEqual(visible.map(x=>x.id),[page]);
@@ -31,10 +31,23 @@ test('feedback navigation: three primary destinations keep six distinct route ID
  h.nav.show('current');h.get('[data-primary="research"]').click();h.nav.show('data');h.get('[data-primary="studio"]').click();assert.equal(h.nav.getPage(),'current');h.get('[data-primary="research"]').click();assert.equal(h.nav.getPage(),'data');
 });
 test('feedback navigation: Back to empty initial hash returns to Guided; Forward and deep links work',()=>{
- const h=navigationFixture();h.get('[data-tab="renewed"]').click();assert.equal(h.location.hash,'#renewed');h.history.back();assert.equal(h.location.hash,'');assert.equal(h.nav.getPage(),'current');h.history.forward();assert.equal(h.nav.getPage(),'renewed');
+ const h=navigationFixture();h.get('[data-tab="workbench"]').click();assert.equal(h.location.hash,'#workbench');h.history.back();assert.equal(h.location.hash,'');assert.equal(h.nav.getPage(),'current');h.history.forward();assert.equal(h.nav.getPage(),'workbench');
  for(const page of Object.keys(workspacePages))assert.equal(navigationFixture('#'+page).nav.getPage(),page);
  const deep=navigationFixture('#workbench');assert.equal(deep.nav.getPage(),'workbench');assert.deepEqual(deep.enters,[]);deep.location.hash='#forecast-details';deep.listeners.get('hashchange')();assert.equal(deep.nav.getPage(),'workbench');
  deep.get('[data-page-link="current"]').click();assert.equal(deep.nav.getPage(),'current');deep.nav.destroy();assert.equal(deep.listeners.size,0);
+});
+test('feedback navigation: legacy annual hashes redirect in place on load and history changes',()=>{
+ const deep=navigationFixture('#renewed');
+ assert.equal(deep.location.hash,'#current');assert.equal(deep.nav.getPage(),'current');assert.deepEqual(deep.enters,[]);
+ assert.ok(deep.get('[data-tab="renewed"]').hidden);
+ assert.ok(deep.get('#renewed').classList.contains('hidden'));
+ const h=navigationFixture('#workbench');
+ h.history.pushState(null,'','#renewed');h.history.pushState(null,'','#history');
+ h.history.back();assert.equal(h.location.hash,'#current');assert.equal(h.nav.getPage(),'current');
+ h.history.back();assert.equal(h.nav.getPage(),'workbench');
+ h.history.forward();assert.equal(h.location.hash,'#current');
+ h.history.forward();assert.equal(h.nav.getPage(),'history');
+ h.location.hash='#renewed';h.listeners.get('hashchange')();assert.equal(h.location.hash,'#current');
 });
 test('feedback display: compact money keeps currency, negative sign and raw values separate',()=>{
  assert.equal(formatMoneyMillions(2142560,'USD'),'$2.14T');assert.equal(formatMoneyMillions(-2142560,'USD'),'−$2.14T');assert.equal(formatMoneyMillions(5000,'TWD'),'NT$5B');assert.equal(formatMoneyMillions(0,'USD'),'$0M');assert.equal(formatMoneyMillions(null),'Not computed');

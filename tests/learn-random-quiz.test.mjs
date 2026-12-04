@@ -129,7 +129,7 @@ test('workspace opens lazily; only explicit Learn activations and New 10 consume
  window.emit({page:'learn',reason:'explicit'});await controller.whenIdle();assert.equal(loads,1);assert.equal(storage.writes.length,1);const first=controller.getState().quiz;
  window.emit({page:'learn',reason:'history'});window.emit({page:'learn',reason:'history'});setLocale('zh-Hans');setLocale('en');assert.deepEqual(controller.getState().quiz,first);assert.equal(storage.writes.length,1);
  window.emit({page:'learn',reason:'explicit'});assert.equal(storage.writes.length,2);assert.equal(controller.getState().quiz.answered,0);
- window.emit({page:'renewed',reason:'explicit'});window.emit({page:'learn',reason:'explicit'});assert.equal(storage.writes.length,3);
+ window.emit({page:'current',reason:'explicit'});window.emit({page:'learn',reason:'explicit'});assert.equal(storage.writes.length,3);
  assert.equal(controller.getState().examples.answers.length,6);controller.destroy();assert.equal(window.size('valuation:page-activate'),0);window.emit({page:'learn',reason:'explicit'});assert.equal(storage.writes.length,3);
 });
 
@@ -148,7 +148,7 @@ test('load/audit failure keeps original examples, supports retry and cleanup dis
 });
 
 function navigationFixture(){
- const document=minimalDocument();document.root.innerHTML='<main><span id="breadcrumb"></span><button data-primary="learn" data-tab="learn"></button><button data-primary="studio"></button><section id="renewed" class="page"></section><section id="learn" class="page hidden"></section><div id="quizzes"></div></main>';
+ const document=minimalDocument();document.root.innerHTML='<main><span id="breadcrumb"></span><button data-primary="learn" data-tab="learn"></button><button data-primary="studio"></button><section id="current" class="page"></section><section id="learn" class="page hidden"></section><div id="quizzes"></div></main>';
  const prototype=Object.getPrototypeOf(document.root);Object.defineProperty(prototype,'classList',{get(){const element=this;return {toggle(name,on){const classes=new Set((element.getAttribute('class')||'').split(/\s+/).filter(Boolean));if(on)classes.add(name);else classes.delete(name);element.setAttribute('class',[...classes].join(' '));},contains(name){return (element.getAttribute('class')||'').split(/\s+/).includes(name);}};}});
  document.getElementById=id=>document.root.querySelector('#'+id);document.body=document.root;
  const window=events(),location={hash:''},history={pushState(_state,_title,hash){location.hash=hash;}};
@@ -176,7 +176,7 @@ test('new quiz sets preserve edited original-example controls and asynchronous n
  setLocale('en');const document=minimalDocument(),window=events(),storage=storageFixture();let resolve;
  const controller=mountLearningWorkspace(document.root,lessons,{window,storage,loader:()=>new Promise(done=>{resolve=done;})});
  const answer=document.root.querySelector('[data-learn-answer="1"]');answer.click();const range=document.root.querySelector('[data-learn-range="growth"]');range.value='4';range.oninput();const examples=controller.getState().examples;
- window.emit({page:'learn',reason:'explicit'});await Promise.resolve();window.emit({page:'renewed',reason:'explicit'});range.focus();resolve({questions:bank(),bankVersion:QUIZ_BANK_VERSION});await controller.whenIdle();
+ window.emit({page:'learn',reason:'explicit'});await Promise.resolve();window.emit({page:'current',reason:'explicit'});range.focus();resolve({questions:bank(),bankVersion:QUIZ_BANK_VERSION});await controller.whenIdle();
  assert.equal(document.activeElement,range);assert.deepEqual(controller.getState().examples,examples);window.emit({page:'learn',reason:'explicit'});assert.deepEqual(controller.getState().examples,examples);assert.equal(document.root.querySelector('[data-learn-range="growth"]'),range);assert.equal(storage.writes.length,2);controller.destroy();
 });
 

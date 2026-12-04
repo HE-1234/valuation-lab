@@ -1,4 +1,3 @@
-import * as guidedAnnualAvailability from '../dist/guided-annual-availability.js';
 import * as numberDisplay from '../dist/number-display.js';
 import {guidedBasesFor} from '../dist/guided-bases.js';
 import {bindGuidedMessages} from '../dist/guided-localization.js';
@@ -24,7 +23,7 @@ import {createContextualEvidencePanel} from '../dist/contextual-evidence.js';
 const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
 const decode=v=>String(v).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const voidTags=new Set(['input','br','hr','img','meta','link','area','source','wbr']);
-export async function startStudio({storage=new Map(),storageBlocked=false,historyMissing=false,baseCasesMissing=false,baseCases:customBaseCases,library:customLibrary,annualWorkspace,motion=false}={}){
+export async function startStudio({storage=new Map(),storageBlocked=false,historyMissing=false,baseCasesMissing=false,baseCases:customBaseCases,library:customLibrary,motion=false}={}){
  const window=new EventTarget();
  const CustomEvent=globalThis.CustomEvent||class extends Event{constructor(type,options={}){super(type,options);this.detail=options.detail??null;}};
  let focused=null;const mounts=[],downloads=[],entrances=[],timers=new Map();let timerId=0;
@@ -64,14 +63,14 @@ export async function startStudio({storage=new Map(),storageBlocked=false,histor
  }
  const app=new Element('div',{id:'guided-app'});
  const docEvents=new Map();
- const document={get activeElement(){return focused;},defaultView:{matchMedia:()=>({matches:true})},createComment:()=>new Element('#comment'),addEventListener:(n,f)=>{if(!docEvents.has(n))docEvents.set(n,new Set());docEvents.get(n).add(f);},removeEventListener:(n,f)=>docEvents.get(n)?.delete(f),dispatchEvent:e=>{for(const f of docEvents.get(e.type)||[])f(e);},querySelector:s=>s==='#guided-app'?app:s==='#renewed-research-app'?(annualWorkspace||null):app.querySelector(s),querySelectorAll:s=>app.querySelectorAll(s),createElement:tag=>new Element(tag)};
+ const document={get activeElement(){return focused;},defaultView:{matchMedia:()=>({matches:true})},createComment:()=>new Element('#comment'),addEventListener:(n,f)=>{if(!docEvents.has(n))docEvents.set(n,new Set());docEvents.get(n).add(f);},removeEventListener:(n,f)=>docEvents.get(n)?.delete(f),dispatchEvent:e=>{for(const f of docEvents.get(e.type)||[])f(e);},querySelector:s=>s==='#guided-app'?app:app.querySelector(s),querySelectorAll:s=>app.querySelectorAll(s),createElement:tag=>new Element(tag)};
  const localStorage={getItem:k=>{if(storageBlocked)throw Error('blocked');return storage.get(k)||null;},setItem:(k,v)=>{if(storageBlocked)throw Error('blocked');storage.set(k,v);}};
  const library=customLibrary||JSON.parse(read('../dist/data/current-universe.json'));
  const baseCases=customBaseCases===undefined?JSON.parse(read('../dist/data/company-base-cases.json')):customBaseCases;
  const files={'company-base-cases':baseCases,'current-universe':library,'company-history':JSON.parse(read('../dist/data/company-history.json')),'current-market-references':JSON.parse(read('../dist/data/current-market-references.json')),'damodaran-reference-tables':JSON.parse(read('../dist/data/damodaran-reference-tables.json'))};
  const fetch=async path=>({ok:!((historyMissing&&path.includes('company-history'))||(baseCasesMissing&&path.includes('company-base-cases'))),json:async()=>structuredClone(files[Object.keys(files).find(k=>path.includes(k))])});
  // Each mounted studio gets its own Guided/Year-by-year terminal-growth link.
- const deps={...createTerminalGrowthLink({storage:localStorage,target:new EventTarget()}),...formulaView,...guidedAnnualAvailability,guidedBasesFor,bindGuidedMessages,...damodaranStudio,localizedText,t,preloadDefaults:async()=>new Map(),myValuationsButtonHTML,mountMyValuations,bindGuidedAnnualAvailability:(root,ticker)=>guidedAnnualAvailability.bindGuidedAnnualAvailability(root,ticker,{open:annualWorkspace?.openCompany}),...numberDisplay,createContextualEvidencePanel,cancelMotion,updateFeedback,prepareFlowTables,...engine,...current,...history,...historyView,...approvedCharts,...marginPathView,...capitalEfficiency,...capitalEfficiencyView,mountSimulation:(root,snapshot,draft,options)=>{const m={root,ticker:snapshot.ticker,sourceId:snapshot.raw.id,snapshot:structuredClone(snapshot),draft:structuredClone(draft),options,released:false};mounts.push(m);return()=>{m.released=true}},enterPanel:node=>{entrances.push(node);if(motion)return actualEnterPanel(node);},reducedMotion:()=>true,window,CustomEvent,document,localStorage,fetch,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:fixture'},revokeObjectURL(){}},Blob,setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)};
+ const deps={...createTerminalGrowthLink({storage:localStorage,target:new EventTarget()}),...formulaView,guidedBasesFor,bindGuidedMessages,...damodaranStudio,localizedText,t,preloadDefaults:async()=>new Map(),myValuationsButtonHTML,mountMyValuations,...numberDisplay,createContextualEvidencePanel,cancelMotion,updateFeedback,prepareFlowTables,...engine,...current,...history,...historyView,...approvedCharts,...marginPathView,...capitalEfficiency,...capitalEfficiencyView,mountSimulation:(root,snapshot,draft,options)=>{const m={root,ticker:snapshot.ticker,sourceId:snapshot.raw.id,snapshot:structuredClone(snapshot),draft:structuredClone(draft),options,released:false};mounts.push(m);return()=>{m.released=true}},enterPanel:node=>{entrances.push(node);if(motion)return actualEnterPanel(node);},reducedMotion:()=>true,window,CustomEvent,document,localStorage,fetch,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:fixture'},revokeObjectURL(){}},Blob,setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)};
  Object.assign(deps,taxPath);
  const source=read('../dist/guided.js').replace(/^import .*;\n/gm,'');
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;

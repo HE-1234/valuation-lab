@@ -385,7 +385,7 @@ function resizeAnnualDraft(d,horizon){
  }
 }
 
-export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,storage=globalThis.localStorage,download,simulationMount,presetBundle,catalogBundle,navigate=page=>globalThis.document?.querySelector(`[data-tab="${page}"]`)?.click()}={}){
+export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,storage=globalThis.localStorage,download,simulationMount,presetBundle,catalogBundle}={}){
  const loadJson=async path=>{const response=await fetcher(path);return response?.ok?response.json():null;};
  const [archiveResult,universeResult,casesResult,historyResult,referenceResult,catalogResult]=await Promise.allSettled([
   loadJson(RESEARCH_PATH),loadJson('./data/current-universe.json'),loadJson('./data/company-base-cases.json'),
@@ -504,11 +504,11 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
   const alternativeCase=alternative&&library.companies.find(row=>row.ticker===ticker)?.reviewedAnnualCase?.alternatives?.find(row=>row.name===alternative)?.annualCase;
   const preset=alternativeCase?reviewedAnnualPreset(alternativeCase):studioPresetFor(presets,ticker);if(!preset)throw Error(presetError||'No complete research preset is available for this company.');
   const previousAnnualTicker=c?.ticker||'AAPL';if(ticker!==c?.ticker)choose(ticker);
-  if(!terminalOnly&&!alternative&&undo.has(c.ticker)&&!(c.ticker==='TSM'&&!d.tsmReceiptReview)&&researchPresetStatus(d,presets)==='Complete research preset · annual model'){navigate('renewed');return true;}
+  if(!terminalOnly&&!alternative&&undo.has(c.ticker)&&!(c.ticker==='TSM'&&!d.tsmReceiptReview)&&researchPresetStatus(d,presets)==='Complete research preset · annual model')return true;
   const loaded=terminalOnly?{draft:terminalReviewedResearchDraft(preset,presets),undo:structuredClone(d)}:loadStudioResearchPreset(d,preset,presets);if(terminalOnly&&typeof d?.notes==='string')loaded.draft.notes=d.notes;const navigation={page:originPage,previousAnnualTicker};
   undo.set(c.ticker,loaded.undo);undoRaw.set(c.ticker,retainedRaw);undoErrors.set(c.ticker,identityError);undoNavigation.set(c.ticker,navigation);
   write(undoKey(),JSON.stringify({schemaVersion:1,ticker:c.ticker,draft:loaded.undo,raw:retainedRaw,error:identityError,navigation}));
-  d=filed?.referenceTables?loaded.draft:applyTsmReceiptCorrection(loaded.draft);identityError=null;retainedRaw=null;editUndo.delete(c.ticker);activeEdit=null;save();render();navigate('renewed');
+  d=filed?.referenceTables?loaded.draft:applyTsmReceiptCorrection(loaded.draft);identityError=null;retainedRaw=null;editUndo.delete(c.ticker);activeEdit=null;save();render();
   annualSetText(root.querySelector('#research-action-status'),'Complete research preset loaded: annual path, horizon, terminal inputs, claims and Monte Carlo. Undo restores the prior draft.');return true;
  }
  function changeGrowthHorizon(value,{marginalSalesCapital}={}){
@@ -707,7 +707,7 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
   }
   if(action==='terminal-comparison'){try{useResearch(c.ticker,{terminalOnly:true});}catch(error){annualSetText(root.querySelector('#research-action-status'),error.message);}return;}
   if(action==='use-research'||action==='review-alternative'){try{useResearch(c.ticker,{alternative:button.dataset.reviewAlternative});}catch(error){annualSetText(root.querySelector('#research-action-status'),error.message);}return;}
-  if(action==='undo'){if(!undo.has(c.ticker))return;editUndo.delete(c.ticker);const navigation=undoNavigation.get(c.ticker);d=structuredClone(undo.get(c.ticker));retainedRaw=undoRaw.get(c.ticker)??null;identityError=undoErrors.get(c.ticker)||restoreResearchDraft(d,c).error;undo.delete(c.ticker);undoRaw.delete(c.ticker);undoErrors.delete(c.ticker);undoNavigation.delete(c.ticker);write(undoKey(),'null');if(retainedRaw!==null)write(key(),retainedRaw);else save({stamp:false});render();if(navigation?.page==='renewed'&&navigation.previousAnnualTicker!==c.ticker)choose(navigation.previousAnnualTicker);if(navigation?.page)navigate(navigation.page);return;}
+  if(action==='undo'){if(!undo.has(c.ticker))return;editUndo.delete(c.ticker);const navigation=undoNavigation.get(c.ticker);d=structuredClone(undo.get(c.ticker));retainedRaw=undoRaw.get(c.ticker)??null;identityError=undoErrors.get(c.ticker)||restoreResearchDraft(d,c).error;undo.delete(c.ticker);undoRaw.delete(c.ticker);undoErrors.delete(c.ticker);undoNavigation.delete(c.ticker);write(undoKey(),'null');if(retainedRaw!==null)write(key(),retainedRaw);else save({stamp:false});render();if(navigation?.page==='renewed'&&navigation.previousAnnualTicker!==c.ticker)choose(navigation.previousAnnualTicker);return;}
   if(action==='load'){editUndo.delete(c.ticker);write(undoKey(),'null');undoNavigation.delete(c.ticker);const loaded=loadAnnualResearchCase(d,c);if(d?.tsmReceiptReview)loaded.draft.tsmReceiptReview=structuredClone(d.tsmReceiptReview);undo.set(c.ticker,loaded.undo);undoRaw.set(c.ticker,retainedRaw);undoErrors.set(c.ticker,identityError);d=loaded.draft;identityError=null;retainedRaw=null;save();render();return;}
   if(action==='load-current-capital'&&!identityError){
    const capital=getCurrentCapitalPreset(c.ticker);if(!capital)return;
@@ -819,11 +819,5 @@ export async function mountResearchWorkspace(root,{fetcher=globalThis.fetch,stor
  };
  const releaseLocale=onLocaleChange(refreshLocalizedPresentation);
  choose(read(RESEARCH_STORAGE_PREFIX+'selection')||'AAPL');
- return {choose,useResearch,selectView,selectMobile,selectEditor,getDirectory:()=>structuredClone(entries),setPresentation(callback){presentation=callback;present();},openCompany(ticker){if(!library.companies.some(row=>row.ticker===ticker))throw Error('No reviewed annual case for this company.');choose(ticker);navigate('renewed');},getState:()=>({company:structuredClone(c),draft:structuredClone(d),identityError,readiness:pendingCompany?'research-pending':'ready',catalogCompany:structuredClone(pendingCompany),valuation:structuredClone(damodaranState?.value??null)}),destroy(){releaseDamodaran?.();releaseLinkedGrowth();releaseLocale();releaseAnnualPresentation(root);cancelMotion(root);evidence?.destroy();viewAnimation?.cancel?.();clearSimulation();root.innerHTML='';}};
-}
-
-if(typeof document!=='undefined'){
- const root=document.querySelector('#renewed-research-app');
- if(root)mountResearchWorkspace(root,{catalogBundle:undefined,navigate:page=>{if(page==='renewed'&&root.hasAttribute('data-guided-review'))return;document.querySelector(`[data-tab="${page}"]`)?.click();}}).then(workspace=>{root.useResearch=workspace.useResearch;root.openCompany=workspace.openCompany;root.workspace=workspace;window.dispatchEvent(new CustomEvent('valuation:annual-ready'));}).catch(e=>{root.innerHTML=`<div class="error">${annualTextHTML(e.message)}</div>`;localizeAnnualPresentation(root);});
- const open=document.querySelector('#open-renewed-research');if(open)open.onclick=e=>{e.preventDefault();document.querySelector('[data-tab="renewed"]')?.click();};
+ return {choose,useResearch,selectView,selectMobile,selectEditor,getDirectory:()=>structuredClone(entries),setPresentation(callback){presentation=callback;present();},openCompany(ticker){if(!library.companies.some(row=>row.ticker===ticker))throw Error('No reviewed annual case for this company.');choose(ticker);},getState:()=>({company:structuredClone(c),draft:structuredClone(d),identityError,readiness:pendingCompany?'research-pending':'ready',catalogCompany:structuredClone(pendingCompany),valuation:structuredClone(damodaranState?.value??null)}),destroy(){releaseDamodaran?.();releaseLinkedGrowth();releaseLocale();releaseAnnualPresentation(root);cancelMotion(root);evidence?.destroy();viewAnimation?.cancel?.();clearSimulation();root.innerHTML='';}};
 }

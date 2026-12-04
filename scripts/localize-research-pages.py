@@ -6,7 +6,7 @@ Run after any HTML generator. English text is retained inside explicit leaf mark
 """
 from html.parser import HTMLParser
 from pathlib import Path
-import argparse, hashlib, html, json, re, os
+import argparse, hashlib, html, json, re, os, runpy
 ROOT=Path(__file__).resolve().parents[1]
 TRANSLATIONS=ROOT/'scripts/research-translations'
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
@@ -61,8 +61,35 @@ def write_provenance(path,data):
  for stale in path.parent.glob('research-prose-provenance.part-*.json'):
   if stale.name not in expected:stale.unlink()
  write_json(path,{'schemaVersion':2,'reconstructedSchemaVersion':data['schemaVersion'],'sourceFilesSHA256':data['sourceFilesSHA256'],'entryCount':len(data['entries']),'reconstructedSHA256':hashlib.sha256(serialized.encode()).hexdigest(),'parts':parts})
+PROVENANCE_PATH=ROOT/'dist/locales/research-prose-provenance.json'
+
+def build_data_provenance(reviewed_en,source_files):
+ # Record stable source-file + RFC6901 paths and full English hashes without editing sources.
+ provenance={};source_hashes={}
+ def walk_json(value,file,pointer=''):
+  if isinstance(value,str):
+   k=key(value)
+   if k in reviewed_en and reviewed_en[k]==value:provenance.setdefault(k,[]).append({'file':file,'pointer':pointer,'englishSHA256':hashlib.sha256(value.encode()).hexdigest()})
+  elif isinstance(value,dict):
+   for name,item in value.items():walk_json(item,file,pointer+'/'+str(name).replace('~','~0').replace('/','~1'))
+  elif isinstance(value,list):
+   for i,item in enumerate(value):walk_json(item,file,pointer+'/'+str(i))
+ for name in source_files:
+  raw=(ROOT/'dist'/name).read_bytes()
+  source_hashes[name]=hashlib.sha256(raw).hexdigest();walk_json(json.loads(raw),name)
+ write_provenance(PROVENANCE_PATH,{'schemaVersion':1,'sourceFilesSHA256':source_hashes,'entries':provenance})
+
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--apply',action='store_true');args=ap.parse_args()
+ ap=argparse.ArgumentParser()
+ mode=ap.add_mutually_exclusive_group()
+ mode.add_argument('--apply',action='store_true')
+ mode.add_argument('--provenance-only',action='store_true',help='Refresh the published source inventory against the shipped English overlay catalog.')
+ args=ap.parse_args()
+ if args.provenance_only:
+  catalog=(ROOT/'dist/locales/research-prose.en.js').read_text().strip()
+  inventory=json.loads(PROVENANCE_PATH.read_text())['sourceFilesSHA256']
+  build_data_provenance(json.loads(catalog.removeprefix('export default ').removesuffix(';')),inventory)
+  return
  TRANSLATIONS.mkdir(exist_ok=True)
  overlays={}
  for f in sorted(TRANSLATIONS.rglob('*.zh-Hant.json')):
@@ -103,27 +130,13 @@ def main():
  for locale,values in [('en',reviewed_en),('zh-Hant',reviewed_zh)]:
   (ROOT/f'dist/locales/research-prose.{locale}.js').write_text('export default '+json.dumps(values,ensure_ascii=False,indent=2)+';\n')
  (ROOT/'dist/locales/research-prose-pairs.js').write_text('export default '+json.dumps([[v,reviewed_zh[k]] for k,v in reviewed_en.items()],ensure_ascii=False,indent=2)+';\n')
- # Record stable source-file + RFC6901 paths and full English hashes without editing sources.
- provenance={};source_hashes={}
- def walk_json(value,file,pointer=''):
-  if isinstance(value,str):
-   k=key(value)
-   if k in reviewed_en and reviewed_en[k]==value:provenance.setdefault(k,[]).append({'file':file,'pointer':pointer,'englishSHA256':hashlib.sha256(value.encode()).hexdigest()})
-  elif isinstance(value,dict):
-   for name,item in value.items():walk_json(item,file,pointer+'/'+str(name).replace('~','~0').replace('/','~1'))
-  elif isinstance(value,list):
-   for i,item in enumerate(value):walk_json(item,file,pointer+'/'+str(i))
- for source_file in sorted((ROOT/'dist/data').rglob('*.json')):
-  raw=source_file.read_bytes();name=str(source_file.relative_to(ROOT/'dist'))
-  source_hashes[name]=hashlib.sha256(raw).hexdigest();walk_json(json.loads(raw),name)
- write_provenance(ROOT/'dist/locales/research-prose-provenance.json',{'schemaVersion':1,'sourceFilesSHA256':source_hashes,'entries':provenance})
+ build_data_provenance(reviewed_en,(path.relative_to(ROOT/'dist').as_posix() for path in sorted((ROOT/'dist/data').rglob('*.json'))))
 
  write_json(ROOT/'dist/locales/research-pages.en.json', {k:all_entries[k] for k in overlays if k in all_entries})
  write_json(ROOT/'dist/locales/research-pages.zh-Hant.json',{k:v for k,v in overlays.items() if k in all_entries})
  write_json(ROOT/'dist/locales/research-pages-coverage.json',{'schemaVersion':1,'translationPolicy':'Reviewed exact whole-text overlays only; source quotations, identifiers, URLs, code and raw JSON retained. Missing authored prose is incomplete, not an exception.','pages':report,'unusedTranslationKeys':sorted(set(overlays)-set(all_entries))})
  if args.apply:write_json(ROOT/'dist/locales/research-presentation-manifest.json',{'schemaVersion':1,'policy':'Frozen research source manifest and JSON remain unchanged. Original English HTML hashes refer to exact output before reversible localization-only leaf wrappers and asset references.','pages':presentation})
  print(json.dumps({'pages':len(report),'uniqueSegments':len(all_entries),'coveredUniqueSegments':len(set(overlays)&set(all_entries)),'completePages':sum(r['complete'] for r in report)}))
+ runpy.run_path(str(ROOT/'scripts/build-simplified-chinese.py'),run_name='__main__')
 if __name__=='__main__':
  main()
- import runpy
- runpy.run_path(str(ROOT/'scripts/build-simplified-chinese.py'),run_name='__main__')

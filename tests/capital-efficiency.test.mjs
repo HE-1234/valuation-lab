@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {capitalPathDefaults,capitalPathIssues,resolvedCapitalPath,capitalSalesCapitalAtYear,capitalEfficiencyDiagnostics} from '../dist/capital-efficiency.js';
-import {currentSnapshot,draftFor,calculateCurrent,currentIssues,safeDraft,freezeCurrent,loadResearchedBaseCase,operatingAssumptions,independentGrowthProfile,valueCurrentWithClaims} from '../dist/current-model.js';
+import {currentSnapshot,draftFor,calculateCurrent,currentIssues,safeDraft,freezeCurrent,loadResearchedBaseCase,researchCaseFor,operatingAssumptions,independentGrowthProfile,valueCurrentWithClaims} from '../dist/current-model.js';
 import {isUntouchedGenericDraft} from '../dist/base-cases.js';
 import {simulateCurrent,createSeededRandom,SIMULATION_DRIVER_KEYS,distributionQuantile,validateSimulationConfig} from '../dist/simulation.js';
 const universe=JSON.parse(fs.readFileSync(new URL('../dist/data/current-universe.json',import.meta.url)));
@@ -15,7 +15,13 @@ function context(ticker='AMZN',snapshotId){
 function enable(draft,extra={}){draft.capitalPath={...capitalPathDefaults(draft),laterSalesCapital:4,...extra};return draft;}
 
 test('capital efficiency: absent and disabled paths preserve all current outputs and seeded draws exactly',()=>{
- for(const c of universe.companies){const {snapshot:s,draft:d}=context(c.ticker),disabled={...structuredClone(d),capitalPath:{enabled:false,laterSalesCapital:null,earlyEndYear:'invalid'}};
+ for(const c of universe.companies){
+  const raw=c.snapshots.find(s=>s.id===c.currentSnapshotId),s=currentSnapshot(c,raw);
+  const fresh={...draftFor(c,raw),cutoff:universe.asOf},choice=researchCaseFor(research,c,raw);
+  const d=choice&&choice.asOf.slice(0,10)<=fresh.cutoff
+   ? loadResearchedBaseCase(fresh,c,raw,research,{includeAnnualDetail:false}) : fresh;
+  assert.equal(d.capitalPath,undefined,c.ticker);
+  const disabled={...structuredClone(d),capitalPath:{enabled:false,laterSalesCapital:null,earlyEndYear:'invalid'}};
   if(currentIssues(s,d).length){assert.deepEqual(currentIssues(s,disabled),currentIssues(s,d));continue;}
   assert.deepEqual(calculateCurrent(s,disabled),calculateCurrent(s,d));
   assert.deepEqual(simulateCurrent(s,disabled,{trials:13,seed:'capital-off'}),simulateCurrent(s,d,{trials:13,seed:'capital-off'}));

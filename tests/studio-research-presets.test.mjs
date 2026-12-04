@@ -62,7 +62,8 @@ test('complete presets: one explicit load replaces every valuation setting and U
  const before=h.getState().draft;
  h.useResearch('LITE',{originPage:'current'});const selected=readBundle().presets.find(p=>p.ticker==='LITE'),loaded=h.getState().draft;
  assert.deepEqual(loaded.annual,studioResearchDraft(selected,readBundle()).annual);assert.deepEqual(loaded.bridgeInputs,selected.bridgeInputs);assertFreshJointDefaults(loaded.researchSimulationConfig);assert.deepEqual(loaded.researchSimulationConfig.drivers,selected.simulationConfig.drivers);assert.equal(loaded.timing.mode,'origin');assert.equal(loaded.notes,'Keep this note');assert.equal(loaded.bridgeInputs.convertiblePremiumClaim,6052.9);
- const again=await startResearchWorkspace({storage:h.storage});again.action('undo');assert.deepEqual(again.getState().draft,before);assert.deepEqual(again.saved(),before);assert.equal(again.navigations.at(-1),'current');
+ assert.deepEqual(h.navigations,[]);
+ const again=await startResearchWorkspace({storage:h.storage});again.action('undo');assert.deepEqual(again.getState().draft,before);assert.deepEqual(again.saved(),before);assert.deepEqual(again.navigations,[]);
  const third=await startResearchWorkspace({storage:again.storage});assert.equal(third.get('[data-research-action="undo"]').disabled,true);
 });
 
@@ -104,15 +105,15 @@ test('complete presets: absent preset data is disclosed and saved operating work
  const h=await startResearchWorkspace({presetsMissing:true});assert.ok(h.get('.research-big-value'));assert.match(h.get('#research-preset-context').textContent,/Complete preset unavailable/);assert.equal(h.get('[data-research-action="use-research"]'),null);assert.throws(()=>h.useResearch('AAPL'));
 });
 
-test('complete presets: Use research loads researched assumptions into Guided and never hands off to Year-by-year',async()=>{
- const calls=[],h=await startStudio({annualWorkspace:{useResearch:(...args)=>calls.push(args)}});
+test('complete presets: Use research loads researched assumptions in a standalone Guided workspace',async()=>{
+ const h=await startStudio();
  for(const ticker of ['GOOG','RDDT']){
   h.change('#current-company',ticker);h.input('#g-growth','23');
   assert.match(h.get('#guided-load-scope').textContent,/Loads Guided assumptions/);
   h.get('#use-research').click();
   const state=h.state(ticker);assert.equal(state.assumptionProvenance.kind,'researched-base-case',ticker);assert.notEqual(state.assumptions.growth,.23,ticker);
+  assert.equal(h.get('#current-company').value,ticker);
  }
- assert.deepEqual(calls,[],'Guided no longer opens the Year-by-year workspace');
 });
 
 test('complete presets: all fourteen deterministic baselines match Monte Carlo, signed values and bridge gates remain',()=>{

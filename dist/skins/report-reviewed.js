@@ -209,15 +209,12 @@ function clear(root) {
 }
 
 
-// ---------- the company finder: one search field and one list, as on Year-by-year ----------
-// Every company is either ready to value or still in research; how its case was
-// built is the page's business, not the list's.
+// ---------- the Guided company finder ----------
 const FIND = {
-  en: {ready: 'Ready to value', pending: 'In progress', none: 'No matching company.', hint: 'Type a ticker or name'},
-  'zh-Hans': {ready: '可估值', pending: '研究中', none: '没有匹配公司。', hint: '输入代号或名称'}
+  en: {ready: 'Ready to value', pending: 'Research pending', none: 'No matching company.', hint: 'Type a ticker or name'},
+  'zh-Hans': {ready: '可估值', pending: '研究待完成', none: '没有匹配公司。', hint: '输入代号或名称'}
 };
 const find = key => (FIND[getLocale?.()] || FIND.en)[key];
-const PENDING = /^(Research pending|研究待完成)$/;
 const esc = v => String(v).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let refocus = false;
 
@@ -250,13 +247,12 @@ function finder() {
     const render = () => {
       const current = box.dataset.rxValue;
       // Ready companies first, then those in progress; each group A–Z by ticker.
-      const isPending = o => PENDING.test(o.parentElement?.label || '');
       const options = [...select.querySelectorAll('option')].filter(o => o.value)
-        .sort((a, b) => isPending(a) - isPending(b) || a.textContent.localeCompare(b.textContent, 'en'));
+        .sort((a, b) => a.disabled - b.disabled || a.textContent.localeCompare(b.textContent, 'en'));
       list.innerHTML = options.length ? options.map((o, i) => {
-        const pending = isPending(o);
+        const pending = o.disabled;
         const [ticker = '', ...rest] = o.textContent.split(' · ');
-        return `<div role="option" id="rx-gco-${i}" data-value="${esc(o.value)}" aria-selected="${o.value === current}" class="${o.value === current ? 'is-current' : ''}">`
+        return `<div role="option" id="rx-gco-${i}" data-value="${esc(o.value)}" aria-selected="${o.value === current}"${pending ? ' aria-disabled="true"' : ''} class="${o.value === current ? 'is-current' : ''}">`
           + `<b class="rx-tk">${esc(ticker.trim())}</b><span class="rx-nm">${esc(rest.join(' · ').trim())}</span>`
           + `<span class="rx-st ${pending ? 'is-pending' : 'is-ready'}">${esc(find(pending ? 'pending' : 'ready'))}</span></div>`;
       }).join('') : `<p class="rx-none">${esc(find('none'))}</p>`;
@@ -270,7 +266,7 @@ function finder() {
       if (!reduced()) list.animate([{opacity: 0, transform: 'translateY(-6px) scale(.985)'}, {opacity: 1, transform: 'none'}], {duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)'});
     };
     const pick = row => {
-      if (!row) return;
+      if (!row || row.getAttribute('aria-disabled') === 'true') return;
       close();
       input.value = '';
       // Choosing re-renders the finder; its new field keeps the focus without reopening.

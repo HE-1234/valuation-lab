@@ -88,19 +88,22 @@ test('research: every original standalone accessibility label has an exact Chine
  assert.ok(count>400);
 });
 
-test('research: standalone locale changes restore original accessible labels without replacing nodes',async()=>{
+test('research: standalone pages localize accessible labels and send legacy back-links to Guided',async()=>{
  const previous=getLocale(),saved={document:globalThis.document,location:globalThis.location,fetch:globalThis.fetch};
  const attrs={'aria-label':'Evidence records'},node={isConnected:true,getAttribute:k=>attrs[k]??null,setAttribute:(k,v)=>attrs[k]=v};
+ const label={isConnected:true,textContent:'Back to Year-by-year valuation',attrs:{},setAttribute(k,v){this.attrs[k]=v;}};
+ const link={href:'../#renewed',querySelector:()=>label,setAttribute(k,v){this[k]=v;}};
  let button;
- globalThis.document={documentElement:{lang:'en'},body:{append:n=>button=n},getElementById:()=>button,createElement:()=>({dataset:{},setAttribute(){}}),querySelector:()=>null,querySelectorAll:s=>s==='[aria-label]'?[node]:[]};
+ globalThis.document={documentElement:{lang:'en'},body:{append:n=>button=n},getElementById:()=>button,createElement:()=>({dataset:{},setAttribute(){}}),querySelector:()=>null,querySelectorAll:s=>s==='[aria-label]'?[node]:s==='a[href="../#renewed"]'?[link]:[]};
  globalThis.location={pathname:new URL('../dist/data/test',import.meta.url).pathname};
  globalThis.fetch=async url=>({ok:true,json:async()=>String(url).endsWith('coverage.json')?{pages:[{page:'data/test.html',complete:true}]}:{}});
  try{
   setLocale('en');await import('../dist/research-page-i18n.js?accessible-label-test');
+  assert.equal(link.href,'../#current');assert.equal(label.textContent,'← Back to Guided valuation');
   assert.equal(attrs['aria-label'],'Evidence records');const original=button;
-  for(let i=0;i<20;i++){button.onclick();assert.equal(attrs['aria-label'],i%2?'Evidence records':'证据纪录');assert.equal(button,original);}
+  for(let i=0;i<20;i++){button.onclick();assert.equal(attrs['aria-label'],i%2?'Evidence records':'证据纪录');assert.equal(label.textContent,i%2?'← Back to Guided valuation':'← 返回引导估值');assert.equal(button,original);}
  }finally{
-  node.isConnected=false;setLocale(previous);
+  node.isConnected=false;label.isConnected=false;setLocale(previous);
   for(const [key,value]of Object.entries(saved))if(value===undefined)delete globalThis[key];else globalThis[key]=value;
  }
 });

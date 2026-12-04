@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {guidedCompanyGroups, REVIEW_STEPS} from '../dist/guided-reviewed.js';
+import {mountGuidedDirectory} from '../dist/guided-reviewed.js';
 import {researchStorageKey} from '../dist/research-model.js';
 import {setLocale} from '../dist/i18n.js';
-import {startFiledAnnualWorkspace, valuationCompanies, currentValuationSnapshot} from './damodaran-workspace-fixture.mjs';
+import {startFiledAnnualWorkspace, studioData, valuationCompanies, currentValuationSnapshot} from './damodaran-workspace-fixture.mjs';
+import {minimalDocument} from './research-workspace-harness.mjs';
 
 function withoutStamp(draft) {
  const copy = structuredClone(draft);
@@ -11,20 +12,35 @@ function withoutStamp(draft) {
  return copy;
 }
 
-test('directory includes every filed company and keeps pending research separate', async () => {
- const h = await startFiledAnnualWorkspace();
+test('Guided builds its ready and pending company groups from filings and the verified catalog', () => {
+ const document = minimalDocument();
+ document.root.innerHTML = '<section id="current"><div id="guided-app"><select id="current-company"><option value="AAPL">Apple</option></select></div></section>';
+ const app = document.querySelector('#guided-app');
+ const filed = valuationCompanies().map(({ticker,name}) => ({ticker,company:name,readiness:'ready'}));
+ app.getCompanyDirectory = () => filed;
+ app.chooseCompany = () => assert.fail('Filtering and pending entries must leave the active draft alone');
+ const h = mountGuidedDirectory({document,window:new EventTarget(),catalog:studioData('data/atlas-company-catalog-v1.json')});
+ const picker = () => document.querySelector('#guided-company-directory');
  try {
-  const directory = h.getDirectory();
-  const readiness = new Map(directory.map(entry => [entry.ticker, entry.readiness]));
-  for (const company of valuationCompanies()) assert.equal(readiness.get(company.ticker), 'ready', company.ticker);
-  assert.equal(readiness.get('INTC'), 'research-pending');
-  const originals = h.library.companies.map(company => company.ticker);
-  const groups = guidedCompanyGroups([...directory, {ticker: 'FUTURE', readiness: 'ready'}], originals);
-  assert.ok(groups.reviewed.some(company => company.ticker === 'FUTURE'));
-  const count = directory.length;
-  directory.length = 0;
-  assert.equal(h.getDirectory().length, count, 'directory is a defensive copy');
- } finally { h.destroy(); }
+  const [ready,pending] = picker().querySelectorAll('optgroup');
+  assert.deepEqual(ready.children.map(row => row.value), filed.map(row => row.ticker));
+  assert.ok(ready.children.every(row => !row.disabled));
+  assert.equal(pending.getAttribute('label'), 'Research pending');
+  assert.equal(pending.children.length, 22);
+  assert.ok(pending.children.every(row => row.disabled));
+  const tickers = pending.children.map(row => row.value);
+  assert.deepEqual(tickers, [...tickers].sort((a,b) => a.localeCompare(b,'en')));
+  assert.equal(new Set(picker().querySelectorAll('option').map(row => row.value)).size, filed.length + tickers.length);
+  setLocale('zh-Hans');
+  const search = document.querySelector('#guided-company-search');
+  search.value = ' intel foundry ';
+  search.oninput();
+  assert.equal(picker().querySelector('optgroup').getAttribute('label'), '研究待完成');
+  assert.equal(picker().querySelector('option').value, 'INTC');
+  assert.ok(picker().querySelector('option').disabled);
+  assert.equal(h.choose('INTC'), false);
+  assert.equal(h.getSelection(), 'AAPL');
+ } finally { h.destroy(); setLocale('en'); }
 });
 
 test('reviewed annual cases retain forecast inputs and draft identity through presentation changes', async () => {
@@ -40,8 +56,8 @@ test('reviewed annual cases retain forecast inputs and draft identity through pr
    const writes = h.writes.length;
    let notifications = 0;
    h.setPresentation(() => notifications++);
-   for (const step of REVIEW_STEPS) {
-    h.selectEditor(step.panels[0]);
+   for (const panel of ['notes', 'annual', 'terminal', 'timing', 'claims']) {
+    h.selectEditor(panel);
     h.selectView('result');
     h.selectMobile('inputs');
    }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {currentSnapshot,draftFor,calculateCurrent,claimsDefinition,claimsSensitivity,valueCurrentWithClaims,defaultDamodaranGrowth,guidedDamodaranContext,calculateGuidedDamodaran} from '../dist/current-model.js';
+import {currentSnapshot,draftFor,loadResearchedBaseCase,calculateCurrent,claimsDefinition,claimsSensitivity,valueCurrentWithClaims,defaultDamodaranGrowth,guidedDamodaranContext,calculateGuidedDamodaran} from '../dist/current-model.js';
 import {callProxy,allocateAwards} from '../dist/resolved-claims.js';
 import {guidedBasesFor} from '../dist/guided-bases.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
@@ -11,7 +11,14 @@ const archived={
  TSLA:{'annual-reference':'TSLA-CURRENT-2025-12-31',ttm:'TSLA-TTM-2026-06-30'},
  NBIS:{'annual-reference':'NBIS-ANNUAL-REFERENCE-2025-12-31',ttm:'NBIS-TTM-2026-06-30'},
 };
-function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),r=c.snapshots.find(s=>s.id===archived[ticker]?.[mode]);assert.ok(r,ticker+' '+mode);const s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}
+function fixture(ticker,mode='ttm'){
+ const c=u.companies.find(c=>c.ticker===ticker),r=c.snapshots.find(s=>s.id===archived[ticker]?.[mode]);
+ assert.ok(r,ticker+' '+mode);
+ const s=currentSnapshot(c,r);
+ // The independent claims oracles use the earlier Guided operating assumptions.
+ const d=loadResearchedBaseCase({...draftFor(c,r),cutoff:'2026-10-21'},c,r,cases,{includeAnnualDetail:false});
+ return {c,r,s,d};
+}
 const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
 test('debt proxies preserve reported unknowns and have linear per-share materiality',()=>{
  for(const ticker of ['AAPL','META','ASML']){const {r,s,d}=fixture(ticker),p=r.guidedDebtProxy,v=calculateCurrent(s,d);assert.equal(r.facts.debt,null);assert.ok(r.missingFields.includes('debt'));near(s.debt,p.modelDebt);assert.equal(p.status,'explicit-proxy');

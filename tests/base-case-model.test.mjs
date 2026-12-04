@@ -5,6 +5,7 @@ import {defaults,valueCompany} from '../dist/engine.js';
 import {currentSnapshot,draftFor,safeDraft,currentIssues,calculateCurrent,freezeCurrent,researchCaseFor,loadResearchedBaseCase,markDraftEdited,fetchBaseCases,currentClaimsEvidence} from '../dist/current-model.js';
 import {isUntouchedGenericDraft,BASE_CASE_PATH} from '../dist/base-cases.js';
 import {simulateCurrent,simulationDefaults} from '../dist/simulation.js';
+import {startStudio} from './v7-runtime-harness.mjs';
 const universe=JSON.parse(fs.readFileSync(new URL('../dist/data/current-universe.json',import.meta.url)));
 const company=universe.companies.find(c=>c.ticker==='AAPL'),raw=company.snapshots.find(s=>s.id==='AAPL-TTM-2026-06-27'),snapshot=currentSnapshot(company,raw);
 const assumptions={...defaults,growth:.06,targetMargin:.3,tax:.24,salesCapital:3,wacc:.095,terminalGrowth:.02,terminalROIC:.14};
@@ -109,7 +110,7 @@ test('current claims: exact affected baselines require a source-specific bridge 
 test('base cases: all current companies have source-matched researched cases without applying them to other periods',()=>{
  const shipped=JSON.parse(fs.readFileSync(new URL('../dist/data/company-base-cases.json',import.meta.url))),signatures=new Set(),before=JSON.stringify(universe);
  assert.deepEqual(Object.keys(shipped.companies).sort(),universe.companies.map(c=>c.ticker).sort());
- let supported=0;
+ let supported=0,annualDefaults=0;
  for(const c of universe.companies){
   const entry=shipped.companies[c.ticker];let accepted=0;
   for(const raw of c.snapshots){
@@ -122,14 +123,44 @@ test('base cases: all current companies have source-matched researched cases wit
    accepted++;
    const d=draftFor(c,raw,{baseCases:shipped});
    assert.equal(d.assumptionProvenance.kind,'researched-base-case',c.ticker);assert.equal(d.assumptionProvenance.version,shipped.version);
-   assert.deepEqual(d.assumptions,lookedUp.assumptions);assert.equal(d.normalizationDelta,lookedUp.normalization.normalizationDelta);
+   const annual=reviewed.annualDetail?.snapshotId===raw.id&&reviewed.annualDetail.asOf<=d.cutoff?reviewed.annualDetail:null;
+   assert.deepEqual(d.assumptions,{...lookedUp.assumptions,...annual?.assumptions},raw.id);
+   assert.equal(d.normalizationDelta,lookedUp.normalization.normalizationDelta);
+   if(annual){
+    assert.equal(d.assumptionProvenance.annualDetail,true,raw.id);
+    for(const path of ['operatingProfile','marginPath','taxPath','capitalPath'])assert.deepEqual(d[path],annual[path],raw.id);
+    annualDefaults++;
+   }else assert.equal(d.assumptionProvenance.annualDetail,undefined,raw.id);
    assert.equal(d.modelReviewed,false);assert.equal(d.bridgeReviewed,false);signatures.add(JSON.stringify(d.assumptions));
    const s=currentSnapshot(c,raw);
-   if(!currentIssues(s,d).length){assert.ok(Number.isFinite(calculateCurrent(s,d).perShare));assert.ok(simulateCurrent(s,d,{trials:3,seed:'shipped-case-check'}).accepted>0,c.ticker);supported++;}
+   const scalar=annual?loadResearchedBaseCase(d,c,raw,shipped,{includeAnnualDetail:false}):d;
+   assert.deepEqual(scalar.assumptions,lookedUp.assumptions,raw.id);
+   if(!currentIssues(s,scalar).length){assert.ok(Number.isFinite(calculateCurrent(s,scalar).perShare));assert.ok(simulateCurrent(s,scalar,{trials:3,seed:'shipped-case-check'}).accepted>0,c.ticker);supported++;}
   }
   assert.ok(accepted>0,c.ticker+' has at least one retained, date-valid researched case');
  }
- assert.ok(signatures.size>=56);assert.ok(supported>0);assert.equal(JSON.stringify(universe),before);
+ assert.ok(signatures.size>=56);assert.ok(annualDefaults>0);assert.ok(supported>0);assert.equal(JSON.stringify(universe),before);
+});
+
+test('base cases: Guided can reload earlier inputs, restore annual research, and undo either choice',async()=>{
+ const studio=await startStudio();
+ studio.app.chooseCompany('MU');
+ const initial=studio.state('MU');
+ assert.equal(initial.assumptionProvenance.annualDetail,true);
+ studio.get('#load-base-case').click();
+ const earlier=studio.state('MU');
+ assert.equal(earlier.assumptionProvenance.annualDetailOptOut,true);
+ assert.deepEqual(earlier.assumptions,studio.baseCases.companies.MU.assumptions);
+ for(const key of ['marginPath','taxPath','capitalPath','damodaran'])assert.equal(earlier[key],undefined,key);
+ studio.get('#undo-base-case').click();
+ assert.deepEqual(studio.state('MU').taxPath,initial.taxPath);
+ studio.get('#load-base-case').click();
+ studio.get('#use-research').click();
+ const reloaded=studio.state('MU');
+ assert.equal(reloaded.assumptionProvenance.annualDetail,true);
+ for(const key of ['operatingProfile','marginPath','taxPath','capitalPath','damodaran'])assert.deepEqual(reloaded[key],initial[key],key);
+ studio.get('#undo-base-case').click();
+ assert.equal(studio.state('MU').assumptionProvenance.annualDetailOptOut,true);
 });
 
 test('base cases: a tagged claim the bridge does not itemize (META settlement) reaches the bridge; other inherited balances stay zero',async()=>{

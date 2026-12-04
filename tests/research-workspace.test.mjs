@@ -195,16 +195,20 @@ test('renewed workspace: runtime actions never read or overwrite legacy Studio a
  assert.deepEqual(h.reads.filter(name=>!annualKey(name)),[]);assert.deepEqual(h.writes.filter(({key:name})=>!annualKey(name)),[]);
 });
 
-test('Studio opens Guided and exposes the Year-by-year and Historical routes',()=>{
+test('Studio opens Guided with Historical available and the annual workspace dormant',()=>{
  const document=minimalDocument();document.root.innerHTML=read('index.html');
  const active=document.querySelectorAll('[data-tab]').filter(el=>el.classList.contains('active'));
  assert.equal(active.length,1);assert.equal(active[0].dataset.tab,'current');assert.equal(active[0].getAttribute('aria-current'),'page');
  assert.equal(document.querySelector('#breadcrumb').textContent,'Studio / Guided valuation');
  const pages=document.querySelectorAll('.page').filter(el=>!el.classList.contains('hidden')&&!el.hidden);assert.equal(pages.length,1);assert.equal(pages[0].id,'current');
  assert.ok(document.querySelector('#renewed-research-app'));assert.ok(document.querySelector('#guided-app'));assert.ok(document.querySelector('#renewed').classList.contains('hidden'));
+ assert.ok(document.querySelector('[data-tab="renewed"]').hidden);
  assert.equal(document.querySelector('[data-tab="current"]').textContent,'Guided valuation');assert.equal(document.querySelector('[data-tab="current"]').getAttribute('aria-controls'),'current');
  assert.equal(document.querySelector('#renewed').querySelector('h1').textContent,'Annual valuation studio');assert.ok(document.querySelector('#renewed').querySelector('h1').classList.contains('sr-only'));
- const scripts=document.querySelectorAll('script').map(el=>el.getAttribute('src')).filter(Boolean);for(const script of ['app.js','guided.js','research-view.js'])assert.ok(scripts.includes(script));
+ const scripts=document.querySelectorAll('script').map(el=>el.getAttribute('src')).filter(Boolean);
+ for(const script of ['app.js','guided.js','guided-reviewed.js'])assert.ok(scripts.includes(script));
+ assert.ok(!scripts.includes('research-view.js'));
+ assert.doesNotMatch(read('research-view.js'),/document\.querySelector\('#renewed-research-app'\)/);
 });
 
 test('current filing data refresh independently from the frozen Historical teaching cases',()=>{
@@ -247,9 +251,9 @@ test('renewed workspace: simulation failure never hides deterministic value or r
  h.input(h.field('annual','revenue',0),'567890');assert.ok(h.get('.research-big-value'));assert.deepEqual(h.saved().researchSimulationConfig,config);
 });
 
-test('renewed navigation: all six routes survive inside visible primary and model groups',()=>{
+test('Studio navigation: five visible destinations use the existing primary and model groups',()=>{
  const css=read('workspace.css');assert.match(css,/mode-navigation button\{[^}]*min-height:44px/);assert.match(css,/body>aside nav\{[^}]*flex-wrap:wrap;overflow:visible/);
- const doc=minimalDocument();doc.root.innerHTML=read('index.html');assert.equal(doc.querySelectorAll('[data-tab]').length,6);assert.equal(doc.querySelectorAll('[data-primary]').length,3);assert.equal(doc.querySelector('[data-mode-group="studio"]').getAttribute('aria-label'),'Studio model mode');
+ const doc=minimalDocument();doc.root.innerHTML=read('index.html');assert.equal(doc.querySelectorAll('[data-tab]').filter(tab=>!tab.hidden).length,5);assert.equal(doc.querySelectorAll('[data-primary]').length,3);assert.equal(doc.querySelector('[data-mode-group="studio"]').getAttribute('aria-label'),'Studio model mode');
 });
 
 test('renewed workspace: temporarily blank as-of date does not erase valid forecast-origin operating EV',async()=>{

@@ -1505,6 +1505,14 @@ export default [
   "10.5%的加权资本成本反映了个人电脑和服务器需求的周期性、戴尔金融服务的债务融资，以及客户信用风险。"
  ],
  [
+  "A 12% mature return at 2.5% growth allows a modest excess return after the capacity ramp.",
+  "产能爬坡完成后，2.5% 的增速与 12% 的稳态增量资本回报率意味着温和的超额回报。"
+ ],
+ [
+  "A 12% mature return balances ad-platform advantages against AI and Reality Labs capital needs, with growth settling at 2.5%.",
+  "广告平台优势与 AI 和 Reality Labs 的资本需求共同决定 12% 的稳态增量资本回报率，增长率最终为 2.5%。"
+ ],
+ [
   "A 12% return on new capital matches WACC. Competition and continual factory and battery investment limit excess returns in mature autos and storage.",
   "12% 的新增资本回报率与 WACC 相同。竞争以及持续的工厂和电池投入限制了成熟期汽车和储能业务的超额回报。"
  ],
@@ -1527,6 +1535,14 @@ export default [
  [
   "A 15% return on new capital requires high utilization of installed cloud capacity and more revenue per dollar of new investment once the construction wave subsides.",
   "要实现15%的新增资本回报率，已建成的云产能需要保持高利用率，且在集中建设结束后，每美元新增投资需创造更多收入。"
+ ],
+ [
+  "A 2% mature growth rate and 12% incremental return reflect modest differentiation through the memory cycle.",
+  "2% 的稳态增长率和 12% 的增量资本回报率反映存储芯片业务穿越周期时的温和差异化优势。"
+ ],
+ [
+  "A 2% nominal TWD growth rate and 18% return reflect durable foundry advantages that fade over time.",
+  "以新台币计的 2% 名义增长率和 18% 增量资本回报率反映持久但逐渐减弱的晶圆代工优势。"
  ],
  [
   "A 2.5% stable USD rate assumes mature digital ad spending and recurring Cloud workloads grow modestly once the current adoption wave subsides.",
@@ -1565,6 +1581,10 @@ export default [
   "22%的边际税率接近2026财年前九个月23%的有效税率，并考虑Adobe新增经常性经营利润需承担的美国和海外税负。"
  ],
  [
+  "A 22% operating tax rate normalizes investment gains and the timing of depreciation deductions.",
+  "22% 的经营税率剔除了投资收益和折旧抵税时间差的影响。"
+ ],
+ [
   "A 23% long-run marginal rate allows for recurring taxes across a global manufacturing footprint and a fade from the research case's 13% near-term planning rate.",
   "23%的长期边际税率考虑了全球制造业务的经常性税负，以及税率从研究情景中13%的近期规划水平逐步回升。"
  ],
@@ -1585,12 +1605,24 @@ export default [
   "随着发射和航天系统业务实现稳定盈利、累计税务亏损逐步用于抵扣，25%的边际税率反映美国联邦税和州税。"
  ],
  [
+  "A 25% mature return reflects the economics of the platform, paired with 2.5% nominal growth.",
+  "25% 的稳态增量资本回报率反映平台经济特征，配以 2.5% 的名义增长率。"
+ ],
+ [
   "A 26% mature margin is close to FY2025's 25.8%. Higher throughput across new inspection products can recover scale benefits from September 2026 TTM's 23.2%, even with ongoing R&D.",
   "26%的成熟期营业利润率接近2025财年的25.8%。新型检测设备交付量增加可恢复规模效应，即使持续投入研发，利润率也有望高于截至2026年9月过去12个月的23.2%。"
  ],
  [
   "A 2x ratio implies $0.50 of net reinvestment per $1 of added sales. NVIDIA outsources fabrication, while inventory, receivables and supply commitments still require capital.",
   "按2倍计算，每增加1美元销售额需要0.50美元净再投资。英伟达将芯片制造外包，但库存、应收账款和供应承诺仍占用资本。"
+ ],
+ [
+  "A 3% mature growth rate and 15% incremental return determine the continuing reinvestment burden.",
+  "3% 的稳态增长率和 15% 的增量资本回报率决定持续再投资负担。"
+ ],
+ [
+  "A 3% terminal growth rate and 18% incremental return determine continuing growth funding.",
+  "3% 的终值增长率和 18% 的增量资本回报率决定持续增长所需投入。"
  ],
  [
   "A 30% mature margin builds on 25.5% in the TTM to September 2026 as product volume spreads design costs. Equity pay and customer warrant reductions to revenue remain in operating results.",
@@ -1683,6 +1715,14 @@ export default [
  [
   "A mature global network can sustain 2.5% nominal USD growth through gradual pricing and selective openings, below the December 1, 2026 USD risk-free reference of 5.06%.",
   "全球门店网络进入成熟期后，逐步调整价格并有选择地开店可支撑 2.5% 的美元名义增长率，低于 2026 年 12 月 1 日 5.06% 的美元无风险利率参考值。"
+ ],
+ [
+  "A normalized 25% cash tax applies to profitable operations over time.",
+  "长期采用 25% 的正常化现金税率，适用于盈利业务。"
+ ],
+ [
+  "A normalized 25% operating tax applies to positive EBIT without a current refund for losses.",
+  "25% 的正常化经营税率适用于正 EBIT，亏损当期不确认退税。"
  ],
  [
   "A one-for-one Class C stock dividend is planned after the January 19, 2027 charter effective date. It is not applied to September shares or today’s pre-distribution per-share value; future Class A-only quotes will require a matching post-distribution share basis.",
@@ -1817,12 +1857,20 @@ export default [
   "ASML Holding N.V.：将已审阅的年度研究改写为引导式价值驱动因素，以最近完整年度（2025-12-31）为起点。"
  ],
  [
+  "AWS acceleration, advertising mix and retail capacity underpin 18% first-year revenue growth.",
+  "AWS 增速回升、广告业务占比提高及零售产能支撑首年收入增长 18%。"
+ ],
+ [
   "AWS and advertising drive growth and lift consolidated margins. Data centers and retail fulfillment keep reinvestment high, and competition brings mature returns back to the cost of capital.",
   "AWS和广告推动营收增长，并抬升整体营业利润率。数据中心和零售履约需要持续投入，竞争使成熟期的新增资本回报回到资本成本水平。"
  ],
  [
   "AWS demand and advertising support 14% year-one growth, above FY2025's 12.4%. The larger retail business grows more slowly and tempers the consolidated rate.",
   "AWS需求和广告业务支持首年增长14%，高于2025财年的12.4%。体量更大的零售业务增长较慢，拉低了整体增速。"
+ ],
+ [
+  "AWS mix and fulfillment efficiencies support a 16% mature margin after accounting for equipment replacement and energy costs.",
+  "计入设备更新和能源成本后，AWS 业务占比提高及履约效率改善支撑 16% 的稳态利润率。"
  ],
  [
   "Accelerator and networking demand supports 40% year-one growth. Revenue rose 106% year over year in fiscal Q2 2027, while a larger revenue base and export limits temper the annual assumption.",
@@ -2145,6 +2193,10 @@ export default [
   "广告预算有周期性，搜索平台也会影响流量。11.5%的折现率以互联网软件行业的股权风险为参考，并计入一定的额外经营风险。"
  ],
  [
+  "Ad ranking, engagement and monetization support 20% first-year growth before the path slows.",
+  "广告排序、用户参与度及变现能力支撑首年 20% 的增长率，随后增速回落。"
+ ],
+ [
   "Add $0m because the bridge covers debt, leases, options and unvested awards. The reinvestment case already allows for cash spending on content obligations.",
   "额外索偿计 0 百万美元，因为权益价值计算已涵盖债务、租赁、期权和未归属股权奖励。再投资假设已考虑履行内容付款义务所需的现金支出。"
  ],
@@ -2285,12 +2337,28 @@ export default [
   "广告技术"
  ],
  [
+  "After deducting fresh share-grant compensation, economic margin declines from 36% to 34%.",
+  "扣除新股权授予成本后，经济经营利润率从 36% 降至 34%。"
+ ],
+ [
+  "After excluding the partial-year row, the full-year revenue path begins with $56.8 billion in FY2027.",
+  "剔除不足一年的期间后，完整年度收入路径以 2027 财年约 568 亿美元的收入起步。"
+ ],
+ [
+  "After recurring equity compensation, the opening margin of 38% reaches 39% and then fades to 32%.",
+  "计入持续性股权激励后，首年 38% 的经营利润率升至 39%，随后降至 32%。"
+ ],
+ [
   "Against the 5.06% USD Treasury reference on December 1, 2026, 12% reflects semiconductor cyclicality, competition for accelerator deployments, and exposure to export policy.",
   "以2026年12月1日5.06%的美元国债收益率为参考，12%的加权平均资本成本反映半导体行业周期、加速器部署竞争和出口政策风险。"
  ],
  [
   "Against the 5.06% USD Treasury reference on December 1, 2026, recurring licenses support a 10.5% WACC, with risk from export restrictions, hardware timing and acquisition integration.",
   "以2026年12月1日5.06%的美元国债收益率为参考，经常性授权收入支撑10.5%的加权平均资本成本，其中计入出口限制、硬件交付时点及收购整合的风险。"
+ ],
+ [
+  "Aggregate growth starts from the June TTM mix of product, royalty and contract revenue.",
+  "总收入增长以六月滚动十二个月的产品、版税和合同收入组合为基期。"
  ],
  [
   "All 2025 performance awards are treated as earned despite their market-capitalization conditions. June carries the annual award stock as a proxy, totaling about 0.76% of actual common shares. Options use assumed 70% volatility and a 4% risk-free rate.",
@@ -2385,6 +2453,22 @@ export default [
   "年度附注14；期权参数与Avride的20%授权奖励池"
  ],
  [
+  "Annual investment captures cash content spending less amortization, physical capex less depreciation and noncontent working capital.",
+  "逐年投资反映现金内容支出减摊销、实物资本支出减折旧及非内容营运资本。"
+ ],
+ [
+  "Annual investment follows marginal sales-to-capital ratios that fall from 1.30× to about 0.489× by year 15.",
+  "逐年投资额采用增量销售额与资本之比，该比率从 1.30 倍降至第 15 年的约 0.489 倍。"
+ ],
+ [
+  "Annual investment includes owned capex and net JV funding, less owned depreciation, plus incremental operating working capital.",
+  "逐年投资包括自有资本支出及合资企业净投入，扣除自有资产折旧，并加上新增经营营运资本。"
+ ],
+ [
+  "Annual investment reflects IP and silicon working capital, productive asset investment and operating cash needs.",
+  "逐年投资额反映知识产权和芯片业务的营运资本、生产性资产投入及经营现金需求。"
+ ],
+ [
   "Annual non-marketable investments are added at their reported $68,687m carrying value. This is a gross, pre-tax proxy; realization taxes and illiquidity are not estimated.",
   "年度非上市投资按披露账面价值68,687百万美元加入。这是税前账面代理值；未估计变现税费及流动性折价。"
  ],
@@ -2399,6 +2483,10 @@ export default [
  [
   "Annual noncurrent investments are $847.7m: non-marketable equity securities of $836.6m plus equity-method investments of $11.1m, both at December 31, 2025 carrying amounts. These are gross investment proxies, not June balances or after-tax fair values.",
   "年度非流动投资为847.7百万美元，包括836.6百万美元非上市股权证券及11.1百万美元权益法投资，均采用2025年12月31日账面金额。这是投资账面代理值，不是6月余额或税后公允价值。"
+ ],
+ [
+  "Annual reinvestment reflects physical capex, depreciation, intangible renewal and incremental working capital and cash.",
+  "逐年再投资反映实物资本支出、折旧、无形资产更新及新增营运资本和经营现金。"
  ],
  [
   "Annual shares include 96 million issued CEO interim-award shares and approximately 423.7 million issued CEO performance shares. The no-double-dip provision links the 96 million shares to 2018 options; do not subtract the full annual option value while counting both conditional awards as independent claims.",
@@ -2493,6 +2581,10 @@ export default [
   "新增销售与投入资本之比取1.78倍。无晶圆厂模式仍需为应收账款、库存、测试能力和生态投入提供资金。2025财年1.71倍的账面增量比率可作粗略参考。"
  ],
  [
+  "At 2.5% growth and 11% mature return, the terminal case allows returns below the cost of capital.",
+  "在 2.5% 增长率和 11% 稳态增量资本回报率下，终值情景允许回报低于资本成本。"
+ ],
+ [
   "At 25%, new capital earns a lasting premium because EUV optics, supplier know-how and customer qualification are hard to replicate. Ongoing R&D and capacity needs still absorb capital.",
   "25%的新增资本回报率包含长期超额回报，因为极紫外光学系统、供应商的技术积累和客户验证过程难以复制。持续研发和产能投入仍占用资本。"
  ],
@@ -2545,6 +2637,10 @@ export default [
   "2026年8月25.65亿美元受限现金不计入多余现金。1.41亿股ATM发行及199亿美元净所得已体现在8月资产负债表，不再重复加入。"
  ],
  [
+  "August guidance supports an optical ramp with growth of 45%, 30% and 20% in the first three years.",
+  "八月指引支撑光通信业务放量，前三年增长率分别为 45%、30% 和 20%。"
+ ],
+ [
   "Avride employee awards use a $100m analyst reserve, not a reported fair value. Test $0m, $500m and $1,000m; these are scenarios, not a proven upper bound. Avride awards are never added to Nebius shares.",
   "Avride员工奖励采用分析假设的1亿美元扣减，并非已披露公允价值。应测试零、5亿及10亿美元情景；这些情景不构成已证实的上限。Avride奖励不会加入Nebius股数。"
  ],
@@ -2595,6 +2691,10 @@ export default [
  [
   "Balance-sheet amounts follow the selected filing; carried awards, leases or claims retain their earlier disclosure dates. Unknown values remain unresolved. Operating leases stay out of debt; option intrinsic value excludes time value.",
   "资产负债表金额遵循所选申报；沿用的奖励、租赁或请求权保留较早披露日期。未知价值仍待解决。营业租赁不计入债务；期权内在价值不含时间价值。"
+ ],
+ [
+  "Base cash tax rises from 6% to 18% as temporarily low GAAP tax rates normalize.",
+  "随着暂时偏低的 GAAP 税率回归常态，基准现金税率从 6% 升至 18%。"
  ],
  [
   "Better ad ranking and engagement support 20% year-one growth. Q3 2026 revenue grew 26%, and the case allows for growth to slow as the ad business scales.",
@@ -2753,6 +2853,22 @@ export default [
   "现金流归股东所有，已扣除经营融资成本与必要的权益再投资。折现率采用股权成本，终值回报采用股权回报率。客户资产及经营融资不会重复加回或扣除。"
  ],
  [
+  "Cash operating tax fades from 15% to 21% as temporary compensation benefits and acquisition effects expire.",
+  "随着暂时性薪酬税收优惠及收购影响消退，现金经营税率从 15% 升至 21%。"
+ ],
+ [
+  "Cash operating tax moves from 15.5% to 17%, then 20%, as near-term guidance gives way to a normalized rate.",
+  "现金经营税率由 15.5% 升至 17%，随后升至 20%，从近期指引过渡到正常化税率。"
+ ],
+ [
+  "Cash operating taxes apply to EBIT after expensed R&D, without an immediate deduction from capitalizing research.",
+  "现金经营税基于扣除费用化研发后的 EBIT，研发资本化本身不带来即时抵税。"
+ ],
+ [
+  "Cash tax rises from 16.5% to 23%, above the cited 15% management target.",
+  "现金税率从 16.5% 升至 23%，高于所引用的管理层 15% 目标。"
+ ],
+ [
   "Cash-only book-capital proxy; operating leases and expensed R&D are not capitalized.",
   "仅扣除现金的账面资本代理值；未将经营租赁和已费用化的研发资本化。"
  ],
@@ -2797,6 +2913,10 @@ export default [
   "请选择支持的优先股股息处理方式。"
  ],
  [
+  "Cloud and TPU adoption and resilient Search revenue support a 22% first year followed by a gradual slowdown.",
+  "云服务和 TPU 的采用以及搜索收入韧性支撑首年增长 22%，随后增速逐步放缓。"
+ ],
+ [
   "Cloud endpoint, identity and security operations subscriptions.",
   "云端终端、身份及安全运营订阅。"
  ],
@@ -2835,6 +2955,10 @@ export default [
  [
   "Comparable owner earnings or positive common equity are unavailable; no capital amount is inferred.",
   "缺少可比股东收益或正值普通股权益，不会推算资本金额。"
+ ],
+ [
+  "Comparable sales, new outlets and FX drive franchisees’ sales; McDonald’s captures rent, royalties and its own restaurant sales.",
+  "同店销售、新开门店及汇率影响加盟商销售额；麦当劳自身取得租金、版税及直营餐厅销售额。"
  ],
  [
   "Computing and AI infrastructure",
@@ -2937,6 +3061,10 @@ export default [
   "转换情景中的可转债股份"
  ],
  [
+  "Core EBIT strips out equity-method earnings and property gains while retaining restructuring and the cost of equity compensation.",
+  "核心 EBIT 剔除权益法收益和物业处置收益，保留重组和股权激励成本。"
+ ],
+ [
   "Core pretax earnings attributable to common",
   "普通股股东应占核心税前收益"
  ],
@@ -2995,6 +3123,10 @@ export default [
  [
   "Custom silicon and optical connectivity sustain rapid growth from the higher October sales base. Turning that demand into cash depends on funding supplier capacity and scaling a mix with more custom products.",
   "定制芯片和光互连推动 Marvell 在较高的 10 月收入基数上继续快速增长。要将需求转化为现金，公司仍需为供应商产能投入资金，并扩大定制产品占比更高的业务规模。"
+ ],
+ [
+  "Custom silicon, networking and software support a 20% mature return with 2.5% nominal perpetual growth.",
+  "定制芯片、网络和软件业务支撑 20% 的稳态增量资本回报率及 2.5% 的名义永续增长率。"
  ],
  [
   "Customer cash, customer securities and regulatory collateral are not shareholder surplus assets. Existing corporate cash is retained as operating capital; the model does not assume that the legal minimum is a sufficient operating buffer.",
@@ -3071,6 +3203,10 @@ export default [
  [
   "Data centers seeking on-site power support 30% first-year growth, tempered by the pace of factory expansion and installations. Revenue grew 145% in the first nine months of 2026.",
   "数据中心的现场供电需求支撑首年30%的收入增长，工厂扩产和设备安装进度会限制增速。2026年前九个月收入增长了145%。"
+ ],
+ [
+  "Data-center custom silicon and optical connectivity drive the growth ramp from the $12 billion FY2027 forecast anchor.",
+  "数据中心定制芯片及光连接推动从 2027 财年 120 亿美元预测收入基期起的增长。"
  ],
  [
   "Data-center optics and new customer programs support substantial growth for Fabrinet from its September 2026 TTM base. Factory expansion is consuming more capital, even as its operating margin holds near 10%.",
@@ -3157,6 +3293,10 @@ export default [
   "太比特级网络及光收发模块测试需求支撑首年11.5%的增速。思博伦并表满周年后，其收入将计入上年同期基数，加上客户支出受设备周期影响，增速将逐步回落。"
  ],
  [
+  "Direct capex, depreciation and working-capital estimates put the first three years at $847.5 million, $722.5 million and $731 million.",
+  "资本支出、折旧及营运资本的直接估计使前三年净投资分别为 8.475 亿、7.225 亿和 7.31 亿美元。"
+ ],
+ [
   "Direct distribution and the ability to sell storage and services to existing customers support 18% on new capital, assuming disciplined pricing and customer financing.",
   "直销渠道以及向现有客户销售存储产品和服务的能力支撑18%的新增资本回报率，前提是戴尔保持定价和客户融资纪律。"
  ],
@@ -3205,8 +3345,44 @@ export default [
   "每个情景替换额外索偿输入；其余当前假设保持不变。"
  ],
  [
+  "Early GAAP margins of 53–55% fade to 45% with memory passthrough, customer concentration and recurring SBC and IP costs.",
+  "在存储成本转嫁、客户集中及持续性股权激励和知识产权成本影响下，初期 53% 至 55% 的 GAAP 利润率降至 45%。"
+ ],
+ [
+  "Early sales-to-capital ratios reflect plant and working-capital demands before converging toward mature economics.",
+  "初期增量销售额与资本之比反映厂房和营运资本需求，随后向稳态水平收敛。"
+ ],
+ [
   "Earnings-release inputs with dated balance and ownership proxies",
   "业绩公告输入及注明日期的余额与股权代理"
+ ],
+ [
+  "Economic EBIT includes expensed R&D, physical depreciation and new equity grants that fade to 3.5% of sales.",
+  "经济 EBIT 计入费用化研发、实物资产折旧及逐步降至销售额 3.5% 的新股权授予成本。"
+ ],
+ [
+  "Economic margin includes future share grants, peaks at 35.5% and fades to 31%.",
+  "经济经营利润率计入未来股权授予成本，达到 35.5% 后逐步降至 31%。"
+ ],
+ [
+  "Economic margin includes new employee share grants, physical depreciation and expensed R&D.",
+  "经济经营利润率计入员工新授股权、实物资产折旧及费用化的研发。"
+ ],
+ [
+  "Economic margin starts at 42.5%, peaks at 44.5% and settles at 39.5%, after recurring equity compensation.",
+  "计入持续性股权激励后，经济经营利润率从 42.5% 升至 44.5% 的峰值，再回落至 39.5%。"
+ ],
+ [
+  "Economic margins carry a recurring 0.75%-of-sales employee-grant cost and continued commercial investment.",
+  "经济经营利润率计入相当于销售额 0.75% 的持续性员工股权授予成本及持续的商业投入。"
+ ],
+ [
+  "Economic margins include recurring future-grant cost calibrated to 2025 gross grants.",
+  "经济经营利润率计入持续性未来股权授予成本，其估计参考 2025 年授予总额。"
+ ],
+ [
+  "Economic margins retain R&D, equity compensation and acquired amortization as operating costs.",
+  "经济经营利润率保留研发、股权激励及收购相关摊销作为经营成本。"
  ],
  [
   "Education software",
@@ -3317,6 +3493,18 @@ export default [
   "现有经营路径"
  ],
  [
+  "Explicit capex, grants and depreciation leave positive net investment even in years when revenue contracts.",
+  "逐年资本支出、补助和折旧使净投资在收入收缩年份仍为正。"
+ ],
+ [
+  "Explicit investment is based on a 2× sales-to-capital ratio, while the terminal return implies greater replacement and growth funding.",
+  "预测期投资采用 2 倍增量销售额与资本之比；终值期的回报率意味着更高的更新和增长投入。"
+ ],
+ [
+  "Explicit investment uses 2× marginal sales-to-capital in the final forecast year, with a larger reinvestment burden implied thereafter.",
+  "预测期最后一年采用 2 倍增量销售额与资本之比，之后的终值假设意味着更高的再投资负担。"
+ ],
+ [
   "Explicit surplus capital proxy",
   "明确标注的剩余资本估算"
  ],
@@ -3393,12 +3581,28 @@ export default [
   "2026财年回购后账面权益为负。大额应付账款及供应商融资支持营运资本，应使用明确的再投资假设，不将高账面销售资本比视为免费增长。年度19.8亿美元及7月约31亿美元供应商融资按申报保留为贸易应付款，不重复扣为债务。"
  ],
  [
+  "FY2026 growth combines reported first-half sales, third-quarter guidance and a separate fourth-quarter estimate.",
+  "2026 财年增长由已报告的上半年销售额、第三季度指引和单独估算的第四季度销售额共同决定。"
+ ],
+ [
   "FY2026 includes only part-year CyberArk and Chronosphere revenue despite their full acquisition balance sheets. The growth assumption includes a first-year acquisition annualization effect.",
   "2026财年只包含CyberArk和Chronosphere的部分年度营收，但资产负债表已包含全部收购。增长假设计入首年收购全年化影响。"
  ],
  [
+  "FY2026 revenue combines nine months of reported sales and the midpoint of fourth-quarter guidance.",
+  "2026 财年收入由已报告的前九个月销售额和第四季度指引中值组成。"
+ ],
+ [
   "FY2026 sales grew 15.1%, with the September quarter up 11.7%. Services and device upgrades support 9% in year one on the higher sales base, with room for the upgrade cycle to cool.",
   "2026 财年营收增长 15.1%，9 月季度同比增长 11.7%。服务业务和设备换新支撑更高营收基数上的首年 9% 增长，也为换机周期降温留出余地。"
+ ],
+ [
+  "FY2027 is the first complete retained fiscal year; custom data-center demand underpins the growth from the June TTM anchor.",
+  "2027 财年是保留的首个完整财年，数据中心定制芯片需求支撑相对于六月滚动十二个月基期的增长。"
+ ],
+ [
+  "FY2027 revenue reflects 40% systems growth and 25% support and other revenue growth.",
+  "2027 财年收入反映系统业务增长 40%、支持及其他收入增长 25%。"
  ],
  [
   "Fabless design supports 2× incremental sales to capital. Capex rose from $18.9m to $73.4m in the first nine months of 2026 versus a year earlier, so expansion needs more capital per sales dollar.",
@@ -3489,6 +3693,14 @@ export default [
   "每投入1美元新增经营资本支持5美元新增收入，相比依赖供应商资金的账面比率，这是较保守的分析假设。再投资需支持库存、客户融资及出租设备，不假设供应商信用使增长无需投入。"
  ],
  [
+  "Forecast EBIT expenses R&D, SG&A, recurring acquisition and support costs, future grants and incremental lease rent.",
+  "预测 EBIT 计入研发、销售及管理费用、经常性收购和支持成本、未来股权授予及新增租金。"
+ ],
+ [
+  "Forecast working capital excludes cash, taxes, severance, leases and fixed-asset payables.",
+  "营运资本预测剔除现金、税款、遣散费、租赁和固定资产应付款。"
+ ],
+ [
   "Founder performance awards are conservatively treated as fully earned: 0.72m additional shares at year-end and 0.36m in June.",
   "创始人绩效奖励保守地按全部达标处理：年末额外计入72万股，六月计入36万股。"
  ],
@@ -3525,16 +3737,36 @@ export default [
   "全额合同认股权证归属是保守稀释假设，并非管理层概率：年底仅116.5513万份原权证已归属，6月客户权证合计166.3042万份已归属。55%/54.8%波动率及4%/4.3%利率为模型代理；SVB剩余期限依据上市文件所载2031年4月30日到期日计算。"
  ],
  [
+  "Full-year investment follows incremental annual revenue divided by marginal sales-to-capital, which fades from 2.2× toward 0.65×.",
+  "完整年度投资以新增年度收入除以增量销售额与资本之比计算，该比率从 2.2 倍逐步降至 0.65 倍。"
+ ],
+ [
+  "Full-year investment is capex less depreciation plus 18% of incremental full-year revenue.",
+  "完整年度投资等于资本支出减折旧，再加上新增全年收入的 18%。"
+ ],
+ [
   "Funding and operating scenarios",
   "融资与经营情景"
+ ],
+ [
+  "Future employee grants remain economic labor expense at 12% of sales in the base research.",
+  "基准研究仍将未来员工股权授予计为经济薪酬，占销售额的 12%。"
  ],
  [
   "Future forward-settlement shares",
   "未来远期结算股份"
  ],
  [
+  "Future share grants remain an economic labor expense at 10.2% of sales in the base research.",
+  "基准研究继续将未来股权授予计为员工薪酬经济成本，占销售额的 10.2%。"
+ ],
+ [
   "GAAP EBIT margin rose from 17.4% in FY2026 to 23.5% in the September 2026 TTM. A 25% endpoint keeps manufacturing scale benefits while allowing scarcity pricing to fade.",
   "GAAP 营业利润率从 2026 财年的 17.4% 升至截至 2026 年 9 月的过去 12 个月的 23.5%。25% 的成熟期利润率保留制造规模效应，同时反映供应短缺带来的溢价逐步消退。"
+ ],
+ [
+  "GAAP EBIT margin starts at 30% and normalizes to 25% as the initial optical ramp fades.",
+  "随着光通信业务初期放量趋缓，GAAP EBIT 利润率从 30% 正常化至 25%。"
  ],
  [
   "GAAP loss retains stock compensation. Actual legal common shares already include issued restricted acquisition stock. Unissued RSUs and maximum acquisition PRSUs are added once, and employee options use a model-price option proxy. Convertible principal versus share conversion and capped-call assets are allocated jointly; neither reported note fair value nor historical hedge premiums are deducted again. No material finance leases are disclosed; immaterial undisclosed financing balances are omitted.",
@@ -3543,6 +3775,10 @@ export default [
  [
   "GAAP revenue and operating income retain stock compensation and customer-warrant contra-revenue. Existing employee options and customer warrants are allocated separately at the modeled share price; grant-date fair values are never deducted again. Preferred shares converted at the March 2024 IPO and are already in common shares.",
   "GAAP收入及营业利润保留股权薪酬及客户认股权证的收入抵减。现有员工期权及客户认股权证按模型股价单独分配，授予日公允价值不会再次扣除。优先股已于2024年3月上市时转换并计入普通股。"
+ ],
+ [
+  "GAAP-like EBIT retains operating lease, compensation and content amortization costs.",
+  "类 GAAP EBIT 保留经营租赁、员工薪酬及内容摊销成本。"
  ],
  [
   "Global athletic footwear and apparel, with a recovery case for brand demand, wholesale distribution and margins.",
@@ -3563,6 +3799,150 @@ export default [
  [
   "Growth centers on deploying more fee-bearing capital across Brookfield's alternative investment strategies. The September 2026 case uses consolidated revenue and operating income, including consolidated fund activity.",
   "增长主要来自在布鲁克菲尔德的另类投资策略中投放更多可收取管理费的资金。2026年9月案例采用合并收入及营业利润，其中包含纳入合并范围的基金业务。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The EUR source uses the October Bund yield and adjusted equity premium and fades the initial WACC to 8%.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。欧元估值参考十月德国国债收益率及调整后的股权风险溢价，初始资本成本逐步降至 8%。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The annual base WACC is a dated analyst risk input.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。年度基准加权平均资本成本采用分析师在研究当时设定的风险参数。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The base uses a dated risk assumption for the USD forecast.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。美元基准预测采用研究当时设定的风险假设。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The selected base rate reflects the risk of the royalty and silicon forecast.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。选定的基准资本成本反映版税及芯片业务预测风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The source converts a USD risk build into TWD using assumed US and Taiwan inflation rates.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。原研究用假设的美国和台湾通胀率将美元资本成本换算为新台币资本成本。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The source rate reflects an assumed 1.1 beta and equity-heavy financing.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。原研究的资本成本反映假设的 1.1 贝塔系数和以股权为主的融资结构。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10% throughout. The source uses common USD market inputs and judgments about Meta’s business and funding risks.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10%。原研究结合美元市场参数与对 Meta 业务和融资风险的判断。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.25% throughout. The research combines a 1.2 assumed beta with an equity-heavy financing mix and the October Treasury reference.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.25%。研究结合了假设的 1.2 贝塔系数、以股权为主的融资结构和十月美国国债收益率。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.5% throughout. October Treasury rates, the equity risk premium and sector evidence inform the source USD rate.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。十月美国国债利率、股权风险溢价及行业证据是原研究美元资本成本的依据。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.5% throughout. The October Treasury reference and a judgmental equity premium underpin the dated operating and financing risk estimate.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。十月美国国债收益率和假设的股权风险溢价构成当时对经营及融资风险的估计基础。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.5% throughout. The nominal USD rate is the dated risk judgment from the reviewed base scenario.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。名义美元资本成本采用所审阅基准情景在研究当时的风险判断。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.5% throughout. The source rate is a nominal TWD assumption for foundry operating and capital risk.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。原研究采用以新台币计的名义资本成本，反映晶圆代工经营和资本风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.942395% throughout. The source combines an adjusted USD risk-free rate, an equity premium and sector beta, with risk fading as the business matures.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.942395%。原研究结合调整后的美元无风险利率、股权风险溢价及行业贝塔系数，并随业务成熟下调风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.962445% throughout. The annual source uses USD risk-free, equity premium and sector beta inputs and reduces WACC as the business matures.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.962445%。年度研究参考美元无风险利率、股权风险溢价和行业贝塔系数，并随着业务成熟下调加权平均资本成本。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.962986% throughout. The source WACC fades to about 9.72%, based on dated Treasury, ERP, default spread and sector beta inputs.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.962986%。原研究参考不同日期的美国国债、股权风险溢价、违约利差及行业贝塔系数，资本成本逐步降至约 9.72%。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.966095% throughout. The dated Treasury, ERP and sector beta inputs produce an annual source path that fades to about 9.51%.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.966095%。原研究采用特定日期的美国国债、股权风险溢价和行业贝塔系数，使资本成本逐步降至约 9.51%。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.973327% throughout. Adjusted USD risk-free, equity premium and sector risk underpin a source schedule that declines as the company matures.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.973327%。原研究参考调整后的美元无风险利率、股权风险溢价及行业风险，资本成本随公司成熟而下降。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 10.977537% throughout. Treasury, ERP and sector beta inputs underpin a WACC that fades to about 9.59% in the annual source.",
+  "引导式估值全程采用首个完整预测年度的资本成本 10.977537%。原研究参考美国国债、股权风险溢价和行业贝塔系数，资本成本逐步降至约 9.59%。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11% throughout. Customer concentration, contingent financing and cyclicality inform the selected rate.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11%。客户集中、或有融资和周期性是选定资本成本的依据。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11% throughout. The rate reflects an October Treasury reference and assumed beta, equity premium and cost of debt for a cyclical memory business.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11%。资本成本基于十月美国国债收益率及对周期性存储业务的贝塔系数、股权风险溢价和债务成本假设。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11% throughout. The research starts from the October Treasury yield and an assumed equity risk premium, with a premium for company risk.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11%。原研究以十月美国国债收益率及假设的股权风险溢价为基础，并考虑公司风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11% throughout. The source selects a nominal USD rate for the risk of the base licensing and royalty path.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11%。原研究的名义美元资本成本反映基准授权和版税路径的风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11.195361% throughout. The annual source fades WACC to 9% as the company matures.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11.195361%。年度研究假设公司成熟后资本成本逐步降至 9%。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11.5% throughout. The estimate draws on October Treasury yields and the research equity premium to reflect operating and financing risks.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11.5%。该估计参考十月美国国债收益率及研究采用的股权风险溢价，反映经营与融资风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11.5% throughout. The selected USD rate reflects the risks of the company’s customer and operating mix.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11.5%。选定的美元资本成本反映公司客户组合和业务组合的风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 11.6% throughout. The annual source uses the October Treasury and ERP inputs with an assumed beta that declines as the business matures.",
+  "引导式估值全程采用首个完整预测年度的资本成本 11.6%。年度研究参考十月美国国债收益率及股权风险溢价，并假设贝塔系数随业务成熟而下降。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 12% throughout. The annual base rate reflects risk in pricing, capital commitments and cyclical cash flows.",
+  "引导式估值全程采用首个完整预测年度的资本成本 12%。年度基准资本成本反映定价、资本承诺及周期性现金流风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 12% throughout. The selected rate reflects cyclical demand, execution risk and uncertainty over the future business mix.",
+  "引导式估值全程采用首个完整预测年度的资本成本 12%。选定的资本成本反映需求周期性、执行风险以及未来业务组合的不确定性。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 12% throughout. The source’s nominal USD rate reflects the base deployment and execution scenario.",
+  "引导式估值全程采用首个完整预测年度的资本成本 12%。原研究的名义美元资本成本反映基准部署和执行情景。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 13.5% throughout. Financing needs, customer concentration and capacity execution risk inform the selected rate.",
+  "引导式估值全程采用首个完整预测年度的资本成本 13.5%。融资需求、客户集中度及产能执行风险是选定资本成本的依据。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 15.5% throughout. The selected rate reflects competitive and financing risk in the cloud buildout.",
+  "引导式估值全程采用首个完整预测年度的资本成本 15.5%。选定的资本成本反映云基础设施扩张面临的竞争和融资风险。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 8% throughout. The source rate reflects the base franchise and restaurant economics.",
+  "引导式估值全程采用首个完整预测年度的资本成本 8%。原研究的资本成本反映基准情景下加盟及餐厅业务的经济特征。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 9% throughout. The research used the October Treasury yield and assumed equity premium, beta and debt weight.",
+  "引导式估值全程采用首个完整预测年度的资本成本 9%。研究采用十月美国国债收益率及假设的股权风险溢价、贝塔系数和债务权重。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 9% throughout. The source base uses a dated nominal USD operating risk assumption.",
+  "引导式估值全程采用首个完整预测年度的资本成本 9%。基准情景采用原研究在特定日期设定的美元名义经营风险假设。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 9.5% throughout. The base rate is the source’s nominal USD assumption for the operating path.",
+  "引导式估值全程采用首个完整预测年度的资本成本 9.5%。基准资本成本为原研究对该经营路径采用的美元名义假设。"
+ ],
+ [
+  "Guided uses the first full year's WACC of 9.5% throughout. The source rate uses the Treasury and equity-premium assumptions with a 5% debt weight.",
+  "引导式估值全程采用首个完整预测年度的资本成本 9.5%。原研究的资本成本基于美国国债收益率、假设的股权风险溢价和 5% 的债务权重。"
  ],
  [
   "Guided’s equity bridge already accounts for mapped debt and leases, convertibles, minority interests and employee awards.",
@@ -3639,6 +4019,10 @@ export default [
  [
   "Higher Armv9 royalties and demand for compute subsystems support growth and licensing scale. Selling its own production chips adds working-capital needs and can lower the blended margin as the business expands.",
   "Armv9带来更高的版税，计算子系统需求也在扩大，共同推动收入增长和授权业务规模扩张。随着业务扩张，自营量产芯片销售会增加营运资本需求，也可能压低整体营业利润率。"
+ ],
+ [
+  "Higher R&D and memory pressure put opening EBIT margin at 31%, with a recovery toward 32% as Services grows.",
+  "研发投入增加和存储芯片成本压力使首年 EBIT 利润率为 31%，随着服务业务增长逐步回升至 32%。"
  ],
  [
   "Higher factory utilization and a larger service base support an 18% mature margin, versus 13.8% normalized in the TTM to September 2026. Installation and service obligations limit the improvement.",
@@ -3729,6 +4113,10 @@ export default [
   "初期25%增长低于近期申报增速；成熟期35%GAAP利润率假设广告变现扩大且不剔除持续员工薪酬。数据授权及广告需求仍有不确定性。 折现率、正常化税率、资本效率及终值回报均为分析情景假设，并非公司指引。"
  ],
  [
+  "Initial 2× sales-to-capital draws on the five-year cash-reinvestment estimate of 1.90×.",
+  "初期 2 倍的增量销售额与资本之比参考过去五年现金再投资所反映的 1.90 倍。"
+ ],
+ [
   "Initial growth of 12% reflects AI-server demand while deliberately fading the exceptional recent acceleration toward 2.5% long-run growth. It is an analyst scenario, not backlog converted mechanically into sales or management guidance.",
   "12%的初期增长反映AI服务器需求，同时将近期异常加速逐步收敛至2.5%的长期增长。这是分析师情景，并非将订单机械转换为收入或公司指引。"
  ],
@@ -3755,6 +4143,18 @@ export default [
  [
   "Intrinsic only · excludes time value",
   "仅内在价值 · 不含时间价值"
+ ],
+ [
+  "Investment combines capex, new finance-lease assets and operating working capital less depreciation and amortization.",
+  "投资额包括资本支出、新增融资租赁资产和经营营运资本，并扣除折旧摊销。"
+ ],
+ [
+  "Investment in R&D constrains near-term operating leverage before margin rises in the mature business.",
+  "研发投入限制短期经营杠杆，业务成熟后经营利润率逐步回升。"
+ ],
+ [
+  "Issuer guidance and AI networking and custom-silicon demand support the 75%, 65% and 30% opening growth path.",
+  "公司指引及 AI 网络与定制芯片需求支撑前三年 75%、65% 和 30% 的增长率。"
  ],
  [
   "July 10-Q omits a complete award roll-forward; carry FY2026 19 million RSU/PSUs as explicit dilution proxy; roughly 3% of common shares, so +/-25% award sensitivity matters.",
@@ -3837,6 +4237,10 @@ export default [
   "先进制程晶圆制造和先进封装支撑增长。海外晶圆厂成本和制程切换使利润率从高位回落，良率优势则支撑以新台币计的新增资本回报率高于资本成本。"
  ],
  [
+  "Licensing and royalties follow separate annual trajectories from the FY2025 operating anchor.",
+  "授权和版税业务分别按各自的年度路径增长，经营基期为 2025 财年。"
+ ],
+ [
   "Load the sourced starting assumptions for this financial period into the existing Guided layout. Your notes and saved quote are retained.",
   "将本财务期间有来源的起始假设载入现有引导式布局。保留您的笔记与已保存报价。"
  ],
@@ -3877,6 +4281,14 @@ export default [
   "计划派发C类股票前的META普通股；以6月股权作为代理"
  ],
  [
+  "Marginal sales-to-capital of 1.6–2.0× funds growth; declining revenue releases no working capital in the forecast.",
+  "1.6 至 2.0 倍的增量销售额与资本之比支撑增长；预测中收入下降时不释放营运资本。"
+ ],
+ [
+  "Margins retain recurring SBC and expensed R&D as economic costs.",
+  "经营利润率保留持续性股权激励和费用化研发的经济成本。"
+ ],
+ [
   "Marvell Technology, Inc.: the reviewed annual research restated as Guided value drivers, starting from the TTM (2026-08-01).",
   "Marvell Technology, Inc.：将已审阅的年度研究改写为引导式价值驱动因素，以近十二个月（2026-08-01）为起点。"
  ],
@@ -3899,6 +4311,26 @@ export default [
  [
   "Mature growth at 3% in nominal dollars rests on recurring test demand as network and electronics standards change, with purchases increasingly tied to replacement and upgrades.",
   "网络和电子标准迭代带来持续的测试需求，采购日益以设备更换和升级为主，支撑成熟期3%的美元名义增速。"
+ ],
+ [
+  "Mature growth is 3% and incremental return is 18%; the source also discusses physical and working-capital funding floors.",
+  "稳态增长率为 3%，增量资本回报率为 18%；原研究还讨论了实物资产及营运资金的最低投入。"
+ ],
+ [
+  "Mature growth of 2.5% and a 12% return allow for high continuing capital needs and returns below WACC.",
+  "2.5% 的稳态增长率和 12% 的增量资本回报率反映持续较高的投入需求，且回报低于加权平均资本成本。"
+ ],
+ [
+  "Mature growth of 2.5% requires reinvestment at a 15% incremental return, after future grant costs.",
+  "计入未来股权授予成本后，2.5% 的稳态增长需要按 15% 的增量资本回报率进行再投资。"
+ ],
+ [
+  "Mature growth settles at 2.5%, with a 20% incremental return supported by Apple’s brand and ecosystem.",
+  "稳态增长率为 2.5%，苹果的品牌和生态系统支撑 20% 的增量资本回报率。"
+ ],
+ [
+  "Mature growth settles at 2.5%; enterprise distribution and software IP support a 16% return despite cloud capital intensity.",
+  "稳态增长率为 2.5%。企业分销渠道和软件知识产权支撑 16% 的增量资本回报率，同时考虑了云业务的资本密集度。"
  ],
  [
   "Mature inspection and metrology grow at 3% nominal USD with replacement demand and gradual increases in process complexity, within the 5.06% USD risk-free ceiling.",
@@ -4033,6 +4465,18 @@ export default [
   "净利息属于主营收入。模型从净收入减全部经营费用起算，保留股权薪酬并剔除其他收益（包括2026年RVI处置收益106及投资收益23百万美元）；六月另将8百万美元少数股东收益按21%标准税率还原后扣除。排除客户资产，已发行限制性股票不重复计算。"
  ],
  [
+  "Net investment equals cash capex less nonlease depreciation, plus working capital and selected operating obligations.",
+  "净投资等于现金资本支出减非租赁折旧，再加上营运资本及选定的经营义务。"
+ ],
+ [
+  "Net investment includes PPE and intangibles less operating depreciation and amortization, plus positive incremental working capital.",
+  "净投资包括固定资产和无形资产投资，扣除经营折旧摊销，并计入新增营运资本。"
+ ],
+ [
+  "Net investment joins operating capex and depreciation with working capital and insurance collateral and reserve movements.",
+  "净投资包括经营资本支出和折旧的净额，以及营运资本、保险抵押品和准备金的变动。"
+ ],
+ [
   "Net pension liability of $256m is included once and carried from May to August. Matched deferred-compensation investments and liabilities are excluded. Nonmarketable investment carrying amounts of $2.3bn/$2.4bn is a valuation proxy; a 50% haircut changes value by roughly $0.4/share.",
   "2.56亿美元养老金净负债仅计入一次，并由5月沿用至8月。相匹配的递延薪酬投资与负债不计入。23/24亿美元非上市投资账面值为估值代理；减值50%约影响每股0.4美元。"
  ],
@@ -4055,6 +4499,10 @@ export default [
  [
   "New billable GPU capacity has lifted Nebius's continuing revenue, while its buildout still consumes substantial capital. This Guided case illustrates funding stress under a smooth operating path.",
   "新投入计费运营的 GPU 算力提高了 Nebius 持续经营业务的收入，但基础设施扩建仍需要大量资金。这个 Guided 案例用于观察经营指标平滑变化时的资金压力。"
+ ],
+ [
+  "New employee grants run at 4.2% of sales initially and fade to 3.5% within economic margins.",
+  "经济经营利润率计入新员工股权授予成本，其占销售额的比例从 4.2% 降至 3.5%。"
  ],
  [
   "New required equity",
@@ -4139,6 +4587,10 @@ export default [
  [
   "Nonoperating investments use the selected filing amount or an explicitly documented omission. Assets whose earnings are already included are not added again.",
   "非经营性投资采用所选申报金额，或明确说明遗漏。收益已计入模型的资产不会重复加值。"
+ ],
+ [
+  "Normalized cash tax rises to 23% as first-half discrete benefits roll off.",
+  "上半年一次性税收优惠消退后，正常化现金税率升至 23%。"
  ],
  [
   "Normalized forward operating tax assumption; historical effective tax remains reported in history. ",
@@ -4233,8 +4685,20 @@ export default [
   "经营现金储备比例必须在零与一之间。"
  ],
  [
+  "Operating cash tax starts at 18%, rises to 19% and then settles at 20%.",
+  "经营现金税率从 18% 升至 19%，随后稳定在 20%。"
+ ],
+ [
   "Operating margin reached 29.4% in the September 2026 TTM. A 35% mature margin assumes ad tools and infrastructure scale across more sales while retaining recurring share-based pay.",
   "截至2026年9月的滚动十二个月营业利润率达到29.4%。35%的成熟期利润率假设广告工具和基础设施可服务于更大的业务规模，同时仍将经常性股权薪酬计入费用。"
+ ],
+ [
+  "Operating margin rises from 17% to a 20% mature target as the operating ramp progresses.",
+  "随着业务放量，经营利润率从 17% 升至 20% 的稳态目标。"
+ ],
+ [
+  "Operating margins retain the economic cost of employee compensation.",
+  "经营利润率保留员工薪酬的经济成本。"
  ],
  [
   "Operating profit is revenue less cost of sales and SG&A, consistently excluding other nonoperating income. Finance leases are immaterial and omitted from historical debt.",
@@ -4243,6 +4707,22 @@ export default [
  [
   "Operating scenario",
   "经营情景"
+ ],
+ [
+  "Operating tax is 17% through 2028 and then rises to 25.8% as innovation-box benefits normalize.",
+  "经营税率在 2028 年前保持 17%，随后随创新税收优惠正常化升至 25.8%。"
+ ],
+ [
+  "Operating tax moves from 15% to 20% as the base case normalizes its recurring tax burden.",
+  "随着基准情景的经常性税负正常化，经营税率从 15% 升至 20%。"
+ ],
+ [
+  "Operating tax rises from 14.5% to 21% as near-term planning rates normalize.",
+  "随着短期税务规划税率正常化，经营税率从 14.5% 升至 21%。"
+ ],
+ [
+  "Optical demand supports 2.5% mature growth with a 14% incremental return below the peak-ramp economics.",
+  "光通信需求支撑 2.5% 的稳态增长和 14% 的增量资本回报率，后者低于业务高速放量阶段。"
  ],
  [
   "Option time-value proxy · all vest",
@@ -4553,6 +5033,10 @@ export default [
   "VMware的经常性软件收入和高利润芯片业务支撑45%的成熟期营业利润率。硬件系统占比上升和持续的薪酬支出，使其低于截至2026年8月的过去12个月的48.0%。"
  ],
  [
+  "Recurring cash tax rises from 12% to 23%, looking through the low 2025 effective rate and the 2026 one-time tax charge.",
+  "经常性现金税率从 12% 升至 23%，剔除 2025 年较低有效税率及 2026 年一次性税项的影响。"
+ ],
+ [
   "Recurring design software scales across customers, and Hexagon integration can improve the cost base. That supports a 33.8% mature margin from 28.9% in the September 2026 TTM, including equity pay.",
   "经常性设计软件可服务更多客户并产生规模效应，Hexagon整合也有望改善成本结构。这支撑营业利润率从截至2026年9月过去12个月的28.9%升至成熟期的33.8%，计算中仍计入股权薪酬。"
  ],
@@ -4629,6 +5113,10 @@ export default [
   "报告股数已包含发行的首席执行官限制性股票，不得再次加回，也不得将已行权的首席执行官期权沿用至之后期间。"
  ],
  [
+  "Research EBIT margin improves from initial losses as the mix and scale of licensing and royalties improve.",
+  "随着授权及版税业务组合改善和规模扩大，研究中的 EBIT 利润率从初期亏损逐步回升。"
+ ],
+ [
   "Reserve proxy · USD millions",
   "储备代理 · 百万美元"
  ],
@@ -4683,6 +5171,10 @@ export default [
  [
   "Revenue per dollar of new required common equity is a modeling assumption, not a regulatory formula. Required operating capital may grow differently from revenue as margin lending, credit cards and trading activity change.",
   "每美元新增所需普通股资本支持的收入是模型假设，而非监管公式。随着保证金贷款、信用卡及交易活动变化，所需经营资本可能与收入以不同速度增长。"
+ ],
+ [
+  "Revenue projects data center, communications and automotive, industrial and other markets separately.",
+  "收入预测分别估算数据中心、通信以及汽车、工业和其他市场。"
  ],
  [
   "Revenue rose 90.7% in the first nine months of 2026. The 60% year-one rate lets qualified high-speed modules drive further volume on the larger September TTM base, with room for ramp delays.",
@@ -4771,6 +5263,10 @@ export default [
  [
   "Search and Cloud support a stronger first year on Alphabet's September TTM sales base. Data centers and hardware investment absorb more of the cash generated by that growth.",
   "搜索与云业务支撑 Alphabet 在截至 9 月的过去 12 个月营收基数上实现更强的首年增长。数据中心和硬件投资将占用更多由增长带来的现金。"
+ ],
+ [
+  "Search and distribution support a 16% mature return at 2.5% growth, with infrastructure and hardware inventory weighing on capital efficiency.",
+  "搜索和分销优势支撑 2.5% 增长下 16% 的稳态增量资本回报率，基础设施和硬件库存则降低资本效率。"
  ],
  [
   "Search scale supports a 30% mature EBIT margin, below the September 2026 TTM's 33.3%. AI compute, traffic acquisition and a greater hardware mix limit the share of sales that becomes profit.",
@@ -4863,6 +5359,10 @@ export default [
  [
   "Server memory-interface chips and patent royalties support mid-teens growth on the larger September 2026 base. Chip development and inventory absorb investment, while established licensing and qualified designs support mature margins and returns.",
   "服务器内存接口芯片和专利许可收入支撑公司在截至2026年9月的较高营收基数上实现百分之十几的增长。芯片研发和库存需要投入，而成熟的许可业务和已通过客户认证的设计有助于维持成熟期的利润率和资本回报。"
+ ],
+ [
+  "Services and Apple’s installed device base support the 9%, 8% and 7% opening growth rates.",
+  "服务业务和苹果设备保有量支撑前三年 9%、8% 和 7% 的增长率。"
  ],
  [
   "Set mature returns on new capital at 9%, close to the discount rate. Customer bargaining power and continuing design and capacity investment can erode excess returns after the ramp.",
@@ -5241,6 +5741,10 @@ export default [
   "信号完整性技术和已通过客户验证的设计支持15%的新增资本回报率，带来适度的超额回报。竞争对手仍可争取下一代平台的订单。"
  ],
  [
+  "The 15-year TWD path starts at 30% growth and slows as the current foundry ramp matures.",
+  "以新台币计的 15 年预测首年增长 30%，随后随本轮晶圆代工产能扩张趋于成熟而放缓。"
+ ],
+ [
   "The 18% marginal rate assumes Credo pays more tax as profits mature across its operating jurisdictions and the acquisition-related benefit in Q1 FY2027 drops out.",
   "18%的边际税率假设Credo在各经营地实现稳定盈利后将承担更多税负，同时2027财年第一季度的收购相关税收优惠不再延续。"
  ],
@@ -5269,6 +5773,22 @@ export default [
   "随着现金替代放缓，2.5%的美元名义增速以长期消费支出增长和电子支付普及率的温和提升为基础。"
  ],
  [
+  "The 20% normalized cash tax sits above near-term guidance and uses operating earnings after SBC, R&D and depreciation.",
+  "20% 的正常化现金税率高于近期指引，以扣除股权激励、研发和折旧后的经营利润为基础。"
+ ],
+ [
+  "The 20% operating tax rate normalizes recent adjusted guidance and discrete GAAP tax effects.",
+  "20% 的经营税率对近期调整后指引和 GAAP 一次性税务影响作正常化处理。"
+ ],
+ [
+  "The 20% rate normalizes operating tax after a one-time first-half benefit; settlement-specific tax treatment is outside the operating path.",
+  "20% 的税率剔除上半年一次性优惠，反映正常经营税负。和解事项的具体税务处理另计。"
+ ],
+ [
+  "The 20% rate normalizes operating taxes after temporary benefits and a lower near-term outlook.",
+  "20% 的税率反映正常经营税负，剔除了临时税收优惠和近期较低税率指引的影响。"
+ ],
+ [
   "The 20% return assumes a lasting advantage from EPYC's qualified server platforms and the x86 software ecosystem. Requalifying hardware and software raises customers' switching costs across refresh cycles.",
   "20%的新增资本回报率以EPYC已通过认证的服务器平台和x86软件生态带来的持久优势为前提。硬件及软件需要重新认证，提高了客户在更新周期中的切换成本。"
  ],
@@ -5293,6 +5813,10 @@ export default [
   "2026年收入指引中值相对2025年度基准意味着约504%的增长。此处仅列为参考，不替换默认假设；如需按该路径估值，可将其输入为第1年成长率。"
  ],
  [
+  "The 21% cash tax applies to positive operating EBIT; the Brazilian tax payment already reflected in cash stays outside operating taxes.",
+  "21% 的现金税率适用于正经营 EBIT，已在现金余额中体现的巴西税款不计入经营税。"
+ ],
+ [
   "The 21% long-run marginal rate uses the U.S. federal corporate rate as a proxy once Snowflake earns taxable profits. Current losses and valuation allowances make the reported rate unhelpful for that purpose.",
   "Snowflake实现应税利润后，以21%的美国联邦企业所得税率作为长期边际税率的估计。当前亏损和递延所得税资产估值备抵使披露税率难以作为长期依据。"
  ],
@@ -5305,12 +5829,40 @@ export default [
   "22%的边际税率反映美国和海外经常性经营利润的税负，考虑各地利润占比，并假设临时税收优惠和退税到期。"
  ],
  [
+  "The 22% modeled operating tax normalizes the differences between the reported provision and cash tax paid.",
+  "模型采用 22% 的经营税率，对已报告所得税费用与现金缴税间的差异作正常化处理。"
+ ],
+ [
+  "The 22% operating tax normalizes the headline first-half effective tax rate.",
+  "22% 的经营税率剔除了上半年已报告有效税率的暂时性影响。"
+ ],
+ [
+  "The 22% operating tax rate removes unrealized investment gains and transitory cash and deferred tax effects from the forecast.",
+  "22% 的经营税率剔除了未实现投资收益及暂时性的现金税与递延税影响。"
+ ],
+ [
   "The 23% marginal operating rate reflects a blend across Arm's international businesses, slightly above the 21.9% effective rate for the fiscal year ended March 2026.",
   "23%的边际经营税率反映Arm在各国业务的税率组合，略高于截至2026年3月财年的21.9%实际税率。"
  ],
  [
   "The 24% marginal rate allows for US federal, state and foreign taxes on recurring software and IP profits. It assumes historical tax benefits, including those from stock awards, fade.",
   "24%的边际税率考虑经常性软件和IP利润对应的美国联邦税、州税和海外税，并假设股权奖励等历史税收优惠逐步减弱。"
+ ],
+ [
+  "The 24% normalized tax assumption looks through sale gains and the low reported effective rate.",
+  "24% 的正常化税率剔除出售收益及已报告低有效税率的影响。"
+ ],
+ [
+  "The 24% operating tax rate looks through investment marks and temporary cash-tax benefits from depreciation and R&D.",
+  "24% 的经营税率剔除了投资估值变动以及折旧和研发带来的临时现金税优惠。"
+ ],
+ [
+  "The 25% normalized operating tax applies to positive EBIT, without an immediate benefit for losses.",
+  "25% 的正常化经营税率适用于正 EBIT，亏损当期不产生税收收益。"
+ ],
+ [
+  "The 25% normalized tax applies to positive EBIT; the young operating perimeter limits historical comparisons.",
+  "25% 的正常化税率适用于正 EBIT；目前业务范围形成时间较短，限制了历史可比性。"
  ],
  [
   "The 25.8% marginal rate reflects the Dutch standard corporate rate once the 2024–2028 innovation-box agreement ends, assuming the current preferential treatment expires.",
@@ -5325,8 +5877,28 @@ export default [
   "最多3,123.8285万股强制优先股转换股份，为未来市场价格区间采用的审慎现值代理；提供最低2,499.063万股敏感度。不会再扣除49.54亿美元优先股账面值。剩余累积股息按6.5%的分析师利率单独折现，并提供名义支付额敏感度。"
  ],
  [
+  "The 32% mature margin reflects Search economics, shared AI R&D, compute costs and the hardware mix.",
+  "32% 的稳态利润率反映搜索业务盈利能力、共用 AI 研发、算力成本以及硬件业务组合。"
+ ],
+ [
   "The 35% mature margin remains below the 36.95% TTM margin after removing only the Q3 $9.89bn legal charge. AI infrastructure, R&D, stock compensation, other litigation and Reality Labs remain costs.",
   "35%的成熟期利润率低于仅剔除第三季度98.9亿美元法律费用后的36.95% TTM利润率。AI基础设施、研发、股权薪酬、其他诉讼及Reality Labs仍保留为成本。"
+ ],
+ [
+  "The 5% opening margin improves toward 18% as the post-divestment cloud business scales.",
+  "随着剥离后云业务扩大规模，首年 5% 的经营利润率逐步改善至 18%。"
+ ],
+ [
+  "The 57% opening EBIT margin fades to 46% as the foundry business normalizes.",
+  "随着晶圆代工业务回归常态，EBIT 利润率由首年 57% 降至 46%。"
+ ],
+ [
+  "The 79% opening margin reflects peak-cycle pricing, followed by a nonmonotonic transition to 35% mature margin.",
+  "首年 79% 的经营利润率反映周期高点的定价，随后波动回落至 35% 的稳态利润率。"
+ ],
+ [
+  "The 80%, 45% and 25% early ramp follows strong reported demand before normalizing for customer returns, exports and funding.",
+  "前三年 80%、45% 和 25% 的增长率反映强劲需求，随后随客户投资回报、出口及融资因素逐步正常化。"
  ],
  [
   "The 9.48% euro discount rate reflects semiconductor-equipment cyclicality, concentrated customer spending and exposure to export restrictions, with risk easing as growth matures.",
@@ -5335,6 +5907,10 @@ export default [
  [
   "The August 2026 filing's $2,400m of nonmarketable investments is mapped to cross-holdings. The legacy amount describes that balance and contributes zero additional assets in Guided.",
   "截至2026年8月的申报文件所列2,400百万美元非上市投资已归入持股。原案例金额对应这笔余额，在Guided中计入零额外资产。"
+ ],
+ [
+  "The August outlook anchors near-term optical demand and supports the 70%, 35% and 25% opening ramp.",
+  "八月展望为近期光通信需求提供依据，支撑前三年 70%、35% 和 25% 的增长率。"
  ],
  [
   "The Avride reserve changes value by at most $0.39 per annual-base share or $0.34 per June-base share for each $100m, before option allocation. A zero equity floor does not prove the uncertainty immaterial.",
@@ -5373,8 +5949,16 @@ export default [
   "2026财年10-K年报披露长期有价证券30,019百万美元和非上市投资1,300百万美元，合计为原案例的31,319百万美元。当前股权价值调整已计入这两项。"
  ],
  [
+  "The FY2026 revenue anchor combines reported nine-month revenue with the selected direct Q4 outlook.",
+  "2026 财年收入基期由已报告的前九个月收入和选定的第四季度收入展望组成。"
+ ],
+ [
   "The July 2026 10-Q supports $98,897m of private and listed equity outside the legacy cash subtotal. The current bridge already carries the same amount in cross-holdings.",
   "截至2026年7月的10-Q季报支持98,897百万美元的非上市和上市股权投资余额，原案例的现金小计未包含这些投资。当前股权价值调整已将同额计入对外股权投资。"
+ ],
+ [
+  "The July-origin first forecast year combines fourth-quarter guidance with three quarters of modeled FY2027 revenue.",
+  "从七月起算的首个预测年度由第四季度收入指引和 2027 财年三个季度的预测收入组成。"
  ],
  [
   "The June 2026 filing anchors the $224,895m legacy proxy for nonmarketable investments. The September bridge already captures these holdings within its cross-holdings balance.",
@@ -5509,12 +6093,28 @@ export default [
   "门店以美国为主，25%的长期边际税率考虑了州税和海外税负。好市多2026财年披露的有效税率为24.7%。"
  ],
  [
+  "The amounts capture physical capex, depreciation and incremental working capital and operating cash needs.",
+  "投资额反映实物资本支出、折旧、新增营运资本以及经营现金需求。"
+ ],
+ [
+  "The amounts reflect operating working-capital needs and the investment implied by the researched capital-efficiency path.",
+  "投资额反映经营营运资本需求以及研究中的资本效率路径所隐含的投入。"
+ ],
+ [
   "The annual 16.3 million incremental diluted-EPS shares serve as a proxy for combined option and escrow dilution, not a reported period-end award count. Zero to twice this proxy tests an effect of roughly 1% on value per share. No separate option-value deduction is applied. Already-issued restricted stock and escrow-share cancellations must not be double counted.",
   "年度摊薄每股收益所用的1630万股新增稀释股份用于估算期权与托管股份的合计稀释，并非披露的期末奖励数量。将此估算调整为零至两倍，可测试约1%的每股价值影响。不再单独扣除期权价值，也不重复计算已发行限制性股票及托管股份注销。"
  ],
  [
   "The annual Avride SAFE and Tranche Right liability is $102.7m. This is a known partial claim subtotal, not a complete equity allocation: Avride employee-award value remains unknown, and convertible/parent-option treatment must be reconciled before valuation.",
   "年度Avride SAFE及分期投资权负债为102.7百万美元。这是已知的部分权利小计，不是完整的股权分配：Avride员工奖励价值仍未知，估值前还需核对可转债及母公司期权处理。"
+ ],
+ [
+  "The annual amounts include plant and working capital plus economic spending for replacement, recurring acquisitions and ecosystem investment.",
+  "逐年投资额包括厂房设备及营运资本，并计入更新、经常性收购和生态系统投入。"
+ ],
+ [
+  "The annual amounts reflect incremental sales-to-capital estimates for an outsourced manufacturing model.",
+  "逐年投资额来自增量销售额与资本之比的估计，反映外包制造模式。"
  ],
  [
   "The annual filing does not separately quantify a closing corporate investment balance within other long-term assets. Investment purchases and sales are cash flows, and pension-plan assets are not available corporate investments. The additional-investment amount remains unknown rather than being assumed zero.",
@@ -5525,12 +6125,76 @@ export default [
   "年报披露期权少于10万份、内在价值500万美元，并未提供精确数量。保留已披露的500万美元请求权作为小额代理（约每股0.017美元），不编造期权数量。"
  ],
  [
+  "The annual funding rows reflect capex, ordinary depreciation and investment in working capital and growth.",
+  "逐年投资额反映资本支出、正常折旧以及营运资本和增长投入。"
+ ],
+ [
+  "The annual investment amounts reflect both a marginal-return requirement and a revenue-based operating investment floor.",
+  "逐年投资额同时反映增量资本回报要求及基于收入的最低经营投资需求。"
+ ],
+ [
+  "The annual investment amounts reflect cash capex, depreciation catch-up, leases and committed capacity spending.",
+  "逐年投资额反映现金资本支出、折旧追赶、租赁和已承诺的产能支出。"
+ ],
+ [
+  "The annual investment funds supplier prepayments and operating working-capital commitments alongside other capital needs.",
+  "逐年投资额用于供应商预付款、经营营运资本承诺及其他资本需求。"
+ ],
+ [
+  "The annual margins expense R&D and recurring employee grants, with legacy awards treated separately.",
+  "年度经营利润率计入费用化研发和持续性的员工股权授予成本，历史奖励另行处理。"
+ ],
+ [
+  "The annual rate input is 20%; the package separately discusses a minimum cash tax linked to revenue.",
+  "逐年输入的经营税率为 20%；研究包另行讨论了与收入挂钩的最低现金税负。"
+ ],
+ [
+  "The base combines growth in shipped bits with a separate pricing and product-mix path through the flash cycle.",
+  "基准情景结合闪存出货位元增长与独立的定价及产品组合路径，反映闪存周期。"
+ ],
+ [
+  "The base grows revenue from $2.5 billion in FY2027 to about $8 billion by FY2036.",
+  "基准情景下收入从 2027 财年的 25 亿美元增加到 2036 财年的约 80 亿美元。"
+ ],
+ [
+  "The base operating path recovers from about 5.4% EBIT margin to 10% as core business profitability improves.",
+  "核心业务盈利能力改善使基准情景的 EBIT 利润率从约 5.4% 回升至 10%。"
+ ],
+ [
+  "The base operating schedule uses a 24% cash tax rate.",
+  "基准经营路径采用 24% 的现金税率。"
+ ],
+ [
+  "The base projects communications and electronic-industrial segments separately, with stronger opening growth in communications.",
+  "基准情景分别预测通信与电子工业业务，其中通信业务初期增长较强。"
+ ],
+ [
+  "The base starts at TWD 300 billion of forecast revenue, measured against twice reported first-half revenue.",
+  "基准情景首年预测收入为新台币 3,000 亿元，比较基期为已报告上半年收入的两倍。"
+ ],
+ [
+  "The base uses 22% operating cash tax and assumes no immediate loss-year tax benefit.",
+  "基准情景采用 22% 的经营现金税率，并假设亏损年份无即时税收收益。"
+ ],
+ [
+  "The base uses 3% mature growth and an 18% incremental return; the source also discusses a physical and JV investment floor.",
+  "基准情景采用 3% 的稳态增长率和 18% 的增量资本回报率；原研究还讨论了实物及合资企业的最低投资需求。"
+ ],
+ [
+  "The base uses a normalized cash operating tax of 23%.",
+  "基准情景采用 23% 的正常化经营现金税率。"
+ ],
+ [
   "The bridge already includes unrestricted cash, marketable securities and mapped equity investments. The case adds zero assets for restricted settlement collateral or litigation escrow.",
   "权益价值调整已计入非受限现金、可交易证券和已归类的股权投资。受限结算抵押品及诉讼托管资金带来的额外资产取零。"
  ],
  [
   "The business has four available annual periods. Pre-IPO preferred stock and the 2024 IPO prevent comparable pre/post-IPO capital calibration; the 2024 IPO-triggered stock compensation remains in GAAP operating history.",
   "该公司仅有四个可用年度期间。上市前优先股及2024年上市导致前后资本口径不可直接比较；2024年上市触发的股权薪酬仍保留于GAAP营业历史。"
+ ],
+ [
+  "The capital schedule draws on 1.45× marginal sales-to-capital, physical capex and incremental working capital.",
+  "投资路径参考 1.45 倍的增量销售额与资本之比、实物资本支出及新增营运资本。"
  ],
  [
   "The capital-productivity scenario halves reinvestment per unit of added revenue. These scenarios do not establish financing availability.",
@@ -5565,6 +6229,10 @@ export default [
   "保守假设新增资本回报率为8.5%，与资本成本相同，反映竞争、监管和客户议价可能侵蚀新增业务的超额回报。"
  ],
  [
+  "The core mature inputs use 2.5% growth and a 12% incremental return on nonleased capital.",
+  "核心稳态假设采用 2.5% 的增长率和非租赁资本 12% 的增量回报率。"
+ ],
+ [
   "The corporate convertible is deducted once at its disclosed $2,208 million fair value. No conversion shares are added on top. The operating Credit Card Funding Trust is treated separately: its financing cost is already in net interest, so its debt is not deducted a second time.",
   "公司可转债按披露的22.08亿美元公允价值扣除一次，不再另外计入转股股份。经营性信用卡融资信托另行处理：融资成本已包含在净利息中，其债务不重复扣除。"
  ],
@@ -5579,6 +6247,10 @@ export default [
  [
   "The default keeps recent AI buildout intensity in the explicit forecast: sales-to-new-capital of 0.22 means about $4.55 of net reinvestment per $1 of incremental revenue. With current debt and other claims, this scenario produces negative modeled common equity, displayed at a zero floor. It is a conservative conditional scenario, not an assertion that Oracle is worthless. Post-buildout capital efficiency, customer funding and terminal assumptions materially change the result; historical book capital is contextual and is not substituted for future investment.",
   "默认明确预测期保留近期AI建设强度：新增销售与资本比率0.22意味着每增加1美元收入需约4.55美元净再投资。结合当前债务及其他索偿，该情景得出负的模型普通股权益，并以零下限展示。这是审慎的条件性情景，并不意味着甲骨文毫无价值。建设完成后的资本效率、客户融资及永续假设会显著改变结果；历史账面资本仅作背景，不替代未来投资。"
+ ],
+ [
+  "The delivery-led investment path starts at $223 billion, $228 billion and $200 billion, reflecting equipment, construction and capacity commitments.",
+  "交付驱动的投资路径前三年为 2,230 亿、2,280 亿和 2,000 亿美元，反映设备、建设及产能承诺。"
  ],
  [
   "The denominator includes actual Class A and B shares plus unissued RSUs and PRSUs. Already-issued restricted shares are not counted twice. Options use DCF common value, with assumed 65% volatility and a 4% risk-free rate.",
@@ -5801,8 +6473,36 @@ export default [
   "此金融业务模型使用了所选估值日期之后的证据。"
  ],
  [
+  "The first forecast year uses Q3 guidance and estimates for Q4 and the first half of 2027, totaling $1.66 billion.",
+  "首个预测年度由第三季度指引及第四季度和 2027 年上半年估计组成，合计 16.6 亿美元。"
+ ],
+ [
+  "The first three years use direct capital budgets, followed by an explicit continuation that reflects capacity and lease obligations.",
+  "前三年直接采用资本预算，后续逐年投资额反映产能及租赁义务。"
+ ],
+ [
   "The forecast assumes that each dollar of new required common equity supports $3 of fee revenue. The terminal 25% return applies to new incremental equity, not the entire existing book-equity balance. This lower terminal capital efficiency raises required retention; it does not assume an unfunded jump in the existing capital stock.",
   "预测假定每美元新增所需普通股资本支持3美元费用收入。永续期25%的回报率适用于新增边际股权资本，而非全部现有账面权益。永续期资本效率降低会提高所需利润留存，但不假定现有资本存量在未融资情况下突然增加。"
+ ],
+ [
+  "The forecast begins with strong price and mix and fades to a 20% operating margin as the cycle normalizes.",
+  "预测初期受强劲价格及产品组合支撑，随着周期正常化，经营利润率降至 20%。"
+ ],
+ [
+  "The full-year investment amounts reflect capex, ordinary depreciation and growth in operating working capital.",
+  "完整年度投资额反映资本支出、正常折旧和经营营运资本增长。"
+ ],
+ [
+  "The growth path uses September-quarter guidance and the second-half outlook for products and service.",
+  "增长路径参考九月季度指引及下半年的产品和服务业务展望。"
+ ],
+ [
+  "The initial 1.8× sales-to-capital assumption is informed by the corrected FY2026 identified-investment calculation.",
+  "初期 1.8 倍的增量销售额与资本之比参考修正后的 2026 财年可识别投资测算。"
+ ],
+ [
+  "The initial 46% EBIT margin follows FY2027 guidance, then falls toward 43% as infrastructure and cloud consumption grow in the mix.",
+  "首年 46% 的 EBIT 利润率参考 2027 财年指引，随后随基础设施和按量付费云业务占比提高而降至 43%。"
  ],
  [
   "The legacy $12m is the FY2025 deferred-compensation obligation net of designated plan assets. The August 2026 bridge carries it forward as a filing claim, so Guided adds zero.",
@@ -5849,6 +6549,46 @@ export default [
   "公司主要在美国经营经纪业务，成熟期边际税率以美国联邦企业所得税率21%为基准。截至2026年9月的滚动十二个月有效税率为16.9%。"
  ],
  [
+  "The mature assumptions are 3.5% growth and 20% incremental return with economic employee compensation retained in margins.",
+  "稳态情景采用 3.5% 的增长率和 20% 的增量资本回报率，并在利润率中保留员工薪酬的经济成本。"
+ ],
+ [
+  "The mature case assumes 2.5% nominal growth and a 12% return, reflecting scale advantages alongside retail and cloud replacement needs.",
+  "稳态情景采用 2.5% 名义增长率和 12% 的增量资本回报率，兼顾规模优势及零售和云设施更新需求。"
+ ],
+ [
+  "The mature case assumes 2.5% perpetual growth and a 25% incremental return.",
+  "稳态情景采用 2.5% 的永续增长率和 25% 的增量资本回报率。"
+ ],
+ [
+  "The mature case pairs 2.5% revenue growth with 20% incremental operating return.",
+  "稳态情景将 2.5% 的收入增长率与 20% 的增量经营资本回报率配对。"
+ ],
+ [
+  "The mature case pairs 3% revenue growth with an 18% return on incremental capital.",
+  "稳态情景采用 3% 的收入增长率和 18% 的增量资本回报率。"
+ ],
+ [
+  "The mature case uses 3% growth and 18% incremental return on continuing investment.",
+  "稳态情景采用 3% 的增长率及持续投资对应的 18% 增量资本回报率。"
+ ],
+ [
+  "The mature core business earns its cost of capital with 2.5% perpetual growth.",
+  "成熟核心业务的增量资本回报率等于资本成本，永续增长率为 2.5%。"
+ ],
+ [
+  "The mature path assumes 3% growth and an 18% incremental return on the reinvestment that supports growth.",
+  "稳态路径采用 3% 的增长率，支撑增长的再投资对应 18% 的增量资本回报率。"
+ ],
+ [
+  "The model assumes 3.5% terminal growth and 20% incremental return, with continued funding for growth.",
+  "模型采用 3.5% 的终值增长率和 20% 的增量资本回报率，同时保留持续增长所需投入。"
+ ],
+ [
+  "The model projects royalties, licensing and silicon revenue separately, including an explicit silicon ramp.",
+  "模型分别预测版税、授权及芯片收入，并明确估计芯片业务的放量路径。"
+ ],
+ [
   "The model uses contractual financing principal PV 43.257 m annual/35.694 m September instead of book financing obligations 243.768 m/184.995 m. The residual 200.511 m/149.301 m is expected to offset the related Energy Server asset at lease end rather than require cash repayment. Recourse/nonrecourse debt and finance leases remain in full; source book balances are preserved.",
   "模型采用合同融资本金现值：年度4325.7万美元/9月3569.4万美元，替代账面融资义务2.43768亿美元/1.84995亿美元。剩余2.00511亿美元/1.49301亿美元预期在租期结束时与相关发电设备资产抵消，而非现金偿还。追索/无追索债务及融资租赁仍完整保留；原始账面余额不变。"
  ],
@@ -5861,12 +6601,104 @@ export default [
   "费用收入采用发行人已调节的非公认会计准则指标，包括权益法投资的应占费用收益。普通股税前收益=归属于BAM的费用相关收益+扣除利息后的投资及其他收益。减实际现金税后等于可分配收益减股权薪酬加回，保留薪酬成本。包含2025年重组后全部普通股；BN持有73%不再作为少数股东权益重复扣减。合并基金及优先少数股东收益已从应占收益中扣除。"
  ],
  [
+  "The near-term 13% planning rate rises to a mature 23% operating tax rate.",
+  "近期 13% 的规划税率逐步升至 23% 的稳态经营税率。"
+ ],
+ [
+  "The normalized 22% operating tax excludes the influence of funding extinguishment and conversion accounting.",
+  "正常化的 22% 经营税率剔除债务清偿及转换会计处理的影响。"
+ ],
+ [
+  "The opening growth path draws on consolidated guidance, Azure demand and contracted backlog outside OpenAI.",
+  "初期增长路径参考公司整体指引、Azure 需求及 OpenAI 以外的合同积压订单。"
+ ],
+ [
+  "The opening investment amounts use 1.1–1.6× incremental sales-to-capital before fading toward mature investment needs.",
+  "初期投资额采用 1.1 至 1.6 倍的增量销售额与资本之比，再逐步过渡到稳态投资需求。"
+ ],
+ [
   "The ownership evidence was not available by the selected valuation date.",
   "所选估值日期尚无法取得该股权证据。"
  ],
  [
+  "The path incorporates a memory upcycle followed by FY2029 and FY2030 revenue contractions.",
+  "增长路径反映存储芯片行业上行周期以及随后 2029 和 2030 财年的收入收缩。"
+ ],
+ [
+  "The path normalizes FY2026 tax benefits by fading from 15% to 21%.",
+  "税率从 15% 逐步升至 21%，剔除 2026 财年税收优惠的影响。"
+ ],
+ [
+  "The path separates recurring ad profitability from legal and severance charges and allows for infrastructure depreciation.",
+  "利润率路径区分持续性广告盈利与法律及遣散费用，并考虑基础设施折旧。"
+ ],
+ [
+  "The path starts from $6.3 billion of guided FY2026 revenue, the midpoint of the July outlook.",
+  "增长路径以七月指引中值 63 亿美元作为 2026 财年收入基期。"
+ ],
+ [
+  "The path starts from reported TTM revenue, with revenue conversion reflecting principal-versus-agent accounting.",
+  "增长路径采用已报告的滚动十二个月收入作为基期，收入确认反映主要责任人与代理人的会计处理。"
+ ],
+ [
+  "The path uses researched capex, depreciation and working capital through year seven, then transitions toward mature funding.",
+  "投资路径前七年采用研究中的资本支出、折旧和营运资本数据，随后向稳态投入过渡。"
+ ],
+ [
+  "The preliminary October update on third- and fourth-quarter revenue and initial FY2027 outlook anchors the ramp.",
+  "十月公布的第三、第四季度初步收入信息和 2027 财年初步展望为增长路径提供依据。"
+ ],
+ [
   "The remaining founder awards are treated as fully earned: 0.72m shares at year-end and 0.36m in June. These are added to ordinary RSUs. Options use their reported count, strike and term, with assumed 60% volatility and a 4% risk-free rate.",
   "剩余创始人奖励按全部达标处理：年末72万股，六月36万股，并加在普通RSU之外。期权使用申报数量、行权价及期限，假设波动率60%、无风险利率4%。"
+ ],
+ [
+  "The researched annual amounts preserve capacity commitments even when revenue changes.",
+  "逐年投资额反映产能承诺，即使收入变化也保留这些支出。"
+ ],
+ [
+  "The revenue path grows from the FY2026 forecast anchor alongside contracted capacity and advance runoff.",
+  "收入路径从 2026 财年预测基期出发，结合已签约产能扩张和预收款结转增长。"
+ ],
+ [
+  "The selected EBIT inputs are pre-lease analyst margins and retain recurring equity compensation.",
+  "选定的 EBIT 利润率为分析师估计的扣除租赁成本前利润率，已计入持续性股权激励。"
+ ],
+ [
+  "The selected annual base case has 10 full forecast years.",
+  "选定的年度基准情景包含 10 个完整预测年度。"
+ ],
+ [
+  "The selected annual base case has 10 full forecast years. The opening partial year is excluded, and year-one growth is measured from the operating anchor.",
+  "选定的年度基准情景包含 10 个完整预测年度。 不计入开头的不足一年期间，首年增长率以经营基期为基准。"
+ ],
+ [
+  "The selected annual base case has 15 full forecast years.",
+  "选定的年度基准情景包含 15 个完整预测年度。"
+ ],
+ [
+  "The selected annual base case has 9 full forecast years. The opening partial year is excluded, and year-one growth is measured from the operating anchor.",
+  "选定的年度基准情景包含 9 个完整预测年度。 不计入开头的不足一年期间，首年增长率以经营基期为基准。"
+ ],
+ [
+  "The selected annual operating tax rate is 21%; award-related tax adjustments belong to the allocation model.",
+  "选定的年度经营税率为 21%；股权奖励相关的税务调整归入权益分配模型。"
+ ],
+ [
+  "The selected cash operating tax rate is 24%; the opening tax accrual belongs to the capital bridge.",
+  "基准经营现金税率为 24%；期初应计税款归入资本桥接。"
+ ],
+ [
+  "The selected operating tax rates apply to positive profit, with no invented credit for operating losses.",
+  "选定的经营税率适用于正利润，不假设经营亏损当期获得税收抵免。"
+ ],
+ [
+  "The selected path assumes a rapid optical capacity ramp from the forecast FY2026 revenue anchor.",
+  "基准路径以 2026 财年预测收入为基期，假设光通信产能快速爬坡。"
+ ],
+ [
+  "The selected path moves from 62% to 45% EBIT margin as current platform profitability normalizes and operating costs persist.",
+  "随着当前平台盈利能力回归常态、经营成本延续，EBIT 利润率从 62% 降至 45%。"
  ],
  [
   "The shared 10-year forecast horizon makes Guided cases comparable.",
@@ -5881,8 +6713,48 @@ export default [
   "终值假设是新增权益资本的边际回报，并非对所有现有账面权益回报的承诺。"
  ],
  [
+  "The terminal assumptions are 3% growth and 20% incremental return; the source also discusses an operating investment floor.",
+  "终值采用 3% 的增长率及 20% 的增量资本回报率；原研究还讨论了最低经营投资需求。"
+ ],
+ [
+  "The terminal base case pairs 2.5% growth with a 12% return and retains the cost of future share grants.",
+  "终值基准情景采用 2.5% 的增长率和 12% 的增量资本回报率，并保留未来股权授予成本。"
+ ],
+ [
+  "The terminal case assumes 2.5% EUR growth and a 25% incremental return.",
+  "终值情景采用以欧元计的 2.5% 增长率和 25% 的增量资本回报率。"
+ ],
+ [
+  "The terminal case uses 2.5% growth and a 15% incremental return; the source also discusses a content funding floor.",
+  "终值情景采用 2.5% 的增长率及 15% 的增量资本回报率；原研究还讨论了内容业务的最低资金需求。"
+ ],
+ [
+  "The terminal case uses 2.5% growth and an 18% incremental return, after the finite franchise relief program runs off.",
+  "有限期的加盟商纾困方案结束后，终值情景采用 2.5% 的增长率和 18% 的增量资本回报率。"
+ ],
+ [
+  "The terminal case uses 3% growth and 9% incremental return to size reinvestment.",
+  "终值情景以 3% 的增长率和 9% 的增量资本回报率确定再投资额。"
+ ],
+ [
+  "The terminal case uses 3% growth and a 20% incremental capital return.",
+  "终值情景采用 3% 的增长率和 20% 的增量资本回报率。"
+ ],
+ [
+  "The terminal case uses 3% growth and an 18% incremental return to set continuing investment.",
+  "终值情景以 3% 的增长率和 18% 的增量资本回报率确定持续投资。"
+ ],
+ [
+  "The terminal operating path assumes 2.5% growth and 25% incremental return, informed by both underlying business and insurance funding.",
+  "终值经营路径采用 2.5% 的增长率及 25% 的增量资本回报率，兼顾核心业务及保险资金需求。"
+ ],
+ [
   "The unpaid settlement balance is not disclosed in the release. The researched case uses a $9,890m expense-anchored reserve proxy, deducted once, with $0 and $18,590m gross-claim sensitivities. This is not a reported liability or a verified bound on remaining payments; timing, taxes and amounts already paid are unresolved. Restricted cash is not netted against the claim.",
   "公告未披露尚未支付的和解余额。研究情景以98.9亿美元费用金额为储备代理，仅扣除一次，并展示0及185.9亿美元总索偿敏感性。这不是申报负债，也不是剩余支付额的已验证边界；时间、税项及已支付金额仍未确定。不会以受限现金抵减该索偿。"
+ ],
+ [
+  "The year-by-year amounts fund physical buildout and refresh cycles and reflect the movement of customer advances.",
+  "逐年投资额覆盖实物产能建设和更新周期，并反映客户预收款变动。"
  ],
  [
   "These are analyst starting assumptions, not company guidance or reported facts. Growth fades toward the terminal rate; stock-based compensation remains an expense.",
@@ -6425,8 +7297,16 @@ export default [
   "采用股东模型单独明确的收入口径。"
  ],
  [
+  "Utilization and scale lift EBIT margin from 6% toward 15% as capacity comes online.",
+  "随着产能投产，利用率及规模效应推动 EBIT 利润率从 6% 升至 15%。"
+ ],
+ [
   "VMware was spun off in November 2021. FY2020-FY2021 closing capital and FY2022 opening capital can retain VMware while earnings exclude it; affected capital ratios are excluded from ranges.",
   "VMware于2021年11月分拆。2020至2021财年期末及2022财年期初资本可能仍含VMware，而盈利已排除；相关资本比率不纳入区间。"
+ ],
+ [
+  "Vehicle recovery and expanding energy and services revenue support the selected 12% first year.",
+  "汽车业务复苏以及能源和服务收入增长支撑基准情景首年增长 12%。"
  ],
  [
   "Visa earns fees as more payments move onto its network, with cross-border transactions and value-added services adding revenue. The case assumes operating leverage as volume grows while allowing for client incentives and ongoing network investment.",

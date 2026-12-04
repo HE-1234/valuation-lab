@@ -2,6 +2,10 @@
 // are deliberately outside this module. A researched case is a dated judgment,
 // never a claim that its inputs are reported facts or have been reviewed by a user.
 import {defaults,validDate} from './engine.js';
+import {FLEXIBLE_PROFILE_ID} from './current-operating.js';
+import {marginPathIssues,YEARLY_MARGIN_PATH_VERSION} from './margin-path.js';
+import {taxPathIssues} from './tax-path.js';
+import {capitalPathIssues} from './capital-efficiency.js';
 
 export const BASE_CASE_PATH='./data/company-base-cases.json';
 export const BASE_CASE_PROVENANCE_VERSION=1;
@@ -18,6 +22,34 @@ const equalAssumptions=(a,b)=>object(a)&&object(b)&&keys.every(k=>finite(a[k])&&
 const equalNormalization=(a,b)=>['normalizationDelta','adjustmentReason','adjustmentSource'].every(k=>a[k]===b[k]);
 const validAssumptions=a=>object(a)&&keys.every(k=>finite(a[k]))&&a.years===10&&a.growth>=-.5&&a.growth<=1&&a.targetMargin>=0&&a.targetMargin<=1&&a.tax>=0&&a.tax<=.6&&a.salesCapital>0&&a.wacc>a.terminalGrowth&&a.wacc<=1&&a.terminalGrowth>=0&&a.terminalGrowth<=.05&&a.terminalROIC>a.terminalGrowth&&a.otherClaims>=0&&a.otherAssets>=0;
 const cleanAssumptions=a=>Object.fromEntries(keys.map(k=>[k,a[k]]));
+const annualKeys=['years','growth','targetMargin','tax','salesCapital','wacc','terminalGrowth','terminalROIC'];
+const annualPaths=['operatingProfile','marginPath','taxPath','capitalPath'];
+const onlyKeys=(value,allowed)=>object(value)&&Object.keys(value).every(k=>allowed.includes(k));
+const inRange=(x,min,max)=>finite(x)&&x>=min&&x<=max;
+const dateOnly=x=>validDate(x)&&x.length===10;
+const annualSetYears=15;
+
+function validAnnualDetail(d,company,library){
+ if(!onlyKeys(d,['snapshotId','asOf','basis','assumptions','rationale',...annualPaths])||
+  !text(d.snapshotId)||!d.snapshotId.startsWith(company.ticker+'-')||!dateOnly(d.asOf)||d.asOf>library.asOf)return false;
+ const {basis,assumptions:a,rationale,operatingProfile:p,marginPath:m,taxPath:t,capitalPath:i}=d;
+ if(!onlyKeys(basis,['periodEnd','mode','label','currency','revenue'])||!['ttm','annual-reference','research-anchor'].includes(basis.mode)||
+  !(dateOnly(basis.periodEnd)||basis.mode==='research-anchor'&&basis.periodEnd===null)||
+  !text(basis.label)||!/^[A-Z]{3}$/.test(basis.currency)||!finite(basis.revenue)||basis.revenue<=0)return false;
+ if(!onlyKeys(a,annualKeys)||!annualKeys.every(k=>finite(a[k]))||!Number.isInteger(a.years)||!inRange(a.years,3,30)||
+  a.growth<=-1||!inRange(a.targetMargin,0,1)||a.targetMargin===0||!inRange(a.tax,0,1)||a.salesCapital<=0||
+  !inRange(a.wacc,0,1)||!inRange(a.terminalGrowth,0,.05)||a.wacc<=a.terminalGrowth||a.terminalROIC<=a.terminalGrowth)return false;
+ if(!onlyKeys(rationale,annualKeys)||!annualKeys.every(k=>text(rationale[k])))return false;
+ const n=Math.min(a.years,annualSetYears),fadeYear=Math.max(n+1,a.years);
+ if(!onlyKeys(p,['schemaVersion','id','mode','explicitYears','subsequentGrowth'])||p.schemaVersion!==1||p.id!==FLEXIBLE_PROFILE_ID||
+  p.mode!=='annual'||p.explicitYears!==n||!Array.isArray(p.subsequentGrowth)||p.subsequentGrowth.length!==n-1||
+  !Array.from(p.subsequentGrowth).every(x=>finite(x)&&x>-1))return false;
+ if(!onlyKeys(m,['enabled','version','nearTermMargins','terminalYear'])||m.enabled!==true||m.version!==YEARLY_MARGIN_PATH_VERSION||
+  m.nearTermMargins?.length!==n||!Array.from(m.nearTermMargins??[]).every(finite)||m.terminalYear!==fadeYear||
+  marginPathIssues({...m,startMargin:0,terminalMargin:a.targetMargin}).length)return false;
+ return t?.enabled===true&&t.yearlyTaxRates?.length===n&&t.terminalYear===fadeYear&&!taxPathIssues(t,a.tax).length&&
+  i?.enabled===true&&i.mode==='direct'&&i.yearlyReinvestment?.length===n&&i.terminalYear===fadeYear&&!capitalPathIssues(i).length;
+}
 
 // A bounded optional read: delayed or missing research must not prevent access
 // to the financial library or relabel generic inputs as researched.
@@ -40,7 +72,8 @@ function verifiedCase(library,company,c){
  const normalization=normalizationOf(c.normalization);
  if(!finite(normalization.normalizationDelta)||typeof normalization.adjustmentReason!=='string'||typeof normalization.adjustmentSource!=='string')return null;
  if(normalization.normalizationDelta!==0&&(!text(normalization.adjustmentReason)||!http(normalization.adjustmentSource)))return null;
- return clone({...c,classification:text(c.classification)?c.classification:library.classification||'Dated educational research assumptions',assumptions:cleanAssumptions(c.assumptions),normalization,version:text(library.version)?library.version:`schema-${library.schemaVersion}:${library.asOf}`,sourcePath:BASE_CASE_PATH,sources:c.sourceIds.map(id=>({id,...library.sources[id]}))});
+ const {annualDetail,...scalar}=c;
+ return clone({...scalar,...(validAnnualDetail(annualDetail,company,library)?{annualDetail}:{}),classification:text(c.classification)?c.classification:library.classification||'Dated educational research assumptions',assumptions:cleanAssumptions(c.assumptions),normalization,version:text(library.version)?library.version:`schema-${library.schemaVersion}:${library.asOf}`,sourcePath:BASE_CASE_PATH,sources:c.sourceIds.map(id=>({id,...library.sources[id]}))});
 }
 // Researched amounts the filing bridge does not itemize (e.g. a settlement reserve).
 // Only these inherited extras reach the bridge; other inherited balances stay zero.
@@ -50,6 +83,17 @@ function basisOf(company,id){
  const s=(company?.snapshots||[]).find(x=>x?.id===id),m=/(\d{4}-\d{2}-\d{2})$/.exec(String(id||''));
  const periodEnd=validDate(s?.periodEnd)?s.periodEnd.slice(0,10):m?.[1]||null;
  return {snapshotId:id,periodEnd,mode:s?.snapshotMode||(/-TTM-/.test(String(id))?'ttm':'annual-reference')};
+}
+
+export function annualDetailForDraft(c,company,raw,cutoff){
+ const d=c?.annualDetail;
+ if(!d||c.snapshotId!==raw?.id||c.fallback&&!c.researchBasis?.sameBaseline||
+  d.snapshotId!==raw.id||d.basis.mode==='research-anchor'||!validDate(cutoff)||d.asOf>cutoff.slice(0,10))return null;
+ const revenue=raw.facts?.revenue??raw.revenue;
+ const mode=['annual','FY'].includes(raw.snapshotMode)?'annual-reference':raw.snapshotMode;
+ return finite(revenue)&&Math.abs(revenue-d.basis.revenue)<=Math.max(.001,d.basis.revenue*1e-7)&&
+  mode===d.basis.mode&&(raw.currency??company.currency)===d.basis.currency&&
+  validDate(raw.periodEnd)&&raw.periodEnd.slice(0,10)===d.basis.periodEnd?d:null;
 }
 
 // Exact baseline first. Otherwise the company's newest case researched on the
@@ -103,7 +147,7 @@ function userProvenance(company,raw){
 // authored state permits automatic upgrading after optional research arrives.
 export function isUntouchedGenericDraft(draft,company,raw){
  const p=draft?.assumptionProvenance;
- if(Object.prototype.hasOwnProperty.call(draft||{},'claims')||Object.prototype.hasOwnProperty.call(draft||{},'operatingProfile')||Object.prototype.hasOwnProperty.call(draft||{},'marginPath')||Object.prototype.hasOwnProperty.call(draft||{},'capitalPath'))return false;
+ if(['claims',...annualPaths].some(k=>Object.hasOwn(draft||{},k)))return false;
  if(!object(p)||p.schemaVersion!==BASE_CASE_PROVENANCE_VERSION||p.kind!=='generic-default'||p.version!==genericVersion||p.ticker!==company.ticker||p.snapshotId!==raw?.id||p.userEdited!==false||!Array.isArray(p.editedKeys)||p.editedKeys.length)return false;
  // Stable growth may sit below the generic default without a user edit: Guided
  // caps it at the currency's risk-free rate on first visit (e.g. TWD for TSM/UMC).
@@ -127,8 +171,37 @@ export function restoreDraftProvenance(value,draft,company,raw){
  if(p.kind==='researched-base-case'&&(!text(p.version)||!validDate(p.asOf)||p.sourcePath!==BASE_CASE_PATH))return userProvenance(company,raw);
  if(p.kind==='generic-default'&&(p.version!==genericVersion||!equalAssumptions(p.initialAssumptions,defaults)))return userProvenance(company,raw);
  const editedKeys=Array.isArray(p.editedKeys)?p.editedKeys.filter(k=>typeof k==='string').slice(0,80):[];
- const changed=draft.capitalPath!==undefined||draft.marginPath!==undefined||draft.operatingProfile?.id==='flexible-growth-v1'||!equalAssumptions(value.assumptions,p.initialAssumptions)||!equalNormalization(normalizationOf(value),p.initialNormalization);
- return {schemaVersion:BASE_CASE_PROVENANCE_VERSION,kind:p.kind,version:p.version,ticker:company.ticker,snapshotId:raw?.id,sourcePath:p.kind==='researched-base-case'?BASE_CASE_PATH:null,asOf:p.kind==='researched-base-case'?p.asOf:null,initialCutoff:typeof p.initialCutoff==='string'?p.initialCutoff:draft.cutoff,initialAssumptions:cleanAssumptions(p.initialAssumptions),initialNormalization:normalizationOf(p.initialNormalization),userEdited:p.userEdited!==false||changed||editedKeys.length>0,editedKeys,selection:typeof p.selection==='string'?p.selection:'preserved',...(p.kind==='researched-base-case'?{...(object(p.researchBasis)&&text(p.researchBasis.snapshotId)&&validDate(p.researchBasis.periodEnd)?{researchBasis:{snapshotId:p.researchBasis.snapshotId,periodEnd:p.researchBasis.periodEnd,mode:p.researchBasis.mode==='ttm'?'ttm':'annual-reference',sameBaseline:p.researchBasis.sameBaseline===true}}:{}),...(bridgeAdditionsOf(p).length?{bridgeAdditions:bridgeAdditionsOf(p)}:{}),displayLabel:typeof p.displayLabel==='string'?p.displayLabel:'Researched base case',classification:typeof p.classification==='string'?p.classification:'Dated educational research assumptions',caseSummary:typeof p.caseSummary==='string'?p.caseSummary:'',rationale:object(p.rationale)?Object.fromEntries(Object.entries(p.rationale).filter(([k,v])=>[...keys,'normalizationDelta'].includes(k)&&typeof v==='string')):{},sources:Array.isArray(p.sources)?p.sources.filter(s=>object(s)&&text(s.title)&&http(s.url)).map(s=>({id:typeof s.id==='string'?s.id:'',title:s.title,url:s.url,...(validDate(s.publishedAt)?{publishedAt:s.publishedAt}:{})})):[]}: {})};
+ const researched=p.kind==='researched-base-case';
+ const initialAnnualModel=researched&&p.annualDetail===true&&dateOnly(p.annualDetailAsOf)&&object(p.initialAnnualModel)
+  ?p.initialAnnualModel:null;
+ const pathsChanged=initialAnnualModel?!equalState(annualModel(draft),initialAnnualModel):
+  draft.capitalPath!==undefined||draft.marginPath!==undefined||draft.taxPath!==undefined||draft.operatingProfile?.id===FLEXIBLE_PROFILE_ID;
+ const changed=pathsChanged||!equalAssumptions(value.assumptions,p.initialAssumptions)||!equalNormalization(normalizationOf(value),p.initialNormalization);
+ const restored={
+  schemaVersion:BASE_CASE_PROVENANCE_VERSION,kind:p.kind,version:p.version,ticker:company.ticker,
+  snapshotId:raw?.id,sourcePath:researched?BASE_CASE_PATH:null,asOf:researched?p.asOf:null,
+  initialCutoff:typeof p.initialCutoff==='string'?p.initialCutoff:draft.cutoff,
+  initialAssumptions:cleanAssumptions(p.initialAssumptions),initialNormalization:normalizationOf(p.initialNormalization),
+  userEdited:p.userEdited!==false||changed||editedKeys.length>0,editedKeys,
+  selection:typeof p.selection==='string'?p.selection:'preserved',
+ };
+ if(!researched)return restored;
+ const b=p.researchBasis,additions=bridgeAdditionsOf(p);
+ return {...restored,
+  ...(object(b)&&text(b.snapshotId)&&validDate(b.periodEnd)?{researchBasis:{
+   snapshotId:b.snapshotId,periodEnd:b.periodEnd,mode:b.mode==='ttm'?'ttm':'annual-reference',sameBaseline:b.sameBaseline===true,
+  }}:{}),
+  ...(additions.length?{bridgeAdditions:additions}:{}),
+  ...(initialAnnualModel?{annualDetail:true,annualDetailAsOf:p.annualDetailAsOf,initialAnnualModel:clone(initialAnnualModel)}:{}),
+  ...(p.annualDetailOptOut===true?{annualDetailOptOut:true}:{}),
+  displayLabel:typeof p.displayLabel==='string'?p.displayLabel:'Researched base case',
+  classification:typeof p.classification==='string'?p.classification:'Dated educational research assumptions',
+  caseSummary:typeof p.caseSummary==='string'?p.caseSummary:'',
+  rationale:object(p.rationale)?Object.fromEntries(Object.entries(p.rationale)
+   .filter(([k,v])=>[...keys,'normalizationDelta'].includes(k)&&typeof v==='string')):{},
+  sources:Array.isArray(p.sources)?p.sources.filter(s=>object(s)&&text(s.title)&&http(s.url))
+   .map(s=>({id:typeof s.id==='string'?s.id:'',title:s.title,url:s.url,...(validDate(s.publishedAt)?{publishedAt:s.publishedAt}:{})})):[],
+ };
 }
 
 export function markDraftEdited(draft,key='assumptions'){
@@ -140,7 +213,19 @@ export function markDraftEdited(draft,key='assumptions'){
  return draft;
 }
 
-export function loadResearchedBaseCase(draft,company,raw,library,{selection='explicit-load'}={}){
+function annualModel(draft){
+ return Object.fromEntries([...annualPaths,'damodaran'].filter(k=>draft[k]!==undefined).map(k=>[k,draft[k]]));
+}
+function equalState(a,b){
+ if(a===b)return true;
+ if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&Array.from(a).every((v,i)=>equalState(v,b[i]));
+ if(!object(a)||!object(b))return false;
+ const definedKeys=value=>Object.keys(value).filter(k=>value[k]!==undefined);
+ const fields=definedKeys(a);
+ return fields.length===definedKeys(b).length&&fields.every(k=>equalState(a[k],b[k]));
+}
+
+export function loadResearchedBaseCase(draft,company,raw,library,{selection='explicit-load',includeAnnualDetail=true}={}){
  const c=researchCaseFor(library,company,raw);
  if(!c)throw new Error('A verified researched base case is unavailable for this company. Your draft is unchanged.');
  if(!validDate(draft.cutoff)||draft.cutoff.slice(0,10)<c.asOf.slice(0,10))throw new Error(`This researched base case uses information through ${c.asOf.slice(0,10)}. Choose that valuation date or later before loading it.`);
@@ -148,6 +233,35 @@ export function loadResearchedBaseCase(draft,company,raw,library,{selection='exp
  // metadata and custom uncertainty. Only the explicitly selected assumptions
  // and their starting-EBIT normalization are replaced. Caller can retain a full
  // copy for Undo without a storage side effect from this pure operation.
- const {marginPath:removedMarginPath,capitalPath:removedCapitalPath,...retainedDraft}=clone(draft);
- return {...retainedDraft,operatingProfile:c.operatingProfile?clone(c.operatingProfile):undefined,assumptions:{...c.assumptions},...c.normalization,assumptionProvenance:{schemaVersion:BASE_CASE_PROVENANCE_VERSION,kind:'researched-base-case',version:c.version,ticker:company.ticker,snapshotId:raw.id,sourcePath:BASE_CASE_PATH,asOf:c.asOf,initialCutoff:draft.cutoff,initialAssumptions:{...c.assumptions},initialNormalization:{...c.normalization},displayLabel:text(c.displayLabel)?c.displayLabel:'Researched base case',...(c.fallback?{researchBasis:clone(c.researchBasis)}:{}),...((!c.fallback||c.researchBasis?.sameBaseline)&&bridgeAdditionsOf(c).length?{bridgeAdditions:bridgeAdditionsOf(c)}:{}),classification:c.classification,caseSummary:c.summary,rationale:clone(c.rationale),sources:c.sources.map(s=>({id:s.id,title:s.title,url:s.url,...(validDate(s.publishedAt)?{publishedAt:s.publishedAt}:{})})),userEdited:false,editedKeys:[],selection}};
+ const detail=includeAnnualDetail?annualDetailForDraft(c,company,raw,draft.cutoff):null;
+ const {marginPath:removedMarginPath,capitalPath:removedCapitalPath,taxPath:removedTaxPath,...retainedDraft}=clone(draft);
+ const next={...retainedDraft,operatingProfile:c.operatingProfile?clone(c.operatingProfile):undefined,
+  assumptions:{...c.assumptions,...detail?.assumptions},...c.normalization};
+ if(detail||draft.assumptionProvenance?.annualDetail===true){
+  const {growth,wacc,terminal,operating,...otherSettings}=next.damodaran??{};
+  next.damodaran=otherSettings;
+  if(detail){
+   for(const path of annualPaths)next[path]=clone(detail[path]);
+   Object.assign(next.damodaran,{
+    growth:{mode:detail.assumptions.years<=annualSetYears?'full-explicit':'custom-then-fade'},
+    wacc:{mode:'scalar-override'},terminal:{moatMode:'durable-moat'},
+   });
+  }
+  if(!Object.keys(next.damodaran).length)delete next.damodaran;
+ }
+ const additions=bridgeAdditionsOf(c);
+ next.assumptionProvenance={
+  schemaVersion:BASE_CASE_PROVENANCE_VERSION,kind:'researched-base-case',version:c.version,ticker:company.ticker,
+  snapshotId:raw.id,sourcePath:BASE_CASE_PATH,asOf:detail&&detail.asOf>c.asOf.slice(0,10)?detail.asOf:c.asOf,
+  initialCutoff:draft.cutoff,initialAssumptions:{...next.assumptions},initialNormalization:{...c.normalization},
+  displayLabel:text(c.displayLabel)?c.displayLabel:'Researched base case',
+  ...(c.fallback?{researchBasis:clone(c.researchBasis)}:{}),
+  ...((!c.fallback||c.researchBasis?.sameBaseline)&&additions.length?{bridgeAdditions:additions}:{}),
+  classification:c.classification,caseSummary:c.summary,rationale:{...c.rationale,...detail?.rationale},
+  sources:c.sources.map(s=>({id:s.id,title:s.title,url:s.url,...(validDate(s.publishedAt)?{publishedAt:s.publishedAt}:{})})),
+  ...(detail?{annualDetail:true,annualDetailAsOf:detail.asOf,initialAnnualModel:clone(annualModel(next))}:{}),
+  ...(!includeAnnualDetail?{annualDetailOptOut:true}:{}),
+  userEdited:false,editedKeys:[],selection,
+ };
+ return next;
 }

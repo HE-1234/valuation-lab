@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { setLocale } from '../dist/i18n.js';
 import { startStudio } from './v7-runtime-harness.mjs';
-import { startResearchWorkspace } from './research-workspace-harness.mjs';
+import { fetchStudioData, startFiledAnnualWorkspace, studioData } from './damodaran-workspace-fixture.mjs';
 
 const claimsInput = path => `[data-dm-field="${path}"]`;
 
@@ -16,7 +16,19 @@ function editSharedControl(workspace, path, value) {
 
 test('shared Year-by-year claims keep exact assumption precision across locale, export, and reload', async () => {
   const storage = new Map();
-  let annual = await startResearchWorkspace({ filedData: true, storage });
+  // The June filing leaves market debt unresolved. Keep the scenario on that
+  // baseline even when a newer filing provides enough data to derive market debt.
+  const universe = studioData('data/current-universe.json');
+  const apple = universe.companies.find(company => company.ticker === 'AAPL');
+  const june = apple.snapshots.find(snapshot => snapshot.id === 'AAPL-TTM-2026-06-27');
+  assert.ok(june);
+  apple.snapshots = [june];
+  apple.currentSnapshotId = june.id;
+  const fetcher = async path => path === './data/current-universe.json'
+    ? { ok: true, json: async () => structuredClone(universe) }
+    : fetchStudioData(path);
+  const mount = () => startFiledAnnualWorkspace({ fetcher, storage });
+  let annual = await mount();
   try {
     annual.choose('AAPL');
     annual.selectEditor('claims');
@@ -43,7 +55,7 @@ test('shared Year-by-year claims keep exact assumption precision across locale, 
     assert.equal(annual.downloads.at(-1).value.equityBridge.marketDebt, debtOverride);
 
     annual.destroy();
-    annual = await startResearchWorkspace({ filedData: true, storage });
+    annual = await mount();
     annual.choose('AAPL');
     assert.equal(annual.getState().draft.damodaran.wacc.marketDebtOverride, debtOverride);
     assert.equal(annual.getState().valuation.equityBridge.perShare, updated.equityBridge.perShare);
@@ -56,25 +68,13 @@ test('shared Year-by-year claims keep exact assumption precision across locale, 
   }
 });
 
-test('Guided can open the matching Year-by-year company without replacing either draft', async () => {
-  const annual = await startResearchWorkspace({ filedData: true });
-  try {
-    annual.choose('TSM');
-    annual.input('[data-research-text="notes"]', 'Keep this annual note');
-    annual.choose('AAPL');
-    const guided = await startStudio({ annualWorkspace: annual });
-    guided.change('#current-company', 'TSM');
-    // Above the currency-matched risk-free rate, the structured result exposes the recovery CTA.
+test('Guided shows the guardrail for NBIS and TSM without a link to the retired tab', async () => {
+  const guided = await startStudio();
+  for (const ticker of ['NBIS', 'TSM']) {
+    guided.change('#current-company', ticker);
     guided.input('#g-terminalGrowth', '20');
-    const before = JSON.stringify(guided.state('TSM'));
-    const button = guided.get('[data-guided-open-annual]');
-    assert.ok(button);
-    button.click();
-    assert.equal(annual.getState().company.ticker, 'TSM');
-    assert.equal(annual.getState().draft.notes, 'Keep this annual note');
-    assert.deepEqual(annual.navigations, ['renewed']);
-    assert.equal(JSON.stringify(guided.state('TSM')), before);
-  } finally {
-    annual.destroy();
+    assert.ok(guided.get('.valuation-unavailable'), ticker);
+    assert.equal(guided.get('[data-guided-open-annual]'), null, ticker);
+    assert.equal(guided.get('#current-company').value, ticker);
   }
 });

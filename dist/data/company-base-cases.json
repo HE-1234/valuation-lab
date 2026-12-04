@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026-12-03.1",
+  "version": "2026-12-03.2",
   "asOf": "2026-12-03",
   "classification": "Assistant-authored educational base-case judgments, not company guidance, analyst consensus, investment recommendations or price targets.",
   "units": {
@@ -1916,6 +1916,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "AAPL-TTM-2026-06-27",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-06-27",
+          "mode": "ttm",
+          "label": "TTM ended 2026-06-27",
+          "currency": "USD",
+          "revenue": 466823.0
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.09000000000000008,
+          "targetMargin": 0.32,
+          "tax": 0.2,
+          "salesCapital": 0.7812499899394256,
+          "wacc": 0.09,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.08000000078610614,
+            0.0699999990537612,
+            0.06357142796162574,
+            0.05714285801088281,
+            0.05071428617345641,
+            0.044285713047695685,
+            0.03785714419035746,
+            0.031428571166721264,
+            0.024999999581480026
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.31,
+            0.315,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            16805.628,
+            16282.786,
+            12822.694,
+            12460.257,
+            11912.245,
+            13116.368,
+            14562.576,
+            16456.867,
+            19315.979,
+            24849.48
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "Services and Apple’s installed device base support the 9%, 8% and 7% opening growth rates.",
+          "targetMargin": "Higher R&D and memory pressure put opening EBIT margin at 31%, with a recovery toward 32% as Services grows.",
+          "tax": "The 20% rate normalizes operating taxes after temporary benefits and a lower near-term outlook.",
+          "salesCapital": "The annual amounts reflect incremental sales-to-capital estimates for an outsourced manufacturing model.",
+          "wacc": "Guided uses the first full year's WACC of 9% throughout. The research used the October Treasury yield and assumed equity premium, beta and debt weight.",
+          "terminalGrowth": "Mature growth settles at 2.5%, with a 20% incremental return supported by Apple’s brand and ecosystem.",
+          "terminalROIC": "Mature growth settles at 2.5%, with a 20% incremental return supported by Apple’s brand and ecosystem.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "MSFT": {
@@ -2175,6 +2273,124 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "MSFT-CURRENT-2026-06-30",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "annual-reference",
+          "label": "FY2026 ended 2026-06-30",
+          "currency": "USD",
+          "revenue": 331839.0
+        },
+        "assumptions": {
+          "years": 15,
+          "growth": 0.18000000000000016,
+          "targetMargin": 0.43,
+          "tax": 0.22,
+          "salesCapital": 0.47704234161859127,
+          "wacc": 0.095,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.16
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 15,
+          "subsequentGrowth": [
+            0.1699999989784713,
+            0.1500000012005145,
+            0.1299999998861172,
+            0.10999999912656255,
+            0.10150000095182277,
+            0.09299999988185381,
+            0.08449999957642462,
+            0.0760000004821304,
+            0.06750000020734315,
+            0.05899999931690725,
+            0.05050000026106316,
+            0.0419999998512548,
+            0.0334999998367953,
+            0.025000000147386903
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.46,
+            0.455,
+            0.45,
+            0.445,
+            0.44,
+            0.439,
+            0.438,
+            0.437,
+            0.436,
+            0.435,
+            0.434,
+            0.433,
+            0.432,
+            0.431,
+            0.43
+          ],
+          "terminalYear": 16
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "terminalYear": 16
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            132735.6,
+            133133.807,
+            114534.231,
+            97844.957,
+            81860.478,
+            78911.75,
+            79642.17,
+            79092.81,
+            77147.782,
+            73726.887,
+            75410.254,
+            75629.579,
+            73946.83,
+            69769.009,
+            62224.617
+          ],
+          "terminalYear": 16
+        },
+        "rationale": {
+          "growth": "The opening growth path draws on consolidated guidance, Azure demand and contracted backlog outside OpenAI.",
+          "targetMargin": "The initial 46% EBIT margin follows FY2027 guidance, then falls toward 43% as infrastructure and cloud consumption grow in the mix.",
+          "tax": "A 22% operating tax rate normalizes investment gains and the timing of depreciation deductions.",
+          "salesCapital": "The researched annual amounts preserve capacity commitments even when revenue changes.",
+          "wacc": "Guided uses the first full year's WACC of 9.5% throughout. The source rate uses the Treasury and equity-premium assumptions with a 5% debt weight.",
+          "terminalGrowth": "Mature growth settles at 2.5%; enterprise distribution and software IP support a 16% return despite cloud capital intensity.",
+          "terminalROIC": "Mature growth settles at 2.5%; enterprise distribution and software IP support a 16% return despite cloud capital intensity.",
+          "years": "The selected annual base case has 15 full forecast years."
         }
       }
     },
@@ -2818,6 +3034,124 @@
               "sourceType": "Original 10-Q financial statements",
               "originalDocumentVerified": true
             }
+          },
+          "annualDetail": {
+            "snapshotId": "AMZN-TTM-2026-06-30",
+            "asOf": "2026-10-17",
+            "basis": {
+              "periodEnd": "2026-06-30",
+              "mode": "ttm",
+              "label": "TTM ended 2026-06-30",
+              "currency": "USD",
+              "revenue": 775680.0
+            },
+            "assumptions": {
+              "years": 15,
+              "growth": 0.17999999999999994,
+              "targetMargin": 0.16,
+              "tax": 0.24,
+              "salesCapital": 0.9868400179505558,
+              "wacc": 0.1025,
+              "terminalGrowth": 0.025,
+              "terminalROIC": 0.12
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 15,
+              "subsequentGrowth": [
+                0.17000000218507028,
+                0.1499999985993139,
+                0.13958333187851468,
+                0.12916666473688698,
+                0.11875000173532291,
+                0.10833333380337162,
+                0.09791666927484921,
+                0.0874999962917864,
+                0.0770833363347132,
+                0.06666666640284835,
+                0.05625000053330442,
+                0.045833330055117916,
+                0.03541666655471842,
+                0.02500000300030103
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.1264109,
+                0.1320091,
+                0.13760730000000002,
+                0.14320539999999998,
+                0.1488036,
+                0.1544018,
+                0.16,
+                0.16,
+                0.16,
+                0.16,
+                0.16,
+                0.16,
+                0.16,
+                0.16,
+                0.16
+              ],
+              "terminalYear": 16
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24,
+                0.24
+              ],
+              "terminalYear": 16
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                198690,
+                195000,
+                186000,
+                173000,
+                159000,
+                150000,
+                141000,
+                146286.93,
+                148833.52,
+                148064.7,
+                143436.39,
+                134463.88,
+                120750.1,
+                102012.12,
+                78103.45
+              ],
+              "terminalYear": 16
+            },
+            "rationale": {
+              "growth": "AWS acceleration, advertising mix and retail capacity underpin 18% first-year revenue growth.",
+              "targetMargin": "AWS mix and fulfillment efficiencies support a 16% mature margin after accounting for equipment replacement and energy costs.",
+              "tax": "The 24% operating tax rate looks through investment marks and temporary cash-tax benefits from depreciation and R&D.",
+              "salesCapital": "The annual investment amounts reflect cash capex, depreciation catch-up, leases and committed capacity spending.",
+              "wacc": "Guided uses the first full year's WACC of 10.25% throughout. The research combines a 1.2 assumed beta with an equity-heavy financing mix and the October Treasury reference.",
+              "terminalGrowth": "The mature case assumes 2.5% nominal growth and a 12% return, reflecting scale advantages alongside retail and cloud replacement needs.",
+              "terminalROIC": "The mature case assumes 2.5% nominal growth and a 12% return, reflecting scale advantages alongside retail and cloud replacement needs.",
+              "years": "The selected annual base case has 15 full forecast years."
+            }
           }
         }
       },
@@ -3186,6 +3520,124 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "GOOG-TTM-2026-06-30",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "ttm",
+          "label": "TTM ended 2026-06-30",
+          "currency": "USD",
+          "revenue": 445866.0
+        },
+        "assumptions": {
+          "years": 15,
+          "growth": 0.21999999999999997,
+          "targetMargin": 0.32,
+          "tax": 0.22,
+          "salesCapital": 0.6410255293020256,
+          "wacc": 0.1,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.16
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 15,
+          "subsequentGrowth": [
+            0.19999999264647084,
+            0.1800000036767646,
+            0.1670833428379166,
+            0.15416665799902285,
+            0.1412500022650094,
+            0.12833333642998834,
+            0.11541666643900217,
+            0.10250000006710369,
+            0.089583330962131,
+            0.07666666774664366,
+            0.06374999853430041,
+            0.05083333346746133,
+            0.03791666919818759,
+            0.024999996087100795
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.3295177,
+            0.3279314,
+            0.3263451,
+            0.32475879999999996,
+            0.3231726,
+            0.32158630000000005,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32
+          ],
+          "terminalYear": 16
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "terminalYear": 16
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            223000,
+            228000,
+            200000,
+            215762.41,
+            228895.26,
+            238506.92,
+            243738.11,
+            245032.71,
+            240486.44,
+            229606.19,
+            214103.32,
+            191680.65,
+            162587.16,
+            127438.79,
+            87211.55
+          ],
+          "terminalYear": 16
+        },
+        "rationale": {
+          "growth": "Cloud and TPU adoption and resilient Search revenue support a 22% first year followed by a gradual slowdown.",
+          "targetMargin": "The 32% mature margin reflects Search economics, shared AI R&D, compute costs and the hardware mix.",
+          "tax": "The 22% operating tax rate removes unrealized investment gains and transitory cash and deferred tax effects from the forecast.",
+          "salesCapital": "The delivery-led investment path starts at $223 billion, $228 billion and $200 billion, reflecting equipment, construction and capacity commitments.",
+          "wacc": "Guided uses the first full year's WACC of 10% throughout. The source rate reflects an assumed 1.1 beta and equity-heavy financing.",
+          "terminalGrowth": "Search and distribution support a 16% mature return at 2.5% growth, with infrastructure and hardware inventory weighing on capital efficiency.",
+          "terminalROIC": "Search and distribution support a 16% mature return at 2.5% growth, with infrastructure and hardware inventory weighing on capital efficiency.",
+          "years": "The selected annual base case has 15 full forecast years."
+        }
       }
     },
     "META": {
@@ -3503,6 +3955,104 @@
               "locator": "Consolidated balance sheet: long-term debt carrying amount",
               "sourceType": "Original 10-Q financial statements",
               "originalDocumentVerified": true
+            }
+          },
+          "annualDetail": {
+            "snapshotId": "META-TTM-2026-06-30",
+            "asOf": "2026-10-17",
+            "basis": {
+              "periodEnd": "2026-06-30",
+              "mode": "ttm",
+              "label": "TTM ended 2026-06-30",
+              "currency": "USD",
+              "revenue": 228247
+            },
+            "assumptions": {
+              "years": 10,
+              "growth": 0.19999999999999996,
+              "targetMargin": 0.33,
+              "tax": 0.2,
+              "salesCapital": 0.443458980044346,
+              "wacc": 0.1,
+              "terminalGrowth": 0.025,
+              "terminalROIC": 0.12
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 10,
+              "subsequentGrowth": [
+                0.17999999999999994,
+                0.15999999999999992,
+                0.1407142857142858,
+                0.12142857142857144,
+                0.10214285714285709,
+                0.08285714285714274,
+                0.06357142857142861,
+                0.04428571428571426,
+                0.02499999999999991
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.3706734458722349,
+                0.36050508440417617,
+                0.35033672293611745,
+                0.34016836146805873,
+                0.33,
+                0.33,
+                0.33,
+                0.33,
+                0.33,
+                0.33
+              ],
+              "terminalYear": 11
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2
+              ],
+              "terminalYear": 11
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                133505.8,
+                136500,
+                132000,
+                117233.5718841905,
+                115401.53165641357,
+                109177.88848227906,
+                97895.47311552227,
+                81571.33740150044,
+                60615.187542787855,
+                35839.04493141497
+              ],
+              "terminalYear": 11
+            },
+            "rationale": {
+              "growth": "Ad ranking, engagement and monetization support 20% first-year growth before the path slows.",
+              "targetMargin": "The path separates recurring ad profitability from legal and severance charges and allows for infrastructure depreciation.",
+              "tax": "The 20% rate normalizes operating tax after a one-time first-half benefit; settlement-specific tax treatment is outside the operating path.",
+              "salesCapital": "The first three years use direct capital budgets, followed by an explicit continuation that reflects capacity and lease obligations.",
+              "wacc": "Guided uses the first full year's WACC of 10% throughout. The source uses common USD market inputs and judgments about Meta’s business and funding risks.",
+              "terminalGrowth": "A 12% mature return balances ad-platform advantages against AI and Reality Labs capital needs, with growth settling at 2.5%.",
+              "terminalROIC": "A 12% mature return balances ad-platform advantages against AI and Reality Labs capital needs, with growth settling at 2.5%.",
+              "years": "The selected annual base case has 10 full forecast years."
             }
           }
         },
@@ -4053,6 +4603,104 @@
             }
           }
         }
+      },
+      "annualDetail": {
+        "snapshotId": "NVDA-TTM-2026-07-26",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-07-26",
+          "mode": "ttm",
+          "label": "TTM ended 2026-07-26",
+          "currency": "USD",
+          "revenue": 302970.0
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.8,
+          "targetMargin": 0.45,
+          "tax": 0.2,
+          "salesCapital": 2.0,
+          "wacc": 0.11,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.25
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.44999999999999996,
+            0.25,
+            0.21785714285714297,
+            0.18571428571428572,
+            0.15357142857142847,
+            0.12142857142857144,
+            0.08928571428571419,
+            0.05714285714285716,
+            0.02499999999999991
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.62,
+            0.59,
+            0.56,
+            0.5442857143,
+            0.5285714286,
+            0.5128571429,
+            0.4971428571,
+            0.4814285714,
+            0.4657142857,
+            0.45
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            121188.0,
+            122702.84999999998,
+            98843.96250000002,
+            107669.31629464286,
+            111779.40963329084,
+            109599.09697286121,
+            99968.21287009655,
+            82431.77216704376,
+            57466.72116788197,
+            26578.358540145447
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The 80%, 45% and 25% early ramp follows strong reported demand before normalizing for customer returns, exports and funding.",
+          "targetMargin": "The selected path moves from 62% to 45% EBIT margin as current platform profitability normalizes and operating costs persist.",
+          "tax": "The 20% normalized cash tax sits above near-term guidance and uses operating earnings after SBC, R&D and depreciation.",
+          "salesCapital": "Explicit investment is based on a 2× sales-to-capital ratio, while the terminal return implies greater replacement and growth funding.",
+          "wacc": "Guided uses the first full year's WACC of 11% throughout. The research starts from the October Treasury yield and an assumed equity risk premium, with a premium for company risk.",
+          "terminalGrowth": "A 25% mature return reflects the economics of the platform, paired with 2.5% nominal growth.",
+          "terminalROIC": "A 25% mature return reflects the economics of the platform, paired with 2.5% nominal growth.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "TSLA": {
@@ -4538,6 +5186,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "TSLA-TTM-2026-06-30",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "ttm",
+          "label": "TTM ended 2026-06-30",
+          "currency": "USD",
+          "revenue": 103619
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.1200000000000001,
+          "targetMargin": 0.1,
+          "tax": 0.25,
+          "salesCapital": 1.5609756097560974,
+          "wacc": 0.12,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.12
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.1200000000000001,
+            0.10000000000000009,
+            0.08928571428571419,
+            0.07857142857142851,
+            0.06785714285714284,
+            0.05714285714285716,
+            0.046428571428571486,
+            0.03571428571428581,
+            0.02499999999999991
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.05375442727685077,
+            0.06531582045763808,
+            0.0768772136384254,
+            0.0884386068192127,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            27000,
+            28500,
+            29000,
+            19500,
+            12500,
+            8500,
+            7500,
+            4749.646293948806,
+            4150.907522513833,
+            3291.5399494933718
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "Vehicle recovery and expanding energy and services revenue support the selected 12% first year.",
+          "targetMargin": "The base operating path recovers from about 5.4% EBIT margin to 10% as core business profitability improves.",
+          "tax": "A normalized 25% cash tax applies to profitable operations over time.",
+          "salesCapital": "The path uses researched capex, depreciation and working capital through year seven, then transitions toward mature funding.",
+          "wacc": "Guided uses the first full year's WACC of 12% throughout. The selected rate reflects cyclical demand, execution risk and uncertainty over the future business mix.",
+          "terminalGrowth": "The mature core business earns its cost of capital with 2.5% perpetual growth.",
+          "terminalROIC": "The mature core business earns its cost of capital with 2.5% perpetual growth.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "COHR": {
@@ -4789,6 +5535,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "COHR-CURRENT-2026-06-30",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "annual-reference",
+          "label": "FY2026 ended June 2026",
+          "currency": "USD",
+          "revenue": 7118.181
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.4499999367816019,
+          "targetMargin": 0.2,
+          "tax": 0.24,
+          "salesCapital": 0.7894741217264442,
+          "wacc": 0.105,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.12
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.30000003875457537,
+            0.19999998509439454,
+            0.17500000776333624,
+            0.15000002378554078,
+            0.12499997701880172,
+            0.10000004085546443,
+            0.07499997028693595,
+            0.05000000518251135,
+            0.02500000658096657
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.17,
+            0.19,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            4003.977,
+            3096.409,
+            2146.843,
+            1878.488,
+            2054.069,
+            2153.028,
+            2138.18,
+            1967.536,
+            1593.99,
+            962.371
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "August guidance supports an optical ramp with growth of 45%, 30% and 20% in the first three years.",
+          "targetMargin": "Operating margin rises from 17% to a 20% mature target as the operating ramp progresses.",
+          "tax": "The 24% normalized tax assumption looks through sale gains and the low reported effective rate.",
+          "salesCapital": "Early sales-to-capital ratios reflect plant and working-capital demands before converging toward mature economics.",
+          "wacc": "Guided uses the first full year's WACC of 10.5% throughout. The October Treasury reference and a judgmental equity premium underpin the dated operating and financing risk estimate.",
+          "terminalGrowth": "A 12% mature return at 2.5% growth allows a modest excess return after the capacity ramp.",
+          "terminalROIC": "A 12% mature return at 2.5% growth allows a modest excess return after the capacity ramp.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -5042,6 +5886,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "LITE-CURRENT-2026-06-27",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-06-27",
+          "mode": "annual-reference",
+          "label": "FY2026 ended June 2026",
+          "currency": "USD",
+          "revenue": 3014
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.7,
+          "targetMargin": 0.25,
+          "tax": 0.22,
+          "salesCapital": 0.7179483220492044,
+          "wacc": 0.115,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.14
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.34999999999999987,
+            0.25000007228431453,
+            0.21785704661574679,
+            0.1857142789310069,
+            0.1535714823473029,
+            0.1214285451446,
+            0.08928571428571419,
+            0.05714288150149227,
+            0.024999979838292274
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.3,
+            0.29,
+            0.27,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            1918.0,
+            1494.442,
+            1235.202,
+            1177.302,
+            1345.905,
+            1468.2,
+            1509.051,
+            1425.098,
+            1162.352,
+            647.665
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The August outlook anchors near-term optical demand and supports the 70%, 35% and 25% opening ramp.",
+          "targetMargin": "GAAP EBIT margin starts at 30% and normalizes to 25% as the initial optical ramp fades.",
+          "tax": "The normalized 22% operating tax excludes the influence of funding extinguishment and conversion accounting.",
+          "salesCapital": "The opening investment amounts use 1.1–1.6× incremental sales-to-capital before fading toward mature investment needs.",
+          "wacc": "Guided uses the first full year's WACC of 11.5% throughout. The estimate draws on October Treasury yields and the research equity premium to reflect operating and financing risks.",
+          "terminalGrowth": "Optical demand supports 2.5% mature growth with a 14% incremental return below the peak-ramp economics.",
+          "terminalROIC": "Optical demand supports 2.5% mature growth with a 14% incremental return below the peak-ramp economics.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -5432,6 +6374,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "AAOI-ANNUAL-RESEARCH-2026-12-31",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-12-31",
+          "mode": "research-anchor",
+          "label": "FY2026 calendar year, forecast",
+          "currency": "USD",
+          "revenue": 1100
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 1.5,
+          "targetMargin": 0.15,
+          "tax": 0.25,
+          "salesCapital": 0.9539280111791045,
+          "wacc": 0.135,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.11
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.6000000000000001,
+            0.3500000000000001,
+            0.30357138047138044,
+            0.2571429641489955,
+            0.21071420756668635,
+            0.1642857724686495,
+            0.1178571043362342,
+            0.07142858539867958,
+            0.024999958927882426
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.06,
+            0.12,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            847.5,
+            722.5,
+            731,
+            721.2856,
+            1011.583451,
+            1263.717184,
+            1402.08614,
+            1345.826443,
+            1030.165718,
+            430.705457
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The selected path assumes a rapid optical capacity ramp from the forecast FY2026 revenue anchor.",
+          "targetMargin": "Utilization and scale lift EBIT margin from 6% toward 15% as capacity comes online.",
+          "tax": "A normalized 25% operating tax applies to positive EBIT without a current refund for losses.",
+          "salesCapital": "Direct capex, depreciation and working-capital estimates put the first three years at $847.5 million, $722.5 million and $731 million.",
+          "wacc": "Guided uses the first full year's WACC of 13.5% throughout. Financing needs, customer concentration and capacity execution risk inform the selected rate.",
+          "terminalGrowth": "At 2.5% growth and 11% mature return, the terminal case allows returns below the cost of capital.",
+          "terminalROIC": "At 2.5% growth and 11% mature return, the terminal case allows returns below the cost of capital.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -5883,6 +6923,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "NBIS-ANNUAL-RESEARCH-2026-12-31",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-12-31",
+          "mode": "research-anchor",
+          "label": "FY2026 calendar year, forecast",
+          "currency": "USD",
+          "revenue": 3200
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 2.0,
+          "targetMargin": 0.18,
+          "tax": 0.25,
+          "salesCapital": 0.8672084606863252,
+          "wacc": 0.155,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.12
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.8,
+            0.44999999999999996,
+            0.3892857199872286,
+            0.32857143718965576,
+            0.2678571397681726,
+            0.2071428471537362,
+            0.1464285712267417,
+            0.08571428712269147,
+            0.024999993757149674
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.05,
+            0.12,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            11100.0,
+            10100.0,
+            9900.0,
+            5807.160045,
+            9400.354878,
+            13275.360481,
+            16580.538073,
+            18206.316368,
+            7553.048242,
+            2539.780341
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The revenue path grows from the FY2026 forecast anchor alongside contracted capacity and advance runoff.",
+          "targetMargin": "The 5% opening margin improves toward 18% as the post-divestment cloud business scales.",
+          "tax": "The 25% normalized tax applies to positive EBIT; the young operating perimeter limits historical comparisons.",
+          "salesCapital": "The year-by-year amounts fund physical buildout and refresh cycles and reflect the movement of customer advances.",
+          "wacc": "Guided uses the first full year's WACC of 15.5% throughout. The selected rate reflects competitive and financing risk in the cloud buildout.",
+          "terminalGrowth": "Mature growth of 2.5% and a 12% return allow for high continuing capital needs and returns below WACC.",
+          "terminalROIC": "Mature growth of 2.5% and a 12% return allow for high continuing capital needs and returns below WACC.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "MU": {
@@ -6053,6 +7191,104 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
           "locator": "Balance sheet long-term marketable investments; Note 4 non-marketable equity investments",
           "classification": "Dated carrying-value / contractual-exercise bridge proxy, not a fair-value appraisal"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "MU-CURRENT-2026-09-03",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-09-03",
+          "mode": "annual-reference",
+          "label": "FY2026 ended 2026-09-03",
+          "currency": "USD",
+          "revenue": 133188.0
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.95,
+          "targetMargin": 0.35,
+          "tax": 0.2,
+          "salesCapital": 0.4285714285714286,
+          "wacc": 0.11,
+          "terminalGrowth": 0.02,
+          "terminalROIC": 0.12
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.10000000000000009,
+            -0.25,
+            -0.19999999999999996,
+            0.050000000000000044,
+            0.050000000000000044,
+            0.040000000000000036,
+            0.03499999999999992,
+            0.030000000000000027,
+            0.02499999999999991
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.79,
+            0.74,
+            0.52,
+            0.35,
+            0.38,
+            0.38,
+            0.37,
+            0.36,
+            0.35,
+            0.35
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.155,
+            0.17,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            57800.32400000001,
+            49636.0324,
+            22286.2348,
+            8143.481759999999,
+            12571.46761,
+            11248.975237500017,
+            10778.208874959562,
+            11307.901376278318,
+            11703.677924448082,
+            12222.215876933991
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The path incorporates a memory upcycle followed by FY2029 and FY2030 revenue contractions.",
+          "targetMargin": "The 79% opening margin reflects peak-cycle pricing, followed by a nonmonotonic transition to 35% mature margin.",
+          "tax": "Cash operating tax moves from 15.5% to 17%, then 20%, as near-term guidance gives way to a normalized rate.",
+          "salesCapital": "Explicit capex, grants and depreciation leave positive net investment even in years when revenue contracts.",
+          "wacc": "Guided uses the first full year's WACC of 11% throughout. The rate reflects an October Treasury reference and assumed beta, equity premium and cost of debt for a cyclical memory business.",
+          "terminalGrowth": "A 2% mature growth rate and 12% incremental return reflect modest differentiation through the memory cycle.",
+          "terminalROIC": "A 2% mature growth rate and 12% incremental return reflect modest differentiation through the memory cycle.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -6334,6 +7570,104 @@
               "modelTreatment": "Omitted unquantified asset; model adjustment zero, source amount unknown"
             }
           }
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "AVGO-TTM-2026-08-02",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-08-02",
+          "mode": "ttm",
+          "label": "TTM ended 2026-08-02",
+          "currency": "USD",
+          "revenue": 89104
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.75,
+          "targetMargin": 0.45,
+          "tax": 0.2,
+          "salesCapital": 2.0,
+          "wacc": 0.11,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.6499999999999999,
+            0.30000000000000004,
+            0.2607142857142857,
+            0.22142857142857153,
+            0.18214285714285716,
+            0.1428571428571428,
+            0.10357142857142865,
+            0.06428571428571428,
+            0.02499999999999991
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.53,
+            0.55,
+            0.54,
+            0.5271428571,
+            0.5142857143,
+            0.5014285714,
+            0.4885714286,
+            0.4757142857,
+            0.4628571429,
+            0.45
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            33414.0,
+            50677.899999999994,
+            38593.17000000001,
+            43601.093250000005,
+            46685.59329107145,
+            46906.11279855232,
+            43489.98133423197,
+            36034.55596264935,
+            24682.783283775323,
+            10215.92974800698
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "Issuer guidance and AI networking and custom-silicon demand support the 75%, 65% and 30% opening growth path.",
+          "targetMargin": "Early GAAP margins of 53–55% fade to 45% with memory passthrough, customer concentration and recurring SBC and IP costs.",
+          "tax": "The 20% operating tax rate normalizes recent adjusted guidance and discrete GAAP tax effects.",
+          "salesCapital": "Explicit investment uses 2× marginal sales-to-capital in the final forecast year, with a larger reinvestment burden implied thereafter.",
+          "wacc": "Guided uses the first full year's WACC of 11% throughout. Customer concentration, contingent financing and cyclicality inform the selected rate.",
+          "terminalGrowth": "Custom silicon, networking and software support a 20% mature return with 2.5% nominal perpetual growth.",
+          "terminalROIC": "Custom silicon, networking and software support a 20% mature return with 2.5% nominal perpetual growth.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -6660,6 +7994,124 @@
               "classification": "Dated carrying-value investment proxy, gross before tax or liquidity adjustments"
             }
           }
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "TSM-TTM-2026-09-30",
+        "asOf": "2026-10-17",
+        "basis": {
+          "periodEnd": "2026-09-30",
+          "mode": "ttm",
+          "label": "TTM ended 2026-09-30",
+          "currency": "TWD",
+          "revenue": 4944817.272
+        },
+        "assumptions": {
+          "years": 15,
+          "growth": 0.30000000000000004,
+          "targetMargin": 0.46,
+          "tax": 0.2,
+          "salesCapital": 0.48913043478260865,
+          "wacc": 0.1,
+          "terminalGrowth": 0.02,
+          "terminalROIC": 0.18
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 15,
+          "subsequentGrowth": [
+            0.21999999999999997,
+            0.17999999999999994,
+            0.14000000000000012,
+            0.10000000000000009,
+            0.08000000000000007,
+            0.07000000000000006,
+            0.06000000000000005,
+            0.050000000000000044,
+            0.04499999999999993,
+            0.040000000000000036,
+            0.03500000000000014,
+            0.030000000000000027,
+            0.02499999999999991,
+            0.020000000000000018
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.57,
+            0.55,
+            0.53,
+            0.51,
+            0.5,
+            0.49,
+            0.48,
+            0.475,
+            0.47,
+            0.465,
+            0.46,
+            0.46,
+            0.46,
+            0.46,
+            0.46
+          ],
+          "terminalYear": 16
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.18,
+            0.19,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 16
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            1141111.678153846,
+            1131374.1918335997,
+            1176372.0290088002,
+            1126589.3286507481,
+            959064.0323773568,
+            893601.2394580243,
+            897208.0270308031,
+            877699.778104028,
+            830652.00756279,
+            845315.1176935544,
+            850598.685148546,
+            844367.0116259264,
+            823928.3025205934,
+            785721.3809721206,
+            724756.3859987425
+          ],
+          "terminalYear": 16
+        },
+        "rationale": {
+          "growth": "The 15-year TWD path starts at 30% growth and slows as the current foundry ramp matures.",
+          "targetMargin": "The 57% opening EBIT margin fades to 46% as the foundry business normalizes.",
+          "tax": "Operating cash tax starts at 18%, rises to 19% and then settles at 20%.",
+          "salesCapital": "Annual investment follows marginal sales-to-capital ratios that fall from 1.30× to about 0.489× by year 15.",
+          "wacc": "Guided uses the first full year's WACC of 10% throughout. The source converts a USD risk build into TWD using assumed US and Taiwan inflation rates.",
+          "terminalGrowth": "A 2% nominal TWD growth rate and 18% return reflect durable foundry advantages that fade over time.",
+          "terminalROIC": "A 2% nominal TWD growth rate and 18% return reflect durable foundry advantages that fade over time.",
+          "years": "The selected annual base case has 15 full forecast years."
         }
       }
     },
@@ -10073,6 +11525,104 @@
           },
           "builtBy": "guided-reviewed-v1"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "AMAT-TTM-2026-07-26",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-07-26",
+          "mode": "ttm",
+          "label": "TTM to Q3FY2026",
+          "currency": "USD",
+          "revenue": 30837
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.3245954535136364,
+          "targetMargin": 0.31,
+          "tax": 0.23,
+          "salesCapital": 0.8134677724405255,
+          "wacc": 0.10962445417475727,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.10389906858718789,
+            0.12113469634940688,
+            0.10233971060116387,
+            0.08322678802745997,
+            0.06000000000000005,
+            0.050000000000000044,
+            0.040000000000000036,
+            0.03499999999999992,
+            0.030000000000000027
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.32999999999999996,
+            0.33999999999999997,
+            0.345,
+            0.35,
+            0.355,
+            0.346,
+            0.33699999999999997,
+            0.328,
+            0.319,
+            0.31
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.13,
+            0.14,
+            0.15,
+            0.16,
+            0.17,
+            0.18200000000000002,
+            0.194,
+            0.20600000000000002,
+            0.21800000000000003,
+            0.23
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            5004.7750000000015,
+            2689.5390580000003,
+            2823.391798309999,
+            2586.763532375,
+            2318.9486512500043,
+            2054.71607666189,
+            2097.3609743178627,
+            2086.361115748268,
+            2327.3651384849363,
+            2667.0253351830315
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The July-origin first forecast year combines fourth-quarter guidance with three quarters of modeled FY2027 revenue.",
+          "targetMargin": "Economic margin includes future share grants, peaks at 35.5% and fades to 31%.",
+          "tax": "The near-term 13% planning rate rises to a mature 23% operating tax rate.",
+          "salesCapital": "Initial 2× sales-to-capital draws on the five-year cash-reinvestment estimate of 1.90×.",
+          "wacc": "Guided uses the first full year's WACC of 10.962445% throughout. The annual source uses USD risk-free, equity premium and sector beta inputs and reduces WACC as the business matures.",
+          "terminalGrowth": "The terminal case uses 3% growth and a 20% incremental capital return.",
+          "terminalROIC": "The terminal case uses 3% growth and a 20% incremental capital return.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "AMD": {
@@ -10329,6 +11879,100 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "AMD-TTM-2026-06-27",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-06-27",
+          "mode": "ttm",
+          "label": "TTM to 2026-06-27",
+          "currency": "USD",
+          "revenue": 41305
+        },
+        "assumptions": {
+          "years": 9,
+          "growth": 0.91836048904491,
+          "targetMargin": 0.283992596893179,
+          "tax": 0.18,
+          "salesCapital": 0.8297911038398925,
+          "wacc": 0.12,
+          "terminalGrowth": 0.035,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 9,
+          "subsequentGrowth": [
+            0.3547761424207714,
+            0.27108756460693084,
+            0.2117803433629859,
+            0.1533002373143424,
+            0.11172181761523814,
+            0.07603960656040787,
+            0.0575419561443109,
+            0.03499999999999992
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.25616584138798254,
+            0.28228733676181156,
+            0.3162056167361506,
+            0.33444020094069227,
+            0.337182875744491,
+            0.32363211081217647,
+            0.3088629239153849,
+            0.29398959319162543,
+            0.283992596893179
+          ],
+          "terminalYear": 10
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.14,
+            0.15,
+            0.16,
+            0.17,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18
+          ],
+          "terminalYear": 10
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            9739.3564,
+            9711.667084999997,
+            10004.29925104,
+            9704.6201682224,
+            15440.78850189139,
+            17674.80500732972,
+            16160.53168962898,
+            14766.18819060795,
+            10175.679140267488
+          ],
+          "terminalYear": 10
+        },
+        "rationale": {
+          "growth": "FY2027 is the first complete retained fiscal year; custom data-center demand underpins the growth from the June TTM anchor.",
+          "targetMargin": "Forecast EBIT expenses R&D, SG&A, recurring acquisition and support costs, future grants and incremental lease rent.",
+          "tax": "The selected operating tax rates apply to positive profit, with no invented credit for operating losses.",
+          "salesCapital": "The annual amounts include plant and working capital plus economic spending for replacement, recurring acquisitions and ecosystem investment.",
+          "wacc": "Guided uses the first full year's WACC of 12% throughout. The source’s nominal USD rate reflects the base deployment and execution scenario.",
+          "terminalGrowth": "The model assumes 3.5% terminal growth and 20% incremental return, with continued funding for growth.",
+          "terminalROIC": "The model assumes 3.5% terminal growth and 20% incremental return, with continued funding for growth.",
+          "years": "The selected annual base case has 9 full forecast years. The opening partial year is excluded, and year-one growth is measured from the operating anchor."
+        }
       }
     },
     "ARM": {
@@ -10509,7 +12153,105 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "ARM-CURRENT-2026-03-31",
+            "asOf": "2026-10-20",
+            "basis": {
+              "periodEnd": "2026-03-31",
+              "mode": "annual-reference",
+              "label": "FY2026",
+              "currency": "USD",
+              "revenue": 4920
+            },
+            "assumptions": {
+              "years": 10,
+              "growth": 0.22516666666666652,
+              "targetMargin": 0.3131095030081902,
+              "tax": 0.23,
+              "salesCapital": 0.7248502722862743,
+              "wacc": 0.1,
+              "terminalGrowth": 0.03,
+              "terminalROIC": 0.18
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 10,
+              "subsequentGrowth": [
+                0.23823842339906198,
+                0.18706168044946736,
+                0.16141764624316313,
+                0.13898557713713378,
+                0.11857775847245744,
+                0.09570616735431292,
+                0.07128650444524065,
+                0.04877058615255758,
+                0.030000000000000027
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.11004615267211032,
+                0.12144478408020573,
+                0.14062228942336902,
+                0.1622035659504066,
+                0.18524206784447414,
+                0.20916070506498302,
+                0.2340874164595464,
+                0.260013862879726,
+                0.28653089213582433,
+                0.3131095030081902
+              ],
+              "terminalYear": 11
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23
+              ],
+              "terminalYear": 11
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                742.2414999999999,
+                927.3394675925929,
+                955.1123254032921,
+                997.8085160011935,
+                1016.1289410279352,
+                1006.5410237710234,
+                947.2231984161654,
+                728.983033113303,
+                627.5777729492701,
+                667.9805989922806
+              ],
+              "terminalYear": 11
+            },
+            "rationale": {
+              "growth": "The model projects royalties, licensing and silicon revenue separately, including an explicit silicon ramp.",
+              "targetMargin": "Investment in R&D constrains near-term operating leverage before margin rises in the mature business.",
+              "tax": "The base uses a normalized cash operating tax of 23%.",
+              "salesCapital": "Annual investment reflects IP and silicon working capital, productive asset investment and operating cash needs.",
+              "wacc": "Guided uses the first full year's WACC of 10% throughout. The selected base rate reflects the risk of the royalty and silicon forecast.",
+              "terminalGrowth": "The mature case uses 3% growth and 18% incremental return on continuing investment.",
+              "terminalROIC": "The mature case uses 3% growth and 18% incremental return on continuing investment.",
+              "years": "The selected annual base case has 10 full forecast years."
+            }
+          }
         },
         "ARM-TTM-2026-09-30": {
           "name": "Arm Holdings plc",
@@ -10755,7 +12497,105 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "ASML-CURRENT-2025-12-31",
+            "asOf": "2026-10-18",
+            "basis": {
+              "periodEnd": "2025-12-31",
+              "mode": "annual-reference",
+              "label": "FY2025",
+              "currency": "EUR",
+              "revenue": 32667.3
+            },
+            "assumptions": {
+              "years": 10,
+              "growth": 0.36085320794800935,
+              "targetMargin": 0.3960980064010436,
+              "tax": 0.258,
+              "salesCapital": 0.8298690759452287,
+              "wacc": 0.1,
+              "terminalGrowth": 0.025,
+              "terminalROIC": 0.25
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 10,
+              "subsequentGrowth": [
+                0.16286664837117648,
+                0.14110593178519948,
+                0.0910482847373606,
+                0.07471728871555694,
+                0.056120908995283214,
+                0.04168397636298171,
+                0.034434301035548565,
+                0.027141478487247683,
+                0.02499999999999991
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.41241562051988584,
+                0.42109800640104356,
+                0.43609800640104357,
+                0.4410980064010435,
+                0.44109800640104363,
+                0.43609800640104357,
+                0.4260980064010435,
+                0.4160980064010435,
+                0.40609800640104354,
+                0.3960980064010436
+              ],
+              "terminalYear": 11
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.17,
+                0.17,
+                0.17,
+                0.19,
+                0.21,
+                0.23,
+                0.245,
+                0.258,
+                0.258,
+                0.258
+              ],
+              "terminalYear": 11
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                3398.215,
+                3257.2648,
+                3512.7867,
+                3058.2877,
+                2969.3639,
+                2700.7923,
+                2587.4842,
+                2489.0697746499054,
+                2431.780165674081,
+                2435.74510557302
+              ],
+              "terminalYear": 11
+            },
+            "rationale": {
+              "growth": "FY2026 revenue combines nine months of reported sales and the midpoint of fourth-quarter guidance.",
+              "targetMargin": "Economic margins include recurring future-grant cost calibrated to 2025 gross grants.",
+              "tax": "Operating tax is 17% through 2028 and then rises to 25.8% as innovation-box benefits normalize.",
+              "salesCapital": "Net investment includes PPE and intangibles less operating depreciation and amortization, plus positive incremental working capital.",
+              "wacc": "Guided uses the first full year's WACC of 10% throughout. The EUR source uses the October Bund yield and adjusted equity premium and fades the initial WACC to 8%.",
+              "terminalGrowth": "The terminal case assumes 2.5% EUR growth and a 25% incremental return.",
+              "terminalROIC": "The terminal case assumes 2.5% EUR growth and a 25% incremental return.",
+              "years": "The selected annual base case has 10 full forecast years."
+            }
+          }
         }
       },
       "bridgeLimitations": [
@@ -11011,6 +12851,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "CAMT-TTM-2026-06-30",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "ttm",
+          "label": "TTM · 2026-06-30",
+          "currency": "USD",
+          "revenue": 509.019
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.4351134240568624,
+          "targetMargin": 0.26,
+          "tax": 0.23,
+          "salesCapital": 0.8729134942727184,
+          "wacc": 0.10962986299999998,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.18
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.2731006160164271,
+            0.16129032258064524,
+            0.13888888888888884,
+            0.10975609756097571,
+            0.09380487804878057,
+            0.07785365853658544,
+            0.0619024390243903,
+            0.04595121951219516,
+            0.030000000000000027
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.27,
+            0.29,
+            0.3,
+            0.3,
+            0.295,
+            0.288,
+            0.28099999999999997,
+            0.274,
+            0.267,
+            0.26
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.12,
+            0.1357142857142857,
+            0.1514285714285714,
+            0.16714285714285715,
+            0.18285714285714286,
+            0.19857142857142857,
+            0.2142857142857143,
+            0.23,
+            0.23,
+            0.23
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            152.7455172413793,
+            137.58620689655172,
+            103.44827586206897,
+            103.44827586206897,
+            93.10344827586208,
+            82.13182844851147,
+            71.78596657132078,
+            65.19745350851655,
+            60.68470343213797,
+            61.429701333559386
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The preliminary October update on third- and fourth-quarter revenue and initial FY2027 outlook anchors the ramp.",
+          "targetMargin": "Economic EBIT includes expensed R&D, physical depreciation and new equity grants that fade to 3.5% of sales.",
+          "tax": "Recurring cash tax rises from 12% to 23%, looking through the low 2025 effective rate and the 2026 one-time tax charge.",
+          "salesCapital": "The capital schedule draws on 1.45× marginal sales-to-capital, physical capex and incremental working capital.",
+          "wacc": "Guided uses the first full year's WACC of 10.962986% throughout. The source WACC fades to about 9.72%, based on dated Treasury, ERP, default spread and sector beta inputs.",
+          "terminalGrowth": "The mature case pairs 3% revenue growth with an 18% return on incremental capital.",
+          "terminalROIC": "The mature case pairs 3% revenue growth with an 18% return on incremental capital.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "CDNS": {
@@ -11262,6 +13200,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "CDNS-ANNUAL-RESEARCH-2026-12-31",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-12-31",
+          "mode": "research-anchor",
+          "label": "FY2026",
+          "currency": "USD",
+          "revenue": 6300
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.14000000000000012,
+          "targetMargin": 0.33799999999999997,
+          "tax": 0.24,
+          "salesCapital": 0.5839302398006853,
+          "wacc": 0.105,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.15
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.1299999999999999,
+            0.1200000000000001,
+            0.1100000000000001,
+            0.10000000000000009,
+            0.09000000000000008,
+            0.08000000000000007,
+            0.07000000000000006,
+            0.06000000000000005,
+            0.050000000000000044
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.32300000000000006,
+            0.32800000000000007,
+            0.33299999999999996,
+            0.33799999999999997,
+            0.33799999999999997,
+            0.33799999999999997,
+            0.33799999999999997,
+            0.33799999999999997,
+            0.33799999999999997,
+            0.33799999999999997
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            565.6766602000016,
+            702.7955805405395,
+            815.6142821647048,
+            939.9404523437419,
+            925.6293289152007,
+            1026.3377999011773,
+            1130.0082847396734,
+            1174.6436119868963,
+            1231.218283911164,
+            1268.8388425862256
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The path starts from $6.3 billion of guided FY2026 revenue, the midpoint of the July outlook.",
+          "targetMargin": "Future share grants remain an economic labor expense at 10.2% of sales in the base research.",
+          "tax": "The base operating schedule uses a 24% cash tax rate.",
+          "salesCapital": "The full-year investment amounts reflect capex, ordinary depreciation and growth in operating working capital.",
+          "wacc": "Guided uses the first full year's WACC of 10.5% throughout. The nominal USD rate is the dated risk judgment from the reviewed base scenario.",
+          "terminalGrowth": "Mature growth of 2.5% requires reinvestment at a 15% incremental return, after future grant costs.",
+          "terminalROIC": "Mature growth of 2.5% requires reinvestment at a 15% incremental return, after future grant costs.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "CEVA": {
@@ -11444,7 +13480,101 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "CEVA-CURRENT-2025-12-31",
+            "asOf": "2026-10-19",
+            "basis": {
+              "periodEnd": "2025-12-31",
+              "mode": "annual-reference",
+              "label": "FY2025",
+              "currency": "USD",
+              "revenue": 109.598
+            },
+            "assumptions": {
+              "years": 9,
+              "growth": 0.28186645741710614,
+              "targetMargin": 0.18,
+              "tax": 0.2,
+              "salesCapital": 3.35821953671843,
+              "wacc": 0.11,
+              "terminalGrowth": 0.025,
+              "terminalROIC": 0.25
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 9,
+              "subsequentGrowth": [
+                0.13182361733931236,
+                0.12002249545468557,
+                0.11233503962625724,
+                0.09253093203137253,
+                0.0784875305873256,
+                0.0642890659733204,
+                0.05431208093569562,
+                0.04433534422538421
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                -0.03333333333333333,
+                -0.006666666666666669,
+                0.020000000000000004,
+                0.04666666666666667,
+                0.07333333333333333,
+                0.1,
+                0.12666666666666665,
+                0.15333333333333332,
+                0.18000000000000002
+              ],
+              "terminalYear": 10
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2,
+                0.2
+              ],
+              "terminalYear": 10
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                3.4906500000000014,
+                4.128631500000003,
+                4.325731025000001,
+                4.59163350625,
+                4.381640570737504,
+                4.224782743699879,
+                3.9432512355432308,
+                3.7382309772790108,
+                3.4578422956514228
+              ],
+              "terminalYear": 10
+            },
+            "rationale": {
+              "growth": "Licensing and royalties follow separate annual trajectories from the FY2025 operating anchor.",
+              "targetMargin": "Research EBIT margin improves from initial losses as the mix and scale of licensing and royalties improve.",
+              "tax": "The annual rate input is 20%; the package separately discusses a minimum cash tax linked to revenue.",
+              "salesCapital": "Full-year investment is capex less depreciation plus 18% of incremental full-year revenue.",
+              "wacc": "Guided uses the first full year's WACC of 11% throughout. The source selects a nominal USD rate for the risk of the base licensing and royalty path.",
+              "terminalGrowth": "The mature case assumes 2.5% perpetual growth and a 25% incremental return.",
+              "terminalROIC": "The mature case assumes 2.5% perpetual growth and a 25% incremental return.",
+              "years": "The selected annual base case has 9 full forecast years. The opening partial year is excluded, and year-one growth is measured from the operating anchor."
+            }
+          }
         },
         "CEVA-TTM-2026-09-30": {
           "name": "CEVA, INC.",
@@ -11688,7 +13818,105 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "CRDO-CURRENT-2026-05-02",
+            "asOf": "2026-10-18",
+            "basis": {
+              "periodEnd": "2026-05-02",
+              "mode": "annual-reference",
+              "label": "FY2026",
+              "currency": "USD",
+              "revenue": 1335.116
+            },
+            "assumptions": {
+              "years": 10,
+              "growth": 0.8724964722166464,
+              "targetMargin": 0.33999999999999997,
+              "tax": 0.18,
+              "salesCapital": 0.6499999999999999,
+              "wacc": 0.116,
+              "terminalGrowth": 0.03,
+              "terminalROIC": 0.15
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 10,
+              "subsequentGrowth": [
+                0.30000000000000004,
+                0.23076923076923084,
+                0.17999999999999994,
+                0.14406779661016955,
+                0.1200000000000001,
+                0.10003306878306883,
+                0.0799639260483993,
+                0.05998608211551848,
+                0.05002626050420167
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.36,
+                0.36,
+                0.36,
+                0.36,
+                0.36,
+                0.36,
+                0.355,
+                0.35,
+                0.345,
+                0.33999999999999997
+              ],
+              "terminalYear": 11
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.06,
+                0.08,
+                0.1,
+                0.12,
+                0.14,
+                0.16,
+                0.18,
+                0.18,
+                0.18,
+                0.18
+              ],
+              "terminalYear": 11
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                529.4927272727273,
+                340.9090909090909,
+                340.9090909090909,
+                327.27272727272725,
+                309.09090909090907,
+                324.0,
+                378.125,
+                443.33333333333337,
+                478.88888888888886,
+                586.1538461538462
+              ],
+              "terminalYear": 11
+            },
+            "rationale": {
+              "growth": "The base grows revenue from $2.5 billion in FY2027 to about $8 billion by FY2036.",
+              "targetMargin": "After deducting fresh share-grant compensation, economic margin declines from 36% to 34%.",
+              "tax": "Base cash tax rises from 6% to 18% as temporarily low GAAP tax rates normalize.",
+              "salesCapital": "Full-year investment follows incremental annual revenue divided by marginal sales-to-capital, which fades from 2.2× toward 0.65×.",
+              "wacc": "Guided uses the first full year's WACC of 11.6% throughout. The annual source uses the October Treasury and ERP inputs with an assumed beta that declines as the business matures.",
+              "terminalGrowth": "A 3% mature growth rate and 15% incremental return determine the continuing reinvestment burden.",
+              "terminalROIC": "A 3% mature growth rate and 15% incremental return determine the continuing reinvestment burden.",
+              "years": "The selected annual base case has 10 full forecast years."
+            }
+          }
         }
       }
     },
@@ -11845,6 +14073,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "FN-CURRENT-2026-06-26",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-06-26",
+          "mode": "annual-reference",
+          "label": "FY2026",
+          "currency": "USD",
+          "revenue": 4641.097
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.3417516483710641,
+          "targetMargin": 0.095,
+          "tax": 0.2,
+          "salesCapital": 3.4590168106836043,
+          "wacc": 0.115,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.23202798359015175,
+            0.1710684607256403,
+            0.12566421727251376,
+            0.10167190481051369,
+            0.08604414711869346,
+            0.06747526719688812,
+            0.051451594532622824,
+            0.03578789344288258,
+            0.02764550524656051
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.101,
+            0.103,
+            0.105,
+            0.105,
+            0.104,
+            0.102,
+            0.1,
+            0.098,
+            0.096,
+            0.095
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.15,
+            0.16,
+            0.17,
+            0.18,
+            0.19,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            637.2318965000002,
+            577.3234476500002,
+            516.8638722320004,
+            394.11011746154963,
+            396.35984194978846,
+            334.2652159061592,
+            278.7340461897793,
+            221.04805409492684,
+            151.39696183662466,
+            112.43306474959866
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "Revenue projects data center, communications and automotive, industrial and other markets separately.",
+          "targetMargin": "Economic margins carry a recurring 0.75%-of-sales employee-grant cost and continued commercial investment.",
+          "tax": "Operating tax moves from 15% to 20% as the base case normalizes its recurring tax burden.",
+          "salesCapital": "Forecast working capital excludes cash, taxes, severance, leases and fixed-asset payables.",
+          "wacc": "Guided uses the first full year's WACC of 11.5% throughout. The selected USD rate reflects the risks of the company’s customer and operating mix.",
+          "terminalGrowth": "The mature case pairs 2.5% revenue growth with 20% incremental operating return.",
+          "terminalROIC": "The mature case pairs 2.5% revenue growth with 20% incremental operating return.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -12022,6 +14348,104 @@
           },
           "builtBy": "guided-reviewed-v1"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "KEYS-TTM-2026-07-31",
+        "asOf": "2026-10-19",
+        "basis": {
+          "periodEnd": "2026-07-31",
+          "mode": "ttm",
+          "label": "TTM July 2026",
+          "currency": "USD",
+          "revenue": 6582
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.15125493770890297,
+          "targetMargin": 0.27,
+          "tax": 0.22,
+          "salesCapital": 0.8298066550493741,
+          "wacc": 0.1,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.18
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.10651703186777817,
+            0.0895695950547637,
+            0.07365791473295302,
+            0.06126087609567943,
+            0.0487668504549732,
+            0.04000000000000026,
+            0.03499999999999992,
+            0.030000000000000027,
+            0.030000000000000027
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.25,
+            0.26,
+            0.265,
+            0.27,
+            0.27,
+            0.27,
+            0.27,
+            0.27,
+            0.27,
+            0.27
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            448.28459999999995,
+            419.4736720000004,
+            423.6565019200002,
+            420.17434656560005,
+            416.4680895130797,
+            404.91511218926456,
+            397.38446193924943,
+            397.1006158950062,
+            394.2536400712564,
+            437.5873444107603
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The base projects communications and electronic-industrial segments separately, with stronger opening growth in communications.",
+          "targetMargin": "Economic margins retain R&D, equity compensation and acquired amortization as operating costs.",
+          "tax": "The 22% modeled operating tax normalizes the differences between the reported provision and cash tax paid.",
+          "salesCapital": "Annual reinvestment reflects physical capex, depreciation, intangible renewal and incremental working capital and cash.",
+          "wacc": "Guided uses the first full year's WACC of 10% throughout. The base uses a dated risk assumption for the USD forecast.",
+          "terminalGrowth": "Mature growth is 3% and incremental return is 18%; the source also discusses physical and working-capital funding floors.",
+          "terminalROIC": "Mature growth is 3% and incremental return is 18%; the source also discusses physical and working-capital funding floors.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "KLAC": {
@@ -12178,6 +14602,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "KLAC-CURRENT-2026-06-30",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "annual-reference",
+          "label": "FY2026",
+          "currency": "USD",
+          "revenue": 13579.476
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.22698041515003942,
+          "targetMargin": 0.395,
+          "tax": 0.21,
+          "salesCapital": 0.6192492067804692,
+          "wacc": 0.10942395099999999,
+          "terminalGrowth": 0.035,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.16352739727938936,
+            0.1278860927215093,
+            0.10000000000000031,
+            0.0820991270015543,
+            0.06711445363423807,
+            0.057130078595660105,
+            0.04714593620057794,
+            0.04108101584189128,
+            0.03499999999999992
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.4249999999999999,
+            0.43499999999999994,
+            0.44000000000000006,
+            0.445,
+            0.44499999999999995,
+            0.4349999999999999,
+            0.42499999999999993,
+            0.4149999999999999,
+            0.40499999999999986,
+            0.3950000000000001
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.145,
+            0.145,
+            0.15,
+            0.155,
+            0.16,
+            0.17,
+            0.18,
+            0.19,
+            0.2,
+            0.21
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            2054.8500666666646,
+            1816.4351943333338,
+            1549.5321535031235,
+            1366.6034585690659,
+            1234.166459964074,
+            1247.7002247725043,
+            1322.2598403246443,
+            1384.2225707088874,
+            1578.7743471608019,
+            1809.072560728323
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The growth path uses September-quarter guidance and the second-half outlook for products and service.",
+          "targetMargin": "Economic margin starts at 42.5%, peaks at 44.5% and settles at 39.5%, after recurring equity compensation.",
+          "tax": "Operating tax rises from 14.5% to 21% as near-term planning rates normalize.",
+          "salesCapital": "The amounts reflect operating working-capital needs and the investment implied by the researched capital-efficiency path.",
+          "wacc": "Guided uses the first full year's WACC of 10.942395% throughout. The source combines an adjusted USD risk-free rate, an equity premium and sector beta, with risk fading as the business matures.",
+          "terminalGrowth": "The mature assumptions are 3.5% growth and 20% incremental return with economic employee compensation retained in margins.",
+          "terminalROIC": "The mature assumptions are 3.5% growth and 20% incremental return with economic employee compensation retained in margins.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "LRCX": {
@@ -12333,6 +14855,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "LRCX-CURRENT-2026-06-28",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-06-28",
+          "mode": "annual-reference",
+          "label": "FY2026",
+          "currency": "USD",
+          "revenue": 23232.69
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.34610695963317206,
+          "targetMargin": 0.32,
+          "tax": 0.21,
+          "salesCapital": 0.6912867150055303,
+          "wacc": 0.10973327059999999,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.18
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.1666636479626704,
+            0.11999999999999988,
+            0.08663459150383379,
+            0.06671619577664734,
+            0.05839991624177898,
+            0.048421117804271496,
+            0.04172129272398939,
+            0.03499999999999992,
+            0.030000000000000027
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.38,
+            0.39,
+            0.39,
+            0.385,
+            0.375,
+            0.36,
+            0.35,
+            0.34,
+            0.33,
+            0.32
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.15,
+            0.15,
+            0.16,
+            0.17,
+            0.18,
+            0.19,
+            0.2,
+            0.21,
+            0.21,
+            0.21
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            4586.824833333332,
+            2895.6591911111113,
+            2304.3708785684203,
+            1863.2901442223183,
+            1559.2076443653405,
+            1728.8901993675336,
+            1798.1503839013371,
+            1993.5438785920862,
+            2129.30465670621,
+            2459.32351698174
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "FY2027 revenue reflects 40% systems growth and 25% support and other revenue growth.",
+          "targetMargin": "After recurring equity compensation, the opening margin of 38% reaches 39% and then fades to 32%.",
+          "tax": "The path normalizes FY2026 tax benefits by fading from 15% to 21%.",
+          "salesCapital": "The initial 1.8× sales-to-capital assumption is informed by the corrected FY2026 identified-investment calculation.",
+          "wacc": "Guided uses the first full year's WACC of 10.973327% throughout. Adjusted USD risk-free, equity premium and sector risk underpin a source schedule that declines as the company matures.",
+          "terminalGrowth": "The mature path assumes 3% growth and an 18% incremental return on the reinvestment that supports growth.",
+          "terminalROIC": "The mature path assumes 3% growth and an 18% incremental return on the reinvestment that supports growth.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -12498,7 +15118,105 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "MCD-CURRENT-2025-12-31",
+            "asOf": "2026-10-19",
+            "basis": {
+              "periodEnd": "2025-12-31",
+              "mode": "annual-reference",
+              "label": "FY2025",
+              "currency": "USD",
+              "revenue": 26885
+            },
+            "assumptions": {
+              "years": 10,
+              "growth": 0.07351976377026448,
+              "targetMargin": 0.5093661468767787,
+              "tax": 0.23,
+              "salesCapital": 1.1239195181222539,
+              "wacc": 0.08,
+              "terminalGrowth": 0.025,
+              "terminalROIC": 0.18
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 10,
+              "subsequentGrowth": [
+                0.03369279331270336,
+                0.03480179621667068,
+                0.037379702305025964,
+                0.05930273930191787,
+                0.03478532221611208,
+                0.03448584462741655,
+                0.03432237166342933,
+                0.03267634968223487,
+                0.03235158985993691
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.4532127159105512,
+                0.4605099222838608,
+                0.4670289489578892,
+                0.4745015814151427,
+                0.4886017927984171,
+                0.491073160944432,
+                0.49357774244465946,
+                0.49604900015141,
+                0.4979532678630771,
+                0.49989765155055416
+              ],
+              "terminalYear": 11
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.22,
+                0.225,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23,
+                0.23
+              ],
+              "terminalYear": 11
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                1467.6346376648125,
+                1498.1678163250926,
+                1525.5425099766035,
+                1500.2234463816803,
+                1150.044653794299,
+                1144.0044357071602,
+                1139.258539689161,
+                1133.5398319822125,
+                1124.9812793353467,
+                1116.5597426110398
+              ],
+              "terminalYear": 11
+            },
+            "rationale": {
+              "growth": "Comparable sales, new outlets and FX drive franchisees’ sales; McDonald’s captures rent, royalties and its own restaurant sales.",
+              "targetMargin": "Core EBIT strips out equity-method earnings and property gains while retaining restructuring and the cost of equity compensation.",
+              "tax": "Normalized cash tax rises to 23% as first-half discrete benefits roll off.",
+              "salesCapital": "Investment combines capex, new finance-lease assets and operating working capital less depreciation and amortization.",
+              "wacc": "Guided uses the first full year's WACC of 8% throughout. The source rate reflects the base franchise and restaurant economics.",
+              "terminalGrowth": "The terminal case uses 2.5% growth and an 18% incremental return, after the finite franchise relief program runs off.",
+              "terminalROIC": "The terminal case uses 2.5% growth and an 18% incremental return, after the finite franchise relief program runs off.",
+              "years": "The selected annual base case has 10 full forecast years. The opening partial year is excluded, and year-one growth is measured from the operating anchor."
+            }
+          }
         },
         "MCD-TTM-2026-09-30": {
           "name": "McDonald's Corporation",
@@ -12839,6 +15557,124 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "MRVL-ANNUAL-RESEARCH-2026-08-01",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": null,
+          "mode": "research-anchor",
+          "label": "FY2027 full-year reference",
+          "currency": "USD",
+          "revenue": 12000.0
+        },
+        "assumptions": {
+          "years": 15,
+          "growth": 0.5,
+          "targetMargin": 0.285,
+          "tax": 0.21,
+          "salesCapital": 0.4570243478054954,
+          "wacc": 0.11195361,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.09
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 15,
+          "subsequentGrowth": [
+            0.5,
+            0.37037037037037046,
+            0.21621621621621623,
+            0.1333333333333333,
+            0.08823529411764697,
+            0.06306306306306309,
+            0.04237288135593231,
+            0.040000000000000036,
+            0.030000000000000027,
+            0.030000000000000027,
+            0.030000000000000027,
+            0.030000000000000027,
+            0.030000000000000027,
+            0.030000000000000027
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.2679999999999999,
+            0.2749999999999999,
+            0.2829999999999999,
+            0.285,
+            0.28500000000000003,
+            0.28500000000000003,
+            0.285,
+            0.2850000000000001,
+            0.28500000000000003,
+            0.285,
+            0.285,
+            0.285,
+            0.285,
+            0.285,
+            0.285
+          ],
+          "terminalYear": 16
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.156,
+            0.162,
+            0.16799999999999998,
+            0.174,
+            0.18,
+            0.186,
+            0.192,
+            0.198,
+            0.204,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21
+          ],
+          "terminalYear": 16
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            3529.4117647058824,
+            5000.0,
+            5555.555555555556,
+            4705.882352941177,
+            4019.191932733792,
+            3500.1075395546836,
+            3245.21139834218,
+            2869.1125810290227,
+            3703.7764381075112,
+            4198.463406191706,
+            4324.417308377453,
+            4454.149827628776,
+            4587.774322457642,
+            4725.407552131382,
+            4867.169778695319
+          ],
+          "terminalYear": 16
+        },
+        "rationale": {
+          "growth": "Data-center custom silicon and optical connectivity drive the growth ramp from the $12 billion FY2027 forecast anchor.",
+          "targetMargin": "The annual margins expense R&D and recurring employee grants, with legacy awards treated separately.",
+          "tax": "Cash operating taxes apply to EBIT after expensed R&D, without an immediate deduction from capitalizing research.",
+          "salesCapital": "The annual investment funds supplier prepayments and operating working-capital commitments alongside other capital needs.",
+          "wacc": "Guided uses the first full year's WACC of 11.195361% throughout. The annual source fades WACC to 9% as the company matures.",
+          "terminalGrowth": "The terminal case uses 3% growth and 9% incremental return to size reinvestment.",
+          "terminalROIC": "The terminal case uses 3% growth and 9% incremental return to size reinvestment.",
+          "years": "The selected annual base case has 15 full forecast years."
+        }
       }
     },
     "NFLX": {
@@ -13008,7 +15844,101 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "NFLX-CURRENT-2025-12-31",
+            "asOf": "2026-10-19",
+            "basis": {
+              "periodEnd": "2025-12-31",
+              "mode": "annual-reference",
+              "label": "FY2025",
+              "currency": "USD",
+              "revenue": 45183.036
+            },
+            "assumptions": {
+              "years": 9,
+              "growth": 0.2578172037841815,
+              "targetMargin": 0.35,
+              "tax": 0.21,
+              "salesCapital": 1.2584043432927028,
+              "wacc": 0.09,
+              "terminalGrowth": 0.025,
+              "terminalROIC": 0.15
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 9,
+              "subsequentGrowth": [
+                0.10000000000000009,
+                0.09000000000000008,
+                0.08000000000000007,
+                0.07000000000000006,
+                0.06000000000000005,
+                0.050000000000000044,
+                0.040000000000000036,
+                0.03499999999999992
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.325,
+                0.335,
+                0.34,
+                0.345,
+                0.35,
+                0.35,
+                0.35,
+                0.35,
+                0.35000000000000003
+              ],
+              "terminalYear": 10
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.21,
+                0.21,
+                0.21,
+                0.21,
+                0.21,
+                0.21,
+                0.21,
+                0.21,
+                0.21
+              ],
+              "terminalYear": 10
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                3345.408000000004,
+                3464.0524799999994,
+                3542.361292800001,
+                3452.324401152001,
+                3300.420492103684,
+                3087.56776640717,
+                2817.080766213122,
+                2658.723266075061,
+                2535.1052547244026
+              ],
+              "terminalYear": 10
+            },
+            "rationale": {
+              "growth": "After excluding the partial-year row, the full-year revenue path begins with $56.8 billion in FY2027.",
+              "targetMargin": "GAAP-like EBIT retains operating lease, compensation and content amortization costs.",
+              "tax": "The 21% cash tax applies to positive operating EBIT; the Brazilian tax payment already reflected in cash stays outside operating taxes.",
+              "salesCapital": "Annual investment captures cash content spending less amortization, physical capex less depreciation and noncontent working capital.",
+              "wacc": "Guided uses the first full year's WACC of 9% throughout. The source base uses a dated nominal USD operating risk assumption.",
+              "terminalGrowth": "The terminal case uses 2.5% growth and a 15% incremental return; the source also discusses a content funding floor.",
+              "terminalROIC": "The terminal case uses 2.5% growth and a 15% incremental return; the source also discusses a content funding floor.",
+              "years": "The selected annual base case has 9 full forecast years. The opening partial year is excluded, and year-one growth is measured from the operating anchor."
+            }
+          }
         },
         "NFLX-TTM-2026-09-30": {
           "name": "Netflix, Inc.",
@@ -13254,7 +16184,105 @@
             "operatingEVPositive": true,
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
-          "builtBy": "guided-reviewed-v1"
+          "builtBy": "guided-reviewed-v1",
+          "annualDetail": {
+            "snapshotId": "NVMI-CURRENT-2025-12-31",
+            "asOf": "2026-10-18",
+            "basis": {
+              "periodEnd": "2025-12-31",
+              "mode": "annual-reference",
+              "label": "FY2025",
+              "currency": "USD",
+              "revenue": 880.577
+            },
+            "assumptions": {
+              "years": 10,
+              "growth": 0.21768567655071625,
+              "targetMargin": 0.25,
+              "tax": 0.23,
+              "salesCapital": 0.9078300340436297,
+              "wacc": 0.10977536780000001,
+              "terminalGrowth": 0.03,
+              "terminalROIC": 0.18
+            },
+            "operatingProfile": {
+              "schemaVersion": 1,
+              "id": "flexible-growth-v1",
+              "mode": "annual",
+              "explicitYears": 10,
+              "subsequentGrowth": [
+                0.1750815562556305,
+                0.1499999999999999,
+                0.1297446514837819,
+                0.10995723885155773,
+                0.09396579108124614,
+                0.07797434331093456,
+                0.061982895540623195,
+                0.04599144777031161,
+                0.030000000000000027
+              ]
+            },
+            "marginPath": {
+              "enabled": true,
+              "version": "yearly-margin-path-v1",
+              "nearTermMargins": [
+                0.295,
+                0.3,
+                0.305,
+                0.3,
+                0.295,
+                0.286,
+                0.27699999999999997,
+                0.268,
+                0.259,
+                0.25
+              ],
+              "terminalYear": 11
+            },
+            "taxPath": {
+              "enabled": true,
+              "yearlyTaxRates": [
+                0.165,
+                0.1742857142857143,
+                0.18357142857142858,
+                0.19285714285714287,
+                0.20214285714285715,
+                0.21142857142857144,
+                0.22071428571428572,
+                0.23,
+                0.23,
+                0.23
+              ],
+              "terminalYear": 11
+            },
+            "capitalPath": {
+              "enabled": true,
+              "mode": "direct",
+              "yearlyReinvestment": [
+                106.49388888888893,
+                104.29666666666662,
+                105.0,
+                104.44444444444444,
+                100.0,
+                90.82582675842944,
+                83.28841459620253,
+                78.14255323464585,
+                77.33884823207916,
+                78.65556537624931
+              ],
+              "terminalYear": 11
+            },
+            "rationale": {
+              "growth": "FY2026 growth combines reported first-half sales, third-quarter guidance and a separate fourth-quarter estimate.",
+              "targetMargin": "Economic margin includes new employee share grants, physical depreciation and expensed R&D.",
+              "tax": "Cash tax rises from 16.5% to 23%, above the cited 15% management target.",
+              "salesCapital": "Marginal sales-to-capital of 1.6–2.0× funds growth; declining revenue releases no working capital in the forecast.",
+              "wacc": "Guided uses the first full year's WACC of 10.977537% throughout. Treasury, ERP and sector beta inputs underpin a WACC that fades to about 9.59% in the annual source.",
+              "terminalGrowth": "The terminal case uses 3% growth and an 18% incremental return to set continuing investment.",
+              "terminalROIC": "The terminal case uses 3% growth and an 18% incremental return to set continuing investment.",
+              "years": "The selected annual base case has 10 full forecast years."
+            }
+          }
         },
         "NVMI-TTM-2026-09-30": {
           "name": "Nova Ltd.",
@@ -13592,6 +16620,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "ONTO-TTM-2026-06-30",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "ttm",
+          "label": "2026-06-30",
+          "currency": "USD",
+          "revenue": 1120.1370000000002
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.4819615814851217,
+          "targetMargin": 0.28,
+          "tax": 0.21,
+          "salesCapital": 0.7900419600063195,
+          "wacc": 0.10966095099999999,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.18
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.09939759036144569,
+            0.13260273972602743,
+            0.09530720851475571,
+            0.07950530035335679,
+            0.06960424028268553,
+            0.05970318021201404,
+            0.049802120141342776,
+            0.03990106007067129,
+            0.030000000000000027
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.3,
+            0.31,
+            0.315,
+            0.31,
+            0.305,
+            0.3,
+            0.295,
+            0.29000000000000004,
+            0.28500000000000003,
+            0.28
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.15,
+            0.15857142857142856,
+            0.16714285714285715,
+            0.1757142857142857,
+            0.18428571428571427,
+            0.19285714285714284,
+            0.2014285714285714,
+            0.21,
+            0.21,
+            0.21
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            385.61642857142846,
+            117.85714285714286,
+            172.85714285714286,
+            140.71428571428572,
+            128.57142857142858,
+            118.30691773245832,
+            110.39389831232504,
+            106.04302676873897,
+            108.02327504343222,
+            114.83628080646741
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The first forecast year uses Q3 guidance and estimates for Q4 and the first half of 2027, totaling $1.66 billion.",
+          "targetMargin": "New employee grants run at 4.2% of sales initially and fade to 3.5% within economic margins.",
+          "tax": "Cash operating tax fades from 15% to 21% as temporary compensation benefits and acquisition effects expire.",
+          "salesCapital": "The amounts capture physical capex, depreciation and incremental working capital and operating cash needs.",
+          "wacc": "Guided uses the first full year's WACC of 10.966095% throughout. The dated Treasury, ERP and sector beta inputs produce an annual source path that fades to about 9.51%.",
+          "terminalGrowth": "A 3% terminal growth rate and 18% incremental return determine continuing growth funding.",
+          "terminalROIC": "A 3% terminal growth rate and 18% incremental return determine continuing growth funding.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "RMBS": {
@@ -13831,6 +16957,104 @@
           ],
           "builtBy": "guided-refresh-2026-12-03"
         }
+      },
+      "annualDetail": {
+        "snapshotId": "RMBS-TTM-2026-06-30",
+        "asOf": "2026-10-19",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "ttm",
+          "label": "TTM Jun 2026",
+          "currency": "USD",
+          "revenue": 756.331
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.15295407698481234,
+          "targetMargin": 0.36,
+          "tax": 0.21,
+          "salesCapital": 0.7032348804500703,
+          "wacc": 0.1,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.2
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.14610429530639824,
+            0.13716972652177462,
+            0.12638886732597032,
+            0.11402416221488476,
+            0.10034170412934951,
+            0.08559875465745326,
+            0.07003790796804332,
+            0.053886318369134045,
+            0.03735852519234317
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.35,
+            0.35111111111111104,
+            0.3522222222222222,
+            0.35333333333333333,
+            0.35444444444444445,
+            0.3555555555555555,
+            0.3566666666666667,
+            0.35777777777777775,
+            0.35888888888888887,
+            0.36
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21,
+            0.21
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            159.9330055750001,
+            176.69675075524202,
+            190.73051087582706,
+            200.47668311626617,
+            204.36374331932137,
+            200.97513877559098,
+            189.23912820519044,
+            168.6152432064217,
+            139.24768859600883,
+            102.055275601328
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "Aggregate growth starts from the June TTM mix of product, royalty and contract revenue.",
+          "targetMargin": "Operating margins retain the economic cost of employee compensation.",
+          "tax": "The selected annual operating tax rate is 21%; award-related tax adjustments belong to the allocation model.",
+          "salesCapital": "The annual investment amounts reflect both a marginal-return requirement and a revenue-based operating investment floor.",
+          "wacc": "Guided uses the first full year's WACC of 10% throughout. The annual base WACC is a dated analyst risk input.",
+          "terminalGrowth": "The terminal assumptions are 3% growth and 20% incremental return; the source also discusses an operating investment floor.",
+          "terminalROIC": "The terminal assumptions are 3% growth and 20% incremental return; the source also discusses an operating investment floor.",
+          "years": "The selected annual base case has 10 full forecast years."
+        }
       }
     },
     "SNDK": {
@@ -13991,6 +17215,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "SNDK-CURRENT-2026-07-03",
+        "asOf": "2026-10-19",
+        "basis": {
+          "periodEnd": "2026-07-03",
+          "mode": "annual-reference",
+          "label": "FY2026",
+          "currency": "USD",
+          "revenue": 20248
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.8744999999999994,
+          "targetMargin": 0.2,
+          "tax": 0.22,
+          "salesCapital": 0.3375296478744758,
+          "wacc": 0.12,
+          "terminalGrowth": 0.03,
+          "terminalROIC": 0.18
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.01200000000000001,
+            -0.022500000000000187,
+            0.0032000000000000917,
+            0.030399999999999983,
+            0.03399999999999981,
+            0.036799999999999944,
+            0.028200000000000003,
+            0.028999999999999915,
+            0.02960000000000007
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.65,
+            0.53,
+            0.4,
+            0.3,
+            0.26,
+            0.24,
+            0.23,
+            0.22,
+            0.21,
+            0.2
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            6223.627759999998,
+            3154.8092931199985,
+            3003.6881588383985,
+            3034.9265156903184,
+            3311.0139970882146,
+            3447.9962026728804,
+            3594.4433598937267,
+            3633.6840483037317,
+            3745.052395150741,
+            3860.5262985566433
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The base combines growth in shipped bits with a separate pricing and product-mix path through the flash cycle.",
+          "targetMargin": "The forecast begins with strong price and mix and fades to a 20% operating margin as the cycle normalizes.",
+          "tax": "The base uses 22% operating cash tax and assumes no immediate loss-year tax benefit.",
+          "salesCapital": "Annual investment includes owned capex and net JV funding, less owned depreciation, plus incremental operating working capital.",
+          "wacc": "Guided uses the first full year's WACC of 12% throughout. The annual base rate reflects risk in pricing, capital commitments and cyclical cash flows.",
+          "terminalGrowth": "The base uses 3% mature growth and an 18% incremental return; the source also discusses a physical and JV investment floor.",
+          "terminalROIC": "The base uses 3% mature growth and an 18% incremental return; the source also discusses a physical and JV investment floor.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -14167,6 +17489,104 @@
             "note": "Operating math only; the equity bridge uses the baseline’s sourced cash, debt, shares and claims."
           },
           "builtBy": "guided-reviewed-v1"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "SNPS-ANNUAL-RESEARCH-2026-10-31",
+        "asOf": "2026-10-18",
+        "basis": {
+          "periodEnd": "2026-10-31",
+          "mode": "research-anchor",
+          "label": "FY2026",
+          "currency": "USD",
+          "revenue": 9716.605
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.1475201472119121,
+          "targetMargin": 0.35000000000000003,
+          "tax": 0.24,
+          "salesCapital": 0.4511278195488721,
+          "wacc": 0.105,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.12
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.1499999999999999,
+            0.1499999999999999,
+            0.1499999999999999,
+            0.1299999999999999,
+            0.1100000000000001,
+            0.09000000000000008,
+            0.07000000000000006,
+            0.050000000000000044,
+            0.040000000000000036
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.3131838565022421,
+            0.325,
+            0.3375,
+            0.34500000000000003,
+            0.35000000000000003,
+            0.35000000000000003,
+            0.35000000000000003,
+            0.35000000000000003,
+            0.35000000000000003,
+            0.35000000000000003
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24,
+            0.24
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            682.3525844663678,
+            918.0166666666656,
+            1233.3642187499988,
+            1657.0150392857136,
+            1954.6640370833322,
+            2242.751444395003,
+            2424.7929577387517,
+            2398.299849496791,
+            2199.583576252771,
+            2309.5627550654117
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The FY2026 revenue anchor combines reported nine-month revenue with the selected direct Q4 outlook.",
+          "targetMargin": "Future employee grants remain economic labor expense at 12% of sales in the base research.",
+          "tax": "The selected cash operating tax rate is 24%; the opening tax accrual belongs to the capital bridge.",
+          "salesCapital": "The annual funding rows reflect capex, ordinary depreciation and investment in working capital and growth.",
+          "wacc": "Guided uses the first full year's WACC of 10.5% throughout. October Treasury rates, the equity risk premium and sector evidence inform the source USD rate.",
+          "terminalGrowth": "The terminal base case pairs 2.5% growth with a 12% return and retains the cost of future share grants.",
+          "terminalROIC": "The terminal base case pairs 2.5% growth with a 12% return and retains the cost of future share grants.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -14411,6 +17831,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "UBER-TTM-2026-06-30",
+        "asOf": "2026-10-19",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "ttm",
+          "label": "TTM ended June 30, 2026",
+          "currency": "USD",
+          "revenue": 55227
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.09808686240425879,
+          "targetMargin": 0.22056913438307757,
+          "tax": 0.25,
+          "salesCapital": 8.19252582761958,
+          "wacc": 0.095,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.25
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.14055922822817268,
+            0.12098769929351483,
+            0.10329398382549515,
+            0.0904107043728355,
+            0.08137859087091304,
+            0.07225218278922196,
+            0.06520686991758318,
+            0.05616903253841077,
+            0.05151321216655069
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.1445320808891351,
+            0.16200983337089966,
+            0.17557724257735338,
+            0.18904023951087065,
+            0.19810621373081608,
+            0.20709792536239652,
+            0.21177448595658377,
+            0.2159141741104246,
+            0.2203848787161317,
+            0.2205691343830776
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            1783.27299245,
+            377.98596719140005,
+            438.7479943847684,
+            502.3640413419166,
+            527.8046105620333,
+            605.7388976300244,
+            632.478641725198,
+            717.1131374543193,
+            737.8422088740399,
+            765.1227247549582
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The path starts from reported TTM revenue, with revenue conversion reflecting principal-versus-agent accounting.",
+          "targetMargin": "Margins retain recurring SBC and expensed R&D as economic costs.",
+          "tax": "The 25% normalized operating tax applies to positive EBIT, without an immediate benefit for losses.",
+          "salesCapital": "Net investment joins operating capex and depreciation with working capital and insurance collateral and reserve movements.",
+          "wacc": "Guided uses the first full year's WACC of 9.5% throughout. The base rate is the source’s nominal USD assumption for the operating path.",
+          "terminalGrowth": "The terminal operating path assumes 2.5% growth and 25% incremental return, informed by both underlying business and insurance funding.",
+          "terminalROIC": "The terminal operating path assumes 2.5% growth and 25% incremental return, informed by both underlying business and insurance funding.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },
@@ -14660,6 +18178,104 @@
             }
           ],
           "builtBy": "guided-refresh-2026-12-03"
+        }
+      },
+      "annualDetail": {
+        "snapshotId": "UMC-ANNUAL-RESEARCH-2026-06-30",
+        "asOf": "2026-10-19",
+        "basis": {
+          "periodEnd": "2026-06-30",
+          "mode": "research-anchor",
+          "label": "2 × H1 2026 revenue",
+          "currency": "TWD",
+          "revenue": 259541.128
+        },
+        "assumptions": {
+          "years": 10,
+          "growth": 0.15588616845342518,
+          "targetMargin": 0.25,
+          "tax": 0.22,
+          "salesCapital": 2.9637601001007745,
+          "wacc": 0.105,
+          "terminalGrowth": 0.025,
+          "terminalROIC": 0.12
+        },
+        "operatingProfile": {
+          "schemaVersion": 1,
+          "id": "flexible-growth-v1",
+          "mode": "annual",
+          "explicitYears": 10,
+          "subsequentGrowth": [
+            0.10000000000000009,
+            0.08000000000000007,
+            0.07000000000000006,
+            0.06000000000000005,
+            0.050000000000000044,
+            0.040000000000000036,
+            0.040000000000000036,
+            0.030000000000000027,
+            0.02499999999999991
+          ]
+        },
+        "marginPath": {
+          "enabled": true,
+          "version": "yearly-margin-path-v1",
+          "nearTermMargins": [
+            0.23,
+            0.25,
+            0.26,
+            0.26,
+            0.26,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "terminalYear": 11
+        },
+        "taxPath": {
+          "enabled": true,
+          "yearlyTaxRates": [
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22
+          ],
+          "terminalYear": 11
+        },
+        "capitalPath": {
+          "enabled": true,
+          "mode": "direct",
+          "yearlyReinvestment": [
+            27114.718,
+            32500.0,
+            29600.0,
+            18237.0,
+            7720.220000000001,
+            -1947.1389999999956,
+            -5755.59676,
+            -7585.8206303999905,
+            -5556.940091711993,
+            -7044.706912052803
+          ],
+          "terminalYear": 11
+        },
+        "rationale": {
+          "growth": "The base starts at TWD 300 billion of forecast revenue, measured against twice reported first-half revenue.",
+          "targetMargin": "The selected EBIT inputs are pre-lease analyst margins and retain recurring equity compensation.",
+          "tax": "The 22% operating tax normalizes the headline first-half effective tax rate.",
+          "salesCapital": "Net investment equals cash capex less nonlease depreciation, plus working capital and selected operating obligations.",
+          "wacc": "Guided uses the first full year's WACC of 10.5% throughout. The source rate is a nominal TWD assumption for foundry operating and capital risk.",
+          "terminalGrowth": "The core mature inputs use 2.5% growth and a 12% incremental return on nonleased capital.",
+          "terminalROIC": "The core mature inputs use 2.5% growth and a 12% incremental return on nonleased capital.",
+          "years": "The selected annual base case has 10 full forecast years."
         }
       }
     },

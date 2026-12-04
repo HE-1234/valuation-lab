@@ -1,5 +1,5 @@
 import {defaults,validateSnapshot,validDate} from './engine.js';
-import {genericProvenance,researchCaseFor,loadResearchedBaseCase,restoreDraftProvenance,isUntouchedGenericDraft} from './base-cases.js';
+import {annualDetailForDraft,genericProvenance,researchCaseFor,loadResearchedBaseCase,restoreDraftProvenance,isUntouchedGenericDraft} from './base-cases.js';
 import {currentClaimsEvidence} from './current-claims-gates.js';
 import {operatingAssumptions,operatingIssues,resolvedMarginPath} from './current-operating.js';
 import {valueDamodaranCompany} from './damodaran-engine.js';
@@ -28,7 +28,7 @@ export function nativeShareBasisVerified(snapshot){
 }
 export function currentSnapshot(company,raw){
  const f=raw?.facts||{};const number=(...values)=>{for(const value of values){if(value===null)return null;if(typeof value==='number'&&Number.isFinite(value))return value;}return null;};
- return financialSnapshot({ticker:company.ticker,name:company.name,modelType:raw?.modelType||company.modelType,sector:raw?.sector||company.sector,currency:raw?.currency||company.currency||'',units:'millions',periodEnd:raw?.periodEnd||raw?.fiscalPeriodEnd,filedAt:raw?.filedAt||raw?.filingDate,availableFrom:raw?.availableFrom||raw?.acceptedAt||raw?.filedAt||raw?.filingDate,acceptedAt:raw?.acceptedAt,sourceUrl:raw?.sourceUrl||raw?.sourceURL||'',revenue:number(raw?.revenue,f.revenue),ebit:number(raw?.ebit,raw?.EBIT,f.operatingIncome,f.EBIT),cash:number(raw?.cash,f.cash),debt:number(raw?.debt,f.debt,f.totalDebt),shares:number(raw?.shares,f.shares,f.sharesOutstanding),shareBasis:raw?.shareBasis||'',coverShareDate:raw?.coverShareDate||raw?.sharesAsOf||raw?.sharesDate,snapshotMode:raw?.snapshotMode,backtestEligible:false,researchImported:company.researchImported===true||raw?.researchImported===true,raw});
+ return financialSnapshot({ticker:company.ticker,name:company.name,modelType:raw?.modelType||company.modelType,sector:raw?.sector||company.sector,currency:raw?.currency||company.currency||'',units:'millions',periodEnd:raw?.periodEnd||raw?.fiscalPeriodEnd,filedAt:raw?.filedAt||raw?.filingDate,availableFrom:raw?.availableFrom||raw?.acceptedAt||raw?.filedAt||raw?.filingDate,acceptedAt:raw?.acceptedAt,sourceUrl:raw?.sourceUrl||raw?.sourceURL||'',revenue:number(raw?.revenue,f.revenue),ebit:number(raw?.ebit,raw?.EBIT,raw?.operatingIncome,f.operatingIncome,f.EBIT),cash:number(raw?.cash,f.cash),debt:number(raw?.debt,f.debt,f.totalDebt),shares:number(raw?.shares,f.shares,f.sharesOutstanding),shareBasis:raw?.shareBasis||'',coverShareDate:raw?.coverShareDate||raw?.sharesAsOf||raw?.sharesDate,snapshotMode:raw?.snapshotMode,backtestEligible:false,researchImported:company.researchImported===true||raw?.researchImported===true,raw});
 }
 export function draftFor(company,raw,{baseCases}={}){
  const cutoff=new Date().toISOString().slice(0,10);
@@ -104,7 +104,10 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
  const hasPeers = (settings.wacc?.segments?.length ?? company.damodaranMeta?.segmentWeights?.length ?? 0) > 0
   || !!(settings.wacc?.sector ?? company.damodaranMeta?.sector);
  const mode = settings.wacc?.mode ?? (hasDebtInputs && hasEquityInputs && hasPeers ? 'bottom-up' : 'scalar-override');
- const terminalGrowth = a.terminalGrowth;
+ const provenance = draft.assumptionProvenance;
+ const inheritedAnnualGrowth = provenance?.annualDetail === true &&
+  a.terminalGrowth === provenance.initialAssumptions?.terminalGrowth && !provenance.editedKeys?.includes('terminalGrowth');
+ const terminalGrowth = inheritedAnnualGrowth ? defaultDamodaranGrowth({currency},referenceTables,a.terminalGrowth) : a.terminalGrowth;
  const terminal = { growth: terminalGrowth, margin: a.targetMargin, roic: a.terminalROIC, ...settings.terminal };
  const provisionalRoic = terminal.moatMode === 'durable-moat' ? terminal.roic : settings.wacc?.waccTerminal ?? a.wacc;
  const terminalTax = terminal.taxRate ?? settings.operating?.marginalTax ?? a.tax;
@@ -137,7 +140,7 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
   salesCapital = staged.map(row => row.salesCapital);
  }
  if (draft.marginPath?.enabled) {
-  const path = resolvedMarginPath({ebit:raw.EBIT ?? raw.operatingIncome ?? raw.facts?.operatingIncome,revenue:raw.revenue}, draft);
+  const path = resolvedMarginPath(currentSnapshot(company, raw), draft);
   margin = Array.from({length:horizonYears}, (_, i) => marginAtYear(path, i + 1));
  }
  if (draft.capitalPath?.enabled && !directEnabled) {
@@ -192,6 +195,10 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
 
 export function calculateGuidedDamodaran(context, draft) {
  if (!validDate(draft.cutoff)) throw new RangeError('Choose a valid valuation date.');
+ const p = draft.assumptionProvenance;
+ if (p?.annualDetail === true && p.annualDetailAsOf > draft.cutoff.slice(0,10)) {
+  throw new RangeError(`This annual research uses information through ${p.annualDetailAsOf}. Choose that valuation date or later.`);
+ }
  const sourceDate = context.snapshot.availableFrom ?? context.snapshot.filedAt ?? context.snapshot.filingDate;
  if (sourceDate && sourceDate.slice(0,10) > draft.cutoff) throw new RangeError('This filing was not available by the valuation date.');
  if (draft.normalizationDelta !== 0 && (!draft.adjustmentReason?.trim() || !/^https?:\/\//.test(draft.adjustmentSource ?? ''))) {
@@ -229,13 +236,14 @@ export function safeDraft(value,company,raw,{baseCases}={}){
  for(const path of ['marginPath','capitalPath','taxPath'])if(Object.hasOwn(value,path))d[path]=structuredClone(value[path]);
  const restoredClaims=restoreClaims(value.claims,currentSnapshot(company,raw));if(restoredClaims!==null||Object.prototype.hasOwnProperty.call(value,'claims'))d.claims=restoredClaims;
  d.assumptionProvenance=restoreDraftProvenance(value,d,company,raw);
- if(d.taxPath!==undefined)d.assumptionProvenance.userEdited=true;
  // An unedited researched draft also follows a newer research library (a refresh on
  // newer financials, a reworded reason, a newly tagged bridge claim).
- const p=d.assumptionProvenance,unchangedResearch=p?.kind==='researched-base-case'&&p.userEdited===false&&!p.editedKeys?.length&&['marginPath','capitalPath','taxPath'].every(k=>d[k]===undefined);
+ const p=d.assumptionProvenance,unchangedResearch=p?.kind==='researched-base-case'&&p.userEdited===false&&!p.editedKeys?.length;
  const c=untouched||unchangedResearch?researchCaseFor(baseCases,company,raw):null;
- if(c&&unchangedResearch&&!untouched&&c.version===p.version)return d;
- return c&&validDate(d.cutoff)&&c.asOf.slice(0,10)<=d.cutoff.slice(0,10)?loadResearchedBaseCase(d,company,raw,baseCases,{selection:'untouched-upgrade'}):d;
+ const includeAnnualDetail=p?.annualDetailOptOut!==true;
+ const detail=includeAnnualDetail?annualDetailForDraft(c,company,raw,d.cutoff):null;
+ if(c&&unchangedResearch&&!untouched&&c.version===p.version&&(detail?.asOf??null)===(p.annualDetailAsOf??null))return d;
+ return c&&validDate(d.cutoff)&&c.asOf.slice(0,10)<=d.cutoff.slice(0,10)?loadResearchedBaseCase(d,company,raw,baseCases,{selection:'untouched-upgrade',includeAnnualDetail}):d;
 }
 export function freezeCurrent(snapshot,draft,context){
  const result=context?calculateGuidedDamodaran(context,draft):calculateCurrent(snapshot,draft);

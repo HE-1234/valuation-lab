@@ -32,11 +32,11 @@ test('terminal growth link: invalid values are ignored and blocked storage falls
   assert.equal(link.linkedTerminalGrowth('AAPL'), 0.021);
 });
 
-test('Guided shares an edited stable growth and applies a shared one when the company loads', async () => {
+test('Guided saves stable growth and still reads edits stored by the old annual workspace', async () => {
   const h = await startStudio();
   h.step(5);h.input('#g-terminalGrowth', '2.3');
   assert.equal(JSON.parse(h.storage.get('valuation-lab:terminal-growth:AAPL')).value, 0.023);
-  // A later Year-by-year edit for AAPL is applied when Guided next loads AAPL.
+  // Earlier releases could save the latest edit under the annual source.
   h.storage.set('valuation-lab:terminal-growth:AAPL', JSON.stringify({value: 0.027, source: 'annual'}));
   const fresh = await startStudio({storage: h.storage});
   assert.equal(fresh.get('#g-terminalGrowth').value, '2.7');

@@ -1,4 +1,3 @@
-import {guidedAnnualAvailabilityHTML,bindGuidedAnnualAvailability} from './guided-annual-availability.js';
 import {guidedBasesFor} from './guided-bases.js';
 import {displayNumber,precisionInputAttributes,readPrecisionInput,bindPrecisionInputs,setPrecisionInput} from './number-display.js';
 import {bindGuidedMessages} from './guided-localization.js';
@@ -79,7 +78,7 @@ function publishDamodaranDetails(){
   if(activeField)host.querySelector(`[data-dm-field="${activeField}"]`)?.focus({preventScroll:true});
  }
 }
-// Stable growth set in Year-by-year for the same company replaces this draft's value.
+// Retain the last shared stable-growth edit for this company.
 onSharedTerminalGrowth('guided',({ticker,value})=>{
  if(!draft||company?.ticker!==ticker||draft.assumptions.terminalGrowth===value)return;
  draft.assumptions.terminalGrowth=value;markDraftEdited(draft,'terminalGrowth');
@@ -160,16 +159,16 @@ function baseCasePanel(){
  return `<div class="base-case-control">${normalizationBanner()}${(c.economicChecks?.negativeFCFFYears||[]).length>=5?`<p class="base-case-warning">${esc(c.displayLabel||'Research case')}: negative FCFF in ${c.economicChecks.negativeFCFFYears.length} of 10 forecast years. This simple model does not model the funding needed to sustain that cash burn.</p>`:c.economicChecks?.terminalValueShareOfOperatingEV>.75?`<p class="base-case-warning">Research case: terminal value supplies ${pc(c.economicChecks.terminalValueShareOfOperatingEV)} of operating value, so the mature-growth and return assumptions have an outsized effect.</p>`:''}<div class="base-case-bar"><span id="base-case-state">${esc(status)}</span><button id="load-base-case" class="quiet">Reload earlier Guided inputs</button>${undoBaseCases.has(key())?'<button id="undo-base-case" class="text-button">Undo load</button>':''}</div><p id="base-case-action-status" role="status" class="micro"></p><details id="base-case-panel" class="base-case-panel"><summary><span>Earlier Guided inputs · ${esc(company.ticker)}</span><small>Legacy scalar case & sources</small></summary><p>${esc(c.summary)}</p><p class="micro">Dated ${esc(c.asOf||baseCases.asOf)}. These are analyst judgments, not reported facts, fitted probabilities or investment advice. Loading replaces the model assumptions, stated starting-profit normalization and any named company-specific operating profile. Your notes and quote are retained.</p>${c.normalization?.normalizationDelta?`<div class="base-normalization"><b>Starting operating-profit adjustment: ${esc(formatEvidenceValue(c.normalization.normalizationDelta,snapshot.currency+' millions'))}m ${esc(snapshot.currency)}</b><p>${esc(c.normalization.adjustmentReason)}</p><a href="${esc(safeURL(c.normalization.adjustmentSource))}" target="_blank" rel="noopener">Adjustment source ↗</a></div>`:''}<div class="base-case-comparison">${Object.entries(researchLabels).map(([k,label])=>`<article class="base-case-driver"><div class="base-case-driver-top"><span>${label}</span><strong>${esc(formatEvidenceValue(c.assumptions[k],researchUnit(k)))}${['otherAssets','otherClaims'].includes(k)?'m':''}</strong></div><small class="base-case-current">Current: ${esc(formatEvidenceValue(draft.assumptions[k],researchUnit(k)))}${['otherAssets','otherClaims'].includes(k)?'m':''}</small>${c.rationale?.[k]?`<p>${esc(c.rationale[k])}</p>`:''}</article>`).join('')}</div>${c.reportedAnchors?.length?`<h3>Reported reference points</h3><ul>${c.reportedAnchors.map(a=>`<li>${esc(a.text||`${a.periodEnd}: revenue ${num(a.revenue)}m ${a.currency}; reported operating margin ${pc(a.operatingMargin)}.`)}</li>`).join('')}</ul>`:''}${c.economicChecks?`<h3>What the research case implies</h3><p>Year 10 revenue: ${num(c.economicChecks.revenueMultiple10Years,1)}× the starting level. Negative FCFF: ${(c.economicChecks.negativeFCFFYears||[]).length} of 10 years. ${Number.isFinite(c.economicChecks.terminalValueShareOfOperatingEV)?`Terminal value supplies ${pc(c.economicChecks.terminalValueShareOfOperatingEV)} of operating value.`:'Terminal-value share is not meaningful when operating value is nonpositive.'} These are computed consequences of the proposed assumptions.</p>`:''}${c.bridgePolicy?`<h3>Claims and model limits</h3><p>${esc(typeof c.bridgePolicy==='string'?c.bridgePolicy:c.bridgePolicy.note||'Claims remain unreviewed.')}</p>`:''}${Array.isArray(c.modelLimits)?`<ul>${c.modelLimits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:typeof c.modelLimits==='string'?`<p>${esc(c.modelLimits)}</p>`:''}${c.uncertainties?.length?`<h3>What could change this case</h3><ul>${c.uncertainties.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${sources.length?`<ul class="base-case-sources">${sources.map(s=>`<li><a href="${esc(safeURL(s.url||s.sourceUrl||s.href))}" target="_blank" rel="noopener">${esc(s.title||s.label||s.id||'Primary source')} ↗</a></li>`).join('')}</ul>`:''}<a class="base-case-ledger" href="./data/company-base-cases.json" target="_blank" rel="noopener">Complete case and source ledger ↗</a></details></div>`;
 }
 function bindBaseCase(){
- const loadEarlierGuided=()=>{
+ const loadGuidedResearch=includeAnnualDetail=>{
   const prior=structuredClone(draft);
-  draft=loadResearchedBaseCase(draft,company,raw,baseCases);
-  delete draft.taxPath;
-  delete draft.damodaran;
+  // Clear your own tax path and model settings first; the research may bring its own.
+  const {taxPath,damodaran,...cleared}=draft;
+  draft=loadResearchedBaseCase(cleared,company,raw,baseCases,{includeAnnualDetail});
   undoBaseCases.set(key(),prior);undoOperatingPaths.delete(key());inputUndo.delete(key());activeEdit=null;
   store();render();
  };
- const complete=$('#use-research');if(complete)complete.onclick=()=>{try{if(hasMatchingGuidedPreset()){loadEarlierGuided();$('#complete-research-status').textContent='Research assumptions loaded. You can undo this change.';return;}throw Error('No researched case is available for this company yet. Your Guided draft is unchanged.');}catch(error){$('#complete-research-status').textContent=error.message;}};
- const load=$('#load-base-case');if(load)load.onclick=()=>{try{loadEarlierGuided();$('#base-case-panel').open=true;$('#base-case-action-status').textContent='Research assumptions loaded. You can undo this change.';}catch(e){$('#base-case-action-status').textContent=e.message}};
+ const complete=$('#use-research');if(complete)complete.onclick=()=>{try{if(hasMatchingGuidedPreset()){loadGuidedResearch(true);$('#complete-research-status').textContent='Research assumptions loaded. You can undo this change.';return;}throw Error('No researched case is available for this company yet. Your Guided draft is unchanged.');}catch(error){$('#complete-research-status').textContent=error.message;}};
+ const load=$('#load-base-case');if(load)load.onclick=()=>{try{loadGuidedResearch(false);$('#base-case-panel').open=true;$('#base-case-action-status').textContent='Research assumptions loaded. You can undo this change.';}catch(e){$('#base-case-action-status').textContent=e.message}};
  const undo=$('#undo-base-case');if(undo)undo.onclick=()=>{const previous=undoBaseCases.get(key());if(!previous)return;draft=structuredClone(previous);inputUndo.delete(key());activeEdit=null;undoBaseCases.delete(key());store();render();$('#base-case-panel').open=true;$('#base-case-action-status').textContent='Your previous draft has been restored.';};
 }
 const evidenceAssumption=k=>k==='normalizationDelta'?draft.normalizationDelta:draft.assumptions[k];
@@ -732,8 +731,7 @@ function renderResults(edit=false,refreshSimulation=true){
   if(visual)visual.innerHTML='<p class="error">Correct the highlighted inputs to see the operating path.</p>';
   const held=typeof releaseSimulation.withhold==='function';releaseSimulation.withhold?.(e.message);releaseSimulation();releaseSimulation=()=>{};
   if(simulationTimer!==null){clearTimeout(simulationTimer);simulationTimer=null;}
-  results.innerHTML=`<div class="valuation-unavailable"><span class="eyebrow">MODEL NEEDS EVIDENCE</span><h2>Value withheld.</h2>${e.guardrails?damodaranGuardrailsHTML(e.guardrails,null):`<p>${esc(e.message)}</p>`}${currentClaimsEvidence(snapshot).map(x=>`<p class="claim-source"><a href="${esc(safeURL(x.sourceUrl))}" target="_blank" rel="noopener">${esc(x.sourceSection)} · original filing ↗</a></p>`).join('')}${guidedAnnualAvailabilityHTML(company.ticker)}</div>`;
-  bindGuidedAnnualAvailability(app,company.ticker);
+  results.innerHTML=`<div class="valuation-unavailable"><span class="eyebrow">MODEL NEEDS EVIDENCE</span><h2>Value withheld.</h2>${e.guardrails?damodaranGuardrailsHTML(e.guardrails,null):`<p>${esc(e.message)}</p>`}${currentClaimsEvidence(snapshot).map(x=>`<p class="claim-source"><a href="${esc(safeURL(x.sourceUrl))}" target="_blank" rel="noopener">${esc(x.sourceSection)} · original filing ↗</a></p>`).join('')}</div>`;
   if(!held)$('#simulation-lab').innerHTML='';
   for(const id of ['guided-reverse-dcf','guided-sensitivity-heatmap','forecast-detail'])if($('#'+id))$('#'+id).innerHTML='';
   updateGuidedQuote(context?.config.referenceQuote,null);prepareFlowTables(app);return;

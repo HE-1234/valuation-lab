@@ -9,9 +9,18 @@ registerCatalog('research-page-attributes',{en:Object.fromEntries(attributeEntri
 const attributeKeys=new Map(attributeEntries.map(([en],i)=>[en,'research-page-attributes.label'+i]));
 const base=new URL('./locales/',import.meta.url);
 registerCatalog('research-page-ui',{
- en:{originals:'Original source quotations are retained in English. The interface and authored research analysis are translated.',partial:'Simplified Chinese translation of this page is incomplete. Untranslated authored research remains in English. Switch to English to read the complete original.',unavailable:'The translation could not load. The original English research remains available.'},
- 'zh-Hans':{originals:'原始来源引文保留英文；介面与研究分析提供简体中文译文。',partial:'本页的简体中文翻译尚未完成，未翻译的研究内容仍以英文呈现。可切换 English 查看完整英文原文。',unavailable:'翻译目前无法载入，仍可阅读原始英文研究内容。'}
+ en:{guidedBack:'← Back to Guided valuation',originals:'Original source quotations are retained in English. The interface and authored research analysis are translated.',partial:'Simplified Chinese translation of this page is incomplete. Untranslated authored research remains in English. Switch to English to read the complete original.',unavailable:'The translation could not load. The original English research remains available.'},
+ 'zh-Hans':{guidedBack:'← 返回引导估值',originals:'原始来源引文保留英文；介面与研究分析提供简体中文译文。',partial:'本页的简体中文翻译尚未完成，未翻译的研究内容仍以英文呈现。可切换 English 查看完整英文原文。',unavailable:'翻译目前无法载入，仍可阅读原始英文研究内容。'}
 });
+// Generated reports retain their original markup.
+for(const link of document.querySelectorAll('a[href="../#renewed"]')){
+ link.setAttribute('href','../#current');
+ const label=link.querySelector('[data-i18n]');
+ if(label){
+  label.setAttribute('data-i18n','research-page-ui.guidedBack');
+  bindText(label,'research-page-ui.guidedBack');
+ }
+}
 let partial=false,failed=false,originalQuotations=0;
 try {
  const [en,zh,coverage]=await Promise.all(['research-pages.en.json','research-pages.zh-Hans.json','research-pages-coverage.json'].map(async name=>{
