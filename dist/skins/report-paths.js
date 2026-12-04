@@ -22,7 +22,9 @@ const COPY = {
     yours: 'Years you set', drag: 'Drag a bar to set that year. Click a later year to set it too.',
     click: 'Click any year to set each year up to it yourself.', set: 'Set', year: 'Year {n}',
     group: 'Yearly path. Bars for years you set are adjustable.', jump: 'Go to the slider above',
-    inRisk: 'Set in Risk →', jumpRisk: 'Open the Risk step at this assumption'
+    inRisk: 'Set in Risk →', jumpRisk: 'Open the Risk step at this assumption',
+    taxTitle: 'Tax rate path', taxToday: 'Today · latest effective tax rate', marginal: 'Marginal',
+    taxHint: 'Holds the latest effective rate, then moves to the marginal rate you set. Tax losses carried forward lower taxable income, not this rate.'
   },
   'zh-Hans': {
     starts: '起点', settles: '终点', slider: '上方滑杆',
@@ -33,7 +35,9 @@ const COPY = {
     yours: '你设定的年度', drag: '拖动长条即可设定该年度；点按后面的年度也可一并设定。',
     click: '点按任一年度，即可逐年设定至该年度。', set: '设定', year: '第 {n} 年',
     group: '逐年路径。你设定的年度长条可以调整。', jump: '前往上方滑杆',
-    inRisk: '于风险页设定 →', jumpRisk: '前往风险步骤中的这项假设'
+    inRisk: '于风险页设定 →', jumpRisk: '前往风险步骤中的这项假设',
+    taxTitle: '税率路径', taxToday: '目前 · 最近有效税率', marginal: '边际',
+    taxHint: '先维持最近的有效税率，再逐步移向你设定的边际税率。可结转的税务亏损抵减的是应税所得，而非此税率。'
   }
 };
 const copy = (key, vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, v), (COPY[getLocale?.()] || COPY.en)[key]);
@@ -94,6 +98,25 @@ const KINDS = {
     fromInput: v => v,
     step: (fine) => fine ? .01 : .05,
     limits: [.05, 100]
+  },
+  // Read-only: Guided has no yearly tax inputs. Shows the effective-to-marginal fade.
+  tax: {
+    ...percent,
+    section: '.tax-path-controls',
+    scope: '#editor-group-3',
+    headline: '#g-tax',
+    settleIsSlider: true,
+    fromStart: true,
+    maxSet: 0,
+    minTop: .05,
+    endLabel: 'marginal',
+    title: 'taxTitle',
+    hint: 'taxHint',
+    yearly: () => false,
+    field: () => null,
+    place: (section, el) => section.append(el),
+    step: (fine) => fine ? .001 : .005,
+    limits: [0, 1]
   }
 };
 
@@ -148,6 +171,12 @@ function build(section, kind) {
   </div>
   <div class="rx-path-plot" role="group"><div class="rx-pp-mature" aria-hidden="true"><span></span></div><div class="rx-pp-cols"></div></div>
   <p class="rx-path-hint"></p>`;
+  if (kind.title) {
+    const title = document.createElement('h3');
+    title.className = 'rx-path-title';
+    title.id = `${kind.name}-path-title`;
+    el.prepend(title);
+  }
   const state = {el, kind, section, span: 10, domain: [0, 1], drag: null, key: ''};
   charts.set(section, state);
   const plot = el.querySelector('.rx-path-plot');
@@ -339,7 +368,7 @@ function paint(section) {
   // Past the forecast the path is at its settled, terminal-consistent value.
   const series = Array.from({length: span}, (_, i) => values[i] ?? mature);
   if (!state.drag) {
-    const all = [...series, mature, ...(kind.name === 'margin' && finite(start) ? [start] : [])];
+    const all = [...series, mature, ...((kind.name === 'margin' || kind.fromStart) && finite(start) ? [start] : [])];
     const lo = Math.min(0, ...all), hi = Math.max(...all, kind.minTop);
     state.domain = [lo, hi + (hi - lo) * .14];
   }
@@ -347,8 +376,10 @@ function paint(section) {
 
   // End cards: identical layout in both tabs.
   const startCard = el.querySelector('.is-start'), settleCard = el.querySelector('.is-settle');
-  const startValue = kind.name === 'margin' ? start : values[0];
-  const startNote = {margin: 'today', capital: 'year1', growth: 'growthStart'}[kind.name];
+  const fromStart = kind.name === 'margin' || kind.fromStart;
+  const startValue = fromStart ? start : values[0];
+  const startNote = {margin: 'today', capital: 'year1', growth: 'growthStart', tax: 'taxToday'}[kind.name];
+  if (kind.title) text(el.querySelector('.rx-path-title'), copy(kind.title));
   text(startCard.querySelector('.rx-pe-k'), copy('starts'));
   text(startCard.querySelector('b'), finite(startValue) ? kind.label(startValue) : '—');
   text(startCard.querySelector('small'), copy(startNote));
@@ -414,7 +445,7 @@ function paint(section) {
   text(line.querySelector('span'), `${copy(kind.endLabel)} ${kind.label(mature)}`);
   set(el.querySelector('.rx-path-plot'), 'aria-label', copy('group'));
   el.classList.toggle('is-yearly', yearly);
-  text(el.querySelector('.rx-path-hint'), copy(yearly ? 'drag' : 'click'));
+  text(el.querySelector('.rx-path-hint'), copy(kind.hint || (yearly ? 'drag' : 'click')));
 }
 
 function paintAll() { for (const kind of Object.values(KINDS)) for (const s of document.querySelectorAll(`${kind.scope} ${kind.section}`)) paint(s); }
