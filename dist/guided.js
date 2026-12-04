@@ -66,7 +66,25 @@ function modelContext(candidate=draft){
  return guidedDamodaranContext(company,raw,candidate,{referenceTables,historyAnnualRows:historyData?.companies?.[company.ticker]?.annual||[]});
 }
 function valueGuided(candidate=draft){return calculateGuidedDamodaran(modelContext(candidate),candidate);}
+function refreshWaccFade(){
+ const panel=$('#guided-wacc-fade'),input=$('#g-wacc-terminal'),summary=$('#guided-wacc-fade-summary');
+ if(!panel)return;
+ const {context,value}=damodaranState;
+ const wacc=context?.config.wacc,schedule=value?.waccSchedule;
+ panel.hidden=wacc?.mode!=='scalar-override'||!Number.isFinite(wacc.waccTerminal);
+ if(panel.hidden)return;
+ const terminal=schedule?.waccTerminal??wacc.waccTerminal,initial=schedule?.wacc1??wacc.wacc1;
+ const maturity=schedule?.maturityYear??wacc.maturityYear??context.config.horizonYears;
+ const fadeStart=schedule?.fadeStartYear??wacc.fadeStartYear;
+ const year=fadeStart===maturity?maturity+1:maturity;
+ const text=Math.abs(terminal-initial)>1e-12&&year<=context.config.horizonYears
+  ?localizedText('guided.waccFadeSummary',{rate:num(terminal*100,2)+'%',year}):'';
+ if(summary.dataset.message!==text){summary.dataset.message=text;summary.innerHTML=text;}
+ summary.hidden=!text;
+ if(input!==document.activeElement)setPrecisionInput(input,wacc.waccTerminal,100);
+}
 function publishDamodaranDetails(){
+ refreshWaccFade();
  for(const host of app.querySelectorAll('[data-guided-damodaran-editor]')){
   const focused=host.contains(document.activeElement)?document.activeElement:null;
   if(focused?.tagName==='INPUT'&&['number','text'].includes(focused.type))continue;
@@ -105,6 +123,7 @@ function guidedDamodaranChange(path,value){
   let target=next;
   for(const field of fields.slice(0,-1))target=target[field]??={};
   if(value===null)delete target[fields.at(-1)];else target[fields.at(-1)]=value;
+  if(path==='wacc.waccTerminal'&&value===null)delete target.researchFade;
   draft.damodaran=next;
  }
  markDraftEdited(draft,'damodaran:'+path);store();renderResults(true);
@@ -181,6 +200,12 @@ function field(k,label,help,scale=100,unit='%',min=0,max=100,step=.5){
  const assumption=k==='otherAssets'||k==='otherClaims'?guidedAdditionalAmount(draft,k):draft.assumptions[k];
  const value=Number.isFinite(assumption)?Math.round(assumption*scale*1e6)/1e6:'';
  const helpText=help.startsWith('guided.')?localizedText(help):esc(help);
+ const waccFade=k==='wacc'?`<section id="guided-wacc-fade" hidden>
+  <p id="guided-wacc-fade-summary" class="driver-help"></p>
+  <div class="driver-top"><label for="g-wacc-terminal">${localizedText('guided.waccMature')}</label>
+  <div class="driver-number"><input id="g-wacc-terminal" type="number" inputmode="decimal" step="any" min="0" max="100" aria-describedby="guided-wacc-fade-summary" ${precisionInputAttributes(null,100)}><span>%</span></div></div>
+  <button id="guided-wacc-fade-off" class="text-button" type="button">${localizedText('guided.waccFadeOff')}</button>
+ </section>`:'';
  const capitalReturn=k==='salesCapital'?`<section class="economic-insight" aria-labelledby="guided-marginal-roic-label" aria-describedby="guided-marginal-roic-method">
   <strong id="guided-marginal-roic-label">${localizedText('damodaran.impliedMarginalRoic')}</strong><br>
   <small id="guided-marginal-roic-method">${localizedText('damodaran.impliedMarginalRoicMethod')}</small>
@@ -189,7 +214,7 @@ function field(k,label,help,scale=100,unit='%',min=0,max=100,step=.5){
  // Currency amounts can exceed the generic USD-sized slider range (for example TWD).
  if(unit==='m'&&Number.isFinite(value))max=Math.max(max,Math.ceil(value/step)*step);
  const unitDescription=unit==='%'?'Percent':unit==='×'?'Times':unit==='m'?`${snapshot.currency} millions`:unit;
- return `<article class="driver-card${unit==='m'?' driver-card--amount':''}"><div class="driver-top"><label for="g-${k}">${label}<span class="assumption-tag">Your assumption</span></label><div class="driver-number"><input id="g-${k}" type="number" inputmode="decimal" data-assumption="${k}" data-scale="${scale}" ${precisionInputAttributes(assumption,scale)} step="any" aria-describedby="g-hint-${k}"><span>${unit}</span></div></div><input class="driver-range" type="range" data-slider="${k}" data-scale="${scale}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${esc(label)}" aria-describedby="g-hint-${k}"><p class="driver-help" id="g-hint-${k}"><span class="sr-only">${esc(unitDescription)}. </span>${k==='targetMargin'?`<span data-visible-help="targetMargin">${helpText}</span>`:helpText}</p>${capitalReturn}${FORMULA_FIELDS.includes(k)?`<div class="field-formula">${formulaToggleHTML(k)}${formulaBoxHTML(k)}</div>`:''}<div class="field-evidence-actions"><button type="button" class="text-button" data-evidence="why-${k}">Why this assumption?</button><button type="button" class="text-button" data-evidence="history-${k}">View history</button></div><div hidden><div data-evidence-source="history-${k}">${historyPanel(k)}</div><div data-evidence-source="why-${k}">${researchRationale(k)||`<p>${helpText}</p><p>This is your editable forward-looking judgment. No researched value is available for this exact field.</p>`}</div></div></article>`;
+ return `<article class="driver-card${unit==='m'?' driver-card--amount':''}"><div class="driver-top"><label for="g-${k}">${label}<span class="assumption-tag">Your assumption</span></label><div class="driver-number"><input id="g-${k}" type="number" inputmode="decimal" data-assumption="${k}" data-scale="${scale}" ${precisionInputAttributes(assumption,scale)} step="any" aria-describedby="g-hint-${k}"><span>${unit}</span></div></div><input class="driver-range" type="range" data-slider="${k}" data-scale="${scale}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${esc(label)}" aria-describedby="g-hint-${k}"><p class="driver-help" id="g-hint-${k}"><span class="sr-only">${esc(unitDescription)}. </span>${k==='targetMargin'?`<span data-visible-help="targetMargin">${helpText}</span>`:helpText}</p>${waccFade}${capitalReturn}${FORMULA_FIELDS.includes(k)?`<div class="field-formula">${formulaToggleHTML(k)}${formulaBoxHTML(k)}</div>`:''}<div class="field-evidence-actions"><button type="button" class="text-button" data-evidence="why-${k}">Why this assumption?</button><button type="button" class="text-button" data-evidence="history-${k}">View history</button></div><div hidden><div data-evidence-source="history-${k}">${historyPanel(k)}</div><div data-evidence-source="why-${k}">${researchRationale(k)||`<p>${helpText}</p><p>This is your editable forward-looking judgment. No researched value is available for this exact field.</p>`}</div></div></article>`;
 }
 function note(k,label,placeholder='What evidence supports this? What would change your mind?'){return `<details class="research-note"><summary>${label} <span>Optional note</span></summary><label class="sr-only" for="note-${k}">${label}</label><textarea id="note-${k}" data-note="${k}" placeholder="${esc(placeholder)}">${esc(draft.notes[k]||'')}</textarea></details>`}
 function sourceEvidence(){
@@ -481,6 +506,17 @@ function setMobileView(view){mobileView=view;const shell=app.querySelector('.scr
 function setWorkspaceView(view){if(!['inputs','result','simulation','tables'].includes(view))return;const changed=currentView!==view;if(changed)cancelMotion(app);evidencePanel?.close({restoreFocus:false,restorePosition:false});currentView=view;workspaceViews.set(key(),view);const shell=app.querySelector('.screen-workspace');shell.dataset.view=view;for(const name of ['inputs','result','simulation','tables']){$('#guided-pane-'+name).hidden=name!==view;const b=$('#guided-view-'+name);b.setAttribute('aria-selected',String(name===view));b.setAttribute('tabindex',name===view?'0':'-1');}if(changed)enterPanel($('#guided-pane-'+view));refreshDamodaranCompanions();}
 
 function bindEditor(){
+ const waccTerminal=$('#g-wacc-terminal');
+ waccTerminal.onchange=()=>{
+  if(waccTerminal.validity?.valid===false)return waccTerminal.reportValidity();
+  const rate=readPrecisionInput(waccTerminal,100);
+  guidedDamodaranChange('wacc.waccTerminal',Number.isFinite(rate)?rate:null);
+ };
+ $('#guided-wacc-fade-off').onclick=()=>{
+  activeEdit=null;
+  guidedDamodaranChange('wacc.waccTerminal',null);
+  $('#g-wacc').focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-step]').forEach(b=>{b.onclick=()=>go(+b.dataset.step);b.onkeydown=e=>{const index=groups.findIndex(g=>g.id===draft.step);let next;if(e.key==='ArrowRight')next=(index+1)%groups.length;else if(e.key==='ArrowLeft')next=(index+groups.length-1)%groups.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=groups.length-1;else return;e.preventDefault();go(groups[next].id);$('#group-'+groups[next].id)?.focus({preventScroll:true})}});
  app.querySelectorAll('[data-assumption]').forEach(el=>{el.addEventListener('focus',()=>selectHistory(el.dataset.assumption));});
  app.querySelectorAll('[data-slider]').forEach(el=>{el.addEventListener('focus',()=>selectHistory(el.dataset.slider));});

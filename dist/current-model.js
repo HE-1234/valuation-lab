@@ -104,12 +104,23 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
  const hasPeers = (settings.wacc?.segments?.length ?? company.damodaranMeta?.segmentWeights?.length ?? 0) > 0
   || !!(settings.wacc?.sector ?? company.damodaranMeta?.sector);
  const mode = settings.wacc?.mode ?? (hasDebtInputs && hasEquityInputs && hasPeers ? 'bottom-up' : 'scalar-override');
+ const {researchFade, ...waccSettings} = settings.wacc ?? {};
+ const inheritedWacc = {};
+ // The research curve belongs to the scalar case. Bottom-up rates and timing
+ // come from the worksheet, including when an analyst switches between modes.
+ if (mode === 'scalar-override' && researchFade) {
+  const maturity = Math.min(horizonYears, researchFade.maturityYear);
+  inheritedWacc.waccTerminal = researchFade.waccTerminal;
+  inheritedWacc.maturityYear = maturity;
+  inheritedWacc.fadeStartYear = Math.min(researchFade.fadeStartYear, (waccSettings.maturityYear ?? maturity) - 1);
+ }
  const provenance = draft.assumptionProvenance;
  const inheritedAnnualGrowth = provenance?.annualDetail === true &&
   a.terminalGrowth === provenance.initialAssumptions?.terminalGrowth && !provenance.editedKeys?.includes('terminalGrowth');
  const terminalGrowth = inheritedAnnualGrowth ? defaultDamodaranGrowth({currency},referenceTables,a.terminalGrowth) : a.terminalGrowth;
  const terminal = { growth: terminalGrowth, margin: a.targetMargin, roic: a.terminalROIC, ...settings.terminal };
- const provisionalRoic = terminal.moatMode === 'durable-moat' ? terminal.roic : settings.wacc?.waccTerminal ?? a.wacc;
+ const scalarTerminalWacc = mode === 'scalar-override' ? waccSettings.waccTerminal ?? inheritedWacc.waccTerminal : undefined;
+ const provisionalRoic = terminal.moatMode === 'durable-moat' ? terminal.roic : scalarTerminalWacc ?? a.wacc;
  const terminalTax = terminal.taxRate ?? settings.operating?.marginalTax ?? a.tax;
  const terminalMarginAfterTax = terminal.margin * (1 - terminalTax);
  const lag = settings.operating?.reinvestmentLag ?? 0;
@@ -171,7 +182,7 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
   const amounts = draft.capitalPath.yearlyReinvestment;
   operating.directReinvestment = Array.from({length:horizonYears}, (_, i) => amounts[i] ?? null);
  }
- const wacc = {wacc1:a.wacc,marginalTaxRate:operating.marginalTax, ...settings.wacc, mode};
+ const wacc = {wacc1:a.wacc,marginalTaxRate:operating.marginalTax, ...inheritedWacc, ...waccSettings, mode};
  const otherAssets = guidedAdditionalAmount(draft,'otherAssets');
  const otherClaims = guidedAdditionalAmount(draft,'otherClaims');
  if (![otherAssets,otherClaims].every(number => Number.isFinite(number) && number >= 0)) {

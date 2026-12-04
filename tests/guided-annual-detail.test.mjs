@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fetchReviewedAnnualCases} from '../dist/annual-company-library.js';
 import {
- draftFor, guidedDamodaranContext, loadResearchedBaseCase, markDraftEdited, researchCaseFor, safeDraft,
+ draftFor, guidedDamodaranContext, independentGrowthProfile, loadResearchedBaseCase, markDraftEdited, researchCaseFor, safeDraft,
 } from '../dist/current-model.js';
 import {marginPathIssues, marginAtYear} from '../dist/margin-path.js';
 import {taxPathIssues} from '../dist/tax-path.js';
 import {capitalPathIssues} from '../dist/capital-efficiency.js';
 import {resolveDriverPath} from '../dist/damodaran-fcff.js';
+import {computeWaccSchedule} from '../dist/damodaran-wacc.js';
 import translations from '../dist/locales/guided-case-pairs.js';
+import {startStudio} from './v7-runtime-harness.mjs';
 
 const readDist = async path => JSON.parse(await readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8'));
 const [library, universe, renewed, increments] = await Promise.all([
@@ -24,6 +26,7 @@ const load = (c, raw, cases = library, options) => loadResearchedBaseCase(
 );
 const saved = draft => JSON.parse(JSON.stringify(draft));
 const translationsByEnglish = new Map(translations);
+const fadeStarts = {AMAT:5,ASML:6,CAMT:1,CRDO:5,KLAC:5,LRCX:5,MRVL:1,NVMI:1,ONTO:1};
 
 test('converted base cases retain full-year source inputs and exact reason translations', () => {
  const converted = new Map();
@@ -60,9 +63,25 @@ test('converted base cases retain full-year source inputs and exact reason trans
   assert.deepEqual(marginPathIssues({...d.marginPath, startMargin:0, terminalMargin:d.assumptions.targetMargin}), []);
   assert.deepEqual(taxPathIssues(d.taxPath,d.assumptions.tax), []);
   assert.deepEqual(capitalPathIssues(d.capitalPath), []);
-  assert.match(d.rationale.wacc, /first full year's WACC/);
+  const start = fadeStarts[c.ticker];
+  const {wacc: wacc1,years} = d.assumptions;
+  assert.doesNotMatch(d.rationale.wacc, /throughout/);
+  if (start === undefined) {
+   assert.equal(d.wacc,undefined,c.ticker);
+   assert.ok(c.annual.every(row=>Math.abs(row.wacc-wacc1)<1e-12),c.ticker);
+   assert.ok(Math.abs(c.terminal.wacc-wacc1)<1e-12,c.ticker);
+  } else {
+   assert.deepEqual(d.wacc,{waccTerminal:c.terminal.wacc,fadeStartYear:start,maturityYear:10},c.ticker);
+   const schedule = computeWaccSchedule({mode:'scalar-override',wacc1,riskFreeRate:.03,...d.wacc},{currency:c.currency},years);
+   const maxDeviation = Math.max(...c.annual.map((row,i)=>Math.abs(row.wacc-schedule.annualWacc[i])));
+   const expectedDeviation = c.ticker==='ASML' ? .0025 : 0;
+   assert.ok(Math.abs(maxDeviation-expectedDeviation)<1e-12,c.ticker);
+   assert.match(d.rationale.wacc,/^Guided starts at .+ and fades to the mature rate of .+ by year 10\./);
+   assert.match(translationsByEnglish.get(d.rationale.wacc),/到第 10 年/);
+  }
   for (const reason of Object.values(d.rationale)) assert.match(translationsByEnglish.get(reason) ?? '', /[\p{Script=Han}]/u, c.ticker);
  }
+ assert.ok(translations.every(([reason])=>!reason.startsWith("Guided uses the first full year's WACC")));
 });
 
 test('exact snapshot loads annual paths through the Guided context and survives a saved round trip', () => {
@@ -135,6 +154,114 @@ test('malformed detail is discarded while the exact scalar case stays usable', (
   assert.equal(draft.taxPath,undefined);
   assert.equal(draft.assumptionProvenance.annualDetail,undefined);
  }
+});
+
+test('only the malformed WACC block is discarded from otherwise valid annual detail', () => {
+ const c = companyFor('KLAC');
+ const entry = library.companies.KLAC;
+ const raw = rawFor(c,entry.snapshotId);
+ const {wacc,...otherDetails} = entry.annualDetail;
+ const invalidBlocks = [
+  null,[],{},.08,
+  {...wacc,waccTerminal:String(wacc.waccTerminal)},
+  {...wacc,waccTerminal:Infinity},
+  {...wacc,waccTerminal:entry.annualDetail.assumptions.terminalGrowth},
+  {...wacc,waccTerminal:1.01},
+  {...wacc,fadeStartYear:0},
+  {...wacc,fadeStartYear:1.5},
+  {...wacc,maturityYear:wacc.fadeStartYear},
+  {...wacc,maturityYear:entry.annualDetail.assumptions.years+1},
+  {...wacc,maturityYear:'10'},
+  {...wacc,mode:'bottom-up'},
+ ];
+ for (const block of invalidBlocks) {
+  const badEntry = {...entry,annualDetail:{...entry.annualDetail,wacc:block}};
+  const bad = {...library,companies:{KLAC:badEntry}};
+  assert.deepEqual(researchCaseFor(bad,c,raw).annualDetail,otherDetails);
+  const draft = load(c,raw,bad);
+  assert.equal(draft.assumptionProvenance.annualDetail,true);
+  assert.deepEqual(draft.capitalPath,otherDetails.capitalPath);
+  assert.deepEqual(draft.damodaran.wacc,{mode:'scalar-override'});
+  assert.equal(guidedDamodaranContext(c,raw,draft).config.wacc.waccTerminal,undefined);
+ }
+});
+
+test('research WACC fade survives restore, stays in scalar mode and clears on scalar reload', () => {
+ const c = companyFor('KLAC'),entry = library.companies.KLAC,raw = rawFor(c,entry.snapshotId);
+ const {wacc,...olderDetail} = entry.annualDetail;
+ const older = {...library,version:'2026-12-03.2',companies:{KLAC:{...entry,annualDetail:olderDetail}}};
+ const draft = safeDraft(saved(load(c,raw,older)),c,raw,{baseCases:library});
+ assert.equal(draft.assumptionProvenance.userEdited,false);
+ assert.deepEqual(draft.damodaran.wacc.researchFade,wacc);
+ const restored = safeDraft(saved(draft),c,raw,{baseCases:library});
+ assert.equal(restored.assumptionProvenance.userEdited,false);
+ assert.deepEqual(restored.damodaran.wacc,draft.damodaran.wacc);
+ const config = guidedDamodaranContext(c,raw,restored).config;
+ assert.deepEqual(config.wacc,{wacc1:entry.annualDetail.assumptions.wacc,marginalTaxRate:config.operating.marginalTax,
+  ...wacc,mode:'scalar-override'});
+
+ const shorter = saved(draft);
+ shorter.operatingProfile = independentGrowthProfile(shorter,{
+  explicitYears:4,subsequentGrowth:shorter.operatingProfile.subsequentGrowth.slice(0,3),
+ });
+ shorter.assumptions.years = 4;
+ const shorterWacc = guidedDamodaranContext(c,raw,shorter).config.wacc;
+ assert.equal(shorterWacc.maturityYear,4);
+ assert.equal(shorterWacc.fadeStartYear,3);
+
+ const bottomUp = saved(draft);
+ Object.assign(bottomUp.damodaran.wacc,{mode:'bottom-up',fadeStartYear:2,matureBeta:.9});
+ const bottomUpConfig = guidedDamodaranContext(c,raw,bottomUp).config.wacc;
+ delete bottomUp.damodaran.wacc.researchFade;
+ assert.deepEqual(bottomUpConfig,guidedDamodaranContext(c,raw,bottomUp).config.wacc);
+
+ for (const edit of [
+  d => { d.assumptions.wacc += .01; },
+  d => { d.damodaran.wacc.waccTerminal = .09; },
+  d => { delete d.damodaran.wacc.researchFade; },
+ ]) {
+  const edited = saved(draft);
+  edit(edited);
+  assert.equal(safeDraft(edited,c,raw,{baseCases:library}).assumptionProvenance.userEdited,true);
+ }
+
+ const reloaded = loadResearchedBaseCase(draft,c,raw,library,{includeAnnualDetail:false});
+ const restoredScalar = safeDraft(saved(reloaded),c,raw,{baseCases:library});
+ assert.equal(restoredScalar.assumptionProvenance.annualDetail,undefined);
+ assert.equal(restoredScalar.assumptionProvenance.userEdited,false);
+ assert.equal(restoredScalar.damodaran?.wacc,undefined);
+ assert.equal(guidedDamodaranContext(c,raw,restoredScalar).config.wacc.waccTerminal,undefined);
+});
+
+test('Guided Risk shows and edits a mature WACC and allows turning the fade off', async () => {
+ const h = await startStudio();
+ const entry = library.companies.KLAC;
+ h.app.chooseCompany('KLAC',entry.snapshotId);
+ h.step(5);
+ const panel = h.get('#guided-wacc-fade'),summary = h.get('#guided-wacc-fade-summary');
+ assert.equal(panel.hidden,false);
+ assert.equal(summary.textContent,'Fades to 8.83% by year 10');
+ assert.equal(h.get('#g-wacc-terminal').value,'8.83');
+ assert.equal(h.state('KLAC').assumptionProvenance.userEdited,false);
+
+ h.input('#g-wacc','10.75');
+ assert.equal(h.state('KLAC').assumptionProvenance.userEdited,true);
+ assert.equal(summary.textContent,'Fades to 8.83% by year 10');
+ h.change('#g-wacc-terminal','9.25');
+ assert.equal(h.state('KLAC').damodaran.wacc.waccTerminal,.0925);
+ assert.ok(h.state('KLAC').assumptionProvenance.editedKeys.includes('damodaran:wacc.waccTerminal'));
+ assert.equal(summary.textContent,'Fades to 9.25% by year 10');
+
+ h.get('#guided-wacc-fade-off').click();
+ assert.equal(panel.hidden,true);
+ assert.equal(h.state('KLAC').damodaran.wacc.waccTerminal,undefined);
+ assert.equal(h.state('KLAC').damodaran.wacc.researchFade,undefined);
+ assert.equal(h.state('KLAC').assumptions.wacc,.1075);
+
+ h.get('#use-research').click();
+ assert.equal(h.get('#guided-wacc-fade').hidden,false);
+ h.get('#load-base-case').click();
+ assert.equal(h.get('#guided-wacc-fade').hidden,true);
 });
 
 test('saved scalar drafts upgrade when annual research arrives and explicit choices persist', () => {

@@ -29,8 +29,15 @@ const inRange=(x,min,max)=>finite(x)&&x>=min&&x<=max;
 const dateOnly=x=>validDate(x)&&x.length===10;
 const annualSetYears=15;
 
+function validAnnualWacc(wacc,assumptions){
+ return onlyKeys(wacc,['waccTerminal','fadeStartYear','maturityYear'])&&
+  inRange(wacc.waccTerminal,0,1)&&wacc.waccTerminal>assumptions.terminalGrowth&&
+  Number.isInteger(wacc.fadeStartYear)&&Number.isInteger(wacc.maturityYear)&&
+  wacc.fadeStartYear>=1&&wacc.fadeStartYear<wacc.maturityYear&&wacc.maturityYear<=assumptions.years;
+}
+
 function validAnnualDetail(d,company,library){
- if(!onlyKeys(d,['snapshotId','asOf','basis','assumptions','rationale',...annualPaths])||
+ if(!onlyKeys(d,['snapshotId','asOf','basis','assumptions','rationale','wacc',...annualPaths])||
   !text(d.snapshotId)||!d.snapshotId.startsWith(company.ticker+'-')||!dateOnly(d.asOf)||d.asOf>library.asOf)return false;
  const {basis,assumptions:a,rationale,operatingProfile:p,marginPath:m,taxPath:t,capitalPath:i}=d;
  if(!onlyKeys(basis,['periodEnd','mode','label','currency','revenue'])||!['ttm','annual-reference','research-anchor'].includes(basis.mode)||
@@ -72,8 +79,12 @@ function verifiedCase(library,company,c){
  const normalization=normalizationOf(c.normalization);
  if(!finite(normalization.normalizationDelta)||typeof normalization.adjustmentReason!=='string'||typeof normalization.adjustmentSource!=='string')return null;
  if(normalization.normalizationDelta!==0&&(!text(normalization.adjustmentReason)||!http(normalization.adjustmentSource)))return null;
- const {annualDetail,...scalar}=c;
- return clone({...scalar,...(validAnnualDetail(annualDetail,company,library)?{annualDetail}:{}),classification:text(c.classification)?c.classification:library.classification||'Dated educational research assumptions',assumptions:cleanAssumptions(c.assumptions),normalization,version:text(library.version)?library.version:`schema-${library.schemaVersion}:${library.asOf}`,sourcePath:BASE_CASE_PATH,sources:c.sourceIds.map(id=>({id,...library.sources[id]}))});
+ const {annualDetail,...scalar}=c,detail={};
+ if(validAnnualDetail(annualDetail,company,library)){
+  const {wacc,...annualPathsAndInputs}=annualDetail;
+  detail.annualDetail=validAnnualWacc(wacc,annualDetail.assumptions)?annualDetail:annualPathsAndInputs;
+ }
+ return clone({...scalar,...detail,classification:text(c.classification)?c.classification:library.classification||'Dated educational research assumptions',assumptions:cleanAssumptions(c.assumptions),normalization,version:text(library.version)?library.version:`schema-${library.schemaVersion}:${library.asOf}`,sourcePath:BASE_CASE_PATH,sources:c.sourceIds.map(id=>({id,...library.sources[id]}))});
 }
 // Researched amounts the filing bridge does not itemize (e.g. a settlement reserve).
 // Only these inherited extras reach the bridge; other inherited balances stay zero.
@@ -244,7 +255,8 @@ export function loadResearchedBaseCase(draft,company,raw,library,{selection='exp
    for(const path of annualPaths)next[path]=clone(detail[path]);
    Object.assign(next.damodaran,{
     growth:{mode:detail.assumptions.years<=annualSetYears?'full-explicit':'custom-then-fade'},
-    wacc:{mode:'scalar-override'},terminal:{moatMode:'durable-moat'},
+    wacc:{mode:'scalar-override',...(detail.wacc?{researchFade:clone(detail.wacc)}:{})},
+    terminal:{moatMode:'durable-moat'},
    });
   }
   if(!Object.keys(next.damodaran).length)delete next.damodaran;

@@ -45,16 +45,16 @@ function loadAtAnchor(company, entry, detail, annual) {
  return {raw:synthetic, basis:'Proxy', draft};
 }
 
-function annualValue(annual, guided, flat) {
+function annualValue(annual, guided, guidedSchedule) {
  const {snapshot, config, options} = guided;
  const {growth, margin, taxRate, directReinvestment, salesCapital, ...operating} = config.operating;
  const d = researchDraftFor(annual);
  const terminal = {moatMode:'durable-moat', roic:d.terminal.roic};
- if (flat) d.annual.forEach(row => { row.wacc = config.wacc.wacc1; });
+ if (guidedSchedule) d.annual.forEach((row, i) => { row.wacc = guidedSchedule.annualWacc[i]; });
  d.damodaran = {
   cleanup:config.cleanup, bridge:config.bridge, nol0:config.nol0,
   referenceQuote:config.referenceQuote, operating,
-  wacc:{...config.wacc, waccTerminal:flat ? config.wacc.wacc1 : d.terminal.wacc},
+  wacc:{...config.wacc, waccTerminal:guidedSchedule?.waccTerminal ?? d.terminal.wacc},
   terminal,
  };
  setResearchDamodaranContext(d, {snapshot, ...options, terminalGrowthDefault:d.terminal.growth});
@@ -80,25 +80,25 @@ for (const company of universe.companies) {
   // A current listing quote is unnecessary on a synthetic operating anchor.
   const modelCompany = basis === 'Proxy' ? {...company, referenceQuote:null} : company;
   const guided = guidedDamodaranContext(modelCompany, raw, draft, modelOptions);
-  const unmodified = calculateGuidedDamodaran(guided, draft);
+  let valuation = calculateGuidedDamodaran(guided, draft);
   let comparisonBasis = basis;
-  let value = unmodified.perShare;
-  if (value === null && basis === 'Filed') {
-   const bridge = unmodified.damodaran.equityBridge;
-   const bookDebt = unmodified.damodaran.cleanBase.bookDebtExLeases ?? raw.debt;
+  if (valuation.perShare === null && basis === 'Filed') {
+   const bridge = valuation.damodaran.equityBridge;
+   const bookDebt = valuation.damodaran.cleanBase.bookDebtExLeases ?? raw.debt;
    withholdings.push(`${company.ticker} (${bridge.warnings.join(', ')})`);
    if (!Number.isFinite(bookDebt)) throw new Error(`${company.ticker}: no disclosed book-debt comparison proxy`);
    guided.config.wacc.marketDebtOverride = bookDebt;
    comparisonBasis = 'Book';
-   value = calculateGuidedDamodaran(guided, draft).perShare;
+   valuation = calculateGuidedDamodaran(guided, draft);
   }
-  const yby = annualValue(annual, guided, false);
-  const flat = annualValue(annual, guided, true);
-  if (![value, yby, flat].every(Number.isFinite)) throw new Error(`${company.ticker}: per-share comparison unavailable`);
+  const value = valuation.perShare;
+  const yby = annualValue(annual, guided);
+  const ybyWithGuidedWacc = annualValue(annual, guided, valuation.damodaran.waccSchedule);
+  if (![value, yby, ybyWithGuidedWacc].every(Number.isFinite)) throw new Error(`${company.ticker}: per-share comparison unavailable`);
   results.push({
    ticker:company.ticker, currency:detail.basis.currency, basis:comparisonBasis, value, yby,
-   gap:percent(value, yby), wacc:percent(flat, yby),
-   residual:yby === 0 ? null : (value - flat) / Math.abs(yby),
+   gap:percent(value, yby), wacc:percent(ybyWithGuidedWacc, yby),
+   residual:yby === 0 ? null : (value - ybyWithGuidedWacc) / Math.abs(yby),
   });
  }
 }
@@ -112,5 +112,5 @@ for (const row of results.sort((a,b) => a.ticker.localeCompare(b.ticker))) {
 console.log('\nFiled = common Guided filing bridge. Book = same filing with disclosed book debt as an explicit comparison proxy.');
 console.log('Proxy = annual operating anchor, no net financial claims, divided by latest filed ordinary shares.');
 console.log('Both models share the baseline, bridge, applicable currency growth cap and whole-year schedule. Partial periods and legacy allocation policies are excluded.');
-console.log('WACC effect = revalue the annual model with year-one WACC in every year and the terminal value. Residual = (Guided − flat-WACC annual) / annual.');
+console.log('WACC effect = change in the Year-by-year value when replayed with Guided’s fitted annual and terminal WACC. Residual = remaining gap on that same WACC path.');
 if (withholdings.length) console.log(`Guided withheld per share before the book-debt proxy for ${withholdings.join('; ')}.`);

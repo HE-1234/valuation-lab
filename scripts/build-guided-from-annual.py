@@ -22,6 +22,7 @@ LOCALE = DIST / "locales/guided-case-pairs.js"
 RATIONALE = ROOT / "scripts/guided-annual-rationale.json"
 RATIONALE_KEYS = ("growth", "targetMargin", "tax", "salesCapital", "wacc", "terminal")
 MAX_SET_YEARS = 15
+WACC_TOLERANCE = 1e-12
 
 
 def read(path):
@@ -82,6 +83,30 @@ def operating_basis(case, company):
     return f"{case['ticker']}-ANNUAL-RESEARCH-{period_end or origin}", period_end, "research-anchor"
 
 
+def fit_wacc_fade(rates, terminal_wacc):
+    """Fit the largest annual error first, then total squared error."""
+    if not all(type(rate) in (int, float) and math.isfinite(rate) and 0 < rate <= 1
+               for rate in [*rates, terminal_wacc]):
+        raise ValueError("Annual and terminal WACC must be finite rates from 0 to 100%")
+    first = rates[0]
+    flat_error = max(abs(rate - first) for rate in [*rates, terminal_wacc])
+    if flat_error <= WACC_TOLERANCE:
+        return None, flat_error
+
+    best = None
+    for maturity in range(2, len(rates) + 1):
+        for start in range(1, maturity):
+            ramp = [first + (terminal_wacc - first) * (year - start) / (maturity - start)
+                    for year in range(start + 1, maturity)]
+            fitted = [first] * start + ramp + [terminal_wacc] * (len(rates) - maturity + 1)
+            errors = [abs(actual - estimate) for actual, estimate in zip(rates, fitted, strict=True)]
+            score = (max(errors), sum(error**2 for error in errors), start, maturity)
+            if best is None or score < best:
+                best = score
+    error, _, start, maturity = best
+    return {"waccTerminal": terminal_wacc, "fadeStartYear": start, "maturityYear": maturity}, error
+
+
 def convert(case, as_of, company, reasons, pairs):
     source_rows = case["annual"]
     if len(source_rows) != case["forecastHorizonYears"] or any(
@@ -105,14 +130,30 @@ def convert(case, as_of, company, reasons, pairs):
         terminal["operatingMargin"] * (1 - terminal["taxRate"]) * (1 + terminal["growth"])
     )
     wacc = selected[0]["wacc"]
+    wacc_fade, wacc_error = fit_wacc_fade([row["wacc"] for row in rows], terminal["wacc"])
+    if terminal["wacc"] <= terminal["growth"]:
+        raise ValueError(f"{case['ticker']}: terminal WACC must exceed terminal growth")
     fade_year = max(count, len(selected) + 1)
 
     rationale = {}
     for key, pair in zip(RATIONALE_KEYS, reasons, strict=True):
         english, chinese = pair
         if key == "wacc":
-            english = f"Guided uses the first full year's WACC of {wacc*100:.8g}% throughout. {english}"
-            chinese = f"引导式估值全程采用首个完整预测年度的资本成本 {wacc*100:.8g}%。{chinese}"
+            # Drop pairs written by earlier formats of this sentence before adding the current one.
+            for stale in (f"Guided uses the first full year's WACC of {wacc*100:.8g}% throughout. {english}",
+                          f"Guided uses a WACC of {wacc*100:.8g}%. {english}"):
+                pairs.pop(stale, None)
+            if wacc_fade is not None:
+                pairs.pop(f"Guided starts at {wacc*100:.8g}% WACC and fades to the mature rate of {wacc_fade['waccTerminal']*100:.8g}% by year {wacc_fade['maturityYear']}. {english}", None)
+            pct = lambda rate: f"{rate*100:.2f}%"
+            if wacc_fade is None:
+                english = f"Guided uses a WACC of {pct(wacc)}. {english}"
+                chinese = f"引导式估值采用 {pct(wacc)} 的加权平均资本成本。{chinese}"
+            else:
+                year = wacc_fade["maturityYear"]
+                mature = pct(wacc_fade["waccTerminal"])
+                english = f"Guided starts at {pct(wacc)} WACC and fades to the mature rate of {mature} by year {year}. {english}"
+                chinese = f"引导式估值的初始加权平均资本成本为 {pct(wacc)}，到第 {year} 年逐步过渡至成熟期的 {mature}。{chinese}"
         if key == "terminal":
             rationale.update(terminalGrowth=english, terminalROIC=english)
         else:
@@ -137,7 +178,7 @@ def convert(case, as_of, company, reasons, pairs):
     tax = [row["taxRate"] for row in selected]
     if not all(math.isfinite(x) for x in [*growth, *margin, *tax, *investments, *a.values()]):
         raise ValueError(f"{case['ticker']}: nonfinite guided annual inputs")
-    return {
+    detail = {
         "snapshotId": snapshot_id, "asOf": as_of,
         "basis": {"periodEnd": period_end, "mode": mode, "label": anchor["period"],
                   "currency": case["currency"], "revenue": anchor["revenue"]},
@@ -151,6 +192,9 @@ def convert(case, as_of, company, reasons, pairs):
                         "terminalYear": fade_year},
         "rationale": rationale,
     }
+    if wacc_fade is not None:
+        detail["wacc"] = wacc_fade
+    return detail, wacc_error
 
 
 def add_pair(pairs, english, chinese):
@@ -180,14 +224,15 @@ def main():
         if entry is None or ticker not in universe:
             print(f"{ticker}: skipped (no Guided company)")
             continue
-        detail = convert(case, as_of, universe[ticker], reasons[ticker], pairs)
+        detail, wacc_error = convert(case, as_of, universe[ticker], reasons[ticker], pairs)
         by_snapshot = entry.get("bySnapshot", {})
         slots.extend((target, None) for target in [entry, *by_snapshot.values()])
         snapshot_id = detail["snapshotId"]
         target = by_snapshot.get(snapshot_id, entry)
         slots.append((target, detail))
         status = "matched" if target["snapshotId"] == snapshot_id else "retained off-baseline"
-        print(f"{ticker}: {status} ({snapshot_id}, {detail['assumptions']['years']} years)")
+        print(f"{ticker}: {status} ({snapshot_id}, {detail['assumptions']['years']} years); "
+              f"max annual WACC deviation {wacc_error * 10_000:.6f} bp")
 
     if set(reasons) - seen:
         raise ValueError(f"No annual source for rationale: {sorted(set(reasons) - seen)}")
@@ -195,6 +240,7 @@ def main():
         target.pop("annualDetail", None)
         if detail is not None:
             target["annualDetail"] = detail
+    library["version"] = f"{library['asOf']}.4"
     LIBRARY.write_text(json.dumps(library, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
     LOCALE.write_text(prefix + separator + json.dumps(sorted(pairs.items()), ensure_ascii=False, indent=1) + ";\n",
                       encoding="utf-8")

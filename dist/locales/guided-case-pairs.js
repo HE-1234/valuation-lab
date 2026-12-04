@@ -3801,148 +3801,148 @@ export default [
   "增长主要来自在布鲁克菲尔德的另类投资策略中投放更多可收取管理费的资金。2026年9月案例采用合并收入及营业利润，其中包含纳入合并范围的基金业务。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The EUR source uses the October Bund yield and adjusted equity premium and fades the initial WACC to 8%.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。欧元估值参考十月德国国债收益率及调整后的股权风险溢价，初始资本成本逐步降至 8%。"
+  "Guided starts at 10.00% WACC and fades to the mature rate of 8.00% by year 10. The EUR source uses the October Bund yield and adjusted equity premium and fades the initial WACC to 8%.",
+  "引导式估值的初始加权平均资本成本为 10.00%，到第 10 年逐步过渡至成熟期的 8.00%。欧元估值参考十月德国国债收益率及调整后的股权风险溢价，初始资本成本逐步降至 8%。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The annual base WACC is a dated analyst risk input.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。年度基准加权平均资本成本采用分析师在研究当时设定的风险参数。"
+  "Guided starts at 10.94% WACC and fades to the mature rate of 8.83% by year 10. The source combines an adjusted USD risk-free rate, an equity premium and sector beta, with risk fading as the business matures.",
+  "引导式估值的初始加权平均资本成本为 10.94%，到第 10 年逐步过渡至成熟期的 8.83%。原研究结合调整后的美元无风险利率、股权风险溢价及行业贝塔系数，并随业务成熟下调风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The base uses a dated risk assumption for the USD forecast.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。美元基准预测采用研究当时设定的风险假设。"
+  "Guided starts at 10.96% WACC and fades to the mature rate of 9.17% by year 10. The annual source uses USD risk-free, equity premium and sector beta inputs and reduces WACC as the business matures.",
+  "引导式估值的初始加权平均资本成本为 10.96%，到第 10 年逐步过渡至成熟期的 9.17%。年度研究参考美元无风险利率、股权风险溢价和行业贝塔系数，并随着业务成熟下调加权平均资本成本。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The selected base rate reflects the risk of the royalty and silicon forecast.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。选定的基准资本成本反映版税及芯片业务预测风险。"
+  "Guided starts at 10.96% WACC and fades to the mature rate of 9.72% by year 10. The source WACC fades to about 9.72%, based on dated Treasury, ERP, default spread and sector beta inputs.",
+  "引导式估值的初始加权平均资本成本为 10.96%，到第 10 年逐步过渡至成熟期的 9.72%。原研究参考不同日期的美国国债、股权风险溢价、违约利差及行业贝塔系数，资本成本逐步降至约 9.72%。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The source converts a USD risk build into TWD using assumed US and Taiwan inflation rates.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。原研究用假设的美国和台湾通胀率将美元资本成本换算为新台币资本成本。"
+  "Guided starts at 10.97% WACC and fades to the mature rate of 9.24% by year 10. Adjusted USD risk-free, equity premium and sector risk underpin a source schedule that declines as the company matures.",
+  "引导式估值的初始加权平均资本成本为 10.97%，到第 10 年逐步过渡至成熟期的 9.24%。原研究参考调整后的美元无风险利率、股权风险溢价及行业风险，资本成本随公司成熟而下降。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The source rate reflects an assumed 1.1 beta and equity-heavy financing.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。原研究的资本成本反映假设的 1.1 贝塔系数和以股权为主的融资结构。"
+  "Guided starts at 10.97% WACC and fades to the mature rate of 9.51% by year 10. The dated Treasury, ERP and sector beta inputs produce an annual source path that fades to about 9.51%.",
+  "引导式估值的初始加权平均资本成本为 10.97%，到第 10 年逐步过渡至成熟期的 9.51%。原研究采用特定日期的美国国债、股权风险溢价和行业贝塔系数，使资本成本逐步降至约 9.51%。"
  ],
  [
-  "Guided uses the first full year's WACC of 10% throughout. The source uses common USD market inputs and judgments about Meta’s business and funding risks.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10%。原研究结合美元市场参数与对 Meta 业务和融资风险的判断。"
+  "Guided starts at 10.98% WACC and fades to the mature rate of 9.59% by year 10. Treasury, ERP and sector beta inputs underpin a WACC that fades to about 9.59% in the annual source.",
+  "引导式估值的初始加权平均资本成本为 10.98%，到第 10 年逐步过渡至成熟期的 9.59%。原研究参考美国国债、股权风险溢价和行业贝塔系数，资本成本逐步降至约 9.59%。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.25% throughout. The research combines a 1.2 assumed beta with an equity-heavy financing mix and the October Treasury reference.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.25%。研究结合了假设的 1.2 贝塔系数、以股权为主的融资结构和十月美国国债收益率。"
+  "Guided starts at 11.20% WACC and fades to the mature rate of 9.00% by year 10. The annual source fades WACC to 9% as the company matures.",
+  "引导式估值的初始加权平均资本成本为 11.20%，到第 10 年逐步过渡至成熟期的 9.00%。年度研究假设公司成熟后资本成本逐步降至 9%。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.5% throughout. October Treasury rates, the equity risk premium and sector evidence inform the source USD rate.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。十月美国国债利率、股权风险溢价及行业证据是原研究美元资本成本的依据。"
+  "Guided starts at 11.60% WACC and fades to the mature rate of 9.29% by year 10. The annual source uses the October Treasury and ERP inputs with an assumed beta that declines as the business matures.",
+  "引导式估值的初始加权平均资本成本为 11.60%，到第 10 年逐步过渡至成熟期的 9.29%。年度研究参考十月美国国债收益率及股权风险溢价，并假设贝塔系数随业务成熟而下降。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.5% throughout. The October Treasury reference and a judgmental equity premium underpin the dated operating and financing risk estimate.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。十月美国国债收益率和假设的股权风险溢价构成当时对经营及融资风险的估计基础。"
+  "Guided uses a WACC of 10.00%. The annual base WACC is a dated analyst risk input.",
+  "引导式估值采用 10.00% 的加权平均资本成本。年度基准加权平均资本成本采用分析师在研究当时设定的风险参数。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.5% throughout. The nominal USD rate is the dated risk judgment from the reviewed base scenario.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。名义美元资本成本采用所审阅基准情景在研究当时的风险判断。"
+  "Guided uses a WACC of 10.00%. The base uses a dated risk assumption for the USD forecast.",
+  "引导式估值采用 10.00% 的加权平均资本成本。美元基准预测采用研究当时设定的风险假设。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.5% throughout. The source rate is a nominal TWD assumption for foundry operating and capital risk.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.5%。原研究采用以新台币计的名义资本成本，反映晶圆代工经营和资本风险。"
+  "Guided uses a WACC of 10.00%. The selected base rate reflects the risk of the royalty and silicon forecast.",
+  "引导式估值采用 10.00% 的加权平均资本成本。选定的基准资本成本反映版税及芯片业务预测风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.942395% throughout. The source combines an adjusted USD risk-free rate, an equity premium and sector beta, with risk fading as the business matures.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.942395%。原研究结合调整后的美元无风险利率、股权风险溢价及行业贝塔系数，并随业务成熟下调风险。"
+  "Guided uses a WACC of 10.00%. The source converts a USD risk build into TWD using assumed US and Taiwan inflation rates.",
+  "引导式估值采用 10.00% 的加权平均资本成本。原研究用假设的美国和台湾通胀率将美元资本成本换算为新台币资本成本。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.962445% throughout. The annual source uses USD risk-free, equity premium and sector beta inputs and reduces WACC as the business matures.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.962445%。年度研究参考美元无风险利率、股权风险溢价和行业贝塔系数，并随着业务成熟下调加权平均资本成本。"
+  "Guided uses a WACC of 10.00%. The source rate reflects an assumed 1.1 beta and equity-heavy financing.",
+  "引导式估值采用 10.00% 的加权平均资本成本。原研究的资本成本反映假设的 1.1 贝塔系数和以股权为主的融资结构。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.962986% throughout. The source WACC fades to about 9.72%, based on dated Treasury, ERP, default spread and sector beta inputs.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.962986%。原研究参考不同日期的美国国债、股权风险溢价、违约利差及行业贝塔系数，资本成本逐步降至约 9.72%。"
+  "Guided uses a WACC of 10.00%. The source uses common USD market inputs and judgments about Meta’s business and funding risks.",
+  "引导式估值采用 10.00% 的加权平均资本成本。原研究结合美元市场参数与对 Meta 业务和融资风险的判断。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.966095% throughout. The dated Treasury, ERP and sector beta inputs produce an annual source path that fades to about 9.51%.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.966095%。原研究采用特定日期的美国国债、股权风险溢价和行业贝塔系数，使资本成本逐步降至约 9.51%。"
+  "Guided uses a WACC of 10.25%. The research combines a 1.2 assumed beta with an equity-heavy financing mix and the October Treasury reference.",
+  "引导式估值采用 10.25% 的加权平均资本成本。研究结合了假设的 1.2 贝塔系数、以股权为主的融资结构和十月美国国债收益率。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.973327% throughout. Adjusted USD risk-free, equity premium and sector risk underpin a source schedule that declines as the company matures.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.973327%。原研究参考调整后的美元无风险利率、股权风险溢价及行业风险，资本成本随公司成熟而下降。"
+  "Guided uses a WACC of 10.50%. October Treasury rates, the equity risk premium and sector evidence inform the source USD rate.",
+  "引导式估值采用 10.50% 的加权平均资本成本。十月美国国债利率、股权风险溢价及行业证据是原研究美元资本成本的依据。"
  ],
  [
-  "Guided uses the first full year's WACC of 10.977537% throughout. Treasury, ERP and sector beta inputs underpin a WACC that fades to about 9.59% in the annual source.",
-  "引导式估值全程采用首个完整预测年度的资本成本 10.977537%。原研究参考美国国债、股权风险溢价和行业贝塔系数，资本成本逐步降至约 9.59%。"
+  "Guided uses a WACC of 10.50%. The October Treasury reference and a judgmental equity premium underpin the dated operating and financing risk estimate.",
+  "引导式估值采用 10.50% 的加权平均资本成本。十月美国国债收益率和假设的股权风险溢价构成当时对经营及融资风险的估计基础。"
  ],
  [
-  "Guided uses the first full year's WACC of 11% throughout. Customer concentration, contingent financing and cyclicality inform the selected rate.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11%。客户集中、或有融资和周期性是选定资本成本的依据。"
+  "Guided uses a WACC of 10.50%. The nominal USD rate is the dated risk judgment from the reviewed base scenario.",
+  "引导式估值采用 10.50% 的加权平均资本成本。名义美元资本成本采用所审阅基准情景在研究当时的风险判断。"
  ],
  [
-  "Guided uses the first full year's WACC of 11% throughout. The rate reflects an October Treasury reference and assumed beta, equity premium and cost of debt for a cyclical memory business.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11%。资本成本基于十月美国国债收益率及对周期性存储业务的贝塔系数、股权风险溢价和债务成本假设。"
+  "Guided uses a WACC of 10.50%. The source rate is a nominal TWD assumption for foundry operating and capital risk.",
+  "引导式估值采用 10.50% 的加权平均资本成本。原研究采用以新台币计的名义资本成本，反映晶圆代工经营和资本风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 11% throughout. The research starts from the October Treasury yield and an assumed equity risk premium, with a premium for company risk.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11%。原研究以十月美国国债收益率及假设的股权风险溢价为基础，并考虑公司风险。"
+  "Guided uses a WACC of 11.00%. Customer concentration, contingent financing and cyclicality inform the selected rate.",
+  "引导式估值采用 11.00% 的加权平均资本成本。客户集中、或有融资和周期性是选定资本成本的依据。"
  ],
  [
-  "Guided uses the first full year's WACC of 11% throughout. The source selects a nominal USD rate for the risk of the base licensing and royalty path.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11%。原研究的名义美元资本成本反映基准授权和版税路径的风险。"
+  "Guided uses a WACC of 11.00%. The rate reflects an October Treasury reference and assumed beta, equity premium and cost of debt for a cyclical memory business.",
+  "引导式估值采用 11.00% 的加权平均资本成本。资本成本基于十月美国国债收益率及对周期性存储业务的贝塔系数、股权风险溢价和债务成本假设。"
  ],
  [
-  "Guided uses the first full year's WACC of 11.195361% throughout. The annual source fades WACC to 9% as the company matures.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11.195361%。年度研究假设公司成熟后资本成本逐步降至 9%。"
+  "Guided uses a WACC of 11.00%. The research starts from the October Treasury yield and an assumed equity risk premium, with a premium for company risk.",
+  "引导式估值采用 11.00% 的加权平均资本成本。原研究以十月美国国债收益率及假设的股权风险溢价为基础，并考虑公司风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 11.5% throughout. The estimate draws on October Treasury yields and the research equity premium to reflect operating and financing risks.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11.5%。该估计参考十月美国国债收益率及研究采用的股权风险溢价，反映经营与融资风险。"
+  "Guided uses a WACC of 11.00%. The source selects a nominal USD rate for the risk of the base licensing and royalty path.",
+  "引导式估值采用 11.00% 的加权平均资本成本。原研究的名义美元资本成本反映基准授权和版税路径的风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 11.5% throughout. The selected USD rate reflects the risks of the company’s customer and operating mix.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11.5%。选定的美元资本成本反映公司客户组合和业务组合的风险。"
+  "Guided uses a WACC of 11.50%. The estimate draws on October Treasury yields and the research equity premium to reflect operating and financing risks.",
+  "引导式估值采用 11.50% 的加权平均资本成本。该估计参考十月美国国债收益率及研究采用的股权风险溢价，反映经营与融资风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 11.6% throughout. The annual source uses the October Treasury and ERP inputs with an assumed beta that declines as the business matures.",
-  "引导式估值全程采用首个完整预测年度的资本成本 11.6%。年度研究参考十月美国国债收益率及股权风险溢价，并假设贝塔系数随业务成熟而下降。"
+  "Guided uses a WACC of 11.50%. The selected USD rate reflects the risks of the company’s customer and operating mix.",
+  "引导式估值采用 11.50% 的加权平均资本成本。选定的美元资本成本反映公司客户组合和业务组合的风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 12% throughout. The annual base rate reflects risk in pricing, capital commitments and cyclical cash flows.",
-  "引导式估值全程采用首个完整预测年度的资本成本 12%。年度基准资本成本反映定价、资本承诺及周期性现金流风险。"
+  "Guided uses a WACC of 12.00%. The annual base rate reflects risk in pricing, capital commitments and cyclical cash flows.",
+  "引导式估值采用 12.00% 的加权平均资本成本。年度基准资本成本反映定价、资本承诺及周期性现金流风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 12% throughout. The selected rate reflects cyclical demand, execution risk and uncertainty over the future business mix.",
-  "引导式估值全程采用首个完整预测年度的资本成本 12%。选定的资本成本反映需求周期性、执行风险以及未来业务组合的不确定性。"
+  "Guided uses a WACC of 12.00%. The selected rate reflects cyclical demand, execution risk and uncertainty over the future business mix.",
+  "引导式估值采用 12.00% 的加权平均资本成本。选定的资本成本反映需求周期性、执行风险以及未来业务组合的不确定性。"
  ],
  [
-  "Guided uses the first full year's WACC of 12% throughout. The source’s nominal USD rate reflects the base deployment and execution scenario.",
-  "引导式估值全程采用首个完整预测年度的资本成本 12%。原研究的名义美元资本成本反映基准部署和执行情景。"
+  "Guided uses a WACC of 12.00%. The source’s nominal USD rate reflects the base deployment and execution scenario.",
+  "引导式估值采用 12.00% 的加权平均资本成本。原研究的名义美元资本成本反映基准部署和执行情景。"
  ],
  [
-  "Guided uses the first full year's WACC of 13.5% throughout. Financing needs, customer concentration and capacity execution risk inform the selected rate.",
-  "引导式估值全程采用首个完整预测年度的资本成本 13.5%。融资需求、客户集中度及产能执行风险是选定资本成本的依据。"
+  "Guided uses a WACC of 13.50%. Financing needs, customer concentration and capacity execution risk inform the selected rate.",
+  "引导式估值采用 13.50% 的加权平均资本成本。融资需求、客户集中度及产能执行风险是选定资本成本的依据。"
  ],
  [
-  "Guided uses the first full year's WACC of 15.5% throughout. The selected rate reflects competitive and financing risk in the cloud buildout.",
-  "引导式估值全程采用首个完整预测年度的资本成本 15.5%。选定的资本成本反映云基础设施扩张面临的竞争和融资风险。"
+  "Guided uses a WACC of 15.50%. The selected rate reflects competitive and financing risk in the cloud buildout.",
+  "引导式估值采用 15.50% 的加权平均资本成本。选定的资本成本反映云基础设施扩张面临的竞争和融资风险。"
  ],
  [
-  "Guided uses the first full year's WACC of 8% throughout. The source rate reflects the base franchise and restaurant economics.",
-  "引导式估值全程采用首个完整预测年度的资本成本 8%。原研究的资本成本反映基准情景下加盟及餐厅业务的经济特征。"
+  "Guided uses a WACC of 8.00%. The source rate reflects the base franchise and restaurant economics.",
+  "引导式估值采用 8.00% 的加权平均资本成本。原研究的资本成本反映基准情景下加盟及餐厅业务的经济特征。"
  ],
  [
-  "Guided uses the first full year's WACC of 9% throughout. The research used the October Treasury yield and assumed equity premium, beta and debt weight.",
-  "引导式估值全程采用首个完整预测年度的资本成本 9%。研究采用十月美国国债收益率及假设的股权风险溢价、贝塔系数和债务权重。"
+  "Guided uses a WACC of 9.00%. The research used the October Treasury yield and assumed equity premium, beta and debt weight.",
+  "引导式估值采用 9.00% 的加权平均资本成本。研究采用十月美国国债收益率及假设的股权风险溢价、贝塔系数和债务权重。"
  ],
  [
-  "Guided uses the first full year's WACC of 9% throughout. The source base uses a dated nominal USD operating risk assumption.",
-  "引导式估值全程采用首个完整预测年度的资本成本 9%。基准情景采用原研究在特定日期设定的美元名义经营风险假设。"
+  "Guided uses a WACC of 9.00%. The source base uses a dated nominal USD operating risk assumption.",
+  "引导式估值采用 9.00% 的加权平均资本成本。基准情景采用原研究在特定日期设定的美元名义经营风险假设。"
  ],
  [
-  "Guided uses the first full year's WACC of 9.5% throughout. The base rate is the source’s nominal USD assumption for the operating path.",
-  "引导式估值全程采用首个完整预测年度的资本成本 9.5%。基准资本成本为原研究对该经营路径采用的美元名义假设。"
+  "Guided uses a WACC of 9.50%. The base rate is the source’s nominal USD assumption for the operating path.",
+  "引导式估值采用 9.50% 的加权平均资本成本。基准资本成本为原研究对该经营路径采用的美元名义假设。"
  ],
  [
-  "Guided uses the first full year's WACC of 9.5% throughout. The source rate uses the Treasury and equity-premium assumptions with a 5% debt weight.",
-  "引导式估值全程采用首个完整预测年度的资本成本 9.5%。原研究的资本成本基于美国国债收益率、假设的股权风险溢价和 5% 的债务权重。"
+  "Guided uses a WACC of 9.50%. The source rate uses the Treasury and equity-premium assumptions with a 5% debt weight.",
+  "引导式估值采用 9.50% 的加权平均资本成本。原研究的资本成本基于美国国债收益率、假设的股权风险溢价和 5% 的债务权重。"
  ],
  [
   "Guided’s equity bridge already accounts for mapped debt and leases, convertibles, minority interests and employee awards.",
