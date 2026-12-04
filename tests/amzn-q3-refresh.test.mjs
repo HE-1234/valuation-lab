@@ -84,7 +84,11 @@ test('Amazon retained June and annual cases preserve their own inputs and saved 
  const annual = company.snapshots.find(row => row.id === 'AMZN-CURRENT-2025-12-31');
  near(researchCaseFor(baseCases, company, annual).assumptions.otherAssets, 65359);
  near(researchCaseFor(baseCases, company, june).assumptions.otherAssets, 224895);
- assert.equal(researchCaseFor(baseCases, company, raw), null);
+ assert.equal(researchCaseFor(baseCases, company, raw, { allowEarlier: false }), null);
+ const provisional = researchCaseFor(baseCases, company, raw);
+ assert.equal(provisional.fallback, true);
+ assert.equal(provisional.researchBasis.sameBaseline, true, 'the September case predates its filing, so it loads as provisional');
+ assert.equal(provisional.assumptions.otherAssets, 0, 'the September bridge itemizes holdings; no carried June balance');
 });
 
 test('Amazon deterministic simulation uses the current bridge and adds filed cross-holdings once', () => {

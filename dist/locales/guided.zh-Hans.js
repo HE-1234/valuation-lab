@@ -1180,5 +1180,12 @@ export default {
   "reviewedBridgeAction": "检查股权输入",
   "officialQuarter": "当前基准采用 {filed} 提交的 10-Q。下方可查看先前的业绩公告。",
   "pathTimingSummary": "增长于第 {growth} 年趋稳。利润率于第 {margin} 年达到目标，资本效率于第 {capital} 年趋于成熟。",
-  "dataCoverage": "{count} 家公司 · 注明日期的来源"
+  "dataCoverage": "{count} 家公司 · 注明日期的来源",
+  "researchBasisStale": "基于 {period} 财务数据的研究 · 已载入更新的财务数据 · 研究待更新",
+  "researchBasisProvisional": "初步研究 · 撰写于本次申报公开之前 · {date}",
+  "researchBasisEdited": "你的修改 · 基于 {period} 财务数据的研究",
+  "whyResearchValue": "研究值 {research}",
+  "whyResearchVsYours": "研究值 {research} · 你的值 {yours}",
+  "whyResearchBasisStale": "基于 {period} 财务数据研究，日期 {date}。已载入更新的财务数据，此研究尚未更新。你的输入仍可编辑。",
+  "whyBridgeAlreadyCounts": "股权桥已计入申报文件中的现金与证券、债务与租赁、少数股东权益、优先股、可转债及员工期权。请只输入这些之外的项目。"
 };

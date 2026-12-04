@@ -1181,5 +1181,12 @@ export default {
   "reviewedBridgeAction": "Review equity inputs",
   "officialQuarter": "The current baseline uses the 10-Q filed {filed}. The earlier earnings release is available below.",
   "pathTimingSummary": "Growth reaches its stable rate in year {growth}. Margin matures in year {margin} and capital efficiency matures in year {capital}.",
-  "dataCoverage": "{count} companies · dated sources"
+  "dataCoverage": "{count} companies · dated sources",
+  "researchBasisStale": "Research on {period} financials · newer financials loaded · refresh pending",
+  "researchBasisProvisional": "Provisional research · written before this filing was available · {date}",
+  "researchBasisEdited": "Your edits · based on research on {period} financials",
+  "whyResearchValue": "Research {research}",
+  "whyResearchVsYours": "Research {research} · Yours {yours}",
+  "whyResearchBasisStale": "Researched on {period} financials, dated {date}. Newer financials are loaded; this research has not been refreshed yet. Your input stays editable.",
+  "whyBridgeAlreadyCounts": "The equity bridge already counts cash and securities, debt and leases, minority interests, preferred stock, convertibles and employee options from the filing. Enter only items beyond those."
 };

@@ -104,26 +104,15 @@ test('complete presets: absent preset data is disclosed and saved operating work
  const h=await startResearchWorkspace({presetsMissing:true});assert.ok(h.get('.research-big-value'));assert.match(h.get('#research-preset-context').textContent,/Complete preset unavailable/);assert.equal(h.get('[data-research-action="use-research"]'),null);assert.throws(()=>h.useResearch('AAPL'));
 });
 
-test('complete presets: Guided explicitly loads selected complete Annual case without changing Guided inputs',async()=>{
- const calls=[],h=await startStudio({annualWorkspace:{useResearch:(...args)=>calls.push(args)}});h.change('#current-company','GOOG');h.input('#g-growth','23');const before=h.state('GOOG');
- h.get('#use-research').click();assert.deepEqual(calls,[['GOOG',{originPage:'current'}]]);assert.deepEqual(h.state('GOOG'),before);
- assert.match(h.get('.guided-research-preset').textContent,/opens Year-by-year/);
- assert.equal(h.get('#load-base-case'),null);
- assert.match(h.get('.base-case-fallback').textContent,/no researched case is available for this exact baseline/);
- h.change('#current-snapshot','GOOG-CURRENT-2025-12-31');
- assert.match(h.get('#load-base-case').textContent,/earlier Guided inputs/);
- h.change('#current-company','RDDT');
- assert.match(h.get('#guided-load-scope').textContent,/Opens Year-by-year/);
- const reddit=h.state('RDDT');h.get('#use-research').click();
- assert.deepEqual(calls.at(-1),['RDDT',{originPage:'current'}]);
- assert.deepEqual(h.state('RDDT'),reddit);
-});
-
-test('complete presets: real Guided-to-Annual handoff and Undo preserve both models across company selection',async()=>{
- const storage=new Map(),annual=await startResearchWorkspace({storage});annual.select('GOOG');annual.input(annual.field('annual','revenue',0),'712345');const oldAnnual=annual.getState().draft;annual.select('AAPL');
- const guided=await startStudio({storage,annualWorkspace:{useResearch:annual.useResearch}});guided.change('#current-company','GOOG');guided.input('#g-growth','22');const oldGuided=structuredClone(guided.state('GOOG'));
- guided.get('#use-research').click();assert.equal(annual.getState().company.ticker,'GOOG');assert.equal(annual.getState().draft.forecastHorizonYears,20);assert.equal(annual.navigations.at(-1),'renewed');assert.deepEqual(guided.state('GOOG'),oldGuided);
- annual.action('undo');assert.deepEqual(withoutTime(annual.getState().draft),withoutTime(oldAnnual));assert.equal(annual.navigations.at(-1),'current');assert.deepEqual(guided.state('GOOG'),oldGuided);
+test('complete presets: Use research loads researched assumptions into Guided and never hands off to Year-by-year',async()=>{
+ const calls=[],h=await startStudio({annualWorkspace:{useResearch:(...args)=>calls.push(args)}});
+ for(const ticker of ['GOOG','RDDT']){
+  h.change('#current-company',ticker);h.input('#g-growth','23');
+  assert.match(h.get('#guided-load-scope').textContent,/Loads Guided assumptions/);
+  h.get('#use-research').click();
+  const state=h.state(ticker);assert.equal(state.assumptionProvenance.kind,'researched-base-case',ticker);assert.notEqual(state.assumptions.growth,.23,ticker);
+ }
+ assert.deepEqual(calls,[],'Guided no longer opens the Year-by-year workspace');
 });
 
 test('complete presets: all fourteen deterministic baselines match Monte Carlo, signed values and bridge gates remain',()=>{

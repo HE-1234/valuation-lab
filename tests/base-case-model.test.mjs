@@ -26,10 +26,29 @@ test('base cases: each lookup and draft gets an independent copy',()=>{
 });
 test('base cases: missing, mismatched, imported, malformed, unsourced or future evidence falls back honestly',()=>{
  const invalid=[null,{}, {...baseCases,schemaVersion:2}];
- for(const mutate of [c=>c.snapshotId='another-baseline',c=>c.assumptions.years=20,c=>c.assumptions.growth=NaN,c=>c.assumptions.wacc=c.assumptions.terminalGrowth,c=>c.rationale.growth='',c=>c.sourceIds=['missing'],c=>c.normalization={normalizationDelta:50},c=>c.asOf='2026-01-01']){const lib=copy(baseCases);mutate(lib.companies.AAPL);invalid.push(lib);}
+ for(const mutate of [c=>c.snapshotId='another-baseline',c=>c.assumptions.years=20,c=>c.assumptions.growth=NaN,c=>c.assumptions.wacc=c.assumptions.terminalGrowth,c=>c.rationale.growth='',c=>c.sourceIds=['missing'],c=>c.normalization={normalizationDelta:50}]){const lib=copy(baseCases);mutate(lib.companies.AAPL);invalid.push(lib);}
  const badSource=copy(baseCases);badSource.sources.filing.publishedAt='2027-01-01';invalid.push(badSource);
  for(const lib of invalid){assert.equal(researchCaseFor(lib,company,raw),null);const d=draftFor(company,raw,{baseCases:lib});assert.deepEqual(d.assumptions,defaults);assert.equal(d.assumptionProvenance.kind,'generic-default');}
- for(const [c,r]of [[{...company,researchImported:true},raw],[company,{...raw,researchImported:true}],[company,{...raw,id:'AAPL-OTHER'}]]){assert.equal(researchCaseFor(baseCases,c,r),null);assert.equal(draftFor(c,r,{baseCases}).assumptionProvenance.kind,'generic-default');}
+ for(const [c,r]of [[{...company,researchImported:true},raw],[company,{...raw,researchImported:true}],[company,{...raw,id:'AAPL-OTHER',periodEnd:undefined}]]){assert.equal(researchCaseFor(baseCases,c,r),null);assert.equal(draftFor(c,r,{baseCases}).assumptionProvenance.kind,'generic-default');}
+});
+
+test('base cases: research written before its own filing was available loads as provisional, without dated balances',()=>{
+ const lib=copy(baseCases);lib.companies.AAPL.asOf='2026-07-20';lib.sources.filing.publishedAt='2026-07-15';lib.companies.AAPL.assumptions={...assumptions,otherAssets:500,otherClaims:40};
+ assert.equal(researchCaseFor(lib,company,raw,{allowEarlier:false}),null);
+ const c=researchCaseFor(lib,company,raw);assert.equal(c.fallback,true);assert.equal(c.researchBasis.sameBaseline,true);assert.equal(c.assumptions.otherAssets,0);assert.equal(c.assumptions.otherClaims,0);assert.equal(c.assumptions.tax,assumptions.tax);
+});
+
+test('base cases: newer financials fall back to the latest earlier research, labelled, without the old EBIT adjustment, balances or staged profile',()=>{
+ const newer={...raw,id:'AAPL-TTM-2026-12-26',periodEnd:'2026-12-26',availableFrom:'2027-01-30T00:00:00Z'};
+ const lib=copy(baseCases);Object.assign(lib.companies.AAPL,{assumptions:{...assumptions,otherAssets:900},normalization:{normalizationDelta:50,adjustmentReason:'One-off charge.',adjustmentSource:raw.sourceUrl},operatingProfile:{id:'staged-test'}});
+ const older={...copy(lib.companies.AAPL),snapshotId:'AAPL-CURRENT-2025-09-27',assumptions:{...assumptions,tax:.5}};lib.companies.AAPL.bySnapshot={[older.snapshotId]:older};
+ assert.equal(researchCaseFor(lib,company,newer,{allowEarlier:false}),null);
+ const c=researchCaseFor(lib,company,newer);
+ assert.equal(c.fallback,true);assert.equal(c.snapshotId,raw.id,'latest earlier period wins');assert.deepEqual(c.researchBasis,{snapshotId:raw.id,periodEnd:raw.periodEnd.slice(0,10),mode:'ttm',sameBaseline:false});
+ assert.equal(c.assumptions.tax,assumptions.tax);assert.equal(c.assumptions.otherAssets,0);assert.equal(c.normalization.normalizationDelta,0);assert.equal(c.operatingProfile,undefined);
+ const d=draftFor(company,newer,{baseCases:lib});assert.equal(d.assumptionProvenance.kind,'researched-base-case');assert.equal(d.assumptionProvenance.snapshotId,newer.id);assert.deepEqual(d.assumptionProvenance.researchBasis,c.researchBasis);assert.equal(d.normalizationDelta,0);
+ const restored=safeDraft(JSON.parse(JSON.stringify(d)),company,newer,{baseCases:lib});assert.deepEqual(restored.assumptionProvenance.researchBasis,c.researchBasis);assert.equal(restored.assumptionProvenance.userEdited,false);
+ assert.equal(researchCaseFor(lib,company,{...raw,id:'AAPL-TTM-2024-12-28',periodEnd:'2024-12-28'}),null,'never borrows research from a later period');
 });
 test('base cases: unmarked legacy drafts are preserved even when their numbers match generic defaults',()=>{
  const old=draftFor(company,raw);delete old.assumptionProvenance;old.updatedAt='2026-10-17T00:00:00Z';
@@ -96,9 +115,9 @@ test('base cases: all current companies have source-matched researched cases wit
    const reviewed=entry.bySnapshot?.[raw.id]??entry;
    const available=(raw.availableFrom??raw.acceptedAt??raw.filedAt??raw.filingDate).slice(0,10);
    const exact=reviewed.snapshotId===raw.id&&available<=reviewed.asOf;
-   const lookedUp=researchCaseFor(shipped,c,raw);
+   const lookedUp=researchCaseFor(shipped,c,raw,{allowEarlier:false});
    assert.equal(Boolean(lookedUp),exact,raw.id);
-   if(!exact)continue;
+   if(!exact){const fallback=researchCaseFor(shipped,c,raw);if(fallback){assert.equal(fallback.fallback,true,raw.id);assert.ok(fallback.researchBasis.periodEnd<=raw.periodEnd.slice(0,10),raw.id);}continue;}
    accepted++;
    const d=draftFor(c,raw,{baseCases:shipped});
    assert.equal(d.assumptionProvenance.kind,'researched-base-case',c.ticker);assert.equal(d.assumptionProvenance.version,shipped.version);
