@@ -1,0 +1,73 @@
+{
+  "ticker": "ARM",
+  "mode": "refresh",
+  "snapshotId": "ARM-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.2299,
+    "targetMargin": 0.3131,
+    "tax": 0.23,
+    "salesCapital": 1.33,
+    "wacc": 0.1,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Higher Armv9 royalties and demand for compute subsystems support growth and licensing scale. Selling its own production chips adds working-capital needs and can lower the blended margin as the business expands.",
+  "summaryZh": "Armv9带来更高的版税，计算子系统需求也在扩大，共同推动收入增长和授权业务规模扩张。随着业务扩张，自营量产芯片销售会增加营运资本需求，也可能压低整体营业利润率。",
+  "rationale": {
+    "growth": "Revenue grew 24.9% in the six months to September 2026. Higher Armv9 royalty rates and compute subsystem adoption support 22.99% growth on the new TTM, with license timing adding variability.",
+    "targetMargin": "Scaling high-margin royalties and reusable IP supports 31.31% mature EBIT margin from 16.7% reported in the September 2026 TTM. Ongoing design spending and lower-margin silicon temper the gain.",
+    "tax": "The 23% marginal operating rate reflects a blend across Arm's international businesses, slightly above the 21.9% effective rate for the fiscal year ended March 2026.",
+    "salesCapital": "Reusable IP helps support 1.33× incremental sales to capital. Production chips require inventory and fabrication commitments, and the March 2026 fiscal year's book proxy was about 1.12×.",
+    "wacc": "Recurrent royalties and modest funded debt support a 10% USD WACC against the 5.06% December 1, 2026 Treasury reference, with a premium for Asia exposure and risk in launching production silicon.",
+    "terminalGrowth": "Per-chip royalties continue as customers refresh designs across end markets. The 3% nominal USD rate assumes incremental royalties slow as Armv9 and subsystem adoption mature.",
+    "terminalROIC": "The 18% return assumes Arm's installed software ecosystem and customers' multiyear design cycles keep switching costly. Reusing architecture IP across multiple licensees sustains the premium.",
+    "otherAssets": "The filing bridge includes publicly traded securities and separately mapped equity stakes, so additional asset credit is zero.",
+    "otherClaims": "The filing bridge includes leases, employee awards, and $130m of September 2026 design-tool liabilities, so other claims are zero.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "截至2026年9月的六个月收入同比增长24.9%。Armv9版税费率提高和计算子系统普及，支撑首年在新基期上增长22.99%。授权收入确认时点会造成波动。",
+    "targetMargin": "截至2026年9月过去12个月的申报营业利润率为16.7%。高毛利的版税业务扩大，加上知识产权可重复授权，支撑31.31%的成熟期营业利润率。持续设计投入及利润率较低的自营芯片业务限制了提升幅度。",
+    "tax": "23%的边际经营税率反映Arm在各国业务的税率组合，略高于截至2026年3月财年的21.9%实际税率。",
+    "salesCapital": "知识产权可以重复授权，支撑1.33倍的新增销售与投入资本之比。量产芯片仍需要库存和制造承诺，截至2026年3月财年的账面增量比率约为1.12倍。",
+    "wacc": "以2026年12月1日5.06%的美国国债收益率为参考，持续的版税收入和较少的有息债务支撑10%的美元加权平均资本成本，其中计入了亚洲市场敞口和自营芯片投产的风险溢价。",
+    "terminalGrowth": "各终端市场的客户持续更新设计，仍会产生按芯片收取的版税。随着Armv9和计算子系统普及进入成熟阶段，新增版税增长放缓，美元名义增速取3%。",
+    "terminalROIC": "18%的新增资本回报率以Arm现有的软件生态和客户多年设计周期带来的较高切换成本为前提。架构知识产权可授权给多家客户，支撑超额回报。",
+    "otherAssets": "基于申报数据的股权价值测算已计入上市证券和单独列示的对外持股，因此额外资产取零。",
+    "otherClaims": "基于申报数据的股权价值测算已计入租赁、员工股权奖励及2026年9月的1.3亿美元设计工具负债，因此额外索偿取零。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["ARM-ttm-filing", "ARM-annual-filing"],
+  "newSources": {
+    "ARM-refresh-2026-09-30-filing": {
+      "title": "Arm Holdings 6-K with financial statements for the period ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "ARM-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 5464, "operatingIncome": 915, "operatingMargin": 0.1674597364568082},
+    {"snapshotId": "ARM-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 5156, "operatingIncome": 877, "operatingMargin": 0.17009309542280837},
+    {"snapshotId": "ARM-CURRENT-2026-03-31", "periodEnd": "2026-03-31", "revenue": 4920, "operatingIncome": 900, "operatingMargin": 0.18292682926829268}
+  ],
+  "changes": [
+    {"key": "otherAssets", "from": 589, "to": 0, "why": "September's investment portfolio is already split between $243m of listed securities and $356m of mapped cross-holdings in the filing bridge."},
+    {"key": "otherClaims", "from": 148, "to": 0, "why": "The filing bridge already carries the updated $130m design-tool liability and handles employee awards separately."},
+    {"key": "normalizationDelta", "from": -309.602, "to": 0, "why": "The prior adjustment substituted a forecast margin for base EBIT. September's trailing operating income retains ongoing R&D and equity compensation."}
+  ],
+  "reviewNotes": "Production-chip ramp costs, working capital, customer overlap and related-party revenue can change the licensing mix. The 31.31% margin and 18% terminal ROIC depend on IP economics remaining dominant. Noncurrent finance leases are estimated from earlier disclosure."
+}

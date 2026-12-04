@@ -12,7 +12,8 @@ const tickers=['MA','SPGI','DUOL','RDDT','HOOD','RKLB','NKE','CMG','CRWD','PANW'
 const near=(a,b,tol=1e-7)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<tol*Math.max(1,Math.abs(b)),`${a} != ${b}`);
 function reviewedBases(c){
  const record=cases.companies[c.ticker];
- const ids=[record.snapshotId,...Object.keys(record.bySnapshot??{})];
+ // The October review only; the December refresh adds later-filed bases checked elsewhere.
+ const ids=[record,...Object.values(record.bySnapshot??{})].filter(x=>x.asOf<='2026-10-21').map(x=>x.snapshotId);
  return ids.map(id=>{const base=c.snapshots.find(row=>row.id===id);assert.ok(base,id);assert.ok(base.filedAt<='2026-10-21',id);return base;});
 }
 function fixture(ticker,mode='ttm'){const c=u.companies.find(c=>c.ticker===ticker),bases=reviewedBases(c),r=bases.find(r=>r.snapshotMode===mode)||bases[0],s=currentSnapshot(c,r),d=draftFor(c,r,{baseCases:cases});d.cutoff='2026-10-21';return {c,r,s,d};}

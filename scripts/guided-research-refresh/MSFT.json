@@ -1,0 +1,76 @@
+{
+  "ticker": "MSFT",
+  "mode": "refresh",
+  "snapshotId": "MSFT-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.18,
+    "targetMargin": 0.42,
+    "tax": 0.22,
+    "salesCapital": 0.5,
+    "wacc": 0.095,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.16,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Azure and recurring enterprise subscriptions support 18% first-year growth from the September TTM base. The cost of building and running AI capacity reduces capital efficiency and weighs on mature margins.",
+  "summaryZh": "Azure 和经常性的企业订阅收入支撑微软在截至 9 月的过去 12 个月营收基数上实现首年 18% 的增长。建设和运营 AI 算力的成本降低了资本效率，也对成熟期利润率形成压力。",
+  "rationale": {
+    "growth": "September 2026 quarter sales grew 18.8% year over year. Azure demand and recurring Microsoft 365 revenue support 18% in year one from the $346.4bn TTM base.",
+    "targetMargin": "From a 47.1% EBIT margin in the September 2026 TTM, fade to 42% as infrastructure gains share and incurs AI depreciation and inference costs. Recurring licensing keeps margins high.",
+    "tax": "Use a 22% long-run marginal operating rate versus 19.7% effective in the September 2026 TTM. Foreign earnings affect the blend, while depreciation timing and investment gains can move reported tax.",
+    "salesCapital": "Use 0.5x incremental sales to capital as cloud capacity comes on line ahead of demand. September 2026 TTM cash capex reached $135.9bn, with leased capacity also requiring capital.",
+    "wacc": "The December USD inputs and the existing risk assumptions round to 9.5%. Enterprise renewals stabilize cash flow, while AI capacity commitments increase exposure to utilization.",
+    "terminalGrowth": "A 2.5% stable USD rate reflects modest seat and workload growth after broad adoption of enterprise subscriptions and cloud migration.",
+    "terminalROIC": "Enterprise distribution, switching costs and reusable software IP support 16% on mature incremental capital. The mix of servers and data centers limits the excess return.",
+    "otherAssets": "Use zero because the equity bridge already includes identified investment holdings alongside cash and marketable securities.",
+    "otherClaims": "Use zero because Guided already incorporates borrowings, finance leases and the modeled dilution from outstanding awards.",
+    "years": "Use the common 10-year horizon to compare companies on the same basis."
+  },
+  "rationaleZh": {
+    "growth": "2026 年 9 月季度营收同比增长 18.8%。Azure 需求和 Microsoft 365 的经常性收入支撑以过去 12 个月 3,464 亿美元营收为基数的首年 18% 增长。",
+    "targetMargin": "截至 2026 年 9 月的过去 12 个月 EBIT 利润率为 47.1%。随着基础设施业务占比上升，42% 的成熟期利润率为 AI 折旧和推理成本留出空间，经常性软件许可收入仍支撑较高利润率。",
+    "tax": "长期边际经营税率取 22%，截至 2026 年 9 月的过去 12 个月实际税率为 19.7%。境外利润影响综合税率，折旧抵税时点和投资收益会影响实际税率。",
+    "salesCapital": "云算力建设先于需求释放，增量销售额与资本之比取 0.5 倍。截至 2026 年 9 月的过去 12 个月，现金资本支出达到 1,359 亿美元，租赁算力也需要投入资本。",
+    "wacc": "按 12 月美元市场参数及原有风险假设估算，取整后为 9.5%。企业客户续约使现金流更稳定，而 AI 算力投入承诺使回报更依赖产能利用率。",
+    "terminalGrowth": "稳定期美元名义增长率取 2.5%，反映企业广泛使用订阅服务、完成上云后，付费席位和云工作负载仍有温和增长。",
+    "terminalROIC": "企业客户渠道、转换成本和可重复使用的软件知识产权支撑成熟期 16% 的新增资本回报率。服务器和数据中心占比上升限制了超额回报。",
+    "otherAssets": "额外资产取零，因为股权价值调整已计入已识别的投资持仓、现金和有价证券。",
+    "otherClaims": "额外索偿取零，因为 Guided 已计入借款、融资租赁及未结清股权奖励所对应的模型稀释。",
+    "years": "采用统一的 10 年预测期，便于在同一口径下比较不同公司。"
+  },
+  "sourceIds": ["MSFT-filing", "MSFT-release"],
+  "newSources": {
+    "MSFT-10Q-2026-09-30": {
+      "title": "Microsoft Corporation Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "publishedAt": "2026-10-28"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-implied-erp-2026-12-01": {
+      "title": "Damodaran U.S. implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "MSFT-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 346445, "operatingIncome": 163191, "operatingMargin": 0.4710444659325434},
+    {"snapshotId": "MSFT-CURRENT-2026-06-30", "periodEnd": "2026-06-30", "revenue": 331839, "operatingIncome": 155237, "operatingMargin": 0.4678081840892722}
+  ],
+  "changes": [
+    {"key": "salesCapital", "from": 0.6, "to": 0.5, "why": "Cash capex rose from $115.9bn in FY2026 to $135.9bn in the September TTM, with September-quarter outlays roughly doubling year over year. A lower ratio captures the front-loaded capacity build and is near the FY2026 incremental book proxy of 0.48x."},
+    {"key": "otherAssets", "from": 36348, "to": 0, "why": "The old June add-on used the entire equity and other investments line. The current bridge includes identified holdings, and the local evidence supports no discrete residual add-on."}
+  ],
+  "reviewNotes": "The constant ratio approximates a front-loaded build and cannot capture committed capex if demand falls short. Reconcile finance-lease additions and GPU lives when reviewing capital needs. The broader equity-and-other-investments presentation and the bridge's identified holdings have different coverage, so any incremental asset needs item-level attribution."
+}

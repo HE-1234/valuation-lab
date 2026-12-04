@@ -1,0 +1,78 @@
+{
+  "ticker": "TSLA",
+  "mode": "refresh",
+  "snapshotId": "TSLA-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.08,
+    "targetMargin": 0.1,
+    "tax": 0.25,
+    "salesCapital": 0.8,
+    "wacc": 0.12,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Tesla's base case assumes a measured vehicle recovery and rising energy storage sales. Lower margins and heavier investment temper the cash flow recovery, with speculative autonomy and robotics upside outside the operating forecast.",
+  "summaryZh": "特斯拉的基准情景假设汽车业务逐步复苏、储能销售增长。较低的利润率和较高的投资拖慢现金流恢复，经营预测未计入自动驾驶和机器人业务尚不确定的上行空间。",
+  "rationale": {
+    "growth": "September 2026 quarter sales were down 0.2% year over year. An 8% first year on the $103.6bn TTM base needs a vehicle recovery and continued storage growth.",
+    "targetMargin": "A 10% mature EBIT margin requires better factory utilization and energy mix. The September 2026 TTM fell to 3.3%, making a return to the FY2022 peak of 16.8% a demanding assumption.",
+    "tax": "Use a 25% marginal rate for mature taxable operating income. Deferred-tax and credit effects drove swings in historical effective rates, which are a weak guide to steady-state taxes.",
+    "salesCapital": "Use 0.8x incremental sales to capital as factories, energy storage and compute consume funds ahead of sales. Cash capex reached $15.4bn in the September 2026 TTM.",
+    "wacc": "The December USD inputs and the existing risk assumptions round to 12.0%. Cyclical vehicle sales, price competition and execution risk justify a high equity risk loading.",
+    "terminalGrowth": "A 2.5% stable USD rate reflects demand for replacement cars and mature grid storage after the faster phase of adoption.",
+    "terminalROIC": "A 12% return on new capital matches WACC. Competition and continual factory and battery investment limit excess returns in mature autos and storage.",
+    "otherAssets": "Use zero because Guided already includes the mapped SpaceX stake, cash and securities in the bridge.",
+    "otherClaims": "Use zero because Guided already includes financing, lease, minority and modeled share-based claims in the equity bridge.",
+    "years": "Use the common 10-year horizon to compare companies on the same basis."
+  },
+  "rationaleZh": {
+    "growth": "2026 年 9 月季度营收同比下降 0.2%。以过去 12 个月 1,036 亿美元营收为基数，首年增长 8% 需要汽车销售复苏、储能业务持续增长。",
+    "targetMargin": "10% 的成熟期 EBIT 利润率需要更高的工厂利用率和更有利的能源业务组合。截至 2026 年 9 月的过去 12 个月利润率已降至 3.3%，回到 2022 财年 16.8% 的高点难度较大。",
+    "tax": "成熟期应税经营利润的边际税率取 25%。递延所得税和税收抵免曾使实际税率大幅波动，因此历史实际税率难以代表稳定期税负。",
+    "salesCapital": "工厂、储能和算力需要先于销售投入资金，因此增量销售额与资本之比取 0.8 倍。截至 2026 年 9 月的过去 12 个月现金资本支出达到 154 亿美元。",
+    "wacc": "按 12 月美元市场参数及原有风险假设估算，取整后为 12.0%。汽车销售的周期性、价格竞争和执行风险支持采用较高的股权风险水平。",
+    "terminalGrowth": "稳定期美元名义增长率取 2.5%，反映快速普及阶段结束后的汽车换购需求和进入成熟期的电网储能需求。",
+    "terminalROIC": "12% 的新增资本回报率与 WACC 相同。竞争以及持续的工厂和电池投入限制了成熟期汽车和储能业务的超额回报。",
+    "otherAssets": "额外资产取零，因为 Guided 的股权价值调整已计入有披露依据的 SpaceX 股权、现金和有价证券。",
+    "otherClaims": "额外索偿取零，因为 Guided 的股权价值调整已计入融资债务、租赁、少数股东权益以及模型估算的股权奖励。",
+    "years": "采用统一的 10 年预测期，便于在同一口径下比较不同公司。"
+  },
+  "sourceIds": ["TSLA-filing", "TSLA-annual-filing", "TSLA-release"],
+  "newSources": {
+    "TSLA-10Q-2026-09-30": {
+      "title": "Tesla, Inc. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+      "publishedAt": "2026-10-22"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-implied-erp-2026-12-01": {
+      "title": "Damodaran U.S. implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "TSLA-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 103570, "operatingIncome": 3466, "operatingMargin": 0.03346528917640244},
+    {"snapshotId": "TSLA-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 103619, "operatingIncome": 4372, "operatingMargin": 0.04219303409606346}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.12, "to": 0.08, "why": "September-quarter sales fell 0.2% year over year and September TTM sales were flat versus June. FY2025 sales fell 2.9%, so 8% still assumes a recovery."},
+    {"key": "targetMargin", "from": 0.12, "to": 0.1, "why": "The TTM EBIT margin fell from 4.2% in June to 3.3% in September after FY2025's 4.6%. Vehicle pricing and upfront investment make a full return to earlier peak margins less defensible."},
+    {"key": "salesCapital", "from": 1.3, "to": 0.8, "why": "TTM cash capex rose from $12.9bn in June to $15.4bn in September as TTM sales stalled. A lower ratio recognizes more capital per dollar of recovered sales."},
+    {"key": "otherAssets", "from": 3681, "to": 0, "why": "The bridge already includes the September SpaceX stake. The remainder of the old add-on was June digital assets, whose September carrying amount was not established in the local evidence."}
+  ],
+  "reviewNotes": "Confirm the September carrying value and bridge treatment of digital assets and reconcile executive award terms. The 12% terminal ROIC assumes a material improvement in capital productivity after the investment ramp. The 8% sales recovery depends on vehicle demand and storage growth."
+}

@@ -4,7 +4,8 @@ import {currentClaimsEvidence} from './current-claims-gates.js';
 import {operatingAssumptions,operatingIssues,resolvedMarginPath} from './current-operating.js';
 import {valueDamodaranCompany} from './damodaran-engine.js';
 import {marginAtYear} from './margin-path.js';
-import {capitalPathIssues,capitalSalesCapitalAtYear,isYearlyCapitalPath} from './capital-efficiency.js';
+import {capitalPathIssues,capitalSalesCapitalAtYear,isDirectCapitalPath,isYearlyCapitalPath} from './capital-efficiency.js';
+import {taxPathIssues,taxRateAtYear} from './tax-path.js';
 import {financialDefinition,financialSnapshot,financialIssues} from './financial-model.js';
 export {financialDefinition} from './financial-model.js';
 export {operatingProfileDefinition,operatingIssues,operatingAssumptions,independentGrowthProfile,resolvedMarginPath,FLEXIBLE_PROFILE_ID} from './current-operating.js';
@@ -70,7 +71,8 @@ export function guidedAdditionalAmount(draft, key) {
  const provenance = draft.assumptionProvenance;
  const value = draft.assumptions[key];
  const inherited = provenance?.kind === 'researched-base-case' &&
-  !provenance.editedKeys?.includes(key) && value === provenance.initialAssumptions?.[key];
+  !provenance.editedKeys?.includes(key) && !provenance.bridgeAdditions?.includes(key) &&
+  value === provenance.initialAssumptions?.[key];
  return inherited ? 0 : value;
 }
 
@@ -79,6 +81,11 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
  const settings = draft.damodaran ?? {};
  const horizonYears = a.years;
  const profile = draft.operatingProfile;
+ const directPath = isDirectCapitalPath(draft.capitalPath);
+ const directEnabled = directPath && draft.capitalPath.enabled === true;
+ const pathIssues = [...taxPathIssues(draft.taxPath, a.tax),
+  ...(draft.capitalPath?.enabled || directPath ? capitalPathIssues(draft.capitalPath) : [])];
+ if (pathIssues.length) throw new RangeError(pathIssues.join(' '));
  const currency = raw.currency ?? company.currency;
  const analystQuote = draft.quote ?? {};
  const bundledQuote = company.referenceQuote?.date <= draft.cutoff ? company.referenceQuote : null;
@@ -123,7 +130,8 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
  let margin = {mode:'hold-and-fade', fadeStartYear:0, maturityYear:operatingMaturity(marginMaturity), targetValue:a.targetMargin};
  let salesCapital = a.salesCapital;
  if (profile?.id === 'aaoi-capacity-ramp-v1') {
-  const staged = operatingAssumptions(currentSnapshot(company, raw), draft, a).yearlyOverrides.slice(0, horizonYears);
+  const stagedDraft = directPath ? {...draft,capitalPath:undefined} : draft;
+  const staged = operatingAssumptions(currentSnapshot(company, raw), stagedDraft, a).yearlyOverrides.slice(0, horizonYears);
   growth = staged.map(row => row.growth);
   margin = staged.map(row => row.margin);
   salesCapital = staged.map(row => row.salesCapital);
@@ -132,9 +140,7 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
   const path = resolvedMarginPath({ebit:raw.EBIT ?? raw.operatingIncome ?? raw.facts?.operatingIncome,revenue:raw.revenue}, draft);
   margin = Array.from({length:horizonYears}, (_, i) => marginAtYear(path, i + 1));
  }
- if (draft.capitalPath?.enabled) {
-  const issues = capitalPathIssues(draft.capitalPath);
-  if (issues.length) throw new RangeError(issues.join(' '));
+ if (draft.capitalPath?.enabled && !directEnabled) {
   if (!(Number.isFinite(a.salesCapital) && a.salesCapital > 0)) throw new RangeError('Initial sales-to-capital must be positive.');
   const path = {...draft.capitalPath,earlySalesCapital:a.salesCapital,terminalIntensity:1/matureSalesCapital};
   if (isYearlyCapitalPath(path)) {
@@ -155,6 +161,13 @@ export function guidedDamodaranContext(company, raw, draft, {referenceTables, hi
    highValue:a.salesCapital, targetValue:matureSalesCapital};
  }
  const operating = {growth,margin,salesCapital,marginalTax:a.tax,...settings.operating};
+ if (draft.taxPath?.enabled) {
+  operating.taxRate = Array.from({length:horizonYears}, (_, i) => taxRateAtYear(draft.taxPath, a.tax, i + 1));
+ }
+ if (directEnabled) {
+  const amounts = draft.capitalPath.yearlyReinvestment;
+  operating.directReinvestment = Array.from({length:horizonYears}, (_, i) => amounts[i] ?? null);
+ }
  const wacc = {wacc1:a.wacc,marginalTaxRate:operating.marginalTax, ...settings.wacc, mode};
  const otherAssets = guidedAdditionalAmount(draft,'otherAssets');
  const otherClaims = guidedAdditionalAmount(draft,'otherClaims');
@@ -204,19 +217,24 @@ export function safeDraft(value,company,raw,{baseCases}={}){
  const d={...base,...value,assumptions:{...base.assumptions},notes:{},quote:{...base.quote}};
  for(const k of Object.keys(base.assumptions))if(typeof value.assumptions?.[k]==='number'&&Number.isFinite(value.assumptions[k]))d.assumptions[k]=value.assumptions[k];
  for(const [k,v]of Object.entries(value.notes||{}))if(typeof v==='string')d.notes[k]=v;
- // Authored flexible or margin paths restore their original scalar inputs.
+ // Authored paths restore their original scalar inputs.
  // Keep malformed authored inputs invalid rather than silently replacing them.
- if(value.operatingProfile?.id==='flexible-growth-v1'||value.marginPath!==undefined&&value.marginPath?.enabled!==false||value.capitalPath!==undefined&&value.capitalPath?.enabled!==false){if(value.operatingProfile!==undefined)d.operatingProfile=structuredClone(value.operatingProfile);for(const k of Object.keys(base.assumptions))d.assumptions[k]=Object.prototype.hasOwnProperty.call(value.assumptions||{},k)?value.assumptions[k]:null;if(Object.prototype.hasOwnProperty.call(value.assumptions||{},'yearlyOverrides'))d.assumptions.yearlyOverrides=structuredClone(value.assumptions.yearlyOverrides);}
+ const authoredPaths=value.operatingProfile?.id==='flexible-growth-v1'||['marginPath','capitalPath','taxPath'].some(k=>value[k]!==undefined&&value[k]?.enabled!==false);
+ if(authoredPaths){if(value.operatingProfile!==undefined)d.operatingProfile=structuredClone(value.operatingProfile);for(const k of Object.keys(base.assumptions))d.assumptions[k]=Object.prototype.hasOwnProperty.call(value.assumptions||{},k)?value.assumptions[k]:null;if(Object.prototype.hasOwnProperty.call(value.assumptions||{},'yearlyOverrides'))d.assumptions.yearlyOverrides=structuredClone(value.assumptions.yearlyOverrides);}
  else if(!value.damodaran)d.assumptions.years=10;
- d.reviewed=Array.isArray(value.reviewed)?value.reviewed.filter(v=>Number.isInteger(v)&&v>=0&&v<8):[];d.step=Number.isInteger(value.step)?Math.max(0,Math.min(7,value.step)):2;d.bridgeReviewed=value.bridgeReviewed===true;d.modelReviewed=value.modelReviewed===true;d.normalizationDelta=(value.operatingProfile?.id==='flexible-growth-v1'||value.marginPath!==undefined&&value.marginPath?.enabled!==false||value.capitalPath!==undefined&&value.capitalPath?.enabled!==false)?(Object.prototype.hasOwnProperty.call(value,'normalizationDelta')?value.normalizationDelta:null):typeof value.normalizationDelta==='number'&&Number.isFinite(value.normalizationDelta)?value.normalizationDelta:0;
+ d.reviewed=Array.isArray(value.reviewed)?value.reviewed.filter(v=>Number.isInteger(v)&&v>=0&&v<8):[];d.step=Number.isInteger(value.step)?Math.max(0,Math.min(7,value.step)):2;d.bridgeReviewed=value.bridgeReviewed===true;d.modelReviewed=value.modelReviewed===true;d.normalizationDelta=authoredPaths?(Object.prototype.hasOwnProperty.call(value,'normalizationDelta')?value.normalizationDelta:null):typeof value.normalizationDelta==='number'&&Number.isFinite(value.normalizationDelta)?value.normalizationDelta:0;
  for(const k of ['cutoff','adjustmentReason','adjustmentSource'])if(typeof d[k]!=='string')d[k]=base[k];
  if(value.quote&&typeof value.quote==='object'){const q=value.quote;d.quote.price=typeof q.price==='number'&&Number.isFinite(q.price)?q.price:null;for(const k of ['date','currency','sourceUrl','shareBasis'])d.quote[k]=typeof q[k]==='string'?q[k]:'';d.quote.basisConfirmed=q.basisConfirmed===true;}
  d.waccWorksheet={...base.waccWorksheet};for(const k of Object.keys(base.waccWorksheet))if(typeof value.waccWorksheet?.[k]==='number'&&Number.isFinite(value.waccWorksheet[k]))d.waccWorksheet[k]=value.waccWorksheet[k];
- if(Object.prototype.hasOwnProperty.call(value,'marginPath'))d.marginPath=structuredClone(value.marginPath);
- if(Object.prototype.hasOwnProperty.call(value,'capitalPath'))d.capitalPath=structuredClone(value.capitalPath);
+ for(const path of ['marginPath','capitalPath','taxPath'])if(Object.hasOwn(value,path))d[path]=structuredClone(value[path]);
  const restoredClaims=restoreClaims(value.claims,currentSnapshot(company,raw));if(restoredClaims!==null||Object.prototype.hasOwnProperty.call(value,'claims'))d.claims=restoredClaims;
  d.assumptionProvenance=restoreDraftProvenance(value,d,company,raw);
- const c=untouched?researchCaseFor(baseCases,company,raw):null;
+ if(d.taxPath!==undefined)d.assumptionProvenance.userEdited=true;
+ // An unedited researched draft also follows a newer research library (a refresh on
+ // newer financials, a reworded reason, a newly tagged bridge claim).
+ const p=d.assumptionProvenance,unchangedResearch=p?.kind==='researched-base-case'&&p.userEdited===false&&!p.editedKeys?.length&&['marginPath','capitalPath','taxPath'].every(k=>d[k]===undefined);
+ const c=untouched||unchangedResearch?researchCaseFor(baseCases,company,raw):null;
+ if(c&&unchangedResearch&&!untouched&&c.version===p.version)return d;
  return c&&validDate(d.cutoff)&&c.asOf.slice(0,10)<=d.cutoff.slice(0,10)?loadResearchedBaseCase(d,company,raw,baseCases,{selection:'untouched-upgrade'}):d;
 }
 export function freezeCurrent(snapshot,draft,context){

@@ -1,0 +1,108 @@
+{
+  "ticker": "NBIS",
+  "mode": "refresh",
+  "snapshotId": "NBIS-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.85,
+    "targetMargin": 0.18,
+    "tax": 0.25,
+    "salesCapital": 0.4,
+    "wacc": 0.155,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "New billable GPU capacity has lifted Nebius's continuing revenue, while its buildout still consumes substantial capital. This Guided case illustrates funding stress under a smooth operating path.",
+  "summaryZh": "新投入计费运营的 GPU 算力提高了 Nebius 持续经营业务的收入，但基础设施扩建仍需要大量资金。这个 Guided 案例用于观察经营指标平滑变化时的资金压力。",
+  "rationale": {
+    "growth": "85% on the September 2026 TTM base implies about $4.05bn of year-one revenue. Recently deployed GPU capacity can drive that step as it becomes billable, subject to power delivery and utilization.",
+    "targetMargin": "The September 2026 TTM EBIT margin was −23.0%. An 18% mature margin allows for utilization gains and continued depreciation and refresh costs as GPU generations turn over.",
+    "tax": "25% approximates a blended marginal cash tax for profitable Dutch and U.S. operations. Near-term losses and investment revaluations make the current effective rate a poor steady-state guide.",
+    "salesCapital": "0.4x reflects the cost of GPU clusters, power and data centers. Gross capex reached $17.49bn in the September 2026 TTM, so even this ratio needs stronger utilization and lower spend per new sales dollar.",
+    "wacc": "15.5% retains a large premium over December USD market references for power delivery, customer concentration and reliance on external funding. Higher September borrowings sustain that risk.",
+    "terminalGrowth": "2.5% assumes modest nominal growth from ongoing demand for mature cloud compute, with greater capacity supply and falling prices per unit of compute limiting revenue growth.",
+    "terminalROIC": "12% assumes competitive returns on mature compute capacity. Lease, power and GPU replacement costs limit returns, while the 15.5% WACC includes buildout and funding risk.",
+    "otherAssets": "The equity bridge covers cash, securities and the $1,603.9m September 2026 cross-holdings balance, so the case uses zero additional assets.",
+    "otherClaims": "The equity bridge covers standard financing and ownership claims and separately includes the mapped Avride and deferred acquisition claims.",
+    "years": "Ten years is the common forecast horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "以截至 2026 年 9 月的过去 12 个月为基期，85% 的增长率对应首年约 40.5 亿美元收入。近期部署的 GPU 算力转入计费运营后可支撑这一增幅，具体取决于供电和产能利用率。",
+    "targetMargin": "截至 2026 年 9 月的过去 12 个月，营业利润率为 −23.0%。18% 的成熟期利润率反映利用率提升，同时计及 GPU 换代带来的持续折旧和更新成本。",
+    "tax": "25% 近似反映荷兰和美国业务盈利后的综合边际现金税率。近期亏损和投资重估使当期实际税率难以代表稳定期税负。",
+    "salesCapital": "0.4 倍反映 GPU 集群、电力和数据中心的投资需求。截至 2026 年 9 月的过去 12 个月，总资本开支达到 174.9 亿美元。即便采用这一比率，也需要提高利用率，降低每增加一美元收入所需的投入。",
+    "wacc": "相对于 12 月的美元市场参考值，15.5% 保留较大的风险补偿，反映供电进度、客户集中和对外部融资的依赖。9 月借款增加，这些风险依然存在。",
+    "terminalGrowth": "2.5% 反映成熟期云算力需求带来的温和名义增长。算力供给增加和单位算力价格下降会限制收入增幅。",
+    "terminalROIC": "12% 反映成熟算力业务在竞争中的回报水平。租赁、电力和 GPU 更新成本限制回报，15.5% 的资本成本则计入扩建和融资风险。",
+    "otherAssets": "股权价值桥接已涵盖现金、有价证券及 2026 年 9 月账面价值为 16.039 亿美元的对外股权投资，因此额外资产设为零。",
+    "otherClaims": "股权价值桥接已涵盖常规融资和股权索偿，并单独计入已识别的 Avride 相关索偿及递延收购对价。",
+    "years": "统一采用十年预测期，便于比较各家公司。"
+  },
+  "sourceIds": [
+    "NBIS-filing",
+    "NBIS-annual-filing",
+    "NBIS-release"
+  ],
+  "newSources": {
+    "NBIS-2026-09-30-6k-statements": {
+      "title": "Nebius Group N.V. Form 6-K interim financial statements for September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+      "publishedAt": "2026-11-12"
+    },
+    "refresh-usd-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year nominal yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "NBIS-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 2189.8,
+      "operatingIncome": -503.5,
+      "operatingMargin": -0.22992967394282582
+    },
+    {
+      "snapshotId": "NBIS-TTM-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 1355.1,
+      "operatingIncome": -684.1,
+      "operatingMargin": -0.5048335916168549
+    }
+  ],
+  "changes": [
+    {
+      "key": "targetMargin",
+      "from": 0.25,
+      "to": 0.18,
+      "why": "The September TTM loss narrowed, yet depreciation and amortization reached $1.02bn on $2.19bn of sales. The 18% EBIT endpoint from the staged research better reflects the cost of a larger installed GPU base."
+    },
+    {
+      "key": "salesCapital",
+      "from": 0.6,
+      "to": 0.4,
+      "why": "Reported TTM gross capex rose from $11.14bn in June to $17.49bn in September. The lower incremental net sales-to-capital assumption reflects the heavier buildout, with future utilization still expected to improve."
+    },
+    {
+      "key": "otherAssets",
+      "from": 1620.5,
+      "to": 0,
+      "why": "The September filing maps $1,603.9m of nonmarketable equity and nil equity-method investments into cross-holdings. The separate June carrying-value overlay would duplicate that category."
+    }
+  ],
+  "reviewNotes": "Only three comparable annual periods are available. The September TTM cash flow includes the buildout and advance payments, and a scalar reinvestment ratio omits GPU refresh schedules and advance runoff. Review signed leases not yet commenced, subsequent financing and options with incomplete term inputs. The 12% terminal ROIC assumes capital productivity improves materially from the explicit-period economics."
+}

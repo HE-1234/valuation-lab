@@ -10,7 +10,7 @@
 // event, so validation, drafts, Undo and the model behave exactly as if the
 // number had been typed. Clicking a later year sets every year up to it.
 import {onScan, animatePresentation} from './report-ux.js';
-import {getLocale} from '../i18n.js';
+import {getLocale,t} from '../i18n.js';
 
 const COPY = {
   en: {
@@ -88,7 +88,8 @@ const KINDS = {
     scope: '#editor-group-4',
     headline: '#g-salesCapital',
     settleIsSlider: false,
-    maxSet: 15,
+    maxSet: section => section.dataset.pathMode === 'direct' ? 0 : 15,
+    hint: section => section.dataset.pathMode === 'direct' ? t('guided.directCapitalChartHelp') : null,
     minTop: .5,
     endLabel: 'terminal',
     settleLink: {tab: '#group-5', input: '#g-terminalROIC'},
@@ -99,7 +100,6 @@ const KINDS = {
     step: (fine) => fine ? .01 : .05,
     limits: [.05, 100]
   },
-  // Read-only: Guided has no yearly tax inputs. Shows the effective-to-marginal fade.
   tax: {
     ...percent,
     section: '.tax-path-controls',
@@ -107,14 +107,13 @@ const KINDS = {
     headline: '#g-tax',
     settleIsSlider: true,
     fromStart: true,
-    maxSet: 0,
+    maxSet: section => section.dataset.pathMode === 'yearly' ? Number(section.dataset.maxSet) : 0,
     minTop: .05,
     endLabel: 'marginal',
     title: 'taxTitle',
-    hint: 'taxHint',
-    yearly: () => false,
-    field: () => null,
-    place: (section, el) => section.append(el),
+    hint: section => section.dataset.pathMode === 'yearly' ? null : copy('taxHint'),
+    yearly: section => section.dataset.pathMode === 'yearly',
+    field: yearField('tax'),
     step: (fine) => fine ? .001 : .005,
     limits: [0, 1]
   }
@@ -445,7 +444,7 @@ function paint(section) {
   text(line.querySelector('span'), `${copy(kind.endLabel)} ${kind.label(mature)}`);
   set(el.querySelector('.rx-path-plot'), 'aria-label', copy('group'));
   el.classList.toggle('is-yearly', yearly);
-  text(el.querySelector('.rx-path-hint'), copy(kind.hint || (yearly ? 'drag' : 'click')));
+  text(el.querySelector('.rx-path-hint'), kind.hint?.(section) || copy(yearly ? 'drag' : 'click'));
 }
 
 function paintAll() { for (const kind of Object.values(KINDS)) for (const s of document.querySelectorAll(`${kind.scope} ${kind.section}`)) paint(s); }
@@ -465,7 +464,7 @@ for (const [name, kind] of Object.entries(KINDS)) kind.name = name;
 onScan(scan);
 // Typing in a year field, the count or the headline repaints at once.
 document.addEventListener('input', e => {
-  const section = e.target.closest?.('.capital-phase-controls, .margin-phase-controls');
+  const section = e.target.closest?.('.capital-phase-controls, .margin-phase-controls, .tax-path-controls');
   if (section && charts.has(section)) requestAnimationFrame(() => paint(section));
   else if (e.target.id === 'g-growth' || e.target.id?.startsWith('growth-year-')) {
     const growth = document.querySelector('#editor-group-2 .growth-path-controls');

@@ -1,0 +1,86 @@
+{
+  "ticker": "CRWD",
+  "mode": "refresh",
+  "snapshotId": "CRWD-TTM-2026-10-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.18,
+    "targetMargin": 0.22,
+    "tax": 0.25,
+    "salesCapital": 3.5,
+    "wacc": 0.115,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.2,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Falcon module adoption supports growth on a larger subscription base. The operating margin has improved, but reaching mature software profitability still requires sales and delivery costs to scale while stock compensation remains an expense.",
+  "summaryZh": "Falcon模块的采用为规模更大的订阅业务提供增长动力。营业利润率已有改善，要达到成熟软件公司的盈利水平，仍需摊薄销售和交付成本，并继续将股权薪酬计入费用。",
+  "rationale": {
+    "growth": "Falcon module cross-selling supports 18% year-one growth on the October 2026 TTM base. That allows for slower growth at greater scale after revenue rose 26.6% in the nine months to October 2026.",
+    "targetMargin": "The October 2026 TTM operating margin improved to −1.2%. A 22% mature margin requires subscription gross profit to scale faster than sales and development costs, with stock compensation still expensed.",
+    "tax": "Use a 25% marginal rate for a profitable US-headquartered software group with state and foreign taxes. The low October 2026 TTM effective rate reflects a thin pretax profit base.",
+    "salesCapital": "Use 3.5× for a shared cloud platform that can sell more modules per deployment and still needs hosting investment. The FY2026 incremental book-capital proxy was 3.52×.",
+    "wacc": "Use 11.5% given the Dec 2026 Treasury and equity premium, a software peer beta and overseas sales risk. Small debt weight and sensitivity to long-dated cash flows keep the rate close to the equity cost.",
+    "terminalGrowth": "At maturity, wider endpoint and identity adoption supports 3% nominal growth as market-share gains slow. This is below the Dec 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "A single sensor and shared threat telemetry improve detection as Falcon adoption expands. Switching costs and low incremental deployment costs support a 20% return on new capital after growth fades.",
+    "otherAssets": "The filing-based bridge already captures cash, mapped securities and $68.423m of cross-holdings.",
+    "otherClaims": "The filing-based bridge covers standard financing and employee equity claims to the extent quantified in the October 2026 snapshot.",
+    "years": "Ten years is the common forecast horizon for comparing Guided cases."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年10月的过去12个月收入为基数，Falcon模块的交叉销售可支撑首年18%的增长。截至2026年10月的9个月收入同比增长26.6%，规模扩大后预计增速放缓。",
+    "targetMargin": "截至2026年10月的过去12个月营业利润率改善至−1.2%。要达到22%的成熟期利润率，订阅毛利的增长必须快于销售和研发成本，股权薪酬继续计入费用。",
+    "tax": "对总部位于美国、还需承担州税和境外税的盈利软件集团，采用25%的边际税率。截至2026年10月的过去12个月实际税率较低，受税前利润基数偏小影响。",
+    "salesCapital": "采用3.5倍的增量营收资本比。共享云平台可在同一部署中销售更多模块，同时仍需投入托管设施。2026财年的增量账面资本代理指标为3.52倍。",
+    "wacc": "根据2026年12月美国国债收益率、股票风险溢价、软件同行贝塔及境外销售风险，采用11.5%。债务权重较小，估值又对远期现金流敏感，因此该折现率接近股权成本。",
+    "terminalGrowth": "成熟期市场份额提升放缓后，终端和身份安全的进一步普及可支撑3%的名义增长，低于2026年12月美元无风险利率参考值5.06%。",
+    "terminalROIC": "随着Falcon普及，单一传感器与共享威胁遥测数据可提升检测效果。增速放缓后，客户转换成本和较低的新增部署成本可支撑20%的新增资本回报率。",
+    "otherAssets": "基于财报的股权价值桥接已计入现金、已识别的证券和6842.3万美元的参股投资。",
+    "otherClaims": "基于财报的股权价值桥接已纳入2026年10月基准中可量化的常规融资及员工股权索偿。",
+    "years": "统一采用10年预测期，便于比较各个引导估值案例。"
+  },
+  "sourceIds": ["guided-addition-CRWD-annual", "guided-addition-CRWD-ttm"],
+  "newSources": {
+    "guided-refresh-crwd-2026-10-31": {
+      "title": "CrowdStrike Holdings, Inc. 10-Q for the quarter ended October 31, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+      "publishedAt": "2026-11-23"
+    },
+    "guided-refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury daily par yields, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-global-betas-2026-01-05": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    },
+    "guided-refresh-damodaran-country-risk-2026-07-09": {
+      "title": "Damodaran country risk premiums, July 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+      "publishedAt": "2026-07-09"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "CRWD-TTM-2026-10-31", "periodEnd": "2026-10-31", "revenue": 5745.32, "operatingIncome": -71.488, "operatingMargin": -0.012442823},
+    {"snapshotId": "CRWD-TTM-2026-07-31", "periodEnd": "2026-07-31", "revenue": 5396.145, "operatingIncome": -132.954, "operatingMargin": -0.0246387}
+  ],
+  "changes": [
+    {"key": "wacc", "from": 0.105, "to": 0.115, "why": "The December 1 Treasury yield of 5.06% and implied U.S. ERP of 4.62%, combined with the software peer beta and filing-based overseas sales mix, put the required return closer to 11.5%. Debt has little weight."},
+    {"key": "otherAssets", "from": 69.263, "to": 0, "why": "Replace the July manual strategic-investment amount with the October snapshot's $68.423m in mapped cross-holdings, which Guided already includes."}
+  ],
+  "reviewNotes": "The October 2026 TTM GAAP operating loss remains the anchor. The July bridge reserved $42.3m for acquisition founder holdbacks. Confirm any remaining October exposure and any separately quantifiable investment or incident claim before entering a manual override. Monitor sales efficiency and stock compensation as the business approaches breakeven."
+}

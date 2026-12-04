@@ -1,0 +1,66 @@
+{
+  "ticker": "DELL",
+  "mode": "reasons-only",
+  "snapshotId": "DELL-TTM-2026-07-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.12,
+    "targetMargin": 0.09,
+    "tax": 0.2,
+    "salesCapital": 5,
+    "wacc": 0.105,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 2679,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "AI server demand lifts Dell's revenue, while GPU costs and hardware competition limit how much of that growth reaches operating profit. Supplier credit helps fund inventory, and Dell Financial Services adds customer credit exposure.",
+  "summaryZh": "AI服务器需求推高戴尔收入，但GPU成本和硬件竞争限制了收入增长向营业利润的转化。供应商账期为存货提供资金，戴尔金融服务则带来客户信用风险。",
+  "rationale": {
+    "growth": "AI server shipments support 12% year-one growth. The July 2026 TTM already captures the recent surge, so the case assumes a slower pace as the comparison base rises.",
+    "targetMargin": "At 9%, mature EBIT margin is modestly below the 9.4% TTM to July 2026. Scale helps, but costly GPUs flow through server revenue and competitive pricing limits the profit Dell keeps.",
+    "tax": "A 20% marginal rate is close to the FY2026 effective rate of 18.3% and allows for recurring taxes across Dell's global footprint after FY2025's discrete tax benefits expire.",
+    "salesCapital": "Supplier credit helps Dell generate $5 of added sales per $1 of net investment. Inventory, financing receivables and equipment leased to customers still absorb capital.",
+    "wacc": "A 10.5% blended return reflects cyclical PC and server demand, debt financing at Dell Financial Services, and credit exposure to its customers.",
+    "terminalGrowth": "At maturity, replacement demand for PCs, storage and servers supports 2.5% nominal growth as the AI infrastructure ramp gives way to normal refresh cycles.",
+    "terminalROIC": "Direct distribution and the ability to sell storage and services to existing customers support 18% on new capital, assuming disciplined pricing and customer financing.",
+    "otherAssets": "The legacy $2,679m comes from July 2026 strategic investments. Guided uses filing-mapped holdings and treats the inherited amount as zero additional assets.",
+    "otherClaims": "The equity bridge already includes Dell's debt, leases, employee awards and the $248m international pension deficit carried into July 2026, so the case needs zero additional claims.",
+    "years": "The common 10-year forecast horizon makes Dell comparable with other companies."
+  },
+  "rationaleZh": {
+    "growth": "AI服务器出货支撑首年12%的增长。截至2026年7月的过去12个月已计入近期的快速增长，随着比较基数抬高，模型假设增速放缓。",
+    "targetMargin": "9%的成熟期营业利润率略低于截至2026年7月的过去12个月的9.4%。规模扩大有助于盈利，但昂贵的GPU成本随服务器销售计入，价格竞争也限制了戴尔能保留的利润。",
+    "tax": "20%的边际税率接近2026财年18.3%的有效税率，并考虑了2025财年一次性税收优惠消退后，戴尔全球业务需承担的经常性税负。",
+    "salesCapital": "供应商提供的账期帮助戴尔每投入1美元净资本便增加5美元销售额。存货、融资应收款和出租给客户的设备仍会占用资本。",
+    "wacc": "10.5%的加权资本成本反映了个人电脑和服务器需求的周期性、戴尔金融服务的债务融资，以及客户信用风险。",
+    "terminalGrowth": "进入成熟期后，AI基础设施扩建逐渐回归正常更新周期，个人电脑、存储设备和服务器的替换需求支撑2.5%的名义增长。",
+    "terminalROIC": "直销渠道以及向现有客户销售存储产品和服务的能力支撑18%的新增资本回报率，前提是戴尔保持定价和客户融资纪律。",
+    "otherAssets": "原案例中的2,679百万美元来自2026年7月的战略投资。Guided采用从申报文件映射的持股金额，将原案例金额视为零额外资产。",
+    "otherClaims": "从企业价值到股权价值的调整已计入戴尔的债务、租赁、员工股权奖励，以及沿用至2026年7月的248百万美元海外养老金缺口，因此额外索偿为零。",
+    "years": "采用统一的10年预测期，便于将戴尔与其他公司比较。"
+  },
+  "sourceIds": [
+    "guided-addition-DELL-ttm",
+    "guided-addition-DELL-context-0",
+    "guided-addition-DELL-context-1"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "DELL-TTM-2026-07-31",
+      "periodEnd": "2026-07-31",
+      "revenue": 151197,
+      "operatingIncome": 14252,
+      "operatingMargin": 0.0942611295197656
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The filing maps $2,666m of the legacy $2,679m investment balance to cross-holdings. Check the $13m fixed-income residual before assigning any separate value. The 9% mature margin is sensitive to AI server mix and GPU pricing."
+}

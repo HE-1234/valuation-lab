@@ -1,0 +1,78 @@
+{
+  "ticker": "UBER",
+  "mode": "refresh",
+  "snapshotId": "UBER-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.12,
+    "targetMargin": 0.2206,
+    "tax": 0.25,
+    "salesCapital": 10,
+    "wacc": 0.095,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.25,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {"normalizationDelta": 0, "adjustmentReason": "", "adjustmentSource": ""},
+  "summary": "Uber’s Mobility and Delivery networks can keep growing as denser markets and advertising improve operating leverage. The September 2026 base supports a slower year-one revenue pace, with longer-run returns sensitive to insurance and autonomous fleet economics.",
+  "summaryZh": "Uber的出行和配送网络仍有增长空间，订单密度提高和广告业务扩展有助于改善经营杠杆。以截至2026年9月的数据为基准，首年营收增速有所放缓，长期回报则取决于保险成本和自动驾驶车队的经营效益。",
+  "rationale": {
+    "growth": "12% on the September 2026 TTM base tracks the 12.0% year-over-year revenue pace in the first nine months of 2026. Rides and delivery demand support growth even as reported revenue growth slows from FY2025.",
+    "targetMargin": "22.06% assumes denser ride and delivery networks, advertising and shared platform costs lift EBIT from 12.4% in the September 2026 TTM. Insurance and driver incentives still weigh on margins.",
+    "tax": "25% allows for recurring U.S. federal, state and foreign taxes. It is close to the 25.2% September 2026 TTM effective rate after prior years with large valuation-allowance releases.",
+    "salesCapital": "10x assumes incremental bookings largely use drivers’ and partners’ vehicles. Low owned-asset capex supports high efficiency, while insurance collateral and autonomous fleets can increase funding needs.",
+    "wacc": "9.5% uses the December 2026 USD rate and ERP as anchors. Mobility and Delivery diversify demand, while insurance, worker classification and autonomous competition sustain operating risk.",
+    "terminalGrowth": "2.5% allows for modest nominal growth in trips and orders as penetration matures. It stays below the 5.06% December 2026 USD risk-free reference.",
+    "terminalROIC": "25% assumes dense two-sided networks keep matching efficient and repeat users support returns on an asset-light platform. Autonomous fleet operators could capture more of that return over time.",
+    "otherAssets": "Guided’s equity bridge already includes Uber’s mapped cash, marketable securities and cross-holdings.",
+    "otherClaims": "Guided’s equity bridge already accounts for mapped debt and leases, convertibles, minority interests and employee awards.",
+    "years": "Ten years is the common horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年9月过去12个月的营收为基数，首年采用12%的增速，与2026年前九个月12.0%的营收同比增速相符。尽管账面营收增速较2025财年放缓，出行和配送需求仍能支撑增长。",
+    "targetMargin": "22.06%的成熟期营业利润率假设，出行和配送网络密度提高、广告收入增加以及平台成本分摊，可使利润率高于截至2026年9月过去12个月的12.4%。保险成本和司机激励仍会压低利润率。",
+    "tax": "25%涵盖经常性的美国联邦税、州税和境外税。此前几年曾大额转回递延所得税资产估值备抵，而截至2026年9月过去12个月的有效税率为25.2%，与这一假设接近。",
+    "salesCapital": "10倍假设新增订单主要由司机和合作伙伴的车辆承接。自有资产资本开支较低，支撑较高的投入效率，但保险抵押资金和自动驾驶车队可能增加资金需求。",
+    "wacc": "9.5%的资本成本以2026年12月的美元无风险利率和股权风险溢价为基准。出行和配送业务分散了需求风险，保险、从业人员身份认定和自动驾驶竞争仍带来经营风险。",
+    "terminalGrowth": "随着出行和配送服务的渗透率趋于成熟，行程和订单量温和增长，支撑2.5%的名义增长率，低于2026年12月5.06%的美元无风险利率。",
+    "terminalROIC": "25%的终值资本回报率假设，供需两端的高密度网络维持较高的匹配效率，用户复购支撑轻资产平台的回报。长期看，自动驾驶车队运营商可能分走更多回报。",
+    "otherAssets": "Guided的股权价值调整已计入数据中列明的Uber现金、可交易证券和对其他公司的持股。",
+    "otherClaims": "Guided的股权价值调整已计入数据中列明的债务、租赁、可转换债券、少数股东权益和员工股权奖励。",
+    "years": "10年是用于比较不同公司的统一预测期。"
+  },
+  "sourceIds": ["UBER-annual-filing", "UBER-ttm-filing"],
+  "newSources": {
+    "UBER-2026-09-30-filing": {
+      "title": "Uber Technologies, Inc. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "UBER-Rivian-2026-03-19": {
+      "title": "Uber and Rivian announce an autonomous vehicle deployment partnership",
+      "url": "https://investor.uber.com/news-events/news/press-release-details/2026/Uber-and-Rivian-Partner-to-Deploy-up-to-50000-Fully-Autonomous-Robotaxis-2026-TViR4R05gi/",
+      "publishedAt": "2026-03-19"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "UBER-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 56526, "operatingIncome": 7034, "operatingMargin": 0.12443831157343524},
+    {"snapshotId": "UBER-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 55227, "operatingIncome": 6700, "operatingMargin": 0.12131747152660836}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.1351, "to": 0.12, "why": "The September TTM base reached $56.53B, while nine-month reported sales growth slowed to 12.0% from the 18.3% FY2025 pace. Use the more recent reported pace as the year-one anchor, with the UK agency accounting change affecting comparability."},
+    {"key": "otherAssets", "from": 12532, "to": 0, "why": "The old addition was the June investment amount. Use the current bridge’s mapped investments, including $7,856M of September cross-holdings, to avoid adding an overlapping stale amount."},
+    {"key": "otherClaims", "from": 1590, "to": 0, "why": "The June add-on bundled options, a convertible fair-value increment and minority interests. These belong in the standard filing bridge using mapped values and disclosures."}
+  ],
+  "reviewNotes": "The UK switch to agency accounting affects revenue growth and margin comparability. Stress 10x sales-to-capital and 25% terminal ROIC against insurance collateral needs and autonomous vehicle commitments. Review current minority interests, investment coverage and any incremental legal or tax reserves against the filing before adding bridge amounts."
+}

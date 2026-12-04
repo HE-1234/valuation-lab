@@ -1,0 +1,111 @@
+{
+  "ticker": "CEVA",
+  "mode": "refresh",
+  "snapshotId": "CEVA-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.12,
+    "targetMargin": 0.18,
+    "tax": 0.20,
+    "salesCapital": 4.15,
+    "wacc": 0.11,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.16,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Ceva can grow by turning connectivity and edge-AI design wins into shipment royalties. Its operating loss widened on the September 2026 TTM base, and margin recovery depends on spreading engineering costs across materially higher sales.",
+  "summaryZh": "Ceva 的增长取决于互联和边缘 AI 芯片设计项目能否进入量产并带来按出货量计收的许可费。截至 2026 年 9 月的过去十二个月，营业亏损有所扩大，利润率能否回升取决于销售额能否显著增长，从而摊薄研发成本。",
+  "rationale": {
+    "growth": "First-year growth of 12% assumes more designs reach production. Revenue rose 8.7% in the nine months through September 2026, supporting a lower forecast from the new TTM base.",
+    "targetMargin": "An 18% mature EBIT margin requires royalty and license revenue to spread engineering costs over a larger base. Ceva reached similar margins in FY2016–17, before its recent run of operating losses.",
+    "tax": "Use a 20% long-run marginal rate on operating profit across Ceva’s tax jurisdictions. September 2026 TTM pretax income was negative despite a recorded tax expense.",
+    "salesCapital": "Use 4.15x because customers manufacture the chips and Ceva can reuse its IP across designs. Product engineering remains an operating expense and physical investment is relatively small.",
+    "wacc": "An 11% WACC reflects a small licensor with lumpy design wins and concentrated Asian customer exposure. Low borrowing leaves equity investors bearing most of that risk.",
+    "terminalGrowth": "At maturity, broader IP use and device replacement can support 2.5% nominal USD growth, below the December 1, 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "Use 16% on new capital. Embedded IP makes redesign costly and supports returns above WACC, while competing IP and ongoing engineering limit the size of that premium.",
+    "otherAssets": "Use zero because the bridge includes Ceva’s cash and marketable securities, including its noncurrent marketable equity securities.",
+    "otherClaims": "Use zero because the bridge covers lease liabilities and employee equity awards, including the disclosed options and unvested units.",
+    "years": "Use the common 10-year forecast horizon for company comparisons."
+  },
+  "rationaleZh": {
+    "growth": "首年增长率取 12%，假设有更多设计项目进入量产。截至 2026 年 9 月的前九个月，收入增长 8.7%，因此下调以最新过去十二个月为基期的增长预期。",
+    "targetMargin": "要达到 18% 的成熟期营业利润率，Ceva 需要扩大许可和按出货量计收的收入，以摊薄研发成本。公司在 2016–17 财年曾实现接近这一水平的利润率，近年则连续出现营业亏损。",
+    "tax": "对 Ceva 在不同税区的营业利润采用 20% 的长期边际税率。截至 2026 年 9 月的过去十二个月，公司税前亏损，同时仍确认了所得税费用。",
+    "salesCapital": "取 4.15 倍，因为芯片由客户生产，Ceva 的知识产权可以用于多个设计项目。产品研发仍计入营业费用，实物资本投入相对较少。",
+    "wacc": "加权平均资本成本取 11%，反映这家小型授权商的设计项目进度波动和客户集中于亚洲的风险。公司借款较少，这些风险主要由股东承担。",
+    "terminalGrowth": "进入成熟期后，知识产权应用范围扩大及设备更新可支撑 2.5% 的美元名义增长率，低于 2026 年 12 月 1 日 5.06% 的美元无风险利率参考值。",
+    "terminalROIC": "新增资本回报率取 16%。已嵌入的知识产权使重新设计成本较高，有助于维持高于资本成本的回报，但替代技术和持续研发投入会限制超额回报。",
+    "otherAssets": "取零，因为股权价值调整已计入 Ceva 的现金和可交易证券，包括非流动可交易股权证券。",
+    "otherClaims": "取零，因为股权价值调整已涵盖租赁负债和员工股权奖励，包括已披露的期权和未归属股权单位。",
+    "years": "采用统一的 10 年预测期，便于跨公司比较。"
+  },
+  "sourceIds": ["CEVA-annual-filing", "CEVA-ttm-filing"],
+  "newSources": {
+    "CEVA-2026-09-30-filing": {
+      "title": "CEVA, Inc. 10-Q for the period ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1173489/000143774926035891/ceva20260930_10q.htm",
+      "publishedAt": "2026-11-09"
+    },
+    "usd-10y-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "CEVA-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 116.411,
+      "operatingIncome": -11.075,
+      "operatingMargin": -0.09513705749456665
+    },
+    {
+      "snapshotId": "CEVA-TTM-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 115.732,
+      "operatingIncome": -9.643,
+      "operatingMargin": -0.08332181246327723
+    }
+  ],
+  "changes": [
+    {
+      "key": "growth",
+      "from": 0.1516,
+      "to": 0.12,
+      "why": "September 2026 quarter revenue rose only 2.4% from a year earlier, leaving nine-month growth at 8.7%. A 12% forecast allows for conversion of more designs to royalties while reflecting the slowdown."
+    },
+    {
+      "key": "terminalROIC",
+      "from": 0.25,
+      "to": 0.16,
+      "why": "The reported TTM EBIT margin fell from about −8.3% to −9.5% after four loss-making fiscal years. The combination weakens the case for a 14-point perpetual spread over WACC. Design integration still supports a 5-point spread."
+    },
+    {
+      "key": "otherAssets",
+      "from": 0.143,
+      "to": 0,
+      "why": "The prior June entry was marketable equity securities. The September filing records this asset class in the standard equity bridge."
+    },
+    {
+      "key": "otherClaims",
+      "from": 0.788,
+      "to": 0,
+      "why": "The previous claim was employee option intrinsic value. The bridge handles employee options directly."
+    },
+    {
+      "key": "normalizationDelta",
+      "from": 5.785,
+      "to": 0,
+      "why": "The prior addback bridged the June starting EBIT to a modeled margin. The September evidence has no separately identified and quantified one-off that supports carrying that adjustment forward."
+    }
+  ],
+  "reviewNotes": "Test the 18% mature margin against delayed royalty conversion and higher engineering costs. TTM capex rose to $5.5 million and the latest TTM lacks mapped depreciation, so the marginal capital-efficiency assumption remains uncertain. The filing snapshot flags incomplete dilution evidence."
+}

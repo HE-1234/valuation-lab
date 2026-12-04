@@ -1,0 +1,95 @@
+{
+  "ticker": "LITE",
+  "mode": "refresh",
+  "snapshotId": "LITE-TTM-2026-09-26",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.35,
+    "targetMargin": 0.25,
+    "tax": 0.22,
+    "salesCapital": 1.2,
+    "wacc": 0.115,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.14,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "AI data-center demand has lifted Lumentum's optical sales and GAAP margins. The case carries that scale into the September base, with pricing and returns settling as supply expands and products mature.",
+  "summaryZh": "AI 数据中心的需求推高了 Lumentum 的光通信产品收入和 GAAP 营业利润率。估值以截至 9 月的更高收入规模为起点，并假设随着供应增加和产品成熟，价格和资本回报逐步趋稳。",
+  "rationale": {
+    "growth": "35% on the September 2026 TTM base puts year-one sales near the September quarter's annualized pace. Demand for 800G and 1.6T optics supports that step, while constrained laser capacity limits shipments.",
+    "targetMargin": "GAAP EBIT margin rose from 17.4% in FY2026 to 23.5% in the September 2026 TTM. A 25% endpoint keeps manufacturing scale benefits while allowing scarcity pricing to fade.",
+    "tax": "22% reflects cash taxes on normalized profitable U.S. and offshore operations. September 2026 TTM pretax income was depressed by financing charges, making the effective rate a weak operating-tax guide.",
+    "salesCapital": "1.2x is close to FY2026's 1.30x incremental book-capital proxy. Higher plant spending through September and inventory tied up in laser and module production keep net reinvestment meaningful.",
+    "wacc": "11.5% reflects optical-cycle risk, hyperscaler concentration and refinancing exposure. The December USD Treasury and equity premium references still support the prior risk allowance.",
+    "terminalGrowth": "2.5% allows modest nominal growth from ongoing network upgrades after the initial AI optical buildout matures and unit price declines absorb part of volume growth.",
+    "terminalROIC": "14% leaves a modest spread over the cost of capital for difficult laser qualification and manufacturing know-how. New suppliers and generation changes erode peak returns.",
+    "otherAssets": "The equity bridge covers cash, securities, cross-holdings and the filed capped-call asset, and handles employee options separately.",
+    "otherClaims": "The equity bridge covers debt, leases, convertibles, minority and preferred interests, and employee awards, so the case uses zero additional claims.",
+    "years": "Ten years is the common forecast horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "以截至 2026 年 9 月的过去 12 个月为基期，35% 的增长率使首年收入接近 9 月季度的年化水平。800G 和 1.6T 光通信产品的需求支撑这一增幅，激光器产能则限制了出货量。",
+    "targetMargin": "GAAP 营业利润率从 2026 财年的 17.4% 升至截至 2026 年 9 月的过去 12 个月的 23.5%。25% 的成熟期利润率保留制造规模效应，同时反映供应短缺带来的溢价逐步消退。",
+    "tax": "22% 反映美国及海外业务进入稳定盈利阶段后的现金税负。截至 2026 年 9 月的过去 12 个月，融资相关费用压低了税前利润，实际税率难以代表长期经营税负。",
+    "salesCapital": "1.2 倍接近 2026 财年按账面资本估算的增量比率 1.30 倍。截至 9 月的厂房设备支出增加，加上激光器和模块生产占用的库存，均带来可观的净再投资需求。",
+    "wacc": "11.5% 反映光通信行业周期、大型云客户集中和再融资风险。12 月的美元国债收益率及股权风险溢价参考值仍支持原有的风险补偿。",
+    "terminalGrowth": "AI 光网络初期建设成熟后，持续的网络升级仍可支撑 2.5% 的温和名义增长，部分销量增长会被单价下降抵消。",
+    "terminalROIC": "激光器认证难度和制造经验使 14% 的资本回报率较资本成本略高。新供应商进入和产品换代会逐步压低高峰期回报。",
+    "otherAssets": "股权价值桥接已涵盖现金、证券、对外股权投资及申报的有上限看涨期权资产，并单独处理员工期权。",
+    "otherClaims": "股权价值桥接已涵盖债务、租赁、可转换债券、少数股东权益、优先股和员工股权奖励，因此额外索偿设为零。",
+    "years": "统一采用十年预测期，便于比较各家公司。"
+  },
+  "sourceIds": [
+    "LITE-filing",
+    "LITE-release"
+  ],
+  "newSources": {
+    "LITE-2026-09-26-10q": {
+      "title": "Lumentum Holdings Inc. Form 10-Q for the quarter ended September 26, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026069615/lite-20260926.htm",
+      "publishedAt": "2026-11-03"
+    },
+    "refresh-usd-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year nominal yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "LITE-TTM-2026-09-26",
+      "periodEnd": "2026-09-26",
+      "revenue": 3742.8,
+      "operatingIncome": 877.9,
+      "operatingMargin": 0.2345570161376509
+    },
+    {
+      "snapshotId": "LITE-CURRENT-2026-06-27",
+      "periodEnd": "2026-06-27",
+      "revenue": 3014,
+      "operatingIncome": 524.8,
+      "operatingMargin": 0.1741207697412077
+    }
+  ],
+  "changes": [
+    {
+      "key": "otherAssets",
+      "from": 1.62,
+      "to": 0,
+      "why": "The $1.62m June overlay represented hypothetical option exercise proceeds under a full-dilution convention. Guided now prices employee options in the September bridge and already includes the capped-call asset."
+    }
+  ],
+  "reviewNotes": "The September quarter annualization is a demand reference and depends on production yields and customer orders. Review period-end convertible fair values, the capped-call offset and the TTM tax input given large financing losses. The filing data flag an unquantified noncurrent investment balance."
+}

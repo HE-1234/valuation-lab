@@ -1,0 +1,95 @@
+{
+  "ticker": "MA",
+  "mode": "refresh",
+  "snapshotId": "MA-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.11,
+    "targetMargin": 0.59,
+    "tax": 0.22,
+    "salesCapital": 3,
+    "wacc": 0.085,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.25,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Mastercard's payment volumes, cross-border fees and services support double-digit growth on the larger September base. A global network supports high incremental returns, while incentives and regulation limit margin expansion.",
+  "summaryZh": "支付交易量、跨境手续费和增值服务，使万事达卡有望在截至 9 月的较高收入基数上维持两位数增长。全球支付网络支撑较高的新增资本回报，客户激励支出和监管则限制了利润率的上升空间。",
+  "rationale": {
+    "growth": "Mastercard's revenue rose 14.6% in the first nine months of 2026. An 11% first year on the higher September TTM base allows for continued digital payment and services growth with slower cross-border gains.",
+    "targetMargin": "The September 2026 TTM GAAP EBIT margin reached 58.6%, near the 59% endpoint. More transactions can run over existing rails while client incentives and service costs limit further expansion.",
+    "tax": "22% allows for a mature U.S. and international profit mix with less benefit from credits and lower-tax earnings. The September 2026 TTM effective rate was 18.9%.",
+    "salesCapital": "3x reflects incremental volumes on an established processing network. FY2025 book sales to capital was about 2.0x and includes acquired assets, while new volumes mainly require software and capacity.",
+    "wacc": "8.5% reflects the resilience of diversified transaction and service fees and an after-tax debt benefit. It leaves room for consumer-spending and cross-border sensitivity against December USD references.",
+    "terminalGrowth": "3% reflects modest nominal growth as electronic payments reach remaining cash-heavy markets and mature markets track spending, with fee competition limiting revenue growth.",
+    "terminalROIC": "25% allows for enduring network effects across merchants, card issuers and customers. Adding transactions to an existing network requires relatively little new capital even after competition compresses returns.",
+    "otherAssets": "The equity bridge covers cash, securities and the $1,614m September 2026 nonmarketable equity holding balance, so the case uses zero additional assets.",
+    "otherClaims": "The equity bridge covers debt, leases, minority and preferred interests, convertibles and employee awards, so the case uses zero additional claims.",
+    "years": "Ten years is the common forecast horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "万事达卡 2026 年前九个月收入增长 14.6%。以截至 9 月的过去 12 个月较高收入为基期，首年 11% 的增长率反映数字支付和增值服务继续增长，同时考虑跨境业务增速放缓。",
+    "targetMargin": "截至 2026 年 9 月的过去 12 个月，GAAP 营业利润率达到 58.6%，接近 59% 的成熟期水平。现有支付网络可处理更多交易，客户激励支出和服务成本则限制了利润率进一步上升。",
+    "tax": "22% 反映成熟期美国及海外利润的构成，也考虑税收抵免和低税率地区利润带来的优惠可能减弱。截至 2026 年 9 月的过去 12 个月，实际税率为 18.9%。",
+    "salesCapital": "3 倍反映现有支付处理网络承接新增交易的能力。2025 财年约 2.0 倍的账面销售额与资本比率包含收购取得的资产，新增交易主要需要软件和处理能力投入。",
+    "wacc": "8.5% 反映多元交易手续费和服务收入的韧性，以及债务的税后成本优势。相对于 12 月的美元市场参考值，该资本成本仍考虑了消费支出和跨境交易波动的影响。",
+    "terminalGrowth": "3% 反映电子支付继续向现金使用率较高的市场渗透，成熟市场则随消费支出温和增长。费率竞争限制了收入增幅。",
+    "terminalROIC": "25% 反映商户、发卡机构和消费者之间持久的网络效应。即使竞争压低回报，现有支付网络处理新增交易所需的资本仍相对较少。",
+    "otherAssets": "股权价值桥接已涵盖现金、有价证券及 2026 年 9 月账面价值为 16.14 亿美元的非流通股权投资，因此额外资产设为零。",
+    "otherClaims": "股权价值桥接已涵盖债务、租赁、少数股东权益、优先股、可转换债券和员工股权奖励，因此额外索偿设为零。",
+    "years": "统一采用十年预测期，便于比较各家公司。"
+  },
+  "sourceIds": [
+    "guided-addition-MA-ttm",
+    "guided-addition-MA-context-0"
+  ],
+  "newSources": {
+    "MA-2026-09-30-10q": {
+      "title": "Mastercard Inc. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "publishedAt": "2026-10-29"
+    },
+    "refresh-usd-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year nominal yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "MA-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 36288,
+      "operatingIncome": 21266,
+      "operatingMargin": 0.5860339506172839
+    },
+    {
+      "snapshotId": "MA-TTM-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 35083,
+      "operatingIncome": 20465,
+      "operatingMargin": 0.5833309580138528
+    }
+  ],
+  "changes": [
+    {
+      "key": "otherAssets",
+      "from": 1667,
+      "to": 0,
+      "why": "The June investment overlay is superseded by the September bridge's mapped $1,614m of nonmarketable equity investments and separately mapped current securities."
+    }
+  ],
+  "reviewNotes": "The September bridge uses annual option terms and lacks current lease and RSU balances. Verify those items and any discrete litigation reserve against fresh filing evidence before treating the bridge as complete."
+}

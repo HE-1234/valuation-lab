@@ -1,0 +1,78 @@
+{
+  "ticker": "COHR",
+  "mode": "refresh",
+  "snapshotId": "COHR-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.3,
+    "targetMargin": 0.2,
+    "tax": 0.24,
+    "salesCapital": 1,
+    "wacc": 0.105,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 46.382,
+    "adjustmentReason": "Add back $55.304m of held-for-sale impairments and subtract $8.922m of business-sale gains in the September 2026 TTM. The FY2026 10-K and September 10-Q comparatives reconcile both amounts. Retain recurring restructuring costs.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/820318/000082031826000023/iivi-20260930.htm"
+  },
+  "summary": "Data center optics support faster first-year growth from Coherent's September TTM base. The ramp requires more capital, while better factory utilization and product mix underpin the mature margin.",
+  "summaryZh": "数据中心光学产品支撑 Coherent 在截至 9 月的过去 12 个月营收基数上实现更快的首年增长。扩产需要更多资本，而更高的工厂利用率和更有利的产品组合支撑成熟期利润率。",
+  "rationale": {
+    "growth": "September 2026 quarterly sales rose 49.9% year over year. AI optics support 30% first-year growth from the $7.91bn TTM base, allowing for uneven shipments and slower industrial demand.",
+    "targetMargin": "A 20% mature EBIT margin depends on higher optical yields, a richer datacom mix and factory utilization. The September 2026 TTM margin is 13.4% after removing net divestiture items.",
+    "tax": "Use a 24% marginal operating rate versus the September 2026 TTM effective rate of 4.7%. Deal-related and discrete tax effects make the reported rate a weak guide to mature taxable profits.",
+    "salesCapital": "Use 1.0x incremental sales to capital as optical capacity, yields and inventory need funding. September 2026 TTM cash capex rose to $1.77bn from $1.10bn in FY2026.",
+    "wacc": "The December USD inputs and the existing risk assumptions round to 10.5%. Optical demand cycles, large customers and acquisition debt justify a premium over steadier businesses.",
+    "terminalGrowth": "A 2.5% stable USD rate reflects continued bandwidth demand after the AI optics buildout, tempered by component price erosion and industrial cycles.",
+    "terminalROIC": "Process know-how and customer qualifications support a 12% mature return on new capital. Specialized manufacturing and customer pricing power keep the spread over WACC modest.",
+    "otherAssets": "Use zero because the equity bridge covers cash, investments and identified holdings, with no separately supported add-on.",
+    "otherClaims": "Use zero because the bridge already accounts for minority interests, financing and modeled awards.",
+    "years": "Use the common 10-year horizon to compare companies on the same basis."
+  },
+  "rationaleZh": {
+    "growth": "2026 年 9 月季度营收同比增长 49.9%。AI 光学产品支撑以过去 12 个月 79.1 亿美元营收为基数的首年 30% 增长，也为出货波动和工业需求放缓留出余地。",
+    "targetMargin": "20% 的成熟期 EBIT 利润率取决于光学产品良率提升、数据通信产品组合改善和工厂利用率提高。截至 2026 年 9 月的过去 12 个月，剔除资产处置相关净影响后的利润率为 13.4%。",
+    "tax": "长期边际经营税率取 24%，截至 2026 年 9 月的过去 12 个月实际税率为 4.7%。交易相关税务影响和个别税务事项使实际税率难以代表成熟期的应税利润负担。",
+    "salesCapital": "光学产能扩充、良率提升和库存均需投入资金，增量销售额与资本之比取 1.0 倍。截至 2026 年 9 月的过去 12 个月，现金资本支出从 2026 财年的 11.0 亿美元升至 17.7 亿美元。",
+    "wacc": "按 12 月美元市场参数及原有风险假设估算，取整后为 10.5%。光学需求周期、大客户依赖和并购债务使资本成本高于经营更稳定的企业。",
+    "terminalGrowth": "稳定期美元名义增长率取 2.5%。AI 光学扩产结束后，带宽需求仍会增长，但元件价格下行和工业周期会限制增速。",
+    "terminalROIC": "工艺经验和客户认证支撑成熟期 12% 的新增资本回报率。专业制造所需的投入和客户议价能力使其仅略高于 WACC。",
+    "otherAssets": "额外资产取零，因为股权价值调整已涵盖现金、投资和已识别的股权持仓，且无证据支持另行加计。",
+    "otherClaims": "额外索偿取零，因为股权价值调整已计入少数股东权益、融资债务和模型估算的股权奖励。",
+    "years": "采用统一的 10 年预测期，便于在同一口径下比较不同公司。"
+  },
+  "sourceIds": ["COHR-filing", "COHR-release"],
+  "newSources": {
+    "COHR-10Q-2026-09-30": {
+      "title": "Coherent Corp. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/820318/000082031826000023/iivi-20260930.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-implied-erp-2026-12-01": {
+      "title": "Damodaran U.S. implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "COHR-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 7907.127, "operatingIncome": 1016.653, "operatingMargin": 0.12857425965208352},
+    {"snapshotId": "COHR-CURRENT-2026-06-30", "periodEnd": "2026-06-30", "revenue": 7118.181, "operatingIncome": 897.861, "operatingMargin": 0.1261362980233293}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.25, "to": 0.3, "why": "September-quarter sales rose 49.9% year over year, accelerating from 34% in June. The uplift recognizes the optics ramp from the larger TTM base and leaves room for delivery and comparison effects."},
+    {"key": "salesCapital", "from": 1.25, "to": 1, "why": "TTM cash capex rose from $1.10bn to $1.77bn, and September TTM operating cash flow was negative. The lower ratio better reflects near-term optical manufacturing capacity and working-capital needs."},
+    {"key": "otherClaims", "from": 474.705, "to": 0, "why": "The old amount duplicated the scope of the current minority-interest and award bridge. The June combined options and cash-settled SAR proxy does not isolate a September cash-settled liability."},
+    {"key": "normalizationDelta", "from": 0, "to": 46.382, "why": "The September TTM contains $55.304m of held-for-sale impairments and $8.922m of gains on business sales. Remove both discrete divestiture effects from starting EBIT."}
+  ],
+  "reviewNotes": "Check shipment timing, optics yields, inventory and financing needs. EBIT is derived from mapped statement lines and the normalization retains recurring restructuring. Awards partly rely on June disclosures, including the options/SAR inventory, and the September cash-settled component and noncurrent investments were not separately valued."
+}

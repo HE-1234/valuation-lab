@@ -1,0 +1,68 @@
+{
+  "ticker": "AVGO",
+  "mode": "reasons-only",
+  "snapshotId": "AVGO-TTM-2026-08-02",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.35,
+    "targetMargin": 0.45,
+    "tax": 0.2,
+    "salesCapital": 2,
+    "wacc": 0.1,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.2,
+    "years": 10,
+    "otherClaims": 0,
+    "otherAssets": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Custom AI accelerators and networking drive growth, while VMware supports recurring software earnings. Customer concentration and a changing hardware mix temper mature margins and keep required returns elevated.",
+  "summaryZh": "定制人工智能加速器和网络业务推动增长，VMware提供经常性软件收益。客户集中和硬件产品组合变化限制成熟期利润率，并推高投资者要求的回报。",
+  "rationale": {
+    "growth": "Custom accelerators and AI networking support 35% year-one growth. Revenue rose 86% year over year in fiscal Q3 2026, while a larger base and the timing of major programs temper the annual assumption.",
+    "targetMargin": "Recurring VMware software and profitable chips support 45% mature EBIT margin. A heavier mix of hardware systems and recurring compensation pull it below the 48.0% TTM to Aug 2026.",
+    "tax": "20% assumes a positive marginal tax burden on semiconductor and software earnings once the discrete tax effects that produced a net FY2025 tax benefit wash out.",
+    "salesCapital": "2x implies $0.50 of net reinvestment per $1 of added sales. Fabless chip design and software scale with limited physical assets, while inventory and supply commitments still use capital.",
+    "wacc": "10% USD WACC uses a 1.3 beta and 15% debt weight. Recurring software cash flow cushions the risk from a few large chip customers and leverage from acquisitions.",
+    "terminalGrowth": "2.5% nominal USD growth assumes software renewals, pricing and chip replacements drive most expansion after the custom AI buildout slows and the customer base matures.",
+    "terminalROIC": "20% assumes co-designed chips are costly for customers to replace and VMware's installed base is sticky. Both support persistent excess returns on incremental capital.",
+    "otherAssets": "Additional assets are zero because the standard bridge covers cash, marketable securities and cross-holdings, and the case has no separately supported nonoperating asset value.",
+    "otherClaims": "Additional claims are zero because the standard bridge covers acquisition debt, leases and employee equity awards, and the case assigns no separate contingent deduction.",
+    "years": "A common 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "定制加速器和人工智能网络设备支持首年增长35%。2026财年第三季度营收同比增长86%，但更大的营收基数及少数大项目的交付节奏压低了全年增长假设。",
+    "targetMargin": "VMware的经常性软件收入和高利润芯片业务支撑45%的成熟期营业利润率。硬件系统占比上升和持续的薪酬支出，使其低于截至2026年8月的过去12个月的48.0%。",
+    "tax": "随着2025财年带来净税收收益的一次性税务影响消退，半导体和软件业务的利润将承担正的边际税负，长期税率设为20%。",
+    "salesCapital": "按2倍计算，每增加1美元销售额需要0.50美元净再投资。无晶圆厂芯片设计和软件业务可以用较少的实物资产扩大规模，但库存和供应承诺仍占用资本。",
+    "wacc": "10%的美元加权平均资本成本采用1.3的贝塔系数和15%的债务权重。经常性软件现金流缓冲了芯片客户集中和并购举债带来的风险。",
+    "terminalGrowth": "定制人工智能基础设施扩张放缓、客户群趋稳后，增长主要来自软件续约、价格调整和芯片更新，因此美元名义永续增长率设为2.5%。",
+    "terminalROIC": "20%假设客户更换共同设计的芯片成本较高，VMware的现有客户也有较强黏性。这两项优势支持新增资本持续取得超额回报。",
+    "otherAssets": "其他资产设为零，因为标准股权价值调整已涵盖现金、有价证券和对外股权投资，案例也没有可单独确认价值的非经营性资产。",
+    "otherClaims": "其他索偿设为零，因为标准股权价值调整已涵盖并购债务、租赁和员工股权奖励，案例也未对或有事项另列扣减。",
+    "years": "统一采用10年的预测期，便于比较不同的引导式估值案例。"
+  },
+  "sourceIds": [
+    "AVGO-filing",
+    "AVGO-annual-filing",
+    "AVGO-release",
+    "treasury",
+    "erp-reference"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "AVGO-TTM-2026-08-02",
+      "periodEnd": "2026-08-02",
+      "revenue": 89104,
+      "operatingIncome": 42814,
+      "operatingMargin": 0.4804947028191776
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "VMware changes the historical business mix. The growth and terminal-return assumptions depend on custom silicon program timing and customer retention in infrastructure software. Verify contingent financing and any lease exposure still outside the mapped bridge."
+}

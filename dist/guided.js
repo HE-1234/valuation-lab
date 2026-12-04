@@ -2,8 +2,9 @@ import {guidedAnnualAvailabilityHTML,bindGuidedAnnualAvailability} from './guide
 import {guidedBasesFor} from './guided-bases.js';
 import {displayNumber,precisionInputAttributes,readPrecisionInput,bindPrecisionInputs,setPrecisionInput} from './number-display.js';
 import {bindGuidedMessages} from './guided-localization.js';
-import {marginPhaseControlsHTML,marginPathChartHTML,isYearlyMarginPath,YEARLY_MARGIN_PATH_VERSION,MAX_NEAR_TERM_YEARS} from './margin-path-view.js';
-import {capitalPathDefaults,capitalPathIssues,capitalEfficiencyDiagnostics,isYearlyCapitalPath,YEARLY_CAPITAL_PATH_VERSION,MAX_YEARLY_CAPITAL_YEARS} from './capital-efficiency.js';
+import {marginPhaseControlsHTML,marginPathChartHTML,yearlyPathFieldsHTML,isYearlyMarginPath,YEARLY_MARGIN_PATH_VERSION,MAX_NEAR_TERM_YEARS} from './margin-path-view.js';
+import {capitalPathDefaults,capitalPathIssues,capitalEfficiencyDiagnostics,isDirectCapitalPath,isYearlyCapitalPath,YEARLY_CAPITAL_PATH_VERSION,MAX_YEARLY_CAPITAL_YEARS,MAX_DIRECT_REINVESTMENT_YEARS} from './capital-efficiency.js';
+import {taxPathIssues,taxRateAtYear,MAX_YEARLY_TAX_YEARS} from './tax-path.js';
 import {capitalPhaseControlsHTML,capitalPathModeDescription,capitalEfficiencyPanelHTML} from './capital-efficiency-view.js';
 import {mountSimulation} from './simulation-view.js';
 import {enterPanel,cancelMotion,updateFeedback} from './motion.js';
@@ -131,7 +132,7 @@ const researchUnit=k=>k==='salesCapital'?'multiple':['otherAssets','otherClaims'
 function researchRationale(k){
  const p=draft.assumptionProvenance,loaded=p?.kind==='researched-base-case'?p:null,c=researchCaseFor(baseCases,company,raw);
  const reason=loaded?.rationale?.[k]||c?.rationale?.[k]||(k==='normalizationDelta'?c?.normalization?.adjustmentReason:null);if(!reason)return '';
- const claims=['otherAssets','otherClaims'].includes(k),money=claims||k==='normalizationDelta';
+ const money=['otherAssets','otherClaims'].includes(k)||k==='normalizationDelta',claims=money&&k!=='normalizationDelta'&&!loaded?.bridgeAdditions?.includes(k);
  const research=k==='normalizationDelta'?(loaded?.initialNormalization?.normalizationDelta??c?.normalization?.normalizationDelta):claims?0:(loaded?.initialAssumptions?.[k]??c?.assumptions?.[k]);
  const yours=k==='normalizationDelta'?draft.normalizationDelta:claims?guidedAdditionalAmount(draft,k):draft.assumptions[k];
  const show=v=>formatEvidenceValue(v,researchUnit(k))+(money?'m':'');
@@ -162,6 +163,7 @@ function bindBaseCase(){
  const loadEarlierGuided=()=>{
   const prior=structuredClone(draft);
   draft=loadResearchedBaseCase(draft,company,raw,baseCases);
+  delete draft.taxPath;
   delete draft.damodaran;
   undoBaseCases.set(key(),prior);undoOperatingPaths.delete(key());inputUndo.delete(key());activeEdit=null;
   store();render();
@@ -196,9 +198,10 @@ function sourceEvidence(){
  return `${earningsUpdateNotice()}<div class="source-facts">${fields.map(([label,v],i)=>`<div><span>${label}</span><b>${i===5?pc(v):num(v)}</b></div>`).join('')}</div><p class="micro">Amounts in ${esc(snapshot.currency)} millions except margin. ${esc(raw.derivation||'Reported filing inputs; no automatic accounting normalization.')}</p><a href="${esc(safeURL(snapshot.sourceUrl))}" target="_blank" rel="noopener">Open original filing ↗</a><details><summary>Field-level evidence ledger</summary>${table('Field-level evidence ledger',['Field','Value','Evidence'],Object.entries(raw.facts||{}).map(([k,v])=>[esc(k),num(v),v===null?'Missing':raw.factEvidence?.[k]?.formula||raw.factEvidence?.[k]?.derivation?'Derived from filing components':raw.factEvidence?.[k]?.originalInlineVerified||raw.factEvidence?.[k]?.originalDocumentVerified?'Original filing verified':'Source-linked']))}<a href="./data/current-universe.json" target="_blank" rel="noopener">Complete source ledger ↗</a></details><p class="design-notebook-link"><a href="./data/design-notebook.html">Design notebook & change log ↗</a></p>`;
 }
 function isFlexible(){return draft.operatingProfile?.id==='flexible-growth-v1'}
-function growthTimings(){const p=draft.operatingProfile;return {marginMaturityYears:draft.marginPath?.enabled?draft.marginPath.terminalYear:p?.id==='aaoi-capacity-ramp-v1'?6:p?.schemaVersion===2?p.marginMaturityYears:draft.assumptions.years,capitalHoldYears:draft.capitalPath?.enabled?(isYearlyCapitalPath(draft.capitalPath)?1+(draft.capitalPath.yearlySalesCapital?.length||0):draft.capitalPath.fadeStartYear):p?.schemaVersion===2?p.capitalHoldYears:p?.explicitYears||0,capitalMaturityYears:draft.capitalPath?.enabled?draft.capitalPath.terminalYear:p?.schemaVersion===2?p.capitalMaturityYears:draft.assumptions.years};}
+function hasCapitalRatioPath(){return draft.capitalPath?.enabled&&!isDirectCapitalPath(draft.capitalPath);}
+function growthTimings(){const p=draft.operatingProfile;return {marginMaturityYears:draft.marginPath?.enabled?draft.marginPath.terminalYear:p?.id==='aaoi-capacity-ramp-v1'?6:p?.schemaVersion===2?p.marginMaturityYears:draft.assumptions.years,capitalHoldYears:hasCapitalRatioPath()?(isYearlyCapitalPath(draft.capitalPath)?1+(draft.capitalPath.yearlySalesCapital?.length||0):draft.capitalPath.fadeStartYear):p?.schemaVersion===2?p.capitalHoldYears:p?.explicitYears||0,capitalMaturityYears:hasCapitalRatioPath()?draft.capitalPath.terminalYear:p?.schemaVersion===2?p.capitalMaturityYears:draft.assumptions.years};}
 function timingInputs(kind){
- if(!isFlexible()||(kind==='margin'&&draft.marginPath?.enabled)||(kind==='capital'&&draft.capitalPath?.enabled))return '';
+ if(!isFlexible()||(kind==='margin'&&draft.marginPath?.enabled)||(kind==='capital'&&hasCapitalRatioPath()))return '';
  const t=growthTimings(),fields=kind==='margin'?[['marginMaturityYears','Margin reaches target in year',1,30]]:[['capitalHoldYears','Capital efficiency starts changing after year',0,29],['capitalMaturityYears','Capital reaches mature efficiency in year',1,30]];
  return `<section class="operating-timing-controls" aria-label="${kind==='margin'?'Profitability':'Capital efficiency'} timing"><h3>${kind==='margin'?'When does the margin mature?':'When does capital efficiency mature?'}</h3><div class="operating-timing-inputs">${fields.map(([key,label,min,max])=>`<div><label for="timing-${key}">${label}</label><input id="timing-${key}" data-operating-timing="${key}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" ${precisionInputAttributes(t[key])} aria-describedby="operating-timing-help-${kind}"></div>`).join('')}</div><details class="timing-method"><summary>About separate timing</summary><p id="operating-timing-help-${kind}" class="micro">${kind==='margin'?'The margin then stays at its target. Changing the revenue-growth duration leaves this timing unchanged.':'Initial sales / capital stays fixed through the starting year above, then changes gradually to mature efficiency. Extra revenue still requires extra capital. These timings stay fixed when you change revenue-growth duration.'}</p></details></section>`;
 }
@@ -206,7 +209,26 @@ function interimMarginDefaults(){const terminalYear=growthTimings().marginMaturi
 function guidedMarginDefaults(){return draft.marginPath||interimMarginDefaults();}
 function guidedMarginControls(){return marginPhaseControlsHTML('guided',guidedMarginDefaults(),{terminalMargin:draft.assumptions.targetMargin,terminalInput:false,source:'Starting margin uses normalized current EBIT / revenue.',yearlyOption:true});}
 function guidedCapitalDefaults(){return draft.capitalPath||{...capitalPathDefaults(draft),enabled:false};}
-function guidedCapitalControls(){return capitalPhaseControlsHTML('guided',guidedCapitalDefaults(),{description:capitalPathModeDescription(draft),yearlyOption:true,initialSalesCapital:draft.assumptions.salesCapital});}
+const forecastSetLimit=max=>Number.isInteger(draft.assumptions.years)?Math.max(1,Math.min(max,draft.assumptions.years)):max;
+function guidedCapitalControls(){return capitalPhaseControlsHTML('guided',guidedCapitalDefaults(),{description:capitalPathModeDescription(draft),yearlyOption:true,initialSalesCapital:draft.assumptions.salesCapital,directOption:true,currency:snapshot.currency,directMaxYears:forecastSetLimit(MAX_DIRECT_REINVESTMENT_YEARS)});}
+function guidedTaxControls(){
+ const path=draft.taxPath,yearly=path?.enabled===true;
+ const values=Array.isArray(path?.yearlyTaxRates)?path.yearlyTaxRates.slice(0,MAX_YEARLY_TAX_YEARS):[];
+ return `<section class="tax-path-controls" aria-labelledby="tax-path-title" data-path-mode="${yearly?'yearly':'fade'}"><label id="tax-path-title" for="guided-tax-mode">Forecast tax rates</label><select id="guided-tax-mode" aria-describedby="guided-tax-help guided-tax-status"><option value="fade" ${yearly?'':'selected'}>Fade from the latest effective rate to your marginal rate</option><option value="yearly" ${yearly?'selected':''}>Set each year</option></select><p id="guided-tax-help" class="micro">${yearly?'After the last rate you set, the tax rate moves in a straight line to the marginal rate and then holds.':''}</p>${yearly?yearlyPathFieldsHTML('guided','tax',{values,scale:100,maxYears:forecastSetLimit(MAX_YEARLY_TAX_YEARS),legend:'Your cash tax rate for each year · %',terminalYear:path.terminalYear,terminalLabel:'Marginal tax rate reached in year',terminalControl:'data-tax-control="terminalYear"',describedBy:'guided-tax-help guided-tax-status'}):''}<p id="guided-tax-status" class="micro" role="status"></p></section>`;
+}
+function forecastRowsForPath(){try{return valueGuided().rows;}catch{return [];}}
+function yearlyTaxStart(){
+ const prior=draft.taxPath;
+ if(Array.isArray(prior?.yearlyTaxRates))return {enabled:true,yearlyTaxRates:prior.yearlyTaxRates,terminalYear:prior.terminalYear};
+ const rows=forecastRowsForPath(),horizon=forecastSetLimit(30),count=Math.max(1,Math.min(5,horizon-1));
+ return {enabled:true,yearlyTaxRates:Array.from({length:count},(_,i)=>rows[i]?.taxRate??draft.assumptions.tax),terminalYear:Math.max(count+1,horizon)};
+}
+function directReinvestmentStart(){
+ const prior=draft.capitalPath;
+ if(isDirectCapitalPath(prior)&&Array.isArray(prior.yearlyReinvestment))return {enabled:true,mode:'direct',yearlyReinvestment:prior.yearlyReinvestment};
+ const rows=forecastRowsForPath(),count=Math.min(3,forecastSetLimit(MAX_DIRECT_REINVESTMENT_YEARS));
+ return {enabled:true,mode:'direct',yearlyReinvestment:Array.from({length:count},(_,i)=>rows[i]?.reinvestment??0)};
+}
 // The path as the model currently computes it, year by year. Switching to
 // "Set each year" starts from these values, so the valuation does not jump.
 function modeledPath(kind){
@@ -227,7 +249,7 @@ function yearlyCapitalStart(){
  const prior=draft.capitalPath;if(isYearlyCapitalPath(prior))return {...structuredClone(prior),enabled:true};
  // Set years run until the current path starts fading to its terminal level.
  // A constant ratio never fades inside the forecast, so every year is set.
- const values=modeledPath('capital'),profile=draft.operatingProfile,phased=prior?.enabled===true?prior:null;
+ const values=modeledPath('capital'),profile=draft.operatingProfile,phased=hasCapitalRatioPath()?prior:null;
  let k,T;
  if(phased){k=phased.fadeStartYear;T=phased.terminalYear;}
  else if(profile?.id==='flexible-growth-v1'){k=profile.schemaVersion===2?profile.capitalHoldYears:profile.explicitYears;T=profile.schemaVersion===2?profile.capitalMaturityYears:draft.assumptions.years;}
@@ -243,20 +265,33 @@ function glideValue(kind,year){
 }
 const yearlyStash=new Map();
 function resizeYearly(kind,count){
- const margin=kind==='margin',p=margin?draft.marginPath:draft.capitalPath,max=margin?MAX_NEAR_TERM_YEARS:MAX_YEARLY_CAPITAL_YEARS;
- if(!(margin?isYearlyMarginPath(p):isYearlyCapitalPath(p))||!Number.isInteger(count))return false;
- const k=Math.max(1,Math.min(max,count)),values=[...(margin?p.nearTermMargins:p.yearlySalesCapital)],first=margin?1:2,current=values.length+first-1;
+ const paths={margin:['marginPath','nearTermMargins',MAX_NEAR_TERM_YEARS,isYearlyMarginPath],
+  capital:['capitalPath','yearlySalesCapital',MAX_YEARLY_CAPITAL_YEARS,isYearlyCapitalPath],
+  tax:['taxPath','yearlyTaxRates',forecastSetLimit(MAX_YEARLY_TAX_YEARS)],
+  reinvestment:['capitalPath','yearlyReinvestment',forecastSetLimit(MAX_DIRECT_REINVESTMENT_YEARS),isDirectCapitalPath]};
+ const [pathKey,valuesKey,max,isMode]=paths[kind],p=draft[pathKey];
+ if(!p?.enabled||(isMode&&!isMode(p))||!Number.isInteger(count))return false;
+ const k=Math.max(1,Math.min(max,count)),values=Array.isArray(p[valuesKey])?[...p[valuesKey]]:[],first=kind==='capital'?2:1,current=values.length+first-1;
  if(k===current)return false;
- rememberEdit((margin?'marginPath':'capitalPath')+':years');
+ rememberEdit(pathKey+':years');
  // Years you drop are remembered, so shrinking and growing again restores them.
  const stash=yearlyStash.get(key()+kind)||[];
+ const rows=kind==='reinvestment'&&k>current?forecastRowsForPath():[];
+ const last=values.at(-1);
+ const nextValue=year=>{
+  if(kind==='reinvestment')return rows[year-1]?.reinvestment??0;
+  if(kind==='tax')return Number.isFinite(last)&&Number.isInteger(p.terminalYear)
+   ?taxRateAtYear(p,draft.assumptions.tax,year):draft.assumptions.tax;
+  return glideValue(kind,year);
+ };
  for(let year=k+1;year<=current;year++)stash[year]=values[year-first];
- for(let year=current+1;year<=k;year++)values.push(stash[year]??glideValue(kind,year));
+ for(let year=current+1;year<=k;year++)values.push(stash[year]??nextValue(year));
  yearlyStash.set(key()+kind,stash);
  values.length=k-first+1;
- const next={...p,[margin?'nearTermMargins':'yearlySalesCapital']:values,terminalYear:Math.min(30,Math.max(p.terminalYear,k+1))};
- if(margin)draft.marginPath=next;else draft.capitalPath=next;
- markDraftEdited(draft,margin?'marginPath':'capitalPath');return true;
+ const next={...p,[valuesKey]:values};
+ if(kind!=='reinvestment')next.terminalYear=Math.min(30,Math.max(p.terminalYear||0,k+1));
+ draft[pathKey]=next;
+ markDraftEdited(draft,pathKey);return true;
 }
 // Year-by-year values for presentation layers (the path chart in the skin).
 const pathData=(el,values)=>{for(const [name,value] of Object.entries(values)){const text=String(value);if(el.getAttribute(name)!==text)el.setAttribute(name,text);}};
@@ -268,9 +303,11 @@ function publishPaths(value){
  // Growth: year 1 is the headline assumption; "Set each year" adds years 2…N.
  if(growth)pathData(growth,{'data-path':JSON.stringify(rows.map(r=>clean(r.growth))),'data-start':String(clean(a.growth)),'data-mature':String(clean(a.terminalGrowth)),'data-set-years':String(isFlexible()&&draft.operatingProfile.mode==='annual'?draft.operatingProfile.explicitYears:1)});
  if(margin)pathData(margin,{'data-path':JSON.stringify(rows.map(r=>clean(r.ebit/r.revenue))),'data-start':String(clean(value?.damodaran.cleanBase.adjustedMargin0)),'data-mature':String(clean(value?.damodaran.forecast.terminal.margin)),'data-set-years':String(isYearlyMarginPath(draft.marginPath)&&draft.marginPath.enabled?draft.marginPath.nearTermMargins?.length||0:0)});
- // Tax: read-only. Years start at the latest effective rate and move to the marginal rate you set.
  const tax=$('#editor-group-3')?.querySelector('.tax-path-controls');
- if(tax)pathData(tax,{'data-path':JSON.stringify(rows.map(r=>clean(r.taxRate))),'data-start':String(clean(draft.damodaran?.operating?.effectiveTax??value?.damodaran.cleanBase.effectiveTaxRate0)),'data-mature':String(clean(value?.damodaran.forecast.terminal.taxRate??a.tax)),'data-set-years':'0'});
+ if(tax){
+  const yearly=draft.taxPath?.enabled===true;
+  pathData(tax,{'data-path':JSON.stringify(rows.map(r=>clean(r.taxRate))),'data-start':String(clean(draft.damodaran?.operating?.effectiveTax??value?.damodaran.cleanBase.effectiveTaxRate0)),'data-mature':String(clean(yearly?a.tax:value?.damodaran.forecast.terminal.taxRate??a.tax)),'data-set-years':String(yearly?Math.min(rows.length,draft.taxPath.yearlyTaxRates?.length||0):0),'data-max-set':String(forecastSetLimit(MAX_YEARLY_TAX_YEARS))});
+ }
  if(capital){
   const terminal=value?.damodaran.forecast.terminal;
   pathData(capital,{'data-path':JSON.stringify(rows.map((r,i)=>clean(path?.[i]?.salesCapital??a.salesCapital))),'data-start':String(clean(a.salesCapital)),'data-mature':String(clean(rows.at(-1)?.salesCapital)),'data-roic':String(clean(terminal?.roic)),'data-set-years':String(isYearlyCapitalPath(draft.capitalPath)&&draft.capitalPath.enabled?1+(draft.capitalPath.yearlySalesCapital?.length||0):0)});
@@ -278,7 +315,7 @@ function publishPaths(value){
  }
 }
 function timelineSummary(){
- if(!isFlexible()&&!draft.capitalPath?.enabled)return '';
+ if(!isFlexible()&&!hasCapitalRatioPath())return '';
  const timings=growthTimings(),growth=draft.damodaran?.growth;
  if(growth?.mode==='full-explicit')return t('guided.growthFullHelp');
  return t('guided.pathTimingSummary',{growth:growth?.maturityYear??draft.assumptions.years,margin:timings.marginMaturityYears,capital:timings.capitalMaturityYears});
@@ -349,8 +386,8 @@ function editorBody(step=draft.step){switch(step){
  case 0:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">Start with the evidence.</h2><p>Every source stays dated. Current financials never enter the historical experiments.</p></div><label for="g-cutoff">Valuation date · UTC</label><input id="g-cutoff" type="date" value="${esc(draft.cutoff)}">${sourceEvidence()}<div class="model-boundary"><b>Model boundaries</b><p>${localizedText('guided.sourceModelScope')}</p></div>${(raw.reviewRequired||[]).length?`<details><summary>Unresolved source questions · ${raw.reviewRequired.length}</summary><ul>${raw.reviewRequired.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}`;
  case 1:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">What makes this business work?</h2><p>A useful model begins with a testable story.</p></div>${note('today','Who pays, and for what?','Customers, products, segments, pricing and the economic engine…')}${note('change','What changes, and why?','Growth drivers, competitive advantage and the next evidence to watch…')}${note('break','What could break the story?','Name one or two falsifiable milestones.') }<details><summary>Normalize starting operating profit</summary><p class="micro">A net EBIT adjustment is not a substitute for coherent R&D, lease, reinvestment or stock-compensation restatement.</p><label for="g-normalize">Net EBIT adjustment · ${esc(snapshot.currency)} millions</label><input id="g-normalize" type="number" inputmode="decimal" ${precisionInputAttributes(draft.normalizationDelta)} step="1">${researchRationale('normalizationDelta')}${historyPanel('normalizationDelta')}<label for="g-adjust-reason">Economic reason</label><textarea id="g-adjust-reason">${esc(draft.adjustmentReason)}</textarea><label for="g-adjust-source">Supporting source URL</label><input id="g-adjust-source" type="url" value="${esc(draft.adjustmentSource)}"><p class="micro">A nonzero adjustment requires both a reason and a source.</p></details>`;
  case 2:return `<div class="editor-intro"><span class="eyebrow">YOUR ASSUMPTIONS</span><h2 id="guided-step-title" tabindex="-1">Build a growth story.</h2><p>Start with the company's track record. Make your own forward-looking case.</p></div>${growthPathControls()}${hasAnnualGrowth()?'':field('growth','Year 1 revenue growth',draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'?'Year 1 of the staged capacity profile; later growth follows documented weights toward the stable rate.':isFlexible()?`Year 1 of your revenue-growth path, reaching stable growth in year ${draft.assumptions.years}. ${draft.operatingProfile.mode==='maintain'?'Held through the explicit phase, then fades to stable growth.':draft.operatingProfile.mode==='annual'?'The final explicit rate then fades to stable growth.':'Fades to stable growth at maturity.'}`:'Fades toward stable growth over a ten-year forecast.',100,'%',-30,100,.5)}<div id="approved-growth-path" class="approved-growth-path"></div><details id="approved-growth-explanations" class="approved-secondary-controls"><summary>Growth timing, method & evidence</summary></details><details class="approved-diagnostics"><summary>Revenue scale & capital implications</summary><div id="growth-scale" class="economic-insight"></div></details>${note('growth','Explain your growth story','Customers × spending, price versus volume, capacity and market share…')}`;
- case 3:return `<div class="editor-intro"><span class="eyebrow">YOUR ASSUMPTIONS</span><h2 id="guided-step-title" tabindex="-1">Turn revenue into profit.</h2><p>Operating margin and cash taxes determine earnings before reinvestment.</p></div>${field('targetMargin','Mature operating margin',draft.marginPath?.enabled&&isYearlyMarginPath(draft.marginPath)?'Long-run EBIT margin. Your yearly margins below glide to it by the year you choose, then it holds.':draft.marginPath?.enabled?'Terminal EBIT margin reached in the independent terminal-margin year; the interim path can peak above it.':draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'?'GAAP EBIT margin reached in year 6 through the staged operating profile. The same progression applies in every simulation.':isFlexible()?`EBIT ÷ revenue, not gross or EBITDA margin. Converges from the normalized starting margin by year ${growthTimings().marginMaturityYears}, then stays at this target.`:'EBIT ÷ revenue, not gross or EBITDA margin. Fades from the normalized starting margin.',100,'%',0,70,.5)}${guidedMarginControls()}${timingInputs('margin')}${field('tax','Cash tax rate','guided.cashTaxHelp',100,'%',0,100,.5)}<section class="tax-path-controls" aria-labelledby="tax-path-title"></section><div id="guided-margin-chart"></div><div id="approved-profit-chart" class="approved-profit-chart"></div><details id="approved-profit-explanations" class="approved-secondary-controls"><summary>Margin, tax controls & evidence</summary></details>${note('profit','Explain margins & taxes')}`;
- case 4:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">What will growth cost?</h2><p>Growth creates value only when it earns enough on the capital it consumes.</p></div>${field('salesCapital',draft.capitalPath?.enabled&&isYearlyCapitalPath(draft.capitalPath)?'Initial incremental sales / capital':draft.capitalPath?.enabled?'Early incremental sales / capital':draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'||isFlexible()?'Initial incremental sales / capital':'Incremental sales / capital',draft.capitalPath?.enabled&&isYearlyCapitalPath(draft.capitalPath)?'Year-1 extra revenue per unit of net new capital. It is also Year 1 in your yearly path below.':draft.capitalPath?.enabled?'Extra annual revenue per unit of net new capital during the early phase. Set the later efficiency and independent phase dates below.':draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'?'Initial productivity doubles by years 6–7, then capital intensity fades to match terminal margin, tax, growth and ROIC. Higher initial productivity reduces buildout investment.':isFlexible()?`Initial extra revenue per dollar of new invested capital. The separate capital-efficiency timing below determines when this changes. See Details for every annual value.`:'Extra annual revenue per dollar of new invested capital. Higher means less reinvestment.',1,'×',.1,15,.1)}${guidedCapitalControls()}${timingInputs('capital')}<div class="economic-insight">${draft.capitalPath?.enabled||draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'||isFlexible()?'Initially, each':'Each'} $1 of extra sales requires <b id="capital-per-dollar">${num(1/draft.assumptions.salesCapital,2)}</b> of new capital.</div><section id="guided-capital-diagnostics" aria-label="Live capital-efficiency diagnostics"></section><details><summary>Where this simplification can fail</summary><p>Maintenance replacement, asset lives, construction lead times and financing are not modeled separately. Declining revenue does not automatically release capital.</p></details>${note('investment','Explain capacity & capital needs')}`;
+ case 3:return `<div class="editor-intro"><span class="eyebrow">YOUR ASSUMPTIONS</span><h2 id="guided-step-title" tabindex="-1">Turn revenue into profit.</h2><p>Operating margin and cash taxes determine earnings before reinvestment.</p></div>${field('targetMargin','Mature operating margin',draft.marginPath?.enabled&&isYearlyMarginPath(draft.marginPath)?'Long-run EBIT margin. Your yearly margins below glide to it by the year you choose, then it holds.':draft.marginPath?.enabled?'Terminal EBIT margin reached in the independent terminal-margin year; the interim path can peak above it.':draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'?'GAAP EBIT margin reached in year 6 through the staged operating profile. The same progression applies in every simulation.':isFlexible()?`EBIT ÷ revenue, not gross or EBITDA margin. Converges from the normalized starting margin by year ${growthTimings().marginMaturityYears}, then stays at this target.`:'EBIT ÷ revenue, not gross or EBITDA margin. Fades from the normalized starting margin.',100,'%',0,70,.5)}${guidedMarginControls()}${timingInputs('margin')}${field('tax','Cash tax rate','guided.cashTaxHelp',100,'%',0,100,.5)}${guidedTaxControls()}<div id="guided-margin-chart"></div><div id="approved-profit-chart" class="approved-profit-chart"></div><details id="approved-profit-explanations" class="approved-secondary-controls"><summary>Margin, tax controls & evidence</summary></details>${note('profit','Explain margins & taxes')}`;
+ case 4:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">What will growth cost?</h2><p>Growth creates value only when it earns enough on the capital it consumes.</p></div>${field('salesCapital',draft.capitalPath?.enabled&&isYearlyCapitalPath(draft.capitalPath)?'Initial incremental sales / capital':hasCapitalRatioPath()?'Early incremental sales / capital':draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'||isFlexible()?'Initial incremental sales / capital':'Incremental sales / capital',draft.capitalPath?.enabled&&isYearlyCapitalPath(draft.capitalPath)?'Year-1 extra revenue per unit of net new capital. It is also Year 1 in your yearly path below.':draft.capitalPath?.enabled&&isDirectCapitalPath(draft.capitalPath)?'Sales / capital drives reinvestment in years without an entered amount.':hasCapitalRatioPath()?'Extra annual revenue per unit of net new capital during the early phase. Set the later efficiency and independent phase dates below.':draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'?'Initial productivity doubles by years 6–7, then capital intensity fades to match terminal margin, tax, growth and ROIC. Higher initial productivity reduces buildout investment.':isFlexible()?`Initial extra revenue per dollar of new invested capital. The separate capital-efficiency timing below determines when this changes. See Details for every annual value.`:'Extra annual revenue per dollar of new invested capital. Higher means less reinvestment.',1,'×',.1,15,.1)}${guidedCapitalControls()}${timingInputs('capital')}${draft.capitalPath?.enabled&&isDirectCapitalPath(draft.capitalPath)?'':`<div class="economic-insight">${draft.capitalPath?.enabled||draft.operatingProfile?.id==='aaoi-capacity-ramp-v1'||isFlexible()?'Initially, each':'Each'} $1 of extra sales requires <b id="capital-per-dollar">${num(1/draft.assumptions.salesCapital,2)}</b> of new capital.</div>`}<section id="guided-capital-diagnostics" aria-label="Live capital-efficiency diagnostics"></section><details><summary>Where this simplification can fail</summary><p>Maintenance replacement, asset lives, construction lead times and financing are not modeled separately. Declining revenue does not automatically release capital.</p></details>${note('investment','Explain capacity & capital needs')}`;
  case 5:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">What does the long run look like?</h2><p>Keep risk, currency and the economics of mature growth consistent.</p></div>${field('wacc','Cost of capital · WACC','guided.riskScalarHelp',100,'%',1,30,.25)}${field('terminalGrowth','Stable growth','guided.terminalGrowthHelp',100,'%',-5,5,.25)}${field('terminalROIC','Mature marginal ROIC','guided.terminalRoicHelp',100,'%',1,50,.5)}<div class="economic-insight">Stable growth reinvests <b id="stable-reinvestment">${pc(draft.assumptions.terminalGrowth/draft.assumptions.terminalROIC)}</b> of after-tax operating earnings.</div>${note('risk','Explain risk & competitive durability')}`;
  case 6:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">What belongs to common shareholders?</h2><p>Operating value becomes equity only after accounting for assets and other claims.</p></div>${field('otherAssets','Other nonoperating assets','Only assets excluded from operating cash flows. Amounts in source-currency millions.',1,'m',0,100000,100)}${field('otherClaims','Other claims on equity','guided.additionalClaimsHelp',1,'m',0,100000,100)}${table('Captured source bridge',['Source bridge item',`${esc(snapshot.currency)} millions`],[[company.ticker==='GOOG'?'Captured cash + current marketables (includes equity)':'Captured cash & mapped securities',num(snapshot.cash)],['Mapped debt',num(snapshot.debt)],['Reported basic shares',num(raw.sharesOutstanding,2)]])}<p class="micro">${esc(raw.cashDefinition||'Cash restrictions require judgment.')} ${esc(raw.debtDefinition||'Review mapped debt and leases.')} ${esc(snapshot.shareBasis)}; dated ${esc(snapshot.coverShareDate||'unverified')}.</p><details><summary>Open accounting questions</summary><ul>${[...new Set([...(raw.reviewRequired||[]),...(raw.valuationBlockers||[])])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>Zero extra claims is an illustrative assumption. It is not evidence that no claims exist.</p></details>${note('claims','Explain your claims treatment')}`;
  case 7:return `<div class="editor-intro"><h2 id="guided-step-title" tabindex="-1">Follow every dollar.</h2><p>Cash-flow arithmetic and scenarios for the current assumptions.</p></div><button class="quiet" type="button" id="open-forecast-tables">Open full-width tables</button>${note('challenge','What new evidence would change your mind?')}<button id="freeze-current" class="primary">Export this valuation ↓</button><p id="freeze-status" class="micro" role="status"></p><details><summary>Method & limitations</summary><p>Original educational synthesis of Aswath Damodaran’s public framework. No affiliation or endorsement. Conditional values are not target prices, investment advice or calibrated probabilities.</p><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastvalonline.htm" target="_blank" rel="noopener">Official valuation class ↗</a></details>`;
@@ -409,7 +446,7 @@ function setFormulaOpen(k,open){
  if(open)box.innerHTML=formulaBodyHTML(k,{draft,snapshot,value:formulaValue});
 }
 function refreshFormulas(){for(const k of openFormulas){const box=app.querySelector(`[data-formula-box="${k}"]`);if(box&&!box.hidden)box.innerHTML=formulaBodyHTML(k,{draft,snapshot,value:formulaValue});}}
-function rememberEdit(field){if(activeEdit!==field||!inputUndo.has(key())){inputUndo.set(key(),structuredClone(draft));if(field.startsWith('marginPath:')||field.startsWith('capitalPath:')||field==='targetMargin'&&draft.marginPath?.enabled||field==='salesCapital'&&draft.capitalPath?.enabled)fullInputUndo.add(key());else fullInputUndo.delete(key());}activeEdit=field;const button=$('#undo-input');if(button)button.disabled=false;}
+function rememberEdit(field){if(activeEdit!==field||!inputUndo.has(key())){inputUndo.set(key(),structuredClone(draft));if(field.startsWith('marginPath:')||field.startsWith('capitalPath:')||field.startsWith('taxPath:')||field==='tax'&&draft.taxPath?.enabled||field==='targetMargin'&&draft.marginPath?.enabled||field==='salesCapital'&&draft.capitalPath?.enabled)fullInputUndo.add(key());else fullInputUndo.delete(key());}activeEdit=field;const button=$('#undo-input');if(button)button.disabled=false;}
 function bindWorkspace(){
  const shell=app.querySelector('.screen-workspace');
  app.querySelector('.workspace-main').appendChild(app.querySelector('.workspace-evidence-host'));
@@ -463,6 +500,35 @@ function bindEditor(){
  if($('#guided-margin-mode'))$('#guided-margin-mode').onchange=e=>{activeEdit=null;rememberEdit('marginPath:mode');const mode=e.target.value,prior=draft.marginPath;if(mode==='yearly')yearlyStash.delete(key()+'margin');draft.marginPath=mode==='yearly'?yearlyMarginStart():mode==='phased'?{...(prior&&!isYearlyMarginPath(prior)?prior:interimMarginDefaults()),enabled:true}:{...guidedMarginDefaults(),enabled:false};markDraftEdited(draft,'marginPath');store();render();$('#guided-margin-mode')?.focus({preventScroll:true});};
  app.querySelectorAll('[data-margin-prefix="guided"]').forEach(el=>{el.onfocus=()=>{activeEdit=null;selectHistory('targetMargin');};el.oninput=()=>{rememberEdit('marginPath:'+el.dataset.marginControl);draft.marginPath={...guidedMarginDefaults(),[el.dataset.marginControl]:el.value.trim()===''?NaN:Number(el.value)/Number(el.dataset.scale)};markDraftEdited(draft,'marginPath');store();refreshDiagnostics();renderResults(true);};});
  app.querySelectorAll('[data-margin-year]').forEach(el=>{el.onfocus=()=>{activeEdit=null;selectHistory('targetMargin');};el.oninput=()=>{const p=draft.marginPath;if(!isYearlyMarginPath(p))return;rememberEdit('marginPath:year');const values=[...p.nearTermMargins];values[Number(el.dataset.marginYear)-1]=el.value.trim()===''?NaN:readPrecisionInput(el,100);draft.marginPath={...p,nearTermMargins:values};markDraftEdited(draft,'marginPath');store();refreshDiagnostics();renderResults(true);};});
+ const taxMode=$('#guided-tax-mode');
+ if(taxMode)taxMode.onchange=()=>{
+  activeEdit=null;rememberEdit('taxPath:mode');
+  if(taxMode.value==='yearly')yearlyStash.delete(key()+'tax');
+  draft.taxPath=taxMode.value==='yearly'?yearlyTaxStart():{...draft.taxPath,enabled:false};
+  markDraftEdited(draft,'taxPath');store();render();$('#guided-tax-mode')?.focus({preventScroll:true});
+ };
+ for(const [kind,pathKey,valuesKey,historyField,scale] of [['tax','taxPath','yearlyTaxRates','tax',100],['reinvestment','capitalPath','yearlyReinvestment','salesCapital',1]]){
+  app.querySelectorAll(`[data-${kind}-year]`).forEach(el=>{
+   el.addEventListener('focus',()=>{activeEdit=null;selectHistory(historyField);});
+   el.oninput=()=>{
+    const year=Number(el.dataset[kind+'Year']);
+    rememberEdit(pathKey+':year:'+year);
+    const path=draft[pathKey],values=[...path[valuesKey]];
+    values[year-1]=readPrecisionInput(el,scale);
+    draft[pathKey]={...path,[valuesKey]:values};
+    markDraftEdited(draft,pathKey);store();refreshDiagnostics();renderResults(true);
+   };
+  });
+ }
+ const taxTerminal=$('#guided-tax-terminalYear');
+ if(taxTerminal){
+  taxTerminal.addEventListener('focus',()=>{activeEdit=null;selectHistory('tax');});
+  taxTerminal.oninput=()=>{
+   rememberEdit('taxPath:terminalYear');
+   draft.taxPath={...draft.taxPath,terminalYear:readPrecisionInput(taxTerminal)};
+   markDraftEdited(draft,'taxPath');store();refreshDiagnostics();renderResults(true);
+  };
+ }
  app.querySelectorAll('[data-capital-year]').forEach(el=>{el.addEventListener('focus',()=>{activeEdit=null;selectHistory('salesCapital');});el.oninput=()=>{const p=draft.capitalPath;if(!isYearlyCapitalPath(p))return;const year=Number(el.dataset.capitalYear);
   if(el.dataset.linked==='salesCapital'){const head=$('#g-salesCapital');if(head&&el.value.trim()!==''&&Number.isFinite(Number(el.value)))setPrecisionInput(head,readPrecisionInput(el,1),1);const slider=$('[data-slider="salesCapital"]');if(slider&&el.value.trim()!=='')slider.value=el.value;updateAssumption('salesCapital',el.value,1,false);return;}
   rememberEdit('capitalPath:year');const values=[...p.yearlySalesCapital];values[year-2]=el.value.trim()===''?NaN:readPrecisionInput(el,1);draft.capitalPath={...p,yearlySalesCapital:values};markDraftEdited(draft,'capitalPath');store();refreshDiagnostics();renderResults(true);};});
@@ -470,7 +536,18 @@ function bindEditor(){
  // Commit on change: typing "12" must not pass through a one-year path.
  app.querySelectorAll('[data-yearly-count]').forEach(el=>{el.onchange=()=>{const n=Number(el.value);if(el.value.trim()!==''&&Number.isInteger(n))yearlyCount(el.dataset.yearlyCount,n,el.id);};});
  app.querySelectorAll('[data-yearly-step]').forEach(el=>el.onclick=()=>{const input=app.querySelector(`[data-yearly-count="${el.dataset.yearlyKind}"]`);if(!input)return;const step=Number(el.dataset.yearlyStep);yearlyCount(el.dataset.yearlyKind,Number(input.value)+step,null);const again=app.querySelector(`[data-yearly-step="${step}"][data-yearly-kind="${el.dataset.yearlyKind}"]`);(again&&!again.disabled?again:app.querySelector(`[data-yearly-count="${el.dataset.yearlyKind}"]`))?.focus({preventScroll:true});});
- if($('#guided-capital-mode'))$('#guided-capital-mode').onchange=e=>{activeEdit=null;rememberEdit('capitalPath:mode');const mode=e.target.value,prior=draft.capitalPath;if(mode==='yearly')yearlyStash.delete(key()+'capital');draft.capitalPath=mode==='yearly'?yearlyCapitalStart():mode==='phased'?{...(prior&&!isYearlyCapitalPath(prior)?prior:capitalPathDefaults(draft)),enabled:true}:{...guidedCapitalDefaults(),enabled:false};markDraftEdited(draft,'capitalPath');store();render();$('#guided-capital-mode')?.focus({preventScroll:true});};
+ if($('#guided-capital-mode'))$('#guided-capital-mode').onchange=e=>{
+  activeEdit=null;rememberEdit('capitalPath:mode');
+  const mode=e.target.value,prior=draft.capitalPath;
+  if(mode==='yearly'){
+   yearlyStash.delete(key()+'capital');draft.capitalPath=yearlyCapitalStart();
+  }else if(mode==='direct'){
+   yearlyStash.delete(key()+'reinvestment');draft.capitalPath=directReinvestmentStart();
+  }else if(mode==='phased'){
+   draft.capitalPath={...(prior?.version===1&&!isDirectCapitalPath(prior)?prior:capitalPathDefaults(draft)),enabled:true};
+  }else draft.capitalPath={...guidedCapitalDefaults(),enabled:false};
+  markDraftEdited(draft,'capitalPath');store();render();$('#guided-capital-mode')?.focus({preventScroll:true});
+ };
  app.querySelectorAll('[data-capital-prefix="guided"]').forEach(el=>{el.addEventListener('focus',()=>{activeEdit=null;selectHistory('salesCapital');});el.oninput=()=>{const field=el.dataset.capitalControl,text=el.value,value=text.trim()===''?NaN:Number(text);rememberEdit('capitalPath:'+field);draft.capitalPath={...guidedCapitalDefaults(),[field]:value};const inputText={...draft.capitalPath.inputText};if(Number.isFinite(value))delete inputText[field];else inputText[field]=text;if(Object.keys(inputText).length)draft.capitalPath.inputText=inputText;else delete draft.capitalPath.inputText;markDraftEdited(draft,'capitalPath');store();refreshDiagnostics();renderResults(true);};});
  if($('#growth-path-mode'))$('#growth-path-mode').onchange=e=>changeGrowthPath(e.target.value,e.target.value==='legacy'||e.target.value==='staged'?10:draft.assumptions.years);
  if($('#growth-explicit-years'))$('#growth-explicit-years').onchange=e=>changeGrowthPath('annual'+e.target.value,draft.assumptions.years,'growth-explicit-years',draft.damodaran?.growth);
@@ -516,7 +593,7 @@ function updateAssumption(k,value,scale,fromRange){
  store();refreshDiagnostics();renderResults(true);
 }
 function bindQuote(){app.querySelectorAll('[data-quote]').forEach(el=>{const update=()=>{draft.quote[el.dataset.quote]=el.dataset.quote==='price'?(el.value===''?null:readPrecisionInput(el,1)):el.value;if(el.dataset.quote==='shareBasis')draft.quote.basisConfirmed=!!el.value&&el.value!=='unmatched';markDraftEdited(draft,'quote:'+el.dataset.quote);store();renderResults(true)};el.oninput=update;if(el.dataset.quote==='shareBasis')el.onchange=update})}
-function legacyPathComparison(v){try{const old=valueGuided({...draft,operatingProfile:{schemaVersion:1,id:'linear-v1'},damodaran:{...draft.damodaran,growth:undefined},assumptions:{...draft.assumptions,years:10}});return `<p class="growth-value-comparison">${draft.capitalPath?.enabled?'Same scalar inputs and authored capital phases with the legacy 10-year growth path':'Same scalar inputs with the legacy 10-year path'}: ${num(old.perShare,2)} ${esc(snapshot.currency)} / share. Selected flexible path: ${num(v.perShare,2)}; difference ${v.perShare-old.perShare>=0?'+':''}${num(v.perShare-old.perShare,2)}. ${draft.capitalPath?.enabled?'Your authored capital dates and later ratio are retained in both comparisons.':'This includes the changed growth, margin timing and capital transition.'}</p>`;}catch{return '';}}
+function legacyPathComparison(v){try{const old=valueGuided({...draft,operatingProfile:{schemaVersion:1,id:'linear-v1'},damodaran:{...draft.damodaran,growth:undefined},assumptions:{...draft.assumptions,years:10}});return `<p class="growth-value-comparison">${hasCapitalRatioPath()?'Same scalar inputs and authored capital phases with the legacy 10-year growth path':'Same scalar inputs with the legacy 10-year path'}: ${num(old.perShare,2)} ${esc(snapshot.currency)} / share. Selected flexible path: ${num(v.perShare,2)}; difference ${v.perShare-old.perShare>=0?'+':''}${num(v.perShare-old.perShare,2)}. ${hasCapitalRatioPath()?'Your authored capital dates and later ratio are retained in both comparisons.':'This includes the changed growth, margin timing and capital transition.'}</p>`;}catch{return '';}}
 function refreshDiagnostics(){
  const a=draft.assumptions;
  const capitalHelp=$('#guided-capital-help');
@@ -540,8 +617,9 @@ function refreshCapitalDiagnostics(value,error=''){
  const host=$('#guided-capital-diagnostics'),status=$('#guided-capital-status'),issues=capitalPathIssues(draft.capitalPath);
  if(status)status.textContent=issues.join(' ');
  app.querySelectorAll('[data-capital-prefix="guided"]').forEach(el=>el.setAttribute('aria-invalid',String(issues.length>0)));
+ app.querySelectorAll('[data-reinvestment-year]').forEach(el=>el.setAttribute('aria-invalid',String(issues.length>0)));
  if(!host)return;const open=$('#guided-capital-annual-detail')?.open;
- const diagnostic=value?capitalEfficiencyDiagnostics({rows:value.rows,annualPath:value.operatingProfile?.annualPath,defaultSalesCapital:draft.assumptions.salesCapital,anchorRevenue:snapshot.revenue,anchorDate:snapshot.periodEnd,currency:snapshot.currency}):null;
+ const diagnostic=value?capitalEfficiencyDiagnostics({rows:value.rows,annualPath:value.operatingProfile?.annualPath,defaultSalesCapital:draft.assumptions.salesCapital,directReinvestment:damodaranState.context?.config.operating.directReinvestment,anchorRevenue:snapshot.revenue,anchorDate:snapshot.periodEnd,currency:snapshot.currency}):null;
  const readout=$('#guided-marginal-roic');
  if(readout){
   readout.innerHTML=diagnostic?.rows.length?`<div class="yearly-path-grid" role="list">${diagnostic.rows.map(row=>
@@ -600,6 +678,9 @@ function refreshApprovedEvidence(){
  const action=host.querySelector('[data-approved-history]');if(action)action.onclick=()=>{const source=app.querySelector(`[data-evidence-source="history-${field}"]`);if(source){for(const d of source.querySelectorAll('details'))d.open=true;openEvidence('history-'+field,action,{detail:true});}else{activeEvidenceName='approved-'+field;evidencePanel.open({title:e.title||'Reported context',html:historyPanel(field),invoker:action,key:activeEvidenceName,focus:true,reveal:false,restorePosition:false});for(const d of evidencePanel.content.querySelectorAll('details'))d.open=true;}};
 }
 function refreshApprovedCharts(value){
+ const taxIssues=taxPathIssues(draft.taxPath,draft.assumptions.tax),taxStatus=$('#guided-tax-status');
+ if(taxStatus)taxStatus.textContent=taxIssues.join(' ');
+ for(const selector of ['[data-tax-year]','[data-tax-control]'])app.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-invalid',String(taxIssues.length>0)));
  const horizon=draft.assumptions.years,growth=damodaranState.context?.config.operating.growth;
  const profile=draft.operatingProfile,explicit=profile?.explicitYears??1,mode=growth?.mode==='full-explicit'?'full-explicit':profile?.mode??'maintain';
  const stableYear=growth?.maturityYear??horizon,fadeStartYear=growth?.fadeStartYear;
@@ -663,7 +744,7 @@ function renderResults(edit=false,refreshSimulation=true){
  if(visual)visual.innerHTML=cashflowVisual(v);
  const partial=!Number.isFinite(v.perShare),equityFloor=!partial&&v.equity<0;
  results.innerHTML=`<div class="live-value"><div><span class="eyebrow">${partial?localizedText('guided.partialEquityValue'):equityFloor?'CONDITIONAL EQUITY FLOOR':'PROVISIONAL BASE CASE'}</span><div class="valuation-number">${num(v.perShare,2)}<span>${esc(snapshot.currency)}<small>${raw.adrRatio>1?'/ ordinary share':'/ share'}</small></span></div></div><div class="live-value-meta"><span>${v.rows.length}-year FCFF</span><b>${compactOperatingValue(v.enterprise,snapshot.currency)}</b><small>operating value</small></div></div>${damodaranGuardrailsHTML(value.guardrails,value)}${earningsUpdateNotice()}${!partial?`<details class="approved-summary-details"><summary>Case changes & claims</summary>${openingChange(v)}</details>`:''}${company.ticker==='NBIS'?`<details class="approved-claim-detail"><summary>Funding and operating scenarios</summary>${fundingDiagnostics(v)}</details>`:''}`;
- if(isFlexible()||draft.capitalPath?.enabled)results.innerHTML+=`<p class="valuation-timing-note"><span>${esc(timelineSummary())}</span></p>`;
+ if(isFlexible()||hasCapitalRatioPath())results.innerHTML+=`<p class="valuation-timing-note"><span>${esc(timelineSummary())}</span></p>`;
  const clean=x=>Number.isFinite(x)?Number(x.toPrecision(10)):null;
  pathData(results,{'data-bridge':JSON.stringify({forecastPV:clean(v.forecastPV),terminalPV:clean(v.terminalPV),enterprise:clean(v.enterprise),equity:clean(v.equity),perShare:clean(v.perShare),years:v.rows.length,currency:snapshot.currency,revenue0:clean(cleanBase.revenue0),revenueN:clean(v.rows.at(-1)?.revenue),ebit0:clean(cleanBase.ebitAdj),ebitN:clean(v.rows.at(-1)?.ebit),reinvestment:clean(v.rows.reduce((sum,row)=>sum+row.reinvestment,0))})});
  const rows=[];

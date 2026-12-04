@@ -1,0 +1,66 @@
+{
+  "ticker": "ORCL",
+  "mode": "reasons-only",
+  "snapshotId": "ORCL-TTM-2026-08-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.18,
+    "targetMargin": 0.32,
+    "tax": 0.2,
+    "salesCapital": 0.22,
+    "wacc": 0.1,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "otherAssets": 2400,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Oracle's database and application franchises generate recurring revenue while cloud infrastructure drives growth. The AI data-center buildout absorbs substantial capital up front, and long-run returns depend on filling that capacity.",
+  "summaryZh": "甲骨文的数据库和应用软件业务带来经常性收入，云基础设施则推动增长。AI数据中心扩建需要大量前期资本，长期回报取决于这些产能的利用率。",
+  "rationale": {
+    "growth": "Oracle Cloud Infrastructure capacity coming online supports 18% year-one growth, near FY2026's 17.3%. Multi-year contracts translate into sales as Oracle delivers the capacity.",
+    "targetMargin": "A 32% mature EBIT margin is close to 32.1% in the TTM to August 2026. Database support adds high-margin revenue while cloud depreciation and lease costs limit blended margins.",
+    "tax": "A 20% marginal rate reflects tax on future operating profits across Oracle's markets. The lower FY2026 effective rate includes stock-exercise tax effects and the Ampere disposal.",
+    "salesCapital": "The 0.22x ratio reflects cash spent on AI capacity ahead of sales. FY2026 added about $0.21 of revenue per $1 of cash capex net of depreciation.",
+    "wacc": "A 10% blended return reflects reliance on a few large AI contracts, construction and delivery risk, and material borrowing to finance the cloud buildout.",
+    "terminalGrowth": "At mature scale, recurring database demand and gradual cloud workload growth support 3% nominal growth as the pace of data-center expansion slows.",
+    "terminalROIC": "A 15% return on new capital requires high utilization of installed cloud capacity and more revenue per dollar of new investment once the construction wave subsides.",
+    "otherAssets": "The August 2026 filing's $2,400m of nonmarketable investments is mapped to cross-holdings. The legacy amount describes that balance and contributes zero additional assets in Guided.",
+    "otherClaims": "The equity bridge already includes standard claims, the carried pension deficit and estimated short-term capex financing, so the case needs zero additional claims.",
+    "years": "The common 10-year forecast horizon makes Oracle comparable with other companies."
+  },
+  "rationaleZh": {
+    "growth": "甲骨文云基础设施的新产能陆续投用，支撑首年18%的增长，接近2026财年的17.3%。多年期合同会随着甲骨文交付产能逐步转化为收入。",
+    "targetMargin": "32%的成熟期营业利润率接近截至2026年8月的过去12个月的32.1%。数据库支持服务带来高利润率收入，云业务的折旧和租赁成本则限制了整体利润率。",
+    "tax": "20%的边际税率反映甲骨文在各市场未来经营利润的税负。2026财年较低的有效税率包含股权行权的税务影响和出售Ampere的影响。",
+    "salesCapital": "0.22倍反映了AI产能投入先于收入兑现。2026财年，现金资本支出扣除折旧后，每投入1美元约对应0.21美元新增收入。",
+    "wacc": "10%的加权资本成本反映了对少数大型AI合同的依赖、建设与交付风险，以及为扩建云基础设施而承担的大额借款。",
+    "terminalGrowth": "业务规模成熟、数据中心扩建放缓后，持续的数据库需求和云工作负载的逐步增加支撑3%的名义增长。",
+    "terminalROIC": "要实现15%的新增资本回报率，已建成的云产能需要保持高利用率，且在集中建设结束后，每美元新增投资需创造更多收入。",
+    "otherAssets": "截至2026年8月的申报文件所列2,400百万美元非上市投资已归入持股。原案例金额对应这笔余额，在Guided中计入零额外资产。",
+    "otherClaims": "从企业价值到股权价值的调整已计入常规索偿、沿用的养老金缺口和估算的短期资本支出融资，因此额外索偿为零。",
+    "years": "采用统一的10年预测期，便于将甲骨文与其他公司比较。"
+  },
+  "sourceIds": [
+    "guided-addition-ORCL-ttm",
+    "guided-addition-ORCL-context-0",
+    "guided-addition-ORCL-context-1"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "ORCL-TTM-2026-08-31",
+      "periodEnd": "2026-08-31",
+      "revenue": 71776,
+      "operatingIncome": 23057,
+      "operatingMargin": 0.3212355104770397
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The legacy $2,400m asset amount overlaps the mapped cross-holdings. The explicit forecast assumes sustained buildout intensity, while the 15% terminal ROIC depends on a sharp improvement in capital efficiency. Customer prepayments and delivery timing are material sensitivities."
+}

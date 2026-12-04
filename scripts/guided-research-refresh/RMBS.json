@@ -1,0 +1,71 @@
+{
+  "ticker": "RMBS",
+  "mode": "refresh",
+  "snapshotId": "RMBS-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.1656,
+    "targetMargin": 0.36,
+    "tax": 0.21,
+    "salesCapital": 0.71,
+    "wacc": 0.10,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.20,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {"normalizationDelta": 0, "adjustmentReason": "", "adjustmentSource": ""},
+  "summary": "Server memory-interface chips and patent royalties support mid-teens growth on the larger September 2026 base. Chip development and inventory absorb investment, while established licensing and qualified designs support mature margins and returns.",
+  "summaryZh": "服务器内存接口芯片和专利许可收入支撑公司在截至2026年9月的较高营收基数上实现百分之十几的增长。芯片研发和库存需要投入，而成熟的许可业务和已通过客户认证的设计有助于维持成熟期的利润率和资本回报。",
+  "rationale": {
+    "growth": "DDR5 server chip adoption and patent royalties support 16.56% in year one on the September 2026 TTM base. Revenue in the first nine months of 2026 rose 17.1% year over year, with royalty timing adding volatility.",
+    "targetMargin": "36% is close to the 36.3% September 2026 TTM and 36.8% FY2025 EBIT margins. High-margin royalties support profitability as a larger chip business brings product costs and ongoing R&D.",
+    "tax": "21% anchors mature operating taxes to the federal marginal rate for a U.S.-based chip and IP business. The 15.8% September 2026 TTM effective rate reflects the current tax mix.",
+    "salesCapital": "0.71x allows for chip inventory, receivables and development reinvestment in a fabless model. It is below the 0.94x FY2025 incremental book proxy to allow for less favorable sales mix and timing.",
+    "wacc": "At the December 2026 USD rate and ERP, 10% assumes equity risk well below the broad semiconductor peer beta. Long-term royalties temper the risk, while chip cycles and customer concentration still matter.",
+    "terminalGrowth": "3% allows modest nominal growth from recurring upgrades to server memory and interface standards. It sits below the 5.06% December 2026 USD risk-free reference as adoption matures.",
+    "terminalROIC": "20% assumes repeatable excess returns from patent licensing and the time customers spend qualifying server chip designs. The FY2025 book ROIC proxy of 20.8% supports the scale of the assumption.",
+    "otherAssets": "Guided’s equity bridge already includes Rambus’s mapped cash, marketable securities and investments.",
+    "otherClaims": "Guided’s equity bridge already accounts for mapped debt and leases, other standard claims and employee awards, including Rambus’s option pool.",
+    "years": "Ten years is the common horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "DDR5服务器芯片的普及和专利许可收入支撑公司在截至2026年9月的过去12个月营收基数上实现首年16.56%的增长。2026年前九个月营收同比增长17.1%，许可收入的确认时点会带来波动。",
+    "targetMargin": "36%接近截至2026年9月过去12个月的36.3%和2025财年的36.8%营业利润率。高利润率的许可收入支撑盈利，而芯片业务扩大也会带来产品成本和持续的研发开支。",
+    "tax": "对这家总部位于美国的芯片和知识产权公司，成熟期经营税率以21%的联邦边际税率为基准。截至2026年9月过去12个月的15.8%有效税率反映了当期税务构成。",
+    "salesCapital": "0.71倍为无晶圆厂模式下的芯片库存、应收账款和研发再投资留出空间。该值低于2025财年0.94倍的账面增量资本周转率，以反映销售结构和收入确认时点可能不及当年。",
+    "wacc": "按2026年12月的美元无风险利率和股权风险溢价，10%的资本成本意味着股权风险明显低于整个半导体行业的贝塔系数所反映的水平。长期许可收入缓和风险，芯片周期和客户集中度仍有影响。",
+    "terminalGrowth": "随着产品渗透趋于成熟，服务器内存和接口标准持续升级，可支撑3%的温和名义增长，低于2026年12月5.06%的美元无风险利率。",
+    "terminalROIC": "20%的终值资本回报率假设，专利许可和客户认证服务器芯片设计所需的时间有助于持续获得超额回报。2025财年20.8%的账面资本回报率估算支持这一水平。",
+    "otherAssets": "Guided的股权价值调整已计入Rambus在数据中列明的现金、可交易证券和投资。",
+    "otherClaims": "Guided的股权价值调整已计入数据中列明的债务、租赁、其他常规索偿项目和员工股权奖励，包括Rambus的期权。",
+    "years": "10年是用于比较不同公司的统一预测期。"
+  },
+  "sourceIds": ["RMBS-annual-filing", "RMBS-ttm-filing"],
+  "newSources": {
+    "RMBS-2026-09-30-filing": {
+      "title": "Rambus Inc. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/917273/000119312526431941/rmbs-20260930.htm",
+      "publishedAt": "2026-10-26"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "RMBS-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 796.107, "operatingIncome": 288.967, "operatingMargin": 0.36297507747074204},
+    {"snapshotId": "RMBS-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 756.331, "operatingIncome": 268.57, "operatingMargin": 0.35509585089068146}
+  ],
+  "changes": [
+    {"key": "otherClaims", "from": 7.064, "to": 0, "why": "The prior amount was option intrinsic value from FY2025. The updated equity bridge values the option pool separately using the available disclosure."}
+  ],
+  "reviewNotes": "The 10% WACC assumes lower risk than broad semiconductor peers. Monitor royalty renewals and server design wins, which support the 20% terminal ROIC. The option inventory is carried from FY2025 and the September snapshot leaves the separate noncurrent investment amount unquantified."
+}

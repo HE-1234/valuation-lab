@@ -1,0 +1,76 @@
+{
+  "ticker": "AAPL",
+  "mode": "refresh",
+  "snapshotId": "AAPL-CURRENT-2026-09-26",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.09,
+    "targetMargin": 0.32,
+    "tax": 0.2,
+    "salesCapital": 3,
+    "wacc": 0.09,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.2,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Apple enters the forecast from a stronger iPhone cycle and a growing Services business. Device upgrades and Services support growth, while hardware maturity and rising development costs temper the forecast.",
+  "summaryZh": "本次预测以更强劲的 iPhone 换机周期和持续增长的服务业务为起点。设备更新和服务业务支撑增长，但硬件市场趋于成熟、研发成本上升，限制了增长空间。",
+  "rationale": {
+    "growth": "FY2026 sales grew 15.1%, with the September quarter up 11.7%. Services and device upgrades support 9% in year one on the higher sales base, with room for the upgrade cycle to cool.",
+    "targetMargin": "A 32% mature EBIT margin is near FY2025's 32.0%, below FY2026's 33.0%. A richer Services mix helps absorb memory costs and continued spending on hardware and software development.",
+    "tax": "Use a 20% marginal operating tax rate versus the 17.0% FY2026 effective rate. The international profit mix supports a blended rate, while discrete items and profit shifts can move the reported rate.",
+    "salesCapital": "Use 3.0x incremental sales to capital. Outsourced assembly and Services limit owned-asset needs, while inventory, supplier commitments and ecosystem investment still absorb cash.",
+    "wacc": "The December USD inputs and the existing risk assumptions round to 9.0%. Recurring Services and modest modeled debt weight temper exposure to iPhone cycles and supply disruptions.",
+    "terminalGrowth": "A 2.5% stable USD rate reflects replacement demand and gradual increases in Services spending per user as the installed base matures.",
+    "terminalROIC": "Brand pricing power, switching costs and outsourced production support a durable 20% return on new capital. Mature growth offers fewer high-return opportunities than today's ecosystem expansion.",
+    "otherAssets": "Use zero because Guided already includes current and noncurrent marketable securities and covered holdings in the equity bridge.",
+    "otherClaims": "Use zero because Guided already accounts for financing, lease and employee award claims in the equity bridge.",
+    "years": "Use the common 10-year horizon to compare companies on the same basis."
+  },
+  "rationaleZh": {
+    "growth": "2026 财年营收增长 15.1%，9 月季度同比增长 11.7%。服务业务和设备换新支撑更高营收基数上的首年 9% 增长，也为换机周期降温留出余地。",
+    "targetMargin": "32% 的成熟期 EBIT 利润率接近 2025 财年的 32.0%，低于 2026 财年的 33.0%。服务收入占比上升有助于消化存储芯片成本以及持续的软硬件研发投入。",
+    "tax": "长期边际经营税率取 20%，2026 财年的实际税率为 17.0%。各地利润分布支持采用综合税率，个别税务事项和利润分布变化会影响实际税率。",
+    "salesCapital": "增量销售额与资本之比取 3.0 倍。外包组装和服务业务降低了自有资产需求，但库存、供应商采购承诺和生态投入仍会占用资金。",
+    "wacc": "按 12 月美元市场参数及原有风险假设估算，取整后为 9.0%。经常性的服务收入和模型中较低的债务权重缓和了 iPhone 周期和供应中断带来的风险。",
+    "terminalGrowth": "稳定期美元名义增长率取 2.5%，反映设备存量趋于成熟后的换机需求和用户服务支出的逐步增加。",
+    "terminalROIC": "品牌定价能力、用户转换成本和外包生产支撑 20% 的长期新增资本回报率。成熟期的高回报投资机会会少于当前生态扩张阶段。",
+    "otherAssets": "额外资产取零，因为 Guided 的股权价值调整已涵盖流动和非流动有价证券，以及已计入的股权投资。",
+    "otherClaims": "额外索偿取零，因为 Guided 的股权价值调整已涵盖融资债务、租赁负债和员工股权奖励。",
+    "years": "采用统一的 10 年预测期，便于在同一口径下比较不同公司。"
+  },
+  "sourceIds": ["AAPL-filing", "AAPL-annual-filing", "AAPL-release"],
+  "newSources": {
+    "AAPL-10K-2026-09-26": {
+      "title": "Apple Inc. Form 10-K for the fiscal year ended September 26, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "publishedAt": "2026-11-03"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-implied-erp-2026-12-01": {
+      "title": "Damodaran U.S. implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "AAPL-CURRENT-2026-09-26", "periodEnd": "2026-09-26", "revenue": 478834, "operatingIncome": 158063, "operatingMargin": 0.3300997840587761},
+    {"snapshotId": "AAPL-TTM-2026-06-27", "periodEnd": "2026-06-27", "revenue": 466823, "operatingIncome": 154859, "operatingMargin": 0.3317295848747812}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.08, "to": 0.09, "why": "FY2026 revenue rose 15.1% and the derived September quarter rose 11.7% year over year. A one-point increase captures the stronger exit pace while allowing for slower upgrades from the $478.8bn base."},
+    {"key": "otherAssets", "from": 84118, "to": 0, "why": "The old June add-on was for noncurrent marketable securities. The current bridge already includes the September filing's $80,213m noncurrent securities balance."}
+  ],
+  "reviewNotes": "The September-quarter growth rate is derived by subtracting nine-month revenue from full-year revenue in both years. The June tariff-refund effect is approximate in the local earnings research, so the FY2026 EBIT anchor has no adjustment. Memory costs and Services mix drive margin sensitivity."
+}

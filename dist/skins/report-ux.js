@@ -77,7 +77,7 @@ function rememberTabs() {
 /* ---------- 2. Short choices become one-tap pills ----------
    The original <select> stays in the DOM (the application reads it); the pill
    group is the visible, keyboard-operable control and writes back to it. */
-const CHOICES = 'select:is(#growth-maturity, #growth-path-mode, #guided-margin-mode, #guided-capital-mode, #annual-growth-horizon, #annual-margin-mode, #research-timing-mode, #research-mc-capital-policy, [id$="mc-growth-method"], [id$="mc-dependence"], [id$="mc-trials"], [id*="mc-"][id$="-type"])';
+const CHOICES = 'select:is(#growth-maturity, #growth-path-mode, #guided-margin-mode, #guided-tax-mode, #guided-capital-mode, #annual-growth-horizon, #annual-margin-mode, #research-timing-mode, #research-mc-capital-policy, [id$="mc-growth-method"], [id$="mc-dependence"], [id$="mc-trials"], [id*="mc-"][id$="-type"])';
 const groups = new Map();   // select id -> group
 // Writes happen only when something changed: a scan that rewrites identical
 // attributes would wake every observer on the page again, every frame.

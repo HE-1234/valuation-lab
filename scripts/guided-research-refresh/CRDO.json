@@ -1,0 +1,62 @@
+{
+  "ticker": "CRDO",
+  "mode": "reasons-only",
+  "snapshotId": "CRDO-TTM-2026-08-01",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "targetMargin": 0.34,
+    "tax": 0.18,
+    "wacc": 0.1091,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "salesCapital": 1.58,
+    "growth": 0.3581,
+    "otherClaims": 353.1,
+    "otherAssets": 0
+  },
+  "normalization": {
+    "normalizationDelta": 67.813,
+    "adjustmentReason": "Starting operating income restated from the reported 31.7% margin to the reviewed research’s first-year economic margin of 36%. The research removes items it treats as non-recurring or non-cash, such as acquired-intangible amortization, restructuring and one-off charges or gains.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026060111/crdo-20260801.htm"
+  },
+  "summary": "Credo’s active electrical cables and optical interconnects benefit from faster AI data-center networks. The case assumes substantial growth as deployments expand, with pricing pressure and large-customer dependence tempering the economics as the business matures.",
+  "summaryZh": "AI数据中心网络提速，带动Credo的有源电缆和光互连产品需求。基准情景假设部署扩张带来显著增长，而业务成熟后，价格压力和对大客户的依赖会限制盈利表现。",
+  "rationale": {
+    "growth": "Higher link speeds in AI clusters drive active electrical cable and optical sales. The 35.81% first-year rate assumes broader deployments from the August 2026 TTM base, while allowing for uneven customer ramps.",
+    "targetMargin": "At 34%, product scale supports a strong operating margin even as optical mix, competing interconnect suppliers and the cost of new stock grants constrain it.",
+    "tax": "The 18% marginal rate assumes Credo pays more tax as profits mature across its operating jurisdictions and the acquisition-related benefit in Q1 FY2027 drops out.",
+    "salesCapital": "Fabless production limits owned capex, but inventory, receivables and supplier capacity deposits still require funding. That supports a 1.58× blended incremental sales-to-capital ratio.",
+    "wacc": "The 10.91% dollar discount rate reflects equity exposure to concentrated hyperscaler demand, dependence on foundries and assembly partners, and shifting interconnect standards.",
+    "terminalGrowth": "The 3% nominal dollar rate assumes mature demand comes from equipment replacement and steady network traffic growth as the AI-cluster buildout slows.",
+    "terminalROIC": "The 15% return on new capital gives Credo a modest premium for signal-integrity expertise and qualified designs. Rival suppliers can compete for the next platform generation.",
+    "otherAssets": "The filing-based bridge includes cash and short-term investments. The August 2026 filing shows no separate noncurrent investment balance to add.",
+    "otherClaims": "The legacy $353.1m is employee-option intrinsic value disclosed for August 2026. Guided prices outstanding options separately in the filing-based bridge.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "AI集群的链路提速带动有源电缆和光互连产品销售。以截至2026年8月的过去12个月为基准，首年35.81%的增速假设部署范围扩大，同时考虑客户部署节奏不一。",
+    "targetMargin": "产品规模扩大支撑34%的成熟期营业利润率，光互连产品占比变化、同行竞争和新增股权激励成本则限制利润率继续上升。",
+    "tax": "18%的边际税率假设Credo在各经营地实现稳定盈利后将承担更多税负，同时2027财年第一季度的收购相关税收优惠不再延续。",
+    "salesCapital": "无晶圆厂模式减少自有设备投入，但库存、应收款和供应商产能预付款仍需资金，因此新增销售与投入资本之比综合取1.58倍。",
+    "wacc": "10.91%的美元折现率反映对少数大型云服务商需求的依赖、对晶圆代工和组装伙伴的依赖，以及互连标准更替带来的股权风险。",
+    "terminalGrowth": "3%的美元名义增速假设，AI集群建设放缓后，成熟期需求主要来自设备更新和网络流量稳步增长。",
+    "terminalROIC": "信号完整性技术和已通过客户验证的设计支持15%的新增资本回报率，带来适度的超额回报。竞争对手仍可争取下一代平台的订单。",
+    "otherAssets": "申报数据已经覆盖现金和短期投资。2026年8月的申报数据没有显示可另行加回的非流动投资余额。",
+    "otherClaims": "沿用的3.531亿美元是截至2026年8月披露的员工期权内在价值。引导估值已在申报数据的权益价值调整中单独对未行权期权估值。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["CRDO-ttm-filing"],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "CRDO-TTM-2026-08-01",
+      "periodEnd": "2026-08-01",
+      "revenue": 1591.045,
+      "operatingIncome": 504.963,
+      "operatingMargin": 0.3173782011193901
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The inherited $353.1m is a disclosed option intrinsic value, and Guided suppresses it as a separate add-on. The DustPhotonics earn-out is a separate snapshot claim. The $67.813m normalization targets a 36% economic margin without a line-item filing reconciliation."
+}

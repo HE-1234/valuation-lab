@@ -1,0 +1,64 @@
+{
+  "ticker": "AMAT",
+  "mode": "reasons-only",
+  "snapshotId": "AMAT-TTM-2026-07-26",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.1765,
+    "targetMargin": 0.31,
+    "tax": 0.23,
+    "salesCapital": 1.64,
+    "wacc": 0.1042,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.2,
+    "years": 10,
+    "otherAssets": 5268,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 1035.21,
+    "adjustmentReason": "Starting operating income restated from the reported 29.6% margin to the reviewed research’s first-year economic margin of 33%. The research removes items it treats as non-recurring or non-cash, such as acquired-intangible amortization, restructuring and one-off charges or gains.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/6951/000162828026058235/amat-20260726.htm"
+  },
+  "summary": "Applied Materials benefits as leading-edge logic, memory and advanced packaging require more process equipment. Its installed tool base supports services revenue, while equipment orders remain sensitive to fab spending and export controls.",
+  "summaryZh": "先进逻辑芯片、存储芯片和先进封装需要更多工艺设备，应用材料因此受益。已安装的设备支撑服务收入，设备订单则仍受晶圆厂资本支出和出口管制影响。",
+  "rationale": {
+    "growth": "Demand for leading-edge logic, high-bandwidth memory and packaging equipment supports 17.65% year-one growth. The Guided case spreads the research forecast's near-term equipment ramp across several years.",
+    "targetMargin": "A 31% mature operating margin assumes a larger services base and higher-value process tools, tempered by through-cycle pricing and continued spending on R&D and employee grants.",
+    "tax": "A 23% long-run marginal rate allows for recurring taxes across a global manufacturing footprint and a fade from the research case's 13% near-term planning rate.",
+    "salesCapital": "At 1.64x, the case needs more capital per dollar of added sales than the 1.90x five-year cash reinvestment benchmark through FY2025. Lab and factory expansion, inventory and receivables tie up capital.",
+    "wacc": "A 10.42% blended rate reflects the equipment sector's above-market beta and sensitivity to fab spending. Modest target leverage limits the benefit from lower-cost debt.",
+    "terminalGrowth": "In the stable phase, rising chip content and service demand from the installed tool base can support 3% nominal growth as the current equipment ramp fades.",
+    "terminalROIC": "Process know-how and long qualification cycles make tools hard to replace, supporting 20% on new capital even with ongoing investment in next-generation platforms.",
+    "otherAssets": "The legacy $5,268m is the July 2026 noncurrent investment balance. Guided adds zero from the legacy field while the bridge mapping for those securities and holdings is unresolved.",
+    "otherClaims": "The equity bridge covers standard claims, and the $253m export-control settlement was paid by July 2026, so the case adds zero claims.",
+    "years": "The common 10-year forecast horizon makes Applied Materials comparable with other companies."
+  },
+  "rationaleZh": {
+    "growth": "先进逻辑芯片、高带宽存储器和封装设备的需求支撑首年17.65%的增长。Guided情景将研究预测中的近期设备需求增量分摊到数年。",
+    "targetMargin": "31%的成熟期营业利润率以服务业务扩大和工艺设备价值提升为基础，同时考虑全周期定价以及持续的研发和员工股权激励支出。",
+    "tax": "23%的长期边际税率考虑了全球制造业务的经常性税负，以及税率从研究情景中13%的近期规划水平逐步回升。",
+    "salesCapital": "1.64倍意味着每美元新增销售所需的资本，高于截至2025财年的五年现金再投资基准所隐含的水平，该基准为1.90倍。实验室和工厂扩建、存货与应收账款都会占用资本。",
+    "wacc": "10.42%的加权资本成本反映了设备行业高于市场的贝塔值，以及对晶圆厂支出的敏感性。目标杠杆较低，限制了低成本债务带来的好处。",
+    "terminalGrowth": "当前设备需求的快速增长消退后，芯片用量提升，以及已安装设备带来的服务需求，可在稳定期支撑3%的名义增长。",
+    "terminalROIC": "工艺专长和较长的认证周期提高了设备替换难度，即使需要继续投资下一代平台，也能支撑20%的新增资本回报率。",
+    "otherAssets": "原案例的5,268百万美元是2026年7月的非流动投资余额。这些证券和持股尚未在股权价值调整中完成归类，Guided从原字段计入的额外资产为零。",
+    "otherClaims": "从企业价值到股权价值的调整已涵盖常规索偿，253百万美元的出口管制和解款截至2026年7月已付清，因此额外索偿为零。",
+    "years": "采用统一的10年预测期，便于将应用材料与其他公司比较。"
+  },
+  "sourceIds": [
+    "AMAT-ttm-filing"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "AMAT-TTM-2026-07-26",
+      "periodEnd": "2026-07-26",
+      "revenue": 30837,
+      "operatingIncome": 9141,
+      "operatingMargin": 0.29642961377565913
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The snapshot leaves noncurrent marketable securities and cross-holdings unmapped. Reconcile the $5,268m balance by security type before adding any amount. The $1,035.21m normalization targets the research margin and exceeds the separately identified $253m settlement and $12m restructuring charge, so review the remaining adjustment."
+}

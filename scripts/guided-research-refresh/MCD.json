@@ -1,0 +1,92 @@
+{
+  "ticker": "MCD",
+  "mode": "refresh",
+  "snapshotId": "MCD-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.0383,
+    "targetMargin": 0.5094,
+    "tax": 0.23,
+    "salesCapital": 0.87,
+    "wacc": 0.08,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "McDonald’s can grow corporate revenue through restaurant openings and higher sales at existing locations, with franchise rent and royalties providing operating leverage. The mature margin depends on how much efficiency reaches the parent company after franchisee support.",
+  "summaryZh": "麦当劳可通过开设新店和提高现有门店销售额来增加公司收入，加盟租金和特许权使用费带来经营杠杆。成熟期利润率取决于计入对加盟商的支持后，门店效率提升能有多少转化为母公司利润。",
+  "rationale": {
+    "growth": "Use 3.83% first-year growth from the September 2026 TTM. New restaurants and modest comparable sales gains can support this pace after corporate revenue rose 4.5% in the first nine months of 2026.",
+    "targetMargin": "Franchise rent and royalties and slower growth in overhead can lift mature EBIT margin to 50.94% from 46.9% in the September 2026 TTM. Rent relief to franchisees slows the improvement.",
+    "tax": "Use a 23% marginal operating tax rate. The September 2026 TTM effective rate of 21.3% reflects consolidated foreign tax rates and period-specific tax effects.",
+    "salesCapital": "Use 0.87x because McDonald’s funds restaurant sites, upgrading existing locations and capital support for franchisees. Franchisee sales enter corporate revenue mainly through rent, royalties and fees.",
+    "wacc": "An 8% WACC reflects recurring franchise rent and royalties, geographic diversification and the use of debt financing. Exposure to restaurant traffic and franchisee health still affects risk.",
+    "terminalGrowth": "A mature global network can sustain 2.5% nominal USD growth through gradual pricing and selective openings, below the December 1, 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "Use 18% on new capital. Brand demand and controlled sites support recurring rent and royalties, and franchisees fund much of the restaurant-level investment.",
+    "otherAssets": "Use zero because the bridge includes cash and quantified investment holdings, with affiliate earnings already reflected in operating income.",
+    "otherClaims": "Use zero because the equity bridge accounts for reported borrowings, leases and employee equity awards, including employee options.",
+    "years": "Use the common 10-year forecast horizon for company comparisons."
+  },
+  "rationaleZh": {
+    "growth": "以截至 2026 年 9 月的过去十二个月为基期，首年增长率取 3.83%。2026 年前九个月公司收入增长 4.5%，新店开业和同店销售温和增长可支撑这一增速。",
+    "targetMargin": "加盟租金和特许权使用费，加上管理费用增速放缓，有望将营业利润率从截至 2026 年 9 月过去十二个月的 46.9% 提升至成熟期的 50.94%。给予加盟商的租金减免会拖慢改善。",
+    "tax": "营业利润的边际税率取 23%。截至 2026 年 9 月的过去十二个月，21.3% 的实际税率反映了合并报表中的境外税率及该期间特有的税务影响。",
+    "salesCapital": "取 0.87 倍，因为麦当劳需投入资本取得门店物业、升级现有门店并支持加盟商。加盟门店的销售主要通过租金、特许权使用费和其他费用转化为公司收入。",
+    "wacc": "加权平均资本成本取 8%，反映经常性的加盟租金和特许权使用费、地域分散及债务融资的作用。门店客流和加盟商的经营状况仍会影响风险。",
+    "terminalGrowth": "全球门店网络进入成熟期后，逐步调整价格并有选择地开店可支撑 2.5% 的美元名义增长率，低于 2026 年 12 月 1 日 5.06% 的美元无风险利率参考值。",
+    "terminalROIC": "新增资本回报率取 18%。品牌吸引力和公司控制的门店物业支撑经常性的租金和特许权使用费，而加盟商承担了相当一部分门店层面的投资。",
+    "otherAssets": "取零，因为股权价值调整已涵盖现金和有明确金额的投资持股，联营企业收益也已计入营业利润。",
+    "otherClaims": "取零，因为股权价值调整已涵盖已披露的借款、租赁和员工股权奖励，包括员工期权。",
+    "years": "采用统一的 10 年预测期，便于跨公司比较。"
+  },
+  "sourceIds": ["MCD-annual-filing", "MCD-ttm-filing"],
+  "newSources": {
+    "MCD-2026-09-30-filing": {
+      "title": "McDonald’s Corporation 10-Q for the period ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+      "publishedAt": "2026-11-06"
+    },
+    "MCD-2026-09-23-next-investor-update": {
+      "title": "McDonald’s NEXT investor update, September 23, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000076/exhibit991-investorupdate2.htm",
+      "publishedAt": "2026-09-23"
+    },
+    "usd-10y-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "MCD-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 27782,
+      "operatingIncome": 13043,
+      "operatingMargin": 0.4694766395507883
+    },
+    {
+      "snapshotId": "MCD-TTM-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 27702,
+      "operatingIncome": 12805,
+      "operatingMargin": 0.46224099343007724
+    }
+  ],
+  "changes": [
+    {
+      "key": "otherClaims",
+      "from": 682,
+      "to": 0,
+      "why": "The $682 million entry was option intrinsic value from the existing award disclosure. Guided already accounts for those options through the equity bridge."
+    }
+  ],
+  "reviewNotes": "The prior cohort model estimated a 47.5% core margin in 2030. The higher Guided mature margin depends on longer-run efficiency and the timing of NEXT support. The September lease split is estimated and some award inputs come from the annual filing."
+}

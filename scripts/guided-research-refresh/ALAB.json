@@ -1,0 +1,73 @@
+{
+  "ticker": "ALAB",
+  "mode": "refresh",
+  "snapshotId": "ALAB-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.5,
+    "targetMargin": 0.3,
+    "tax": 0.21,
+    "salesCapital": 2,
+    "wacc": 0.12,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.16,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "AI server connectivity demand and Scorpio platform ramps lifted trailing sales and margins. The case allows continued adoption and operating leverage while budgeting for higher investment and moderating returns as customer platforms mature.",
+  "summaryZh": "AI服务器互连需求和Scorpio平台放量推高了过去12个月的收入与营业利润率。基准情景假设产品继续普及、规模效应逐步显现，同时计入更高的投资需求，并假设客户平台成熟后资本回报趋缓。",
+  "rationale": {
+    "growth": "Scorpio and broader AI connectivity demand lifted calendar Q3 2026 sales to $585m. Growing 50% on the September 2026 TTM implies $2.33bn in year one, roughly sustaining that quarter's run rate.",
+    "targetMargin": "A 30% mature margin builds on 25.5% in the TTM to September 2026 as product volume spreads design costs. Equity pay and customer warrant reductions to revenue remain in operating results.",
+    "tax": "The 21% marginal rate uses the U.S. federal corporate rate as a long-run proxy. Equity-compensation deductions helped produce the tax benefit in the TTM to September 2026.",
+    "salesCapital": "Fabless design supports 2× incremental sales to capital. Capex rose from $18.9m to $73.4m in the first nine months of 2026 versus a year earlier, so expansion needs more capital per sales dollar.",
+    "wacc": "The December 1, 2026 USD Treasury reference is 5.06%. A 12% WACC allows for cyclical AI infrastructure spending and risk from reliance on a few large customers.",
+    "terminalGrowth": "Successive server platform refreshes support replacement demand. At maturity, 3% nominal USD growth assumes incremental content gains slow once AI connectivity is widely adopted.",
+    "terminalROIC": "Customer qualification and compatibility across components support 16% on new capital. Fast product turnover, buyer bargaining power, and rising engineering needs limit the lasting premium.",
+    "otherAssets": "The filing bridge includes cash and identified marketable securities, so no separate asset credit is added.",
+    "otherClaims": "The filing bridge covers leases, employee awards, and quantified vested Amazon warrants, so the case adds zero discretionary claims.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "Scorpio放量和AI互连需求扩大，使2026年第三季度收入达5.85亿美元。以截至2026年9月过去12个月的收入为基数，首年增长50%对应23.3亿美元，大致维持该季度的收入水平。",
+    "targetMargin": "截至2026年9月过去12个月的营业利润率为25.5%。随着产品销量增长、设计成本被更多产品分摊，成熟期营业利润率可达30%。营业利润仍反映股权薪酬及客户认股权证对收入的抵减。",
+    "tax": "长期边际税率以美国联邦企业所得税率21%为参考。截至2026年9月过去12个月录得的所得税收益，部分来自股权薪酬扣除。",
+    "salesCapital": "无晶圆厂的设计模式支撑2倍的新增销售与投入资本之比。2026年前九个月的资本支出由上年同期的1,890万美元升至7,340万美元，表明每增加一美元收入需要投入更多资本。",
+    "wacc": "2026年12月1日的美元国债参考收益率为5.06%。12%的加权平均资本成本反映AI基础设施支出的周期性，以及依赖少数大客户的风险。",
+    "terminalGrowth": "服务器平台持续更新，带来替换需求。随着AI互连广泛普及，单台服务器的互连价值量提升趋缓，成熟期美元名义增速取3%。",
+    "terminalROIC": "客户认证和不同组件之间的兼容性支撑16%的新增资本回报率。产品迭代快、买方议价能力强，加上工程投入增加，限制了长期超额回报。",
+    "otherAssets": "基于申报数据的股权价值测算已计入现金和已识别的有价证券，因此额外资产取零。",
+    "otherClaims": "基于申报数据的股权价值测算已涵盖租赁、员工股权奖励和已量化的亚马逊已归属认股权证，因此额外索偿取零。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["guided-addition-ALAB-ttm", "guided-addition-ALAB-annual"],
+  "newSources": {
+    "ALAB-refresh-2026-09-30-filing": {
+      "title": "Astera Labs 10-Q for the period ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000045/alab-20260930.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "ALAB-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 1556.243, "operatingIncome": 397.095, "operatingMargin": 0.25516259350242865},
+    {"snapshotId": "ALAB-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 1201.919, "operatingIncome": 273.445, "operatingMargin": 0.22750701170378368},
+    {"snapshotId": "ALAB-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 852.525, "operatingIncome": 173.423, "operatingMargin": 0.20342277352570307}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.3, "to": 0.5, "why": "September TTM sales nearly reached the June case's first-year revenue. The September quarter alone generated $585m, supporting a year-one revenue assumption of $2.33bn on the new base."},
+    {"key": "salesCapital", "from": 2.5, "to": 2, "why": "Capital spending increased nearly fourfold year over year in the first nine months of 2026. FY2025's approximately 1.47× incremental book proxy also favors a lower planning turnover."},
+    {"key": "terminalROIC", "from": 0.2, "to": 0.16, "why": "Growing investment needs and a short post-IPO history support a smaller perpetual spread over the cost of capital, with a premium for qualified designs."}
+  ],
+  "reviewNotes": "The latest quarter sets a revenue run rate and platform ordering can be lumpy. The short post-IPO history limits capital-return calibration. Verify noncurrent investments and whether the previously disclosed $5m acquisition holdback remained outstanding in September. The filing bridge estimates vested warrant value, with remaining contingent warrants subject to future vesting."
+}

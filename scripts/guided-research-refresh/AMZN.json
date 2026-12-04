@@ -1,0 +1,66 @@
+{
+  "ticker": "AMZN",
+  "mode": "reasons-only",
+  "snapshotId": "AMZN-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.14,
+    "targetMargin": 0.15,
+    "tax": 0.24,
+    "salesCapital": 0.8,
+    "wacc": 0.1,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.1,
+    "years": 10,
+    "otherClaims": 0,
+    "otherAssets": 224895
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "AWS and advertising drive growth and lift consolidated margins. Data centers and retail fulfillment keep reinvestment high, and competition brings mature returns back to the cost of capital.",
+  "summaryZh": "AWS和广告推动营收增长，并抬升整体营业利润率。数据中心和零售履约需要持续投入，竞争使成熟期的新增资本回报回到资本成本水平。",
+  "rationale": {
+    "growth": "AWS demand and advertising support 14% year-one growth, above FY2025's 12.4%. The larger retail business grows more slowly and tempers the consolidated rate.",
+    "targetMargin": "A richer AWS and advertising mix and better fulfillment efficiency lift mature EBIT margin to 15% from 13.1% in the TTM to Sep 2026. Cloud depreciation and retail price competition limit the gain.",
+    "tax": "24% approximates the long-run marginal tax on Amazon's operating profit, allowing for U.S. federal and state taxes. Investment gains distort the consolidated effective rate.",
+    "salesCapital": "At 0.8x, each $1 of added sales needs $1.25 of net reinvestment. AWS capacity and fulfillment facilities absorb capital up front, while supplier financing offsets part of retail working capital.",
+    "wacc": "10% rounds the USD risk build using a 1.2 beta and 10% debt weight. Discretionary retail demand and large cloud capacity commitments keep the required return elevated.",
+    "terminalGrowth": "2.5% nominal USD growth allows mature retail and cloud sales to rise mainly with prices, with limited real expansion once e-commerce and cloud adoption are widespread.",
+    "terminalROIC": "10% puts mature returns on new capital at WACC. Retail price competition and repeated cloud hardware replacement erode the incremental returns from scale.",
+    "otherAssets": "The June 2026 filing anchors the $224,895m legacy proxy for nonmarketable investments. The September bridge already captures these holdings within its cross-holdings balance.",
+    "otherClaims": "Additional claims are zero because the standard bridge accounts for Amazon's financing debt, leases and employee equity awards, and the case identifies no separate claim to deduct.",
+    "years": "A common 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "AWS需求和广告业务支持首年增长14%，高于2025财年的12.4%。体量更大的零售业务增长较慢，拉低了整体增速。",
+    "targetMargin": "AWS和广告占比提高，加上履约效率改善，将成熟期营业利润率从截至2026年9月的过去12个月的13.1%推升至15%。云基础设施折旧和零售价格竞争限制了提升空间。",
+    "tax": "24%近似亚马逊营业利润的长期边际税率，计及美国联邦和州税。投资收益会扰动合并口径的有效税率。",
+    "salesCapital": "按0.8倍计算，每增加1美元销售额需要1.25美元净再投资。AWS扩容和履约设施需要前期投入，供应商账期可抵消部分零售营运资金需求。",
+    "wacc": "10%是美元资本成本估算的取整结果，采用1.2的贝塔系数和10%的债务权重。零售需求受可选消费影响，云业务又有大额扩容承诺，因此投资者要求较高的回报。",
+    "terminalGrowth": "美元名义永续增长率设为2.5%。电商和云服务广泛普及后，成熟期的零售和云业务营收主要随价格上涨，实际增长空间有限。",
+    "terminalROIC": "10%使成熟期新增资本回报率与加权平均资本成本持平。零售价格竞争和云硬件的反复更新会削弱规模带来的边际回报。",
+    "otherAssets": "2026年6月财报为原案例的224,895百万美元非上市投资估算提供依据。9月的股权价值调整已将这些持股计入对外股权投资。",
+    "otherClaims": "其他索偿设为零，因为标准股权价值调整已涵盖亚马逊的融资债务、租赁和员工股权奖励，案例也未识别出需要单独扣减的索偿。",
+    "years": "统一采用10年的预测期，便于比较不同的引导式估值案例。"
+  },
+  "sourceIds": [
+    "AMZN-q3-release",
+    "AMZN-filing",
+    "AMZN-annual-filing"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "AMZN-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 797455,
+      "operatingIncome": 104366,
+      "operatingMargin": 0.13087384241117053
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The matched case carries a June 2026 nonmarketable-investment proxy and provisional June debt components. The September 10-Q snapshot maps $294,595m of cross-holdings that overlap the proxy. Reconcile the dated bridge inputs before applying legacy amounts as manual overrides."
+}

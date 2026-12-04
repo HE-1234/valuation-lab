@@ -1,0 +1,81 @@
+{
+  "ticker": "ONTO",
+  "mode": "refresh",
+  "snapshotId": "ONTO-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.165,
+    "targetMargin": 0.28,
+    "tax": 0.21,
+    "salesCapital": 1.33,
+    "wacc": 0.1067,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.13,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "Use reported TTM operating income. The local evidence does not isolate a quantified one-off EBIT item for this baseline.",
+    "adjustmentSource": ""
+  },
+  "summary": "Advanced packaging inspection and a fuller Semilab contribution lift Onto's sales base. The case assumes continued operating leverage and a smaller mature return premium through equipment cycles.",
+  "summaryZh": "先进封装检测需求和 Semilab 更充分的并表贡献抬高了 Onto 的收入基数。随着规模扩大，利润率有望继续改善，但考虑到设备周期，成熟期资本回报率高于资本成本的幅度有所收窄。",
+  "rationale": {
+    "growth": "The September TTM base rose 17.1% from June. Packaging inspection demand supports 16.5% projected growth from that higher base as the Semilab acquisition comparison rolls off.",
+    "targetMargin": "The TTM EBIT margin reached 15.7% in Sep 2026. A richer mix of advanced packaging inspection and better factory utilization support 28% as Semilab is integrated.",
+    "tax": "Use the 21% US federal marginal rate for mature Onto earnings. The 20.8% effective rate in the TTM to Sep 2026 has moved close to that benchmark.",
+    "salesCapital": "At 1.33x, outsourced production limits physical investment while inventory and receivables still need substantial funding when tool deliveries accelerate.",
+    "wacc": "Use 10.67% across the equipment cycle with a 5.06% Treasury yield and 4.62% US equity premium. Concentrated fab spending makes tool orders sensitive to capex pauses.",
+    "terminalGrowth": "Mature inspection and metrology grow at 3% nominal USD with replacement demand and gradual increases in process complexity, within the 5.06% USD risk-free ceiling.",
+    "terminalROIC": "Use 13% on mature new capital. Customer qualification and installed tools support a premium over the 10.67% hurdle, while uneven returns through equipment cycles limit its size.",
+    "otherAssets": "Add $0m. The bridge includes cash, securities and the $678.707m quoted Rigaku holding. The September extract gives no separate current value for the prior private investment.",
+    "otherClaims": "Add $0m because the bridge covers the convertible at fair value, leases and employee awards. The convertible premium requires no separate deduction.",
+    "years": "Use the common 10-year forecast horizon for comparable cases."
+  },
+  "rationaleZh": {
+    "growth": "截至 9 月的滚动十二个月收入比截至 6 月高 17.1%。随着 Semilab 并表带来的同比基数效应消退，封装检测需求仍支持在较高基数上实现 16.5% 的增长。",
+    "targetMargin": "截至 2026 年 9 月的过去十二个月营业利润率为 15.7%。随着 Semilab 逐步完成整合，高附加值先进封装检测产品占比提高、工厂利用率改善，支撑 28% 的目标。",
+    "tax": "成熟期利润采用 21% 的美国联邦边际税率。截至 2026 年 9 月的过去十二个月有效税率为 20.8%，已接近这一水平。",
+    "salesCapital": "增量销售资本比为 1.33 倍。委外生产减少了实体资本投入，但设备交付加快时，库存和应收账款仍会占用大量资金。",
+    "wacc": "以 5.06% 的美国国债收益率和 4.62% 的美国股权风险溢价为基准，采用 10.67% 的跨周期资本成本。设备订单集中在少数晶圆厂，容易受资本开支推迟影响。",
+    "terminalGrowth": "成熟期检测和量测业务受益于设备更新和工艺复杂度逐步提高，以美元计的名义增长率设为 3%，低于 5.06% 的美元无风险利率上限。",
+    "terminalROIC": "成熟期新增资本回报率设为 13%。客户认证和已装机设备使回报率高于 10.67% 的资本成本，但设备周期中的回报波动限制了超额回报幅度。",
+    "otherAssets": "额外资产计 0 百万美元。权益价值计算已纳入现金、有价证券和 678.707 百万美元的 Rigaku 上市股权投资。9 月申报资料摘要未单独列出此前私人股权投资的当期价值。",
+    "otherClaims": "额外索偿计 0 百万美元，因为权益价值计算已按公允价值纳入可转换票据，并涵盖租赁和员工股权奖励。可转换票据的溢价无需另行扣减。",
+    "years": "采用统一的 10 年显式预测期，便于比较各公司。"
+  },
+  "sourceIds": ["ONTO-annual-filing", "ONTO-ttm-filing"],
+  "newSources": {
+    "ONTO-10q-2026-09-30": {
+      "title": "Onto Innovation Inc. 10-Q for the period ended 2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/704532/000119312526453859/onto-20260930.htm",
+      "publishedAt": "2026-11-09"
+    },
+    "usd-treasury-10y-2026-12-01": {
+      "title": "US Treasury 10-year nominal USD yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-us-erp-2026-12-01": {
+      "title": "Damodaran implied US equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "ONTO-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 1311.692, "operatingIncome": 206.371, "operatingMargin": 0.15733190413603193},
+    {"snapshotId": "ONTO-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 1120.137, "operatingIncome": 134.61, "operatingMargin": 0.12017280029139295},
+    {"snapshotId": "ONTO-CURRENT-2026-01-03", "periodEnd": "2026-01-03", "revenue": 1005.263, "operatingIncome": 132.927, "operatingMargin": 0.13223106788969652}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.209, "to": 0.165, "why": "A $1.312bn starting base already captures the near-term step-up. The lower rate raises modeled year-one sales from $1.35bn to $1.53bn while keeping year-five sales close to the prior path."},
+    {"key": "wacc", "from": 0.1024, "to": 0.1067, "why": "The December 1 USD inputs lift the prior cycle-average hurdle by 43 bp under the existing semiconductor equipment risk judgment."},
+    {"key": "terminalROIC", "from": 0.18, "to": 0.13, "why": "The stronger sales base includes an acquisition and a cyclical ramp. FY2023–FY2025 book-return proxies of 7.5%, 11.4% and 6.5% support a narrower mature premium."},
+    {"key": "otherAssets", "from": 8, "to": 0, "why": "The local September evidence supports the Rigaku position already in cross-holdings and gives no separate current carrying value for the earlier private stake."},
+    {"key": "otherClaims", "from": 510.519, "to": 0, "why": "The September bridge carries the 2031 convertible's $1,673.19m disclosed fair value. The old fair-value premium would double count the convertible claim."},
+    {"key": "normalizationDelta", "from": 201.431, "to": 0, "why": "The prior uplift reset the June baseline to a forecast margin. The local September data do not quantify a specific one-off EBIT item that supports an adjustment."}
+  ],
+  "reviewNotes": "The 28% margin still depends on integration and product mix. Check Rigaku transfer restrictions, capped-call value, the earlier private stake, and carried employee awards before relying on the bridge."
+}

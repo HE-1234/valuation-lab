@@ -1,0 +1,80 @@
+{
+  "ticker": "KLAC",
+  "mode": "refresh",
+  "snapshotId": "KLAC-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.1689,
+    "targetMargin": 0.395,
+    "tax": 0.21,
+    "salesCapital": 1.27,
+    "wacc": 0.1031,
+    "terminalGrowth": 0.035,
+    "terminalROIC": 0.20,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "More complex semiconductor manufacturing supports demand for KLA’s inspection and metrology tools, while a larger installed base expands service revenue. The September 2026 TTM exceeded the mature margin assumption, which allows for a cooler equipment cycle.",
+  "summaryZh": "半导体制造工艺日益复杂，带动对 KLA 检测和量测设备的需求，设备保有量增加也扩大了服务收入。截至 2026 年 9 月的过去十二个月，营业利润率已高于成熟期假设，后者考虑了设备需求降温的可能。",
+  "rationale": {
+    "growth": "Inspection demand at advanced nodes and service on more tools support 16.89% first-year growth. September 2026 quarterly sales rose 28.9% year over year, partly lifting the new TTM base already.",
+    "targetMargin": "Price and mix for advanced tools and recurring service support a 39.5% mature margin, near FY2025 and below the 42.6% September 2026 TTM margin as utilization and mix normalize.",
+    "tax": "Use a 21% marginal rate as Singapore tax holidays phase out through 2032. The 14.1% effective rate in the September 2026 TTM reflects the current tax mix.",
+    "salesCapital": "Use 1.27x because equipment growth requires demonstration tools, facilities and inventory before customer acceptance. TTM cash capex through September 2026 rose to $475 million.",
+    "wacc": "Use 10.31% across the forecast. Recurring installed-base service dampens exposure to the equipment cycle, while concentrated leading-edge fab spending keeps equity risk elevated.",
+    "terminalGrowth": "Use 3.5% nominal USD growth as tool upgrades and installed-base service support expansion after the node buildout matures, below the December 1, 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "Use 20% on new capital. Process-control tools are qualified in customers’ yield-management workflows, where changing vendors can disrupt production and lead to costly requalification.",
+    "otherAssets": "Use zero because the equity bridge includes cash, marketable securities and quantified cross-holdings from the filing.",
+    "otherClaims": "Use zero because the equity bridge accounts for funded debt, leases and disclosed equity awards.",
+    "years": "Use the common 10-year forecast horizon for company comparisons."
+  },
+  "rationaleZh": {
+    "growth": "先进制程的检测需求和设备保有量扩大带来的服务收入支撑 16.89% 的首年增长率。2026 年 9 月季度销售额同比增长 28.9%，这已部分抬高最新过去十二个月的收入基数。",
+    "targetMargin": "先进设备的定价和销售结构，加上经常性服务收入，可支撑 39.5% 的成熟期营业利润率。这接近 2025 财年的水平，也体现了产能利用率和销售结构回归常态后，利润率可能低于截至 2026 年 9 月过去十二个月的 42.6%。",
+    "tax": "随着新加坡的免税优惠陆续到期，最后一批延续至 2032 年，采用 21% 的边际税率。截至 2026 年 9 月的过去十二个月，14.1% 的实际税率反映了当前的税负结构。",
+    "salesCapital": "取 1.27 倍，因为设备业务扩张需要在客户验收前投入演示设备、设施和库存。截至 2026 年 9 月的过去十二个月，现金资本开支增至 475 百万美元。",
+    "wacc": "预测期采用 10.31% 的加权平均资本成本。现有设备带来的经常性服务收入可缓冲设备周期波动，但先进晶圆厂支出集中，股权风险仍然较高。",
+    "terminalGrowth": "先进制程扩产进入成熟阶段后，设备升级和现有设备服务可支撑 3.5% 的美元名义增长率，低于 2026 年 12 月 1 日 5.06% 的美元无风险利率参考值。",
+    "terminalROIC": "新增资本回报率取 20%。制程控制设备通过认证后会纳入客户的良率管理流程，更换供应商可能影响生产，并产生较高的重新认证成本。",
+    "otherAssets": "取零，因为股权价值调整已计入申报文件中的现金、可交易证券和有明确金额的对外持股。",
+    "otherClaims": "取零，因为股权价值调整已涵盖融资债务、租赁负债和已披露的股权奖励。",
+    "years": "采用统一的 10 年预测期，便于跨公司比较。"
+  },
+  "sourceIds": ["KLAC-annual-filing"],
+  "newSources": {
+    "KLAC-2026-09-30-filing": {
+      "title": "KLA Corporation 10-Q for the period ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+      "publishedAt": "2026-10-29"
+    },
+    "usd-10y-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "KLAC-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 14505.795,
+      "operatingIncome": 6185.273,
+      "operatingMargin": 0.42640013870318725
+    },
+    {
+      "snapshotId": "KLAC-CURRENT-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 13579.476,
+      "operatingIncome": 5660.78,
+      "operatingMargin": 0.41686291871645115
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The stronger September quarter supports retaining the first-year growth rate on the larger base. Leading-edge fab timing and China export restrictions remain material sensitivities. The filing snapshot flags unquantified investments and incomplete claims data."
+}

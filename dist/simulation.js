@@ -395,11 +395,17 @@ function damodaranSimulationValue(valuation,basis) {
   rawChartValue:basis==='enterprise'?enterprise:equityBridge.rawPerShare};
 }
 
-function damodaranTrial(context,a,growthPath,metricPaths) {
+function damodaranTrial(context,a,growthPath,metricPaths,directReinvestment) {
  const {forecast} = context.baseValuation;
  const {terminal} = forecast;
  const annualPaths = {...metricPaths};
  if(growthPath)annualPaths.growth=growthPath;
+ if(directReinvestment){
+  const drawnPath=annualPaths.salesCapital;
+  const scale=forecast.rows[0].salesCapital/a.salesCapital;
+  annualPaths.directReinvestment=directReinvestment.map((amount,i)=>amount==null?null:
+   amount*(drawnPath?forecast.rows[i].salesCapital/drawnPath[i]:scale));
+ }
  if(annualPaths.wacc?.every((rate,i)=>rate===forecast.rows[i].wacc))delete annualPaths.wacc;
  const risk=context.config?.wacc??context.config?.waccConfig;
  const marginVaried=a.targetMargin!==terminal.margin||annualPaths.margin?.some((value,i)=>value!==forecast.rows[i].margin);
@@ -437,6 +443,8 @@ function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64, damoda
  const jointSampler=isJoint(authored)?prepareJointSimulation(context,authored):null;
  const metricSamplers=pathSampler&&c.annualMetrics?prepareAnnualMetrics(context,c.annualMetrics):null;
  const terminalSamplers=pathSampler?Object.fromEntries(Object.entries(c.annualTerminal||{}).map(([k,v])=>[k,prepareDistribution(v)])):{};
+ const directReinvestment=draft.capitalPath?.enabled===true&&draft.capitalPath.mode==='direct'
+  ?dm?.config?.operating?.directReinvestment:null;
  const random = createSeededRandom(c.seed), draws = [], rawDraws = [], scenarios = [], exclusions = {};
  const samplers = Object.fromEntries(SIMULATION_DRIVER_KEYS.map(key=>[key,prepareDistribution(c.drivers[key])]));
  const exclude = reason => {exclusions[reason] = (exclusions[reason] || 0)+1;};
@@ -463,7 +471,7 @@ function* currentSimulationSteps(snapshot, draft, config, chunkSize = 64, damoda
   }
   if (!dm && !(a.wacc > a.terminalGrowth && a.terminalROIC > a.terminalGrowth && a.terminalROIC > 0)) {exclude('terminal-constraints');continue;}
   try {
-   const valuation=dm?damodaranTrial(dm,a,growthPath,metricPaths):null;
+   const valuation=dm?damodaranTrial(dm,a,growthPath,metricPaths,directReinvestment):null;
    const value = valuation ? damodaranSimulationValue(valuation,displayBasis) : valueCurrentWithClaims(snapshot,draft,a);
    if (dm?!(finite(value.chartValue)&&finite(value.rawChartValue)):!finiteValuation(value)) {exclude('nonfinite-valuation');continue;}
    draws.push(dm?value.chartValue:value.perShare); rawDraws.push(dm?value.rawChartValue:value.rawPerShare);

@@ -1,0 +1,62 @@
+{
+  "ticker": "SNPS",
+  "mode": "reasons-only",
+  "snapshotId": "SNPS-TTM-2026-07-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "targetMargin": 0.35,
+    "tax": 0.24,
+    "wacc": 0.105,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "salesCapital": 0.98,
+    "growth": 0.1804,
+    "otherClaims": 141.969,
+    "otherAssets": 45.684
+  },
+  "normalization": {
+    "normalizationDelta": 2146.729,
+    "adjustmentReason": "Starting operating income restated from the reported 8.5% margin to the reviewed research’s first-year economic margin of 31.3%. The research removes items it treats as non-recurring or non-cash, such as acquired-intangible amortization, restructuring and one-off charges or gains.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm"
+  },
+  "summary": "Synopsys combines chip design tools and reusable design IP with Ansys simulation. The case assumes a recovery in design IP and broader sales across the combined portfolio, with integration and continued product development shaping the margin recovery.",
+  "summaryZh": "新思科技将芯片设计工具和可复用设计IP与Ansys仿真业务结合。基准情景假设设计IP业务复苏，整合后的产品组合带动销售增长，利润率回升取决于整合进展和持续的产品研发。",
+  "rationale": {
+    "growth": "The 18.04% first-year rate from the July 2026 TTM base assumes Ansys cross-selling and a design IP recovery, alongside rising verification demand for more complex chips.",
+    "targetMargin": "Recurring design-tool subscriptions and shared costs across EDA and Ansys can support a 35% mature margin as integration costs ease. Continued engineering and future stock grants limit the gain.",
+    "tax": "The 24% marginal rate allows for US federal, state and foreign taxes on recurring software and IP profits. It assumes historical tax benefits, including those from stock awards, fade.",
+    "salesCapital": "The 0.98× ratio allows for net capex, working capital and less efficient investment as the combined business matures. It treats ongoing R&D as an operating expense and starts after the Ansys purchase.",
+    "wacc": "Recurring licenses steady demand, while Ansys integration, IP volatility and export restrictions add risk. The 10.5% dollar rate reflects those exposures and uses software peer risk as a starting point.",
+    "terminalGrowth": "Chip complexity and simulation needs support 2.5% nominal dollar growth as the design-tool market matures and the initial Ansys cross-selling gains fade.",
+    "terminalROIC": "Foundry-qualified workflows, design libraries and engineer retraining costs support a modest premium at 12%. Large ongoing development needs and competition limit returns on new capital.",
+    "otherAssets": "The legacy $45.684m combines quoted equity reported in July 2026 with private equity carried from FY2025. The private stake needs a current value before separate credit.",
+    "otherClaims": "The legacy $141.969m reflects July 2026 employee-option intrinsic value. Guided prices outstanding options separately in the filing-based bridge.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年7月的过去12个月为基准，首年18.04%的增速来自Ansys产品交叉销售、设计IP业务复苏，以及芯片复杂度提高带来的验证需求。",
+    "targetMargin": "设计工具订阅带来的经常性收入，加上电子设计自动化业务与Ansys分摊成本，在整合成本下降后可支撑35%的成熟期营业利润率。持续研发和未来股权激励限制了提升幅度。",
+    "tax": "24%的边际税率考虑经常性软件和IP利润对应的美国联邦税、州税和海外税，并假设股权奖励等历史税收优惠逐步减弱。",
+    "salesCapital": "新增销售与投入资本之比取0.98倍，考虑净资本开支、营运资金，以及合并后业务逐步成熟时投资效率降低。持续研发计入经营费用，预测从收购Ansys完成后开始。",
+    "wacc": "经常性许可收入使需求更稳定，而Ansys整合、IP业务波动和出口限制带来风险。10.5%的美元折现率以软件同行风险为起点，并考虑这些因素。",
+    "terminalGrowth": "随着设计工具市场趋于成熟，Ansys初期交叉销售的推动作用减弱。芯片复杂度和仿真需求仍支撑2.5%的美元名义增速。",
+    "terminalROIC": "经晶圆代工厂验证的设计流程、设计库和工程师重新培训成本，支撑12%的新增资本回报率及适度的超额回报。持续的高研发投入和竞争限制了回报。",
+    "otherAssets": "沿用的4568.4万美元包括2026年7月申报的上市股权，以及从2025财年沿用的非上市股权。非上市持股应先确认当前价值，再判断能否单独加回。",
+    "otherClaims": "沿用的1.41969亿美元是截至2026年7月的员工期权内在价值。引导估值已在申报数据的权益价值调整中单独对未行权期权估值。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["SNPS-ttm-filing"],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "SNPS-TTM-2026-07-31",
+      "periodEnd": "2026-07-31",
+      "revenue": 9416.465,
+      "operatingIncome": 802.356,
+      "operatingMargin": 0.08520777170626131
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The $2,146.729m EBIT adjustment raises the starting margin from 8.5% reported to 31.3% modeled and warrants a line-item reconciliation. Of the $45.684m inherited investment balance, $45m is carried from FY2025. Guided suppresses the inherited investment and option amounts as separate add-ons."
+}

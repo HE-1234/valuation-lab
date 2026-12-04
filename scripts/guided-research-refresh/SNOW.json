@@ -1,0 +1,67 @@
+{
+  "ticker": "SNOW",
+  "mode": "reasons-only",
+  "snapshotId": "SNOW-TTM-2026-07-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.25,
+    "targetMargin": 0.25,
+    "tax": 0.21,
+    "salesCapital": 2.5,
+    "wacc": 0.11,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.2,
+    "years": 10,
+    "otherAssets": 2354.66,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Snowflake grows as customers run more data and AI workloads on its consumption-priced platform. The case depends on cloud delivery costs, sales expenses and stock compensation falling as a share of revenue.",
+  "summaryZh": "随着客户在按用量计费的平台上运行更多数据和AI工作负载，Snowflake的收入随之增长。该情景取决于云服务交付成本、销售费用和股权薪酬占收入的比例能否下降。",
+  "rationale": {
+    "growth": "More data and AI workloads at existing customers support 25% year-one growth. Customer efforts to optimize usage temper the 34% pace seen in the first half of FY2027.",
+    "targetMargin": "Reaching a 25% GAAP margin from a 22.8% operating loss margin in the TTM to July 2026 requires lower cloud delivery costs, sales expenses and stock compensation relative to revenue.",
+    "tax": "The 21% long-run marginal rate uses the U.S. federal corporate rate as a proxy once Snowflake earns taxable profits. Current losses and valuation allowances make the reported rate unhelpful for that purpose.",
+    "salesCapital": "Running on third-party clouds limits owned infrastructure, supporting $2.50 in added sales per $1 of net investment. Receivables, deferred sales commissions and development still absorb capital.",
+    "wacc": "An 11% blended return reflects ongoing GAAP operating losses, variable usage revenue and competition from hyperscalers that sell their own data platforms.",
+    "terminalGrowth": "Once customer adoption matures, rising data volumes and new workloads within existing accounts can support 3% nominal growth.",
+    "terminalROIC": "Embedded data pipelines and governance workflows raise switching costs, supporting a 20% return on new capital if customers keep expanding usage despite competing platforms.",
+    "otherAssets": "The legacy $2,354.66m combines July 2026 long-term securities and strategic investments. Guided uses the filing-mapped securities and holdings and treats the inherited amount as zero additional assets.",
+    "otherClaims": "The equity bridge already handles Snowflake's debt, leases and share awards, and models its convertible notes with their capped calls, leaving zero additional claims.",
+    "years": "The common 10-year forecast horizon makes Snowflake comparable with other companies."
+  },
+  "rationaleZh": {
+    "growth": "现有客户增加数据和AI工作负载，支撑首年25%的增长。客户优化用量的做法使增速较2027财年上半年的34%有所放缓。",
+    "targetMargin": "要从截至2026年7月的过去12个月22.8%的营业亏损率转向25%的GAAP营业利润率，云服务交付成本、销售费用和股权薪酬占收入的比例都需下降。",
+    "tax": "Snowflake实现应税利润后，以21%的美国联邦企业所得税率作为长期边际税率的估计。当前亏损和递延所得税资产估值备抵使披露税率难以作为长期依据。",
+    "salesCapital": "依托第三方云平台减少了自建基础设施的需求，支撑每投入1美元净资本带来2.50美元新增销售额。应收账款、递延销售佣金和开发仍会占用资本。",
+    "wacc": "11%的加权资本成本反映了持续的GAAP营业亏损、按用量计费带来的收入波动，以及拥有自有数据平台的大型云服务商所带来的竞争。",
+    "terminalGrowth": "客户采用趋于成熟后，现有客户的数据量增长和工作负载增加可支撑3%的名义增长。",
+    "terminalROIC": "嵌入客户业务的数据管道和治理流程提高了切换成本。如果客户在竞争平台存在的情况下仍持续扩大用量，新增资本回报率可达20%。",
+    "otherAssets": "原案例的2,354.66百万美元包括2026年7月的长期证券和战略投资。Guided采用从申报文件映射的证券和持股金额，将原案例金额视为零额外资产。",
+    "otherClaims": "从企业价值到股权价值的调整已计入Snowflake的债务、租赁和股权奖励，并将可转换票据及其上限看涨期权一并处理，因此额外索偿为零。",
+    "years": "采用统一的10年预测期，便于将Snowflake与其他公司比较。"
+  },
+  "sourceIds": [
+    "guided-addition-SNOW-ttm",
+    "guided-addition-SNOW-context-0",
+    "guided-addition-SNOW-context-1",
+    "guided-addition-SNOW-context-2"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "SNOW-TTM-2026-07-31",
+      "periodEnd": "2026-07-31",
+      "revenue": 5434.647,
+      "operatingIncome": -1236.753,
+      "operatingMargin": -0.227568230282482
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "Mapped noncurrent securities and holdings total $2,342.163m against the legacy $2,354.66m. Reconcile the $12.497m difference before assigning any extra asset value. The largest operating judgment is the move from GAAP losses to a 25% margin with stock compensation retained."
+}

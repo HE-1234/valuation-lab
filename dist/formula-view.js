@@ -97,7 +97,7 @@ const amount=(x,cur)=>Number.isFinite(x)?displayNumber(x,Math.abs(x)<100?1:0)+'m
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // The plug line is "= a op b … = result"; only the result is emphasised.
 const plug=(text,result)=>`<span class="formula-plug">${text}${result===undefined?'':` = <b>${result}</b>`}</span>`;
-const step=(label,eq,line='')=>`<li><span class="formula-label">${L(label)}</span><span class="formula-eq">${L(eq)}</span>${line}</li>`;
+const step=(label,eq,line='')=>`<li><span class="formula-label">${L(label)}</span><span class="formula-eq">${eq.includes('.')?localizedText(eq):L(eq)}</span>${line}</li>`;
 
 // Toggle + empty box for one input; the box is filled when opened.
 export function formulaToggleHTML(k){
@@ -120,13 +120,17 @@ export function formulaBodyHTML(k,{draft,snapshot,value}){
   out.push(step('marginToday','marginTodayEq',live&&ok(base?.ebitAdj,base?.revenue0)?plug(`${amount(base.ebitAdj)} ÷ ${amount(base.revenue0)}`,pct(base.ebitAdj/base.revenue0))+`<span class="formula-note">${L('marginTodayNote')}</span>`:''));
   out.push(step('marginYear','marginYearEq',live?plug(`${y(r1)}${amount(r1.revenue)} × ${pct(r1.margin)}`,amount(r1.ebit,cur))+plug(`${y(rn)}${amount(rn.revenue)} × ${pct(rn.margin)}`,amount(rn.ebit,cur)):''));
  }else if(k==='tax'){
-  out.push(step('taxToday','taxTodayEq',live&&ok(base?.effectiveTaxRate0)?`<span class="formula-plug">${L('taxTodayPlug',{rate:pct(base.effectiveTaxRate0),target:pct(a.tax)})}</span>`:''));
+  const latest=live&&ok(base?.effectiveTaxRate0)?{rate:pct(base.effectiveTaxRate0),target:pct(a.tax)}:null;
+  out.push(step('taxToday','taxTodayEq',latest?`<span class="formula-plug">${draft.taxPath?.enabled===true?localizedText('guided.taxPathHistoricalRate',latest):L('taxTodayPlug',latest)}</span>`:''));
   out.push(step('taxYear','taxYearEq',live?plug(`${y(r1)}${amount(r1.ebit)} − ${pct(r1.taxRate)} × ${amount(r1.taxableIncome)}`,amount(r1.nopat,cur))+plug(`${y(rn)}${amount(rn.ebit)} − ${pct(rn.taxRate)} × ${amount(rn.taxableIncome)}`,amount(rn.nopat,cur)):''));
  }else if(k==='salesCapital'){
+  const direct=draft.capitalPath?.enabled===true&&draft.capitalPath.mode==='direct';
   out.push(step('scToday','scTodayEq',live&&ok(base?.revenue0,base?.investedCapital0)&&base.investedCapital0>0?plug(`${amount(base.revenue0)} ÷ ${amount(base.investedCapital0)}`,times(base.revenue0/base.investedCapital0)):''));
-  out.push(step('scYear','scYearEq',live?plug(`${y(r1)}${amount(r1.deltaRevenue)} ÷ ${times(r1.salesCapital)}`,amount(r1.reinvestment,cur)):''));
+  out.push(step('scYear',direct?'guided.directReinvestmentFormula':'scYearEq',live?(direct?plug(`${y(r1)}${amount(r1.reinvestment,cur)}`):plug(`${y(r1)}${amount(r1.deltaRevenue)} ÷ ${times(r1.salesCapital)}`,amount(r1.reinvestment,cur))):''));
   out.push(step('fcffYear','fcffYearEq',live?plug(`${y(r1)}${amount(r1.nopat)} − ${amount(r1.reinvestment)}`,amount(r1.fcff,cur)):''));
-  out.push(step('roicYear','roicYearEq',live&&ok(r1.salesCapital,r1.margin,r1.taxRate)?plug(`${y(r1)}${pct(r1.margin*(1-r1.taxRate))} × ${times(r1.salesCapital)}`,pct(r1.margin*(1-r1.taxRate)*r1.salesCapital)):''));
+  const ratio=direct?r1?.impliedSalesCapital:r1?.salesCapital;
+  const afterTaxMargin=live?(direct?r1.nopat/r1.revenue:r1.margin*(1-r1.taxRate)):NaN;
+  out.push(step('roicYear','roicYearEq',ratio>0&&ok(ratio,afterTaxMargin)?plug(`${y(r1)}${pct(afterTaxMargin)} × ${times(ratio)}`,pct(afterTaxMargin*ratio)):''));
  }else if(k==='wacc'){
   const bottomUp=w?.mode==='bottom-up';
   const keOk=live&&ok(w?.riskFreeRate,w?.betaLevered,w?.erpFirm,w?.costOfEquity);

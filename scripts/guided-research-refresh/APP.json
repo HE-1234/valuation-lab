@@ -1,0 +1,80 @@
+{
+  "ticker": "APP",
+  "mode": "refresh",
+  "snapshotId": "APP-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.22,
+    "targetMargin": 0.65,
+    "tax": 0.23,
+    "salesCapital": 6,
+    "wacc": 0.11,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.3,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "AppLovin's performance advertising platform is scaling rapidly after the Apps disposal. The case assumes continued advertiser adoption, with slower growth and lower margins as the revenue base grows and competition intensifies.",
+  "summaryZh": "出售应用业务后，AppLovin的效果广告平台迅速扩大规模。预计广告主将继续采用该平台，随着收入基数扩大和竞争加剧，增速和利润率逐步回落。",
+  "rationale": {
+    "growth": "Use 22% year-one growth on the September 2026 TTM base. Better ad matching supports advertiser demand, with room for deceleration after 55.7% reported growth in the nine months to September 2026.",
+    "targetMargin": "Use 65% at maturity. The September 2026 TTM continuing-operations margin was 77.8%, with room for compression as platform competition, model development and employee pay absorb more revenue.",
+    "tax": "Use a 23% marginal rate as growth in profitable advertising operations raises exposure to US federal and state tax, above the September 2026 TTM effective rate of 15.5%.",
+    "salesCapital": "Use 6× as ad software can serve more auctions on existing infrastructure, with reinvestment for compute and tooling. The Apps disposal leaves little clean history for incremental capital.",
+    "wacc": "Use 11% with December 2026 USD rates and advertising peer risk as anchors. Auction demand, platform-policy exposure and international sales warrant a premium over the broad US market.",
+    "terminalGrowth": "At scale, digital ads can grow with commerce and ad spend even as adoption gains fade. Use 3% nominal growth, below the December 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "A larger auction pool and more conversion data can improve matching, attract more advertisers and spread platform costs. That feedback can sustain a 30% return on new capital.",
+    "otherAssets": "The filing-based bridge already includes cash and $320.333m of equity-method and nonmarketable investments mapped as cross-holdings.",
+    "otherClaims": "The filing-based bridge captures mapped notes, leases and employee equity claims using the September snapshot and its disclosed carry-forwards.",
+    "years": "Ten years is the common forecast horizon for comparing Guided cases."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年9月的过去12个月收入为基数，首年增长采用22%。广告匹配改善有助于提升广告主需求，截至2026年9月的9个月报告收入增长55.7%，此后预留增速放缓的空间。",
+    "targetMargin": "成熟期利润率采用65%。截至2026年9月的过去12个月持续经营营业利润率为77.8%，平台竞争、模型研发及员工薪酬可能占用更高比例的收入，从而压缩利润率。",
+    "tax": "采用23%的边际税率。盈利广告业务扩大后，美国联邦及州税负可能上升，高于截至2026年9月的过去12个月15.5%的实际税率。",
+    "salesCapital": "采用6倍的增量营收资本比。广告软件可利用现有基础设施处理更多竞价，同时仍需投入算力和工具。出售应用业务后，可比的增量资本历史数据有限。",
+    "wacc": "参考2026年12月美元利率和广告行业同行风险，采用11%。竞价广告需求、平台政策风险及境外销售使所需回报高于美国大盘。",
+    "terminalGrowth": "达到较大规模后，即使采用率提升趋缓，数字广告仍可随商业活动和广告支出增长。采用3%的名义增长率，低于2026年12月美元无风险利率参考值5.06%。",
+    "terminalROIC": "竞价规模扩大、转化数据增多，可提高匹配效率、吸引更多广告主并摊薄平台成本。这一正反馈有望维持30%的新增资本回报率。",
+    "otherAssets": "基于财报的股权价值桥接已计入现金，以及归入参股投资的3.20333亿美元权益法及非上市股权投资。",
+    "otherClaims": "基于财报的股权价值桥接已按9月基准及披露的前期沿用数，纳入已识别的票据、租赁及员工股权索偿。",
+    "years": "统一采用10年预测期，便于比较各个引导估值案例。"
+  },
+  "sourceIds": ["guided-addition-APP-annual", "guided-addition-APP-ttm"],
+  "newSources": {
+    "guided-refresh-app-2026-09-30": {
+      "title": "AppLovin Corp. 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000069/app-20260930.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "guided-refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury daily par yields, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-global-betas-2026-01-05": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "APP-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 7608.894, "operatingIncome": 5918.421, "operatingMargin": 0.77782934},
+    {"snapshotId": "APP-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 6829.124, "operatingIncome": 5288.46, "operatingMargin": 0.774398005}
+  ],
+  "changes": [
+    {"key": "otherAssets", "from": 309.559, "to": 0, "why": "The September snapshot automatically credits the updated $320.333m of equity-method and nonmarketable investments through cross-holdings."}
+  ],
+  "reviewNotes": "Compare continuing advertising operations after the Apps disposal. Interim leases and unvested awards use annual carry-forwards. Capital efficiency and terminal returns depend on durable auction scale, access to conversion signals and advertiser retention."
+}

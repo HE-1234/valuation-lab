@@ -1,0 +1,71 @@
+{
+  "ticker": "MU",
+  "mode": "reasons-only",
+  "snapshotId": "MU-CURRENT-2026-09-03",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.08,
+    "targetMargin": 0.35,
+    "tax": 0.2,
+    "salesCapital": 0.8,
+    "wacc": 0.11,
+    "terminalGrowth": 0.02,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "otherClaims": 0,
+    "otherAssets": 31319
+  },
+  "normalization": {
+    "asOf": "2026-10-17",
+    "normalizationDelta": -52724.2,
+    "adjustmentReason": "Analyst through-cycle assumption: reset starting EBIT to 35% of reported FY2026 revenue instead of carrying the 74.6% scarcity-cycle margin through a slow ten-year fade. FY2025 EBIT margin was 26.1%; 35% assumes structural HBM benefits above that year. This is not a reported restatement and revenue is not normalized.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+    "normalizedStartingMargin": 0.35,
+    "classification": "analyst judgment; modifies model EBIT only, never reported facts"
+  },
+  "summary": "High-bandwidth memory improves Micron's product mix, while new supply can reverse scarcity pricing. The case starts from through-cycle EBIT on FY2026 reported revenue and assumes heavy reinvestment in fabs and packaging.",
+  "summaryZh": "高带宽内存改善美光的产品组合，新增供给则可能使短缺溢价回落。案例以2026财年报告营收和跨周期正常化营业利润为起点，假设晶圆厂和封装仍需大量再投资。",
+  "rationale": {
+    "growth": "8% year-one growth balances stronger high-bandwidth memory demand against the risk of DRAM and NAND pricing easing from an already elevated FY2026 revenue base.",
+    "targetMargin": "35% mature EBIT margin gives Micron credit for a richer high-bandwidth memory mix over FY2025's 26.1%. Supply growth is expected to erode the scarcity pricing behind FY2026's 74.6%.",
+    "tax": "20% allows FY2026's 14.8% effective tax rate to rise as incentives and the geographic mix of Micron's manufacturing and profits change.",
+    "salesCapital": "At 0.8x, each $1 of added sales needs $1.25 of net reinvestment. Fabs, process upgrades and high-bandwidth memory packaging require spending even when memory prices soften.",
+    "wacc": "11% USD WACC reflects a 1.4 beta and 10% debt weight. Memory price swings amplify earnings risk while fabs require financing through downturns.",
+    "terminalGrowth": "2% nominal USD growth assumes rising memory content is largely offset by falling cost per bit and competitive pricing once the high-bandwidth memory buildout matures.",
+    "terminalROIC": "12% is only slightly above 11% WACC. High-bandwidth memory expertise and qualification barriers support a premium, while new supply and recurring fab upgrades erode excess returns.",
+    "otherAssets": "The FY2026 10-K supports $30,019m of long-term securities and $1,300m of private investments in the legacy $31,319m input. The current bridge already maps both.",
+    "otherClaims": "Additional claims are zero because the standard bridge covers debt, leases and employee awards, and this case assigns no standalone deduction for customer deposits or other contingencies.",
+    "years": "A common 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "首年增长8%兼顾高带宽内存需求上升，以及DRAM和NAND价格从高位回落的风险。2026财年的营收基数已经偏高。",
+    "targetMargin": "高带宽内存占比提升，支持成熟期营业利润率从2025财年的26.1%升至35%。随着供给增加，支撑2026财年74.6%营业利润率的短缺溢价预计会消退。",
+    "tax": "长期边际税率设为20%，因为随着税收优惠及美光制造和利润的地域分布变化，税率可能高于2026财年14.8%的有效税率。",
+    "salesCapital": "按0.8倍计算，每增加1美元销售额需要1.25美元净再投资。即使内存价格走弱，晶圆厂、制程升级和高带宽内存封装仍需投入。",
+    "wacc": "11%的美元加权平均资本成本采用1.4的贝塔系数和10%的债务权重。内存价格波动放大盈利风险，晶圆厂在行业低迷时仍需融资。",
+    "terminalGrowth": "高带宽内存扩产进入成熟期后，单设备内存用量增加带来的增长，大部分会被每比特成本下降和价格竞争抵消，因此美元名义永续增长率设为2%。",
+    "terminalROIC": "12%的成熟期新增资本回报率略高于11%的加权平均资本成本。高带宽内存技术和客户认证门槛支撑超额回报，新增供给和持续的晶圆厂升级会削弱这一优势。",
+    "otherAssets": "2026财年10-K年报披露长期有价证券30,019百万美元和非上市投资1,300百万美元，合计为原案例的31,319百万美元。当前股权价值调整已计入这两项。",
+    "otherClaims": "其他索偿设为零，因为标准股权价值调整已涵盖债务、租赁和员工股权奖励，案例未对客户预付款或其他或有事项单独扣减。",
+    "years": "统一采用10年的预测期，便于比较不同的引导式估值案例。"
+  },
+  "sourceIds": [
+    "MU-filing",
+    "MU-annual-filing",
+    "MU-release",
+    "treasury",
+    "erp-reference"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "MU-CURRENT-2026-09-03",
+      "periodEnd": "2026-09-03",
+      "revenue": 133188,
+      "operatingIncome": 99340,
+      "operatingMargin": 0.7458629906598192
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The 35% opening EBIT margin is an analyst normalization on elevated FY2026 revenue. The current bridge maps both legacy investment components. Reconcile customer deposits and accrued taxes with projected cash flows before assigning a separate claim."
+}

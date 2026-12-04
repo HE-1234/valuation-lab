@@ -1,0 +1,102 @@
+{
+  "ticker": "SPGI",
+  "mode": "refresh",
+  "snapshotId": "SPGI-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": -0.045,
+    "targetMargin": 0.45,
+    "tax": 0.24,
+    "salesCapital": 1.4,
+    "wacc": 0.085,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Ratings, benchmarks and recurring data subscriptions support S&P Global's standalone business. The September Guided baseline still carries Mobility revenue from the FY2025 annual component, causing modeled revenue to step down in year one.",
+  "summaryZh": "信用评级、基准指数和经常性数据订阅支撑标普全球分拆后的业务。Guided 的 9 月基期仍包含来自 2025 财年年度数据的出行业务收入，因此模型显示首年收入回落。",
+  "rationale": {
+    "growth": "The September 2026 TTM includes Mobility via FY2025. Applying 7% growth to an estimated $14.55bn standalone base gives $15.56bn, or a 4.5% decline from Guided's $16.29bn starting revenue.",
+    "targetMargin": "The September 2026 TTM rolls up to 46.8%. A 45% mature margin reflects scale in data and rating fees through the issuance cycle and allows for sustained spending on content and product development.",
+    "tax": "24% is a rounded marginal cash-tax assumption for the U.S.-led taxable mix. FY2025's 22.6% effective rate can vary with geographic profit mix and tax credits.",
+    "salesCapital": "1.4x allows for repeated investment in data, software and distribution. The post-merger FY2025 book ratio of 0.36x includes acquired goodwill and intangibles and gives a weak guide to new investment.",
+    "wacc": "8.5% reflects recurring subscriptions and index licensing, which temper ratings exposure to debt issuance cycles. Those cash flows and some lower-cost debt support the spread over December USD rates.",
+    "terminalGrowth": "3% assumes mature subscriptions, benchmark licensing and ratings activity broadly follow nominal economic growth through issuance and market cycles.",
+    "terminalROIC": "18% allows a lasting return premium because ratings acceptance, embedded data workflows and widely licensed benchmarks are difficult to displace, even as competition narrows pricing power.",
+    "otherAssets": "The equity bridge covers cash, marketable securities and eligible cross-holdings, while the operating base already includes equity-method earnings.",
+    "otherClaims": "The equity bridge covers standard financing and minority claims, so the case uses zero additional claims.",
+    "years": "Ten years is the common forecast horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "截至 2026 年 9 月的过去 12 个月数据仍通过 2025 财年数据计入出行业务。按估算的分拆后基期收入 145.5 亿美元增长 7%，首年收入约为 155.6 亿美元，较 Guided 的 162.9 亿美元基期下降 4.5%。",
+    "targetMargin": "截至 2026 年 9 月的过去 12 个月，合计营业利润率为 46.8%。45% 的成熟期利润率反映数据和评级业务跨发债周期的规模效应，也考虑内容及产品开发的持续投入。",
+    "tax": "24% 是以美国为主的应税利润结构对应的边际现金税率估值。2025 财年的实际税率为 22.6%，会随地区利润构成和税收抵免而变动。",
+    "salesCapital": "1.4 倍考虑了数据、软件和分销方面的持续投入。并购后 2025 财年 0.36 倍的账面比率包含收购形成的商誉和无形资产，难以代表新增投资的资本效率。",
+    "wacc": "8.5% 反映经常性订阅和指数授权收入对发债周期给评级业务带来波动的缓冲。与 12 月的美元利率相比，这些现金流和部分成本较低的债务支持这一风险补偿水平。",
+    "terminalGrowth": "3% 假设成熟期的订阅、基准授权和评级业务在经历发债和市场周期后，大致跟随名义经济增长。",
+    "terminalROIC": "18% 反映可持续的超额回报。得到广泛认可的信用评级、嵌入客户工作流程的数据以及广泛授权的基准指数都难以被替代，即使竞争会压缩定价空间。",
+    "otherAssets": "股权价值桥接已涵盖现金、有价证券及符合条件的对外股权投资，经营基期也已包含权益法投资收益。",
+    "otherClaims": "股权价值桥接已涵盖常规融资索偿和少数股东权益，因此额外索偿设为零。",
+    "years": "统一采用十年预测期，便于比较各家公司。"
+  },
+  "sourceIds": [
+    "guided-addition-SPGI-ttm",
+    "guided-addition-SPGI-context-0",
+    "guided-addition-SPGI-context-2"
+  ],
+  "newSources": {
+    "SPGI-2026-09-30-10q": {
+      "title": "S&P Global Inc. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/64040/000006404026000058/spgi-20260930.htm",
+      "publishedAt": "2026-10-28"
+    },
+    "refresh-usd-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year nominal yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "SPGI-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 16293,
+      "operatingIncome": 7629,
+      "operatingMargin": 0.4682378935739275
+    },
+    {
+      "snapshotId": "SPGI-TTM-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 16122,
+      "operatingIncome": 7163,
+      "operatingMargin": 0.44429971467559853
+    }
+  ],
+  "changes": [
+    {
+      "key": "growth",
+      "from": 0.07,
+      "to": -0.045,
+      "why": "The current TTM combines the pre-spin FY2025 total with Q3 continuing-operations comparatives. Using $13,589m of filed FY2025 pro forma revenue plus the $957m nine-month increase gives a $14,546m standalone proxy. Growing that 7% gives $15,564m, about 4.5% below the loaded $16,293m base."
+    },
+    {
+      "key": "otherClaims",
+      "from": 5144,
+      "to": 0,
+      "why": "The June overlay was for minority interests. The September bridge has a dedicated minority line for $120m of ordinary noncontrolling interest. Redeemable noncontrolling interests also belong in the dedicated bridge and need a separately verified September amount."
+    }
+  ],
+  "reviewNotes": "The standalone revenue proxy combines filed FY2025 separation pro forma revenue with comparable nine-month revenue changes. The loaded September TTM revenue and EBIT still mix reporting perimeters, so the smooth fade carries some of the one-time reset into later years. Rebuild continuing-operations TTM before treating the case as standalone. The September snapshot maps $120m of ordinary minority interests and has no separate redeemable minority record. Verify the September redeemable amount for the dedicated bridge, given the $5,024m reported in June."
+}

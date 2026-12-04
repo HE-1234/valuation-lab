@@ -1,0 +1,85 @@
+{
+  "ticker": "HOOD",
+  "mode": "refresh",
+  "snapshotId": "HOOD-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.15,
+    "targetMargin": 0.43,
+    "tax": 0.21,
+    "salesCapital": 0.55,
+    "wacc": 0.115,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.14,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Robinhood earns transaction fees and net interest as customers trade, hold cash and borrow. Growth has cooled, and the equity cash-flow case retains capital to support brokerage and lending as they expand.",
+  "summaryZh": "客户交易、持有现金和借款为Robinhood带来交易收入和净利息收入。增长已放缓，股权现金流估值保留资本，以支持经纪和信贷业务扩张。",
+  "rationale": {
+    "growth": "Net revenue rose 19.1% in the first nine months of 2026 and 11.8% in Q3. A 15% year-one rate allows for growth in customer balances and brokerage products alongside uneven trading activity.",
+    "targetMargin": "The September 2026 TTM operating margin was 45.7%. A 43% mature common pretax margin allows for quieter trading, credit costs and compliance while retaining recurring share-based pay.",
+    "tax": "The mature 21% rate uses the U.S. federal corporate rate as the baseline for a largely U.S. broker. The September 2026 TTM effective rate was 16.9%.",
+    "salesCapital": "September 2026 TTM revenue was about 0.51x period-end common book equity. Using 0.55x for required new common equity preserves capital buffers as margin lending and credit cards grow.",
+    "wacc": "The 11.5% cost of equity exceeds a broad brokerage benchmark because retail trading, crypto volumes and net interest income can swing together when market conditions change.",
+    "terminalGrowth": "A mature brokerage can expand broadly with customer assets and financial activity. The 3% nominal rate remains below the December 2026 USD risk-free rate of 5.06%.",
+    "terminalROIC": "A low-cost digital platform can earn 14% on retained common equity. Brokerage competition, cash yields and credit losses compress the spread over the cost of equity as the business matures.",
+    "otherAssets": "Broker equity cash flows retain operating capital, and the filing-based bridge identifies the RVI and RVII stakes, so no separate asset add-on is needed.",
+    "otherClaims": "The filing-based claims treatment already identifies the parent convertible, minority interests, employee equity awards and legacy warrants.",
+    "years": "Ten years is the common forecast horizon across companies."
+  },
+  "rationaleZh": {
+    "growth": "2026年前九个月净收入同比增长19.1%，第三季度增长11.8%。首年15%的增速考虑了客户资产余额增加和经纪产品扩张，也为交易活跃度的波动留出余地。",
+    "targetMargin": "截至2026年9月的滚动十二个月营业利润率为45.7%。归属普通股股东的成熟期税前利润率采用43%，计入交易降温、信贷成本和合规支出的影响，并保留经常性股权薪酬费用。",
+    "tax": "公司主要在美国经营经纪业务，成熟期边际税率以美国联邦企业所得税率21%为基准。截至2026年9月的滚动十二个月有效税率为16.9%。",
+    "salesCapital": "截至2026年9月的滚动十二个月收入约为期末普通股账面权益的0.51倍。新增收入与所需新增普通股权益之比采用0.55倍，为融资交易和信用卡业务扩张保留资本缓冲。",
+    "wacc": "11.5%的股权成本高于广义经纪行业基准，因为市场环境变化时，散户交易、加密资产成交量和净利息收入可能同时波动。",
+    "terminalGrowth": "成熟经纪业务大体随客户资产和金融活动增长。3%的名义增长率低于2026年12月5.06%的美元无风险利率。",
+    "terminalROIC": "低成本数字平台可在留存的普通股资本上实现14%的回报率。随着业务成熟，经纪竞争、现金收益率和信贷损失会压缩回报率高于股权成本的幅度。",
+    "otherAssets": "经纪业务的股权现金流模型保留经营资本，基于申报数据的股权价值桥接也已识别RVI和RVII持股，因此无需另外加计资产。",
+    "otherClaims": "基于申报数据的索偿处理已涵盖母公司的可转债、少数股东权益、员工股权奖励和存续认股权证。",
+    "years": "采用十年统一预测期，便于跨公司比较。"
+  },
+  "sourceIds": [
+    "guided-addition-HOOD-ttm",
+    "guided-addition-HOOD-annual"
+  ],
+  "newSources": {
+    "guided-refresh-HOOD-2026-09-30": {
+      "title": "Robinhood Markets, Inc. 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm",
+      "publishedAt": "2026-10-28"
+    },
+    "guided-refresh-usd-risk-free-2026-12-01": {
+      "title": "U.S. Treasury daily yield curve, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-industry-betas-2026": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "HOOD-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 5082, "operatingIncome": 2320, "operatingMargin": 0.4565131838},
+    {"snapshotId": "HOOD-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 4932, "operatingIncome": 2270, "operatingMargin": 0.4602595296},
+    {"snapshotId": "HOOD-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 4473, "operatingIncome": 2094, "operatingMargin": 0.4681421865}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.18, "to": 0.15, "why": "Net revenue growth decelerated from 24.0% in H1 2026 to 11.8% in Q3, supporting a slower year-one pace on the higher September TTM base."},
+    {"key": "terminalROIC", "from": 0.18, "to": 0.14, "why": "The September balance sheet adds credit funding and retains a sizeable equity base. The lower mature return on required common equity allows for capital buffers, credit losses and more normal trading conditions."}
+  ],
+  "reviewNotes": "Interpret wacc as cost of equity and terminalROIC as return on required common equity. The reported anchor is net revenue less operating expenses. Review the credit-card funding treatment, capped-call and warrant estimates, and employee options carried from FY2025. The RVI deconsolidation gain sits outside the reported operating anchor."
+}

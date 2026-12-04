@@ -1,0 +1,80 @@
+{
+  "ticker": "MRVL",
+  "mode": "refresh",
+  "snapshotId": "MRVL-TTM-2026-10-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.425,
+    "targetMargin": 0.285,
+    "tax": 0.21,
+    "salesCapital": 1.06,
+    "wacc": 0.1015,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.09,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "Use reported TTM operating income. The local evidence does not isolate a quantified one-off EBIT item for this baseline.",
+    "adjustmentSource": ""
+  },
+  "summary": "Custom silicon and optical connectivity sustain rapid growth from the higher October sales base. Turning that demand into cash depends on funding supplier capacity and scaling a mix with more custom products.",
+  "summaryZh": "定制芯片和光互连推动 Marvell 在较高的 10 月收入基数上继续快速增长。要将需求转化为现金，公司仍需为供应商产能投入资金，并扩大定制产品占比更高的业务规模。",
+  "rationale": {
+    "growth": "Revenue grew 39.1% year on year in the nine months to Oct 2026. Custom silicon and optical ramps support 42.5% in year one, taking the $10.53bn TTM base to about $15.0bn.",
+    "targetMargin": "TTM EBIT margin rose from 16.5% in Aug 2026 to 17.5% in Oct. R&D and overhead can scale across more volume, while custom silicon mix and recurring stock compensation temper the 28.5% target.",
+    "tax": "Use the 21% US federal marginal rate for mature Marvell earnings. The 8.0% effective rate in the TTM to Oct 2026 reflects the current tax mix and adjustments.",
+    "salesCapital": "At 1.06x, incremental sales require nearly a dollar of reinvestment per dollar of growth. A fabless model limits plant spending, but inventory and supplier capacity prepayments still tie up cash.",
+    "wacc": "A 5.06% Treasury yield and 4.62% US equity premium lift the cycle-average hurdle to 10.15%. Hyperscaler program timing and cyclical chip demand sustain the equity risk.",
+    "terminalGrowth": "Use 3% nominal USD growth after the data-center buildout matures. Replacement sales can grow with the broader economy, within the 5.06% USD risk-free ceiling.",
+    "terminalROIC": "Set mature returns on new capital at 9%, close to the discount rate. Customer bargaining power and continuing design and capacity investment can erode excess returns after the ramp.",
+    "otherAssets": "Add $0m. The bridge includes cash, marketable securities and sourced cross-holdings, including the $29.2m of noncurrent marketable investments.",
+    "otherClaims": "Add $0m. The bridge covers standard financing and employee equity claims, and the local October evidence lacks a current amount for the separate earnout and customer warrants.",
+    "years": "Use the common 10-year forecast horizon for comparable cases."
+  },
+  "rationaleZh": {
+    "growth": "截至 2026 年 10 月的九个月收入同比增长 39.1%。定制芯片和光互连放量支持首年增长 42.5%，使收入从过去十二个月的 105.3 亿美元增至约 150 亿美元。",
+    "targetMargin": "过去十二个月的营业利润率从截至 2026 年 8 月的 16.5% 升至截至 10 月的 17.5%。销量增长有助于摊薄研发和管理开支，但定制芯片占比和持续的股权激励费用使目标维持在 28.5%。",
+    "tax": "成熟期利润采用 21% 的美国联邦边际税率。截至 2026 年 10 月的过去十二个月有效税率为 8.0%，反映当期的税务结构和调整。",
+    "salesCapital": "销售资本比为 1.06 倍，每增加 1 美元收入需要投入接近 1 美元的资本。无晶圆厂模式减少了厂房支出，但库存和向供应商预付的产能款仍占用资金。",
+    "wacc": "美国国债收益率为 5.06%，美国股权风险溢价为 4.62%，将跨周期资本成本推高至 10.15%。大型云客户的项目进度和芯片需求的周期性使股权风险持续存在。",
+    "terminalGrowth": "数据中心建设进入成熟期后，采用以美元计的 3% 名义增长率。设备更新带来的销售可随整体经济增长，并低于 5.06% 的美元无风险利率上限。",
+    "terminalROIC": "成熟期新增资本回报率设为 9%，接近折现率。业务放量后，客户议价能力以及持续的设计和产能投入可能压缩超额回报。",
+    "otherAssets": "额外资产计 0 百万美元。权益价值计算已纳入现金、有价证券和有据可查的对外股权投资，其中包括 29.2 百万美元的非流动有价证券。",
+    "otherClaims": "额外索偿计 0 百万美元。权益价值计算已涵盖常规融资及员工股权索偿，10 月本地资料缺少单独的或有收购对价和客户认股权证的当期金额。",
+    "years": "采用统一的 10 年显式预测期，便于比较各公司。"
+  },
+  "sourceIds": ["MRVL-annual-filing", "MRVL-ttm-filing"],
+  "newSources": {
+    "MRVL-10q-2026-10-31": {
+      "title": "Marvell Technology, Inc. 10-Q for the period ended 2026-10-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "usd-treasury-10y-2026-12-01": {
+      "title": "US Treasury 10-year nominal USD yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-us-erp-2026-12-01": {
+      "title": "Damodaran implied US equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "MRVL-TTM-2026-10-31", "periodEnd": "2026-10-31", "revenue": 10531, "operatingIncome": 1847.4, "operatingMargin": 0.1754249359035229},
+    {"snapshotId": "MRVL-TTM-2026-08-01", "periodEnd": "2026-08-01", "revenue": 9450.3, "operatingIncome": 1561.3, "operatingMargin": 0.16521168640148992},
+    {"snapshotId": "MRVL-CURRENT-2026-01-31", "periodEnd": "2026-01-31", "revenue": 8194.6, "operatingIncome": 1322.9, "operatingMargin": 0.16143557952798185}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.4869, "to": 0.425, "why": "The October TTM base rose 11.4% from August. A 42.5% forecast still raises year-one sales from $14.05bn to $15.0bn and is close to FY2026 growth of 42.1% and the latest nine-month growth of 39.1%."},
+    {"key": "wacc", "from": 0.0973, "to": 0.1015, "why": "Reprice the prior cycle-average hurdle using the December 1 USD rate and equity premium. The 42 bp rise recognizes the higher market premium while retaining a maturity fade in the underlying risk judgment."},
+    {"key": "otherAssets", "from": 181.7, "to": 0, "why": "Remove the August investment aggregate. The October bridge already includes $29.2m of noncurrent marketable investments and the local data do not supply a separate value for the excluded forward contract."},
+    {"key": "otherClaims", "from": 2152, "to": 0, "why": "Standard financing and staff awards belong in the filing bridge. The October snapshot shows no preferred equity and the prior dated warrant and derivative marks do not establish October residual claim values."},
+    {"key": "normalizationDelta", "from": 971.38, "to": 0, "why": "The prior uplift reset the August baseline to a forecast margin. The local October data do not quantify a specific one-off EBIT item that supports an adjustment."}
+  ],
+  "reviewNotes": "Check the Celestial earnout, customer warrant values, the stock purchase forward, and the carried award inventory before relying on the equity bridge. Year-one growth remains sensitive to hyperscaler delivery schedules."
+}

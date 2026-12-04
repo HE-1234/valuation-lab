@@ -1,0 +1,62 @@
+{
+  "ticker": "KEYS",
+  "mode": "reasons-only",
+  "snapshotId": "KEYS-TTM-2026-07-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "targetMargin": 0.27,
+    "tax": 0.22,
+    "wacc": 0.1,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "salesCapital": 1.41,
+    "growth": 0.115,
+    "otherClaims": 0,
+    "otherAssets": 188
+  },
+  "normalization": {
+    "normalizationDelta": 312.5,
+    "adjustmentReason": "Starting operating income restated from the reported 20.3% margin to the reviewed research’s first-year economic margin of 25%. The research removes items it treats as non-recurring or non-cash, such as acquired-intangible amortization, restructuring and one-off charges or gains.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/1601046/000160104626000036/keys-20260731.htm"
+  },
+  "summary": "Demand for high-speed network testing and a broader offering after Spirent strengthen Keysight’s near-term revenue. The case assumes better sales mix and integration improve margins as the acquisition contribution rolls into the comparison base.",
+  "summaryZh": "高速网络测试需求和收购思博伦后扩大的产品范围支撑是德科技的近期收入。随着收购贡献纳入同比基数，基准情景假设销售结构改善与业务整合推动利润率上升。",
+  "rationale": {
+    "growth": "Demand for terabit network and optical transceiver testing supports 11.5% first-year growth. Growth cools as Spirent enters the prior-year comparison and customer spending follows equipment cycles.",
+    "targetMargin": "A richer mix of software and advanced tests and better absorption of fixed R&D costs support 27%. Getting there requires sustained gains from the 25.0% reported in Q3 FY2026 as integration progresses.",
+    "tax": "The 22% marginal rate approximates taxes on recurring US and overseas operating profit, allowing for geographic mix while letting temporary tax benefits and refunds expire.",
+    "salesCapital": "At 1.41×, each dollar of incremental sales requires funding for test equipment, working capital and periodic renewal of acquired technology. Product R&D remains an operating expense.",
+    "wacc": "The 10% dollar discount rate reflects cyclical communications and electronics budgets, export exposure and Spirent integration risk. Aerospace and defense demand provides some diversification.",
+    "terminalGrowth": "Mature growth at 3% in nominal dollars rests on recurring test demand as network and electronics standards change, with purchases increasingly tied to replacement and upgrades.",
+    "terminalROIC": "The 18% return on new capital assumes qualified test workflows, proprietary software and measurement expertise keep customers renewing, while competition and ongoing investment limit the premium.",
+    "otherAssets": "The legacy $188m is July 2026 long-term investments. The filing-based bridge maps $55m to cross-holdings, and the rest of the balance needs classification before any separate credit.",
+    "otherClaims": "The filing-based bridge covers financial debt, lease liabilities and equity awards, so the case adds zero discretionary claims.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "太比特级网络及光收发模块测试需求支撑首年11.5%的增速。思博伦并表满周年后，其收入将计入上年同期基数，加上客户支出受设备周期影响，增速将逐步回落。",
+    "targetMargin": "软件和高端测试业务占比提高，固定研发费用由更多收入分摊，支撑27%的成熟期营业利润率。要达到这一水平，需在整合过程中从2026财年第三季度申报的25.0%继续稳步提升。",
+    "tax": "22%的边际税率反映美国和海外经常性经营利润的税负，考虑各地利润占比，并假设临时税收优惠和退税到期。",
+    "salesCapital": "新增销售与投入资本之比取1.41倍，新增收入仍需投入测试设备、营运资金，并定期更新通过收购取得的技术。产品研发仍计入经营费用。",
+    "wacc": "10%的美元折现率反映通信与电子客户预算的周期性、出口风险及思博伦整合风险。航空航天和国防需求有助于分散风险。",
+    "terminalGrowth": "网络和电子标准迭代带来持续的测试需求，采购日益以设备更换和升级为主，支撑成熟期3%的美元名义增速。",
+    "terminalROIC": "经过验证的测试流程、专有软件和测量技术有助于留住续约客户，支撑18%的新增资本回报率。市场竞争和持续投入限制了超额回报。",
+    "otherAssets": "沿用的1.88亿美元是截至2026年7月的长期投资余额。申报数据已将其中5500万美元计入对外股权投资，其余余额应先确认性质，再判断能否单独加回。",
+    "otherClaims": "申报数据已经覆盖金融债务、租赁负债和股权奖励，因此额外索偿取零。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["KEYS-ttm-filing"],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "KEYS-TTM-2026-07-31",
+      "periodEnd": "2026-07-31",
+      "revenue": 6582,
+      "operatingIncome": 1333,
+      "operatingMargin": 0.20252202977818293
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "Guided suppresses the inherited $188m as a separate add-on, and the detailed study gives that balance zero bridge value. Reconcile its components to the $55m mapped cross-holdings and verify the $312.5m EBIT adjustment against filing line items."
+}

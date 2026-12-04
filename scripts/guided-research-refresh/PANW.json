@@ -1,0 +1,91 @@
+{
+  "ticker": "PANW",
+  "mode": "refresh",
+  "snapshotId": "PANW-TTM-2026-10-31",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.16,
+    "targetMargin": 0.21,
+    "tax": 0.25,
+    "salesCapital": 2,
+    "wacc": 0.115,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.16,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "CyberArk and Chronosphere expand Palo Alto Networks' security platform, and the October 2026 TTM base already captures another quarter of their sales. The case assumes continued cross-selling and a gradual recovery in profitability as the combined business scales.",
+  "summaryZh": "CyberArk和Chronosphere拓宽了Palo Alto Networks的安全平台，截至2026年10月的过去12个月基准已多计入这两项收购业务一个季度的销售额。随着合并后的业务扩大，预计交叉销售持续，盈利能力逐步恢复。",
+  "rationale": {
+    "growth": "Use 16% on the October 2026 TTM base. It already includes another quarter of CyberArk and Chronosphere sales, leaving a smaller annualization benefit alongside platform cross-selling.",
+    "targetMargin": "Use 21% at maturity following a fall from 6.1% in FY2026 to 3.9% in the October 2026 TTM. Integration and subscription scale support recovery, while equity pay and acquired amortization weigh on GAAP margins.",
+    "tax": "Use a 25% marginal rate on recurring US-led global operating profits. The October 2026 TTM booked a $306m tax benefit on $149m of pretax profit, an unreliable basis for mature cash taxes.",
+    "salesCapital": "Use 2× because adding new security categories has tied up acquisition capital. Platform cross-selling can improve productivity from the FY2025 incremental book-capital proxy of 1.25×.",
+    "wacc": "Use 11.5% with December 2026 USD market rates and a software peer beta. With low debt weight, exposure to international demand and execution risk on the larger platform mostly falls on shareholders.",
+    "terminalGrowth": "Recurring network, cloud and identity security demand supports 3% nominal growth once consolidation and share gains slow, below the December 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "Integrated security workflows raise switching costs and support a 16% return on new capital. Ongoing product investment and bundling competition limit the premium over the cost of capital.",
+    "otherAssets": "The filing-based bridge already includes cash, $6,080m of noncurrent marketable securities and the $169m capped-call asset.",
+    "otherClaims": "The filing-based bridge already includes standard claims, the $144m IBM earnout and $411m of unfunded vested deferred compensation.",
+    "years": "Ten years is the common forecast horizon for comparing Guided cases."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年10月的过去12个月收入为基数，首年增长采用16%。基准已多计入CyberArk和Chronosphere一个季度的收入，剩余并购并表效应较小，平台交叉销售仍可贡献增长。",
+    "targetMargin": "营业利润率从2026财年的6.1%降至截至2026年10月的过去12个月的3.9%，成熟期采用21%。整合和订阅规模扩大有助于利润率恢复，股权薪酬及收购形成的摊销仍会压低GAAP利润率。",
+    "tax": "对以美国为主的全球经常性经营利润采用25%的边际税率。截至2026年10月的过去12个月，税前利润为1.49亿美元，却确认了3.06亿美元税收收益，难以作为成熟期现金税负的依据。",
+    "salesCapital": "采用2倍的增量营收资本比，因为拓展新的安全业务需要投入收购资本。平台交叉销售有望提高资本效率，2025财年增量账面资本代理指标为1.25倍。",
+    "wacc": "参考2026年12月美元市场利率及软件行业同行贝塔，采用11.5%。债务权重较低，国际需求波动及扩大后平台的执行风险主要由股东承担。",
+    "terminalGrowth": "行业整合及市场份额提升放缓后，网络、云和身份安全的持续需求可支撑3%的名义增长，低于2026年12月美元无风险利率参考值5.06%。",
+    "terminalROIC": "一体化安全工作流程提高了客户转换成本，可支撑16%的新增资本回报率。持续的产品投入及捆绑销售竞争限制了回报率高出资本成本的幅度。",
+    "otherAssets": "基于财报的股权价值桥接已计入现金、60.80亿美元的非流动可交易证券及1.69亿美元的有上限看涨期权资产。",
+    "otherClaims": "基于财报的股权价值桥接已计入常规索偿、1.44亿美元的IBM并购或有对价及4.11亿美元的未拨备已归属递延薪酬。",
+    "years": "统一采用10年预测期，便于比较各个引导估值案例。"
+  },
+  "sourceIds": ["guided-addition-PANW-annual"],
+  "newSources": {
+    "guided-refresh-panw-2026-10-31": {
+      "title": "Palo Alto Networks, Inc. 10-Q for the quarter ended October 31, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+      "publishedAt": "2026-11-19"
+    },
+    "guided-refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury daily par yields, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-global-betas-2026-01-05": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    },
+    "guided-refresh-damodaran-country-risk-2026-07-09": {
+      "title": "Damodaran country risk premiums, July 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+      "publishedAt": "2026-07-09"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "PANW-TTM-2026-10-31", "periodEnd": "2026-10-31", "revenue": 12451, "operatingIncome": 482, "operatingMargin": 0.03871175},
+    {"snapshotId": "PANW-CURRENT-2026-07-31", "periodEnd": "2026-07-31", "revenue": 11480, "operatingIncome": 695, "operatingMargin": 0.06054007}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.18, "to": 0.16, "why": "An additional full quarter of CyberArk and Chronosphere sales is already in the $12,451m October TTM base. The year-one forecast needs less acquisition annualization than it did on the July FY2026 base."},
+    {"key": "targetMargin", "from": 0.23, "to": 0.21, "why": "The October TTM margin fell to 3.9% from 6.1% in FY2026. Higher stock compensation and amortization in the quarter support a more measured GAAP margin recovery."},
+    {"key": "salesCapital", "from": 2.5, "to": 2, "why": "The acquired capital base and recent historical proxies support a larger reinvestment allowance. The FY2025 incremental proxy was 1.25×, before purchase accounting further distorted FY2026."},
+    {"key": "wacc", "from": 0.1, "to": 0.115, "why": "The December 1 USD yield and implied equity premium, combined with a software peer beta and overseas sales exposure, support a rate around 11.5% with little debt weighting."},
+    {"key": "terminalROIC", "from": 0.2, "to": 0.16, "why": "October TTM margins fell as the expanded platform absorbed recurring costs. Allow a durable switching-cost premium while recognizing the capital needed to maintain a wider product stack."},
+    {"key": "otherAssets", "from": 4988, "to": 0, "why": "The October bridge already includes noncurrent marketable securities and the paired capped-call asset that the older case added manually."},
+    {"key": "otherClaims", "from": 611, "to": 0, "why": "Guided already deducts the updated snapshot's $144m acquisition earnout and $411m vested deferred compensation."}
+  ],
+  "reviewNotes": "The October quarter includes acquired sales and costs. Separate organic growth from acquisition annualization when the filing permits it. Track GAAP integration costs, equity pay and the paired convertible and capped-call treatment. The TTM tax benefit sits below operating income."
+}

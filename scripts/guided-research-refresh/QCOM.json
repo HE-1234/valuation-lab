@@ -1,0 +1,90 @@
+{
+  "ticker": "QCOM",
+  "mode": "refresh",
+  "snapshotId": "QCOM-CURRENT-2026-09-27",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.04,
+    "targetMargin": 0.25,
+    "tax": 0.18,
+    "salesCapital": 1.5,
+    "wacc": 0.12,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Qualcomm enters the forecast on a lower FY2026 revenue and operating-profit base. The case assumes a modest handset recovery and continued growth in automotive and connected devices, with patent licensing supporting long-run returns.",
+  "summaryZh": "高通以较低的2026财年收入和营业利润为预测基准。预计手机业务温和复苏，汽车和联网设备业务继续增长，专利授权为长期回报提供支撑。",
+  "rationale": {
+    "growth": "Use 4% on the FY2026 base after revenue fell 2.6% year over year. Automotive and connected-device growth can support a modest rebound while the handset market remains cyclical.",
+    "targetMargin": "Use 25% as handset and chip margins recover from 20.1% in FY2026. Licensing supports profitability, while continued R&D limits recovery relative to the 27.9% margin in FY2025.",
+    "tax": "Use 18% for long-run taxes on global chip and royalty profits. The FY2025 valuation allowance and its FY2026 reversal produced volatile effective rates that are unsuitable for forecasting cash taxes.",
+    "salesCapital": "Use 1.5×. Fabless production and royalties help capital turnover, but FY2026 capex exceeded depreciation. This is closer to the FY2024–FY2026 book sales-to-capital proxy range of 1.05×–1.45×.",
+    "wacc": "Use 12% given December 2026 USD rates, chip cyclicality and sales exposure to China and South Korea. Licensing cash flows and debt financing moderate the semiconductor peer cost of equity.",
+    "terminalGrowth": "Use 2.5% nominal growth as wireless upgrades and embedded connectivity sustain demand after handset penetration matures, below the December 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "Standards-essential patents and reusable modem designs support an 18% return on new capital. Sustaining those returns takes continued R&D as customers develop chips and rivals compete for sockets.",
+    "otherAssets": "The filing-based bridge already includes cash, marketable securities and $1,982m of FY2026 cross-holdings.",
+    "otherClaims": "The filing-based bridge already includes standard claims and the estimated $381.7m vested portion of the Amazon customer warrant.",
+    "years": "Ten years is the common forecast horizon for comparing Guided cases."
+  },
+  "rationaleZh": {
+    "growth": "2026财年收入同比下降2.6%，以该财年为基数，首年增长采用4%。汽车和联网设备业务有望推动温和反弹，手机市场仍具有周期性。",
+    "targetMargin": "随着手机及芯片业务盈利回暖，预计营业利润率从2026财年的20.1%恢复至成熟期的25%。专利授权支撑盈利，持续研发投入使利润率难以回到2025财年的27.9%。",
+    "tax": "对全球芯片及专利授权利润采用18%的长期税率。2025财年计提递延所得税资产估值备抵，并于2026财年转回，导致实际税率波动，难以用于预测现金税负。",
+    "salesCapital": "采用1.5倍的增量营收资本比。无晶圆厂模式和专利授权有助于提高资本周转率，但2026财年资本开支超过折旧。该假设更接近2024至2026财年1.05至1.45倍的账面营收资本比代理区间。",
+    "wacc": "考虑2026年12月美元利率、芯片业务周期性及对中国和韩国的销售敞口，采用12%。专利授权现金流和债务融资使资本成本低于半导体同行的股权成本。",
+    "terminalGrowth": "手机渗透率趋于成熟后，无线技术升级及嵌入式联网需求可支撑2.5%的名义增长，低于2026年12月美元无风险利率参考值5.06%。",
+    "terminalROIC": "标准必要专利和可复用的调制解调器设计可支撑18%的新增资本回报率。客户自行开发芯片，竞争对手争夺设计订单，因此维持这一回报率需要持续投入研发。",
+    "otherAssets": "基于财报的股权价值桥接已计入现金、可交易证券及2026财年19.82亿美元的参股投资。",
+    "otherClaims": "基于财报的股权价值桥接已计入常规索偿，以及估值为3.817亿美元的亚马逊客户认股权证已归属部分。",
+    "years": "统一采用10年预测期，便于比较各个引导估值案例。"
+  },
+  "sourceIds": ["guided-addition-QCOM-annual", "guided-addition-QCOM-ttm"],
+  "newSources": {
+    "guided-refresh-qcom-2026-09-27": {
+      "title": "Qualcomm Incorporated 10-K for the fiscal year ended September 27, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "guided-refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury daily par yields, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-global-betas-2026-01-05": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    },
+    "guided-refresh-damodaran-country-risk-2026-07-09": {
+      "title": "Damodaran country risk premiums, July 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+      "publishedAt": "2026-07-09"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "QCOM-CURRENT-2026-09-27", "periodEnd": "2026-09-27", "revenue": 43120, "operatingIncome": 8658, "operatingMargin": 0.200788497},
+    {"snapshotId": "QCOM-TTM-2026-06-28", "periodEnd": "2026-06-28", "revenue": 44069, "operatingIncome": 10220, "operatingMargin": 0.231909052},
+    {"snapshotId": "QCOM-CURRENT-2025-09-28", "periodEnd": "2025-09-28", "revenue": 44284, "operatingIncome": 12355, "operatingMargin": 0.278994671}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.05, "to": 0.04, "why": "FY2026 revenue fell to $43,120m from $44,069m in the June TTM and was down 2.6% year over year. Use a more modest rebound on the new base."},
+    {"key": "targetMargin", "from": 0.27, "to": 0.25, "why": "The latest margin fell to 20.1% from 23.2% in the June TTM. The updated target allows recovery toward the FY2024 margin of 25.8% while preserving ongoing R&D investment."},
+    {"key": "salesCapital", "from": 2, "to": 1.5, "why": "The FY2026 book sales-to-capital proxy fell to 1.05× from 1.45× in FY2025, and capex exceeded D&A. Allow more reinvestment per dollar of growth, with book capital as context."},
+    {"key": "wacc", "from": 0.1, "to": 0.12, "why": "The December 1 market references and FY2026 geographic sales mix support a higher rate when handset cyclicality and China and South Korea exposure are included, with a discount to full semiconductor peer risk for licensing."},
+    {"key": "otherAssets", "from": 1379, "to": 0, "why": "Replace the old FY2025 private-investment proxy with the $1,982m of FY2026 holdings already mapped into the bridge."}
+  ],
+  "reviewNotes": "The lower operating margin remains the base. The FY2026 tax valuation allowance reversal affects the reported effective tax rate below EBIT. The bridge's warrant estimate covers vested Amazon shares. Review the purchase- and milestone-contingent warrant exposure and Modular option carry-forward separately."
+}

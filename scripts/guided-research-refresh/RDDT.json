@@ -1,0 +1,84 @@
+{
+  "ticker": "RDDT",
+  "mode": "refresh",
+  "snapshotId": "RDDT-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.25,
+    "targetMargin": 0.35,
+    "tax": 0.25,
+    "salesCapital": 5,
+    "wacc": 0.115,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Reddit is earning more from its communities through advertising and data licensing. The September results show stronger operating leverage, while growth and returns temper as the revenue base expands and competition for ads intensifies.",
+  "summaryZh": "Reddit正通过广告和数据授权提高社区的变现水平。截至9月的业绩显示出更强的经营杠杆。随着收入基数扩大、广告竞争加剧，增长和回报将逐步回落。",
+  "rationale": {
+    "growth": "Revenue grew 60.0% year over year in the first nine months of 2026. Better ad monetization supports 25% on the larger September TTM base, with room for harder comparisons and uneven licensing.",
+    "targetMargin": "Operating margin reached 29.4% in the September 2026 TTM. A 35% mature margin assumes ad tools and infrastructure scale across more sales while retaining recurring share-based pay.",
+    "tax": "The September 2026 TTM effective rate was 1.5%. A 25% marginal rate reflects U.S. federal and state taxes as Reddit's taxable earnings mature and near-term tax benefits fade.",
+    "salesCapital": "User-generated content and September 2026 TTM capex of only $6.6m support $5 of extra sales per $1 of net investment. Ad tooling, moderation and hosting still require reinvestment.",
+    "wacc": "Ad budgets are cyclical and search platforms influence traffic. At 11.5%, the discount rate allows for equity exposure near the internet-software benchmark and some additional business risk.",
+    "terminalGrowth": "Mature ad inventory grows with engagement and ad prices, with modest licensing growth. The 3% nominal rate sits below the December 2026 USD risk-free rate of 5.06%.",
+    "terminalROIC": "Established communities and a searchable discussion archive support an 18% return on new capital. Competition for advertisers and the cost of serving communities narrow the excess return.",
+    "otherAssets": "The equity bridge already covers disclosed cash, liquid securities and quantified stakes, so the unquantified noncurrent investments receive no separate value.",
+    "otherClaims": "The equity bridge covers leases and the disclosed equity claims, including options and unissued restricted stock units.",
+    "years": "Ten years is the common forecast horizon across companies."
+  },
+  "rationaleZh": {
+    "growth": "2026年前九个月收入同比增长60.0%。广告变现改善支撑未来首年在截至9月的较高滚动十二个月收入基数上增长25%，也为更高的比较基数和授权收入波动留出余地。",
+    "targetMargin": "截至2026年9月的滚动十二个月营业利润率达到29.4%。35%的成熟期利润率假设广告工具和基础设施可服务于更大的业务规模，同时仍将经常性股权薪酬计入费用。",
+    "tax": "截至2026年9月的滚动十二个月有效税率为1.5%。随着应税盈利趋于稳定、短期税收优惠减弱，25%的边际税率反映美国联邦税和州税。",
+    "salesCapital": "用户创作内容，加上截至2026年9月的滚动十二个月资本开支仅为660万美元，支撑每新增1美元净投资带来5美元新增收入。广告工具、内容管理和托管仍需再投资。",
+    "wacc": "广告预算有周期性，搜索平台也会影响流量。11.5%的折现率以互联网软件行业的股权风险为参考，并计入一定的额外经营风险。",
+    "terminalGrowth": "成熟期广告收入随用户活跃度和广告价格增长，数据授权收入温和增加。3%的名义增长率低于2026年12月5.06%的美元无风险利率。",
+    "terminalROIC": "已有用户社区和可搜索的讨论档案支撑18%的新增资本回报率。广告客户竞争和服务社区的成本会压缩超额回报。",
+    "otherAssets": "股权价值桥接已覆盖披露的现金、流动性证券和可量化的持股，因此未量化的非流动投资暂不单独计值。",
+    "otherClaims": "股权价值桥接已覆盖租赁和披露的权益相关索偿，包括期权和尚未发行股份的限制性股票单位。",
+    "years": "采用十年统一预测期，便于跨公司比较。"
+  },
+  "sourceIds": [
+    "guided-addition-RDDT-ttm",
+    "guided-addition-RDDT-context-0"
+  ],
+  "newSources": {
+    "guided-refresh-RDDT-2026-09-30": {
+      "title": "Reddit, Inc. 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm",
+      "publishedAt": "2026-10-30"
+    },
+    "guided-refresh-usd-risk-free-2026-12-01": {
+      "title": "U.S. Treasury daily yield curve, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-industry-betas-2026": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "RDDT-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 3088.88, "operatingIncome": 908.042, "operatingMargin": 0.2939712776},
+    {"snapshotId": "RDDT-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 2778.834, "operatingIncome": 784.998, "operatingMargin": 0.2824918653},
+    {"snapshotId": "RDDT-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 2202.506, "operatingIncome": 441.984, "operatingMargin": 0.2006732331}
+  ],
+  "changes": [
+    {"key": "terminalROIC", "from": 0.25, "to": 0.18, "why": "The new TTM confirms current operating leverage. A narrower long-run spread over WACC allows for competition for advertiser budgets and ongoing platform reinvestment while giving the community network credit."}
+  ],
+  "reviewNotes": "The 5x incremental sales-to-capital assumption leans on limited physical capex and is above the FY2025 book-capital proxy. Data licensing renewals and search referrals are meaningful sensitivities. The September snapshot has no separate carrying amount for noncurrent investments."
+}

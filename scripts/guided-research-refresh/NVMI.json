@@ -1,0 +1,78 @@
+{
+  "ticker": "NVMI",
+  "mode": "refresh",
+  "snapshotId": "NVMI-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.1868,
+    "targetMargin": 0.25,
+    "tax": 0.23,
+    "salesCapital": 1.63,
+    "wacc": 0.1071,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "Use reported TTM operating income. The local evidence does not isolate a quantified one-off EBIT item for this baseline.",
+    "adjustmentSource": ""
+  },
+  "summary": "More measurement steps in advanced fabs and packaging support Nova's growth from a $1bn TTM base. Qualified process recipes and service relationships support returns, while fab spending cycles temper mature margins.",
+  "summaryZh": "先进晶圆制造和封装需要更多量测步骤，推动 Nova 在过去十二个月约 10 亿美元的收入基础上继续增长。经过客户验证的量测配方和服务关系支撑资本回报，而晶圆厂投资的周期性限制了成熟期利润率。",
+  "rationale": {
+    "growth": "Nine-month sales to Sep 2026 rose 18.3% year on year. Demand for gate-all-around and advanced packaging metrology supports 18.68% on the new $1.00bn TTM base.",
+    "targetMargin": "Nova earned a 30.0% EBIT margin in the TTM to Sep 2026. A 25% mature margin allows for fab order slowdowns and sustained R&D and application support.",
+    "tax": "Use 23%, Israel's standard corporate rate, for marginal operating income. The 15.9% effective rate in the TTM to Sep 2026 reflects the current mix of tax benefits and jurisdictions.",
+    "salesCapital": "Use 1.63x incremental sales per dollar reinvested. Low physical capex helps capital efficiency, while inventory and receivables need funding as tool shipments expand.",
+    "wacc": "Use 10.71% across the cycle with a 5.06% Treasury yield and 4.62% US equity premium. Asian fab concentration and Israeli operating exposure keep the hurdle elevated.",
+    "terminalGrowth": "At 3% nominal USD growth, installed-tool service and replacement demand keep expanding after node transitions mature. The rate is below the 5.06% USD risk-free ceiling.",
+    "terminalROIC": "Use 18% on new capital. Fab-qualified measurement recipes are costly to replace, and reusing the platform across process steps and servicing installed tools support durable returns.",
+    "otherAssets": "Add $0m. The bridge includes cash, marketable securities and sourced holdings, including $711.846m of noncurrent marketable securities.",
+    "otherClaims": "Add $0m. The bridge covers the 2030 convertible, leases and employee awards, so Nova's legacy option estimate requires no separate deduction.",
+    "years": "Use the common 10-year forecast horizon for comparable cases."
+  },
+  "rationaleZh": {
+    "growth": "截至 2026 年 9 月的九个月收入同比增长 18.3%。环绕栅极和先进封装的量测需求支持在新的过去十二个月 10.0 亿美元收入基数上增长 18.68%。",
+    "targetMargin": "截至 2026 年 9 月的过去十二个月，Nova 的营业利润率为 30.0%。25% 的成熟期目标考虑到晶圆厂订单放缓，以及持续的研发和应用支持支出。",
+    "tax": "增量营业利润采用以色列 23% 的标准企业所得税率。截至 2026 年 9 月的过去十二个月有效税率为 15.9%，反映当期税收优惠和不同税区的利润分布。",
+    "salesCapital": "增量销售资本比设为 1.63 倍。较低的实体资本支出有助于提高资本效率，但设备出货增长仍需为库存和应收账款提供资金。",
+    "wacc": "以 5.06% 的美国国债收益率和 4.62% 的美国股权风险溢价为基准，采用 10.71% 的跨周期资本成本。亚洲晶圆厂客户集中和以色列运营风险使资本成本保持在较高水平。",
+    "terminalGrowth": "制程升级进入成熟阶段后，已装机设备的服务和更新需求仍支持以美元计的 3% 名义增长，低于 5.06% 的美元无风险利率上限。",
+    "terminalROIC": "成熟期新增资本回报率设为 18%。更换经过晶圆厂验证的量测配方成本较高，同一平台可用于多个工艺步骤，已装机设备也可持续带来服务收入。",
+    "otherAssets": "额外资产计 0 百万美元。权益价值计算已纳入现金、有价证券和有据可查的对外股权投资，其中包括 711.846 百万美元的非流动有价证券。",
+    "otherClaims": "额外索偿计 0 百万美元。权益价值计算已涵盖 2030 年到期的可转换票据、租赁和员工股权奖励，因此无需另行扣减旧的期权估值。",
+    "years": "采用统一的 10 年显式预测期，便于比较各公司。"
+  },
+  "sourceIds": ["NVMI-annual-filing", "NVMI-ttm-filing"],
+  "newSources": {
+    "NVMI-6k-2026-09-30": {
+      "title": "Nova Ltd. 6-K with financial results for the period ended 2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1109345/000117891326005034/zk2636340.htm",
+      "publishedAt": "2026-11-05"
+    },
+    "usd-treasury-10y-2026-12-01": {
+      "title": "US Treasury 10-year nominal USD yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-us-erp-2026-12-01": {
+      "title": "Damodaran implied US equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "NVMI-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 1000.731, "operatingIncome": 300.587, "operatingMargin": 0.300367431407641},
+    {"snapshotId": "NVMI-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 937.498, "operatingIncome": 271.614, "operatingMargin": 0.2897222180740652},
+    {"snapshotId": "NVMI-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 880.577, "operatingIncome": 253.468, "operatingMargin": 0.28784308470468795}
+  ],
+  "changes": [
+    {"key": "wacc", "from": 0.1028, "to": 0.1071, "why": "The December 1 USD inputs lift the prior cycle-average hurdle by 43 bp under the existing semiconductor equipment risk judgment."},
+    {"key": "otherAssets", "from": 697.218, "to": 0, "why": "The September bridge includes the separately identified noncurrent marketable securities. Deposits pooled with restricted balances do not support a separate unrestricted asset credit."},
+    {"key": "otherClaims", "from": 3.644, "to": 0, "why": "Employee options are covered by the bridge. The prior estimate uses carried award data and would duplicate the option deduction."}
+  ],
+  "reviewNotes": "At the retained growth rate, the higher September base implies $1.19bn in year-one revenue. The September convertible fair value and capped-call value are unavailable in the local data. Check the share count after reported repurchases and refresh the carried awards."
+}

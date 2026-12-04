@@ -16,6 +16,7 @@ import * as historyView from '../dist/history-view.js';
 import * as marginPathView from '../dist/margin-path-view.js';
 import * as capitalEfficiency from '../dist/capital-efficiency.js';
 import * as capitalEfficiencyView from '../dist/capital-efficiency-view.js';
+import * as taxPath from '../dist/tax-path.js';
 import * as approvedCharts from '../dist/approved-charts.js';
 import {enterPanel as actualEnterPanel,cancelMotion,updateFeedback} from '../dist/motion.js';
 import {prepareFlowTables} from '../dist/document-flow.js';
@@ -71,6 +72,7 @@ export async function startStudio({storage=new Map(),storageBlocked=false,histor
  const fetch=async path=>({ok:!((historyMissing&&path.includes('company-history'))||(baseCasesMissing&&path.includes('company-base-cases'))),json:async()=>structuredClone(files[Object.keys(files).find(k=>path.includes(k))])});
  // Each mounted studio gets its own Guided/Year-by-year terminal-growth link.
  const deps={...createTerminalGrowthLink({storage:localStorage,target:new EventTarget()}),...formulaView,...guidedAnnualAvailability,guidedBasesFor,bindGuidedMessages,...damodaranStudio,localizedText,t,preloadDefaults:async()=>new Map(),myValuationsButtonHTML,mountMyValuations,bindGuidedAnnualAvailability:(root,ticker)=>guidedAnnualAvailability.bindGuidedAnnualAvailability(root,ticker,{open:annualWorkspace?.openCompany}),...numberDisplay,createContextualEvidencePanel,cancelMotion,updateFeedback,prepareFlowTables,...engine,...current,...history,...historyView,...approvedCharts,...marginPathView,...capitalEfficiency,...capitalEfficiencyView,mountSimulation:(root,snapshot,draft,options)=>{const m={root,ticker:snapshot.ticker,sourceId:snapshot.raw.id,snapshot:structuredClone(snapshot),draft:structuredClone(draft),options,released:false};mounts.push(m);return()=>{m.released=true}},enterPanel:node=>{entrances.push(node);if(motion)return actualEnterPanel(node);},reducedMotion:()=>true,window,CustomEvent,document,localStorage,fetch,URL:{createObjectURL:blob=>{downloads.push(blob);return'blob:fixture'},revokeObjectURL(){}},Blob,setTimeout:fn=>{timers.set(++timerId,fn);return timerId;},clearTimeout:id=>timers.delete(id)};
+ Object.assign(deps,taxPath);
  const source=read('../dist/guided.js').replace(/^import .*;\n/gm,'');
  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
  await new AsyncFunction(...Object.keys(deps),source)(...Object.values(deps));

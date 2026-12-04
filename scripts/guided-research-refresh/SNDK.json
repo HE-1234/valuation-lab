@@ -1,0 +1,83 @@
+{
+  "ticker": "SNDK",
+  "mode": "refresh",
+  "snapshotId": "SNDK-TTM-2026-10-02",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.25,
+    "targetMargin": 0.20,
+    "tax": 0.22,
+    "salesCapital": 0.68,
+    "wacc": 0.12,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.18,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 128
+  },
+  "normalization": {"normalizationDelta": 0, "adjustmentReason": "", "adjustmentSource": ""},
+  "summary": "The October 2026 quarter raised the revenue base sharply as NAND pricing and mix strengthened. The case allows for near-term growth and assumes competitive pricing and ongoing investment in Flash Ventures pull profitability back over time.",
+  "summaryZh": "截至2026年10月的季度，NAND价格走强、产品组合改善，使营收基数大幅提高。估值假设短期营收继续增长，而价格竞争和对Flash Ventures合资企业的持续投入会使盈利能力逐步回落。",
+  "rationale": {
+    "growth": "The October 2026 quarter delivered $11.03B of sales, above $10.8B at the top of prior guidance. On the new TTM base, 25% gives $36.2B in year one, allowing for NAND pricing to ease from the quarter’s pace.",
+    "targetMargin": "20% assumes contract coverage supports profitability as NAND prices and utilization normalize. The 72.5% October 2026 TTM margin and FY2023–FY2025 operating losses show the scale of the cycle.",
+    "tax": "22% uses the U.S. federal rate as a starting point and allows for a modest net effect from other jurisdictions as profitable operations mature. October 2026 TTM effective tax was 12.6%.",
+    "salesCapital": "0.68x reflects Sandisk’s share of Flash Ventures funding for NAND capacity and node transitions, plus working capital. Sandisk’s own reported capex captures only part of that investment.",
+    "wacc": "12% reflects equity exposure to pricing, capacity and customer contract performance with no funded debt at October 2026. The December USD rate and ERP imply a beta near 1.5 at that hurdle.",
+    "terminalGrowth": "3% allows for nominal growth from steadily rising storage demand as falling cost per bit constrains revenue growth. It is below the 5.06% December 2026 USD risk-free reference.",
+    "terminalROIC": "18% depends on sustained cost advantages from joint NAND process development and scale at Flash Ventures. Price competition limits the spread above the 12% WACC.",
+    "otherAssets": "Guided’s equity bridge already includes mapped cash and marketable investments, including Sandisk’s Nanya securities.",
+    "otherClaims": "Carry the $128M Western Digital spin-off tax indemnity from the July 2026 10-K as a separate claim. It sits outside debt and the standard award bridge.",
+    "years": "Ten years is the common horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "截至2026年10月的季度营收为110.3亿美元，超过此前指引上限108亿美元。按新的过去12个月营收基数，25%的首年增速对应362亿美元，已考虑NAND价格较该季度有所回落。",
+    "targetMargin": "20%的成熟期营业利润率假设，随着NAND价格和产能利用率回归常态，长期合同仍能支撑盈利。截至2026年10月过去12个月的72.5%营业利润率与2023至2025财年的营业亏损，体现了周期波动的幅度。",
+    "tax": "22%以美国联邦税率为基础，并计入业务进入成熟盈利阶段后其他税收管辖区的少量净影响。截至2026年10月过去12个月的有效税率为12.6%。",
+    "salesCapital": "0.68倍计入Sandisk分担的Flash Ventures NAND产能和制程升级资金，以及营运资金。Sandisk报表中的自有资本开支只反映了部分投入。",
+    "wacc": "截至2026年10月，公司没有融资性债务。12%的资本成本体现股东承担的价格、产能和客户合同履约风险。按2026年12月的美元无风险利率和股权风险溢价计算，该折现率隐含的贝塔约为1.5。",
+    "terminalGrowth": "存储需求稳步上升，而每比特成本下降限制营收增速，两者合计支撑3%的名义增长，低于2026年12月5.06%的美元无风险利率。",
+    "terminalROIC": "18%的终值资本回报率有赖于Flash Ventures通过联合开发NAND制程和规模化生产持续保持成本优势。价格竞争限制了其相对12%资本成本的超额回报。",
+    "otherAssets": "Guided的股权价值调整已计入数据中列明的现金和可交易投资，包括Sandisk持有的南亚科技证券。",
+    "otherClaims": "沿用截至2026年7月的财年10-K披露的1.28亿美元西部数据分拆税务补偿义务，作为额外索偿项目。该义务独立于债务和常规股权奖励调整。",
+    "years": "10年是用于比较不同公司的统一预测期。"
+  },
+  "sourceIds": ["SNDK-annual-filing"],
+  "newSources": {
+    "SNDK-2026-10-02-filing": {
+      "title": "Sandisk Corporation Form 10-Q for the quarter ended October 2, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm",
+      "publishedAt": "2026-10-30"
+    },
+    "SNDK-2025-06-27-filing": {
+      "title": "Sandisk Corporation Form 10-K for the fiscal year ended June 27, 2025",
+      "url": "https://investor.sandisk.com/sec-filings/sec-filing/10-k/0002023554-25-000034",
+      "publishedAt": "2025-08-21"
+    },
+    "SNDK-2026-08-05-outlook": {
+      "title": "Sandisk fiscal fourth-quarter 2026 results and fiscal first-quarter 2027 outlook",
+      "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-fourth-quarter-2026-financial-results",
+      "publishedAt": "2026-08-05"
+    },
+    "treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "SNDK-TTM-2026-10-02", "periodEnd": "2026-10-02", "revenue": 28971, "operatingIncome": 20993, "operatingMargin": 0.724621172897035},
+    {"snapshotId": "SNDK-CURRENT-2026-07-03", "periodEnd": "2026-07-03", "revenue": 20248, "operatingIncome": 12389, "operatingMargin": 0.61186290003951}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.1704, "to": 0.25, "why": "October quarterly revenue rose to $11.03B and lifted TTM sales to $28.97B. On the new TTM base, the revised rate brings year-one revenue to $36.2B, below the October quarter annualized and closer to the prior detailed FY2027 estimate of $38.0B."},
+    {"key": "otherAssets", "from": 1777, "to": 0, "why": "The prior amount was the Nanya marketable stake. The October snapshot maps $2,289M of noncurrent marketable securities directly into the equity bridge."},
+    {"key": "normalizationDelta", "from": 772.2, "to": 0, "why": "The $772.2M uplift targeted a modeled margin against the July annual baseline. The newer October TTM case starts from reported EBIT because the local filing data do not establish a specific operating one-off to adjust."}
+  ],
+  "reviewNotes": "Guided’s linear fades leave margins and growth elevated for several years. Stress a faster NAND reversal and higher terminal JV funding, since the detailed case imposes a separate funding floor. The $128M indemnity carries a July disclosure date and requires a separate entry in the current bridge to affect equity value. Review refundable customer deposits, contingent JV guarantees and the current SDSS holding separately."
+}

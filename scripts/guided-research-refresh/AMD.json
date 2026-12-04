@@ -1,0 +1,84 @@
+{
+  "ticker": "AMD",
+  "mode": "refresh",
+  "snapshotId": "AMD-TTM-2026-09-26",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.36,
+    "targetMargin": 0.284,
+    "tax": 0.18,
+    "salesCapital": 1.78,
+    "wacc": 0.12,
+    "terminalGrowth": 0.035,
+    "terminalROIC": 0.2,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": -360,
+    "adjustmentReason": "Remove the approximately $360m MI308 inventory reserve reversal in fiscal Q4 2025. The reversal increased gross profit and is included in the TTM to September 26, 2026, while the original fiscal Q2 2025 charge falls outside that window.",
+    "adjustmentSource": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results"
+  },
+  "summary": "EPYC server processors and Instinct accelerators support data-center growth and richer mix as the revenue base expands. The case funds inventory and platform development and remains sensitive to the timing of large deployments.",
+  "summaryZh": "随着收入基数扩大，EPYC服务器处理器和Instinct加速器带动数据中心业务增长，并改善产品组合。基准情景计入库存和平台开发投入，结果仍对大型部署的时点较为敏感。",
+  "rationale": {
+    "growth": "Fiscal Q3 2026 sales grew 44.7% year over year. EPYC and Instinct deployments support 36% growth to $61.8bn from the September TTM base, allowing for uneven delivery schedules.",
+    "targetMargin": "A richer server CPU and accelerator mix and operating leverage support 28.4% at maturity, versus 17.7% reported in the TTM to September 2026. The target allows for ongoing R&D and employee equity pay.",
+    "tax": "An 18% marginal operating rate allows for R&D credits and the global earnings mix. FY2024's 18.8% effective rate provides a check on the assumption.",
+    "salesCapital": "At 1.78×, the fabless model still funds receivables, inventory, test capacity, and ecosystem investment. FY2025's 1.71× incremental book proxy gives a rough reference.",
+    "wacc": "Against the 5.06% USD Treasury reference on December 1, 2026, 12% reflects semiconductor cyclicality, competition for accelerator deployments, and exposure to export policy.",
+    "terminalGrowth": "Server and embedded refresh cycles sustain demand after the AI buildout matures. The 3.5% nominal USD rate assumes only modest market expansion and share gains at scale.",
+    "terminalROIC": "The 20% return assumes a lasting advantage from EPYC's qualified server platforms and the x86 software ecosystem. Requalifying hardware and software raises customers' switching costs across refresh cycles.",
+    "otherAssets": "The filing bridge already includes cash, securities, and $2,206m of September 2026 cross-holdings, so extra assets are zero.",
+    "otherClaims": "The filing bridge includes debt, leases, employee awards, and the recorded customer warrant liability, so additional claims are zero.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "2026财年第三季度收入同比增长44.7%。EPYC和Instinct的部署支撑首年在截至2026年9月过去12个月的收入基础上增长36%至618亿美元，同时考虑到交付节奏可能波动。",
+    "targetMargin": "服务器处理器和加速器在产品组合中占比提高，加上规模效应，支撑28.4%的成熟期营业利润率。相比之下，截至2026年9月过去12个月的申报利润率为17.7%。目标值仍计入持续研发和员工股权薪酬。",
+    "tax": "18%的边际经营税率考虑研发税收抵免和全球利润分布。2024财年18.8%的实际税率为该假设提供参考。",
+    "salesCapital": "新增销售与投入资本之比取1.78倍。无晶圆厂模式仍需为应收账款、库存、测试能力和生态投入提供资金。2025财年1.71倍的账面增量比率可作粗略参考。",
+    "wacc": "以2026年12月1日5.06%的美元国债收益率为参考，12%的加权平均资本成本反映半导体行业周期、加速器部署竞争和出口政策风险。",
+    "terminalGrowth": "AI基础设施建设进入成熟阶段后，服务器和嵌入式产品的更新周期仍支撑需求。3.5%的美元名义增速假设业务达到较大规模后，市场和份额仅温和增长。",
+    "terminalROIC": "20%的新增资本回报率以EPYC已通过认证的服务器平台和x86软件生态带来的持久优势为前提。硬件及软件需要重新认证，提高了客户在更新周期中的切换成本。",
+    "otherAssets": "基于申报数据的股权价值测算已计入现金、有价证券及2026年9月的22.06亿美元对外持股，因此额外资产取零。",
+    "otherClaims": "基于申报数据的股权价值测算已计入债务、租赁、员工股权奖励及已入账的客户认股权证负债，因此额外索偿取零。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["AMD-ttm-filing", "AMD-annual-filing"],
+  "newSources": {
+    "AMD-refresh-2026-09-26-filing": {
+      "title": "AMD 10-Q for the period ended September 26, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "AMD-refresh-2024-annual-filing": {
+      "title": "AMD 10-K for the fiscal year ended December 28, 2024",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+      "publishedAt": "2025-02-05"
+    },
+    "AMD-refresh-fy2025-q4-results": {
+      "title": "AMD fourth-quarter and full-year 2025 results, including the MI308 reserve reversal",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results",
+      "publishedAt": "2026-02-03"
+    },
+    "refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "AMD-TTM-2026-09-26", "periodEnd": "2026-09-26", "revenue": 45436, "operatingIncome": 8050, "operatingMargin": 0.17717228629280746},
+    {"snapshotId": "AMD-TTM-2026-06-27", "periodEnd": "2026-06-27", "revenue": 41305, "operatingIncome": 6488, "operatingMargin": 0.15707541459871685},
+    {"snapshotId": "AMD-CURRENT-2025-12-27", "periodEnd": "2025-12-27", "revenue": 34639, "operatingIncome": 3694, "operatingMargin": 0.10664280146655504}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.4272, "to": 0.36, "why": "The September TTM base grew 10% from June. A 36% assumption still raises modeled first-year sales from $59.0bn to $61.8bn and allows for uneven AI deployment timing."},
+    {"key": "otherAssets", "from": 3222, "to": 0, "why": "The September filing maps cash and marketable investments and separately maps $2,206m of equity stakes to cross-holdings."},
+    {"key": "otherClaims", "from": 77, "to": 0, "why": "The prior option value is already handled by the filing bridge alongside other awards and the recorded customer warrant liability."},
+    {"key": "normalizationDelta", "from": 4092.93, "to": -360, "why": "Replace the prior economic-margin reset with removal of the specifically identified fiscal Q4 2025 inventory reserve reversal inside the new TTM."}
+  ],
+  "reviewNotes": "Future customer warrant vesting can materially dilute shareholders. The September filing bridge reflects the $1.2bn warrant liability for qualifying sales to date. Deployment and partner financing remain uncertain. The 20% terminal return assumes the server ecosystem advantage persists as accelerator competition grows."
+}

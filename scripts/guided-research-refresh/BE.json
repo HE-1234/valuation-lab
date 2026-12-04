@@ -1,0 +1,67 @@
+{
+  "ticker": "BE",
+  "mode": "reasons-only",
+  "snapshotId": "BE-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.3,
+    "targetMargin": 0.18,
+    "tax": 0.23,
+    "salesCapital": 1.5,
+    "wacc": 0.115,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "otherClaims": 0,
+    "otherAssets": 28.236
+  },
+  "normalization": {
+    "normalizationDelta": -37.722,
+    "adjustmentReason": "Deduct approximately 37.722 m of TTM own-share affiliate-sale profit: FY 2025 elimination 40.421 m plus nine-month 2026 elimination 16.9 m minus nine-month 2025 elimination 19.599 m. Current 16.9 m is disclosed rounded, so the adjustment is an estimate. GAAP EBIT 567.405 m remains unchanged; normalized starting EBIT is approximately 529.683 m. Do not subtract all equity-method losses or the future release a second time.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm"
+  },
+  "summary": "AI data centers that need on-site power are accelerating demand for Bloom’s solid oxide fuel cells. The case depends on scaling manufacturing and installations profitably while funding the inventory and receivables that come with larger projects.",
+  "summaryZh": "AI数据中心的现场供电需求带动Bloom固体氧化物燃料电池的销售加速。基准情景取决于公司能否在扩大生产和安装规模的同时保持盈利，并为更大型项目增加的库存和应收款提供资金。",
+  "rationale": {
+    "growth": "Data centers seeking on-site power support 30% first-year growth, tempered by the pace of factory expansion and installations. Revenue grew 145% in the first nine months of 2026.",
+    "targetMargin": "Higher factory utilization and a larger service base support an 18% mature margin, versus 13.8% normalized in the TTM to September 2026. Installation and service obligations limit the improvement.",
+    "tax": "A 23% marginal rate approximates US federal and state tax on sustained operating profit once the effects of historical losses and tax allowances fade.",
+    "salesCapital": "Factory capacity, inventory and receivables support a 1.5× incremental sales-to-capital ratio. The case assumes Bloom finances new projects without relying on a recurring increase in customer advances.",
+    "wacc": "The 11.5% dollar discount rate reflects large-project and customer concentration, manufacturing execution, fuel-price exposure and the risks associated with leverage.",
+    "terminalGrowth": "A mature fleet supports 3% nominal dollar growth through replacement, maintenance and additions at sites that need reliable on-site power.",
+    "terminalROIC": "The 15% return on new capital assumes manufacturing know-how and a dense service network preserve a premium. Competing power sources and continued factory investment limit it.",
+    "otherAssets": "The legacy $28.236m is Bloom’s September 2026 investment in unconsolidated affiliates whose earnings sit below EBIT. Guided maps the same investment to cross-holdings.",
+    "otherClaims": "The filing-based bridge already handles convertible debt, equity awards, the electricity-price protection liability and unfunded JV commitments, so the case adds zero discretionary claims.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "数据中心的现场供电需求支撑首年30%的收入增长，工厂扩产和设备安装进度会限制增速。2026年前九个月收入增长了145%。",
+    "targetMargin": "产能利用率提高、接受服务的设备增多，支撑18%的成熟期营业利润率，高于截至2026年9月过去12个月经调整后的13.8%。安装及服务义务限制了提升幅度。",
+    "tax": "23%的边际税率估计公司在历史亏损和税务估值准备的影响减弱后，持续经营利润所承担的美国联邦税和州税。",
+    "salesCapital": "新增销售与投入资本之比取1.5倍，所需资金用于产能、库存和应收款。情景假设Bloom为新项目筹资时，无法依靠客户预收款持续增加。",
+    "wacc": "11.5%的美元折现率反映大型项目和客户集中、生产执行、燃料价格波动及杠杆带来的风险。",
+    "terminalGrowth": "成熟的装机群带来更换和维护需求，需要可靠现场供电的客户也会增配设备，由此支撑3%的美元名义增速。",
+    "terminalROIC": "制造经验和密集的服务网络带来超额回报，支撑15%的新增资本回报率。其他供电方案的竞争和持续的工厂投资限制了这一溢价。",
+    "otherAssets": "沿用的2823.6万美元是Bloom截至2026年9月对未并表关联企业的投资，相关收益列在营业利润之后。引导估值已将同一笔投资计入对外股权投资。",
+    "otherClaims": "申报数据已经覆盖可转换债务、股权奖励、电价保护负债和未出资的合资承诺，因此额外索偿取零。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": [
+    "guided-addition-BE-ttm",
+    "guided-addition-BE-context-0",
+    "guided-addition-BE-context-1",
+    "guided-addition-BE-context-2"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "BE-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 3829.939,
+      "operatingIncome": 567.405,
+      "operatingMargin": 0.14814987914951125
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The affiliate-profit adjustment uses a rounded nine-month disclosure. The inherited $28.236m equals mapped cross-holdings, and Guided suppresses it as a separate add-on. Customer deposits fund future deliveries, making their treatment important to equity value."
+}

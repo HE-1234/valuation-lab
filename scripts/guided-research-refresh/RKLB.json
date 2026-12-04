@@ -1,0 +1,91 @@
+{
+  "ticker": "RKLB",
+  "mode": "refresh",
+  "snapshotId": "RKLB-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.25,
+    "targetMargin": 0.18,
+    "tax": 0.25,
+    "salesCapital": 1.2,
+    "wacc": 0.125,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Electron launches and space systems can drive revenue while Neutron is in development. Getting from today's operating losses to a mature profit depends on higher launch cadence and better utilization of manufacturing capacity.",
+  "summaryZh": "在Neutron仍处于开发阶段时，Electron发射和航天系统业务可以推动收入增长。要从当前的营业亏损转向成熟期盈利，公司需要提高发射频率和生产设施利用率。",
+  "rationale": {
+    "growth": "Revenue grew 66.4% in the first nine months of 2026. A 25% year-one rate on the higher September TTM base allows for continued Electron and space-systems growth and a later Neutron debut.",
+    "targetMargin": "A shift from a 27.6% operating loss margin in the September 2026 TTM to an 18% profit margin requires Neutron to scale and fixed factory and launch costs to be spread over more sales.",
+    "tax": "A 25% marginal rate reflects U.S. federal and state taxes once launch and space systems earn steady profits and accumulated tax losses are used.",
+    "salesCapital": "At $1.20 of new sales per $1 of net reinvestment, the case budgets for launch pads, vehicle development and spacecraft manufacturing before higher volumes improve utilization.",
+    "wacc": "A 12.5% WACC exceeds the broad aerospace baseline because equity bears launch execution risk, volatile contract timing and the funding needs of a loss-making business.",
+    "terminalGrowth": "Once the launch fleet and spacecraft programs mature, replacement demand and contract pricing support 3% nominal growth, below the December 2026 USD risk-free rate of 5.06%.",
+    "terminalROIC": "A 15% return on new capital is near the aerospace and defense industry aggregate. Reliable launch cadence can earn a modest spread over WACC despite recurring fleet and facility investment.",
+    "otherAssets": "The equity bridge already counts cash and marketable securities, including the September 2026 noncurrent securities.",
+    "otherClaims": "The equity bridge covers the disclosed debt and leases, convertible notes, common-equivalent preferred shares and employee awards.",
+    "years": "Ten years is the common forecast horizon across companies."
+  },
+  "rationaleZh": {
+    "growth": "2026年前九个月收入同比增长66.4%。首年在截至9月的较高滚动十二个月收入基数上增长25%，既考虑Electron和航天系统业务继续增长，也考虑Neutron首次发射推迟。",
+    "targetMargin": "要从截至2026年9月滚动十二个月27.6%的营业亏损率转为18%的营业利润率，需要扩大Neutron业务规模，并由更高的销售额分摊工厂和发射设施的固定成本。",
+    "tax": "随着发射和航天系统业务实现稳定盈利、累计税务亏损逐步用于抵扣，25%的边际税率反映美国联邦税和州税。",
+    "salesCapital": "每新增1美元净再投资带来1.20美元新增收入，为发射台、运载火箭开发和航天器制造预留投入，之后业务量提升可改善设施利用率。",
+    "wacc": "12.5%的加权平均资本成本高于广义航天行业基准，因为股东需要承担发射执行风险、合同进度波动和亏损期间的融资压力。",
+    "terminalGrowth": "运载火箭和航天器项目成熟后，设备更新需求和合同价格支撑3%的名义增长率，低于2026年12月5.06%的美元无风险利率。",
+    "terminalROIC": "15%的新增资本回报率接近航天与国防行业的整体水平。稳定的发射频率有助于回报率略高于资本成本，同时仍需持续投入运载火箭和设施。",
+    "otherAssets": "股权价值桥接已计入现金和可交易证券，包括2026年9月的非流动证券。",
+    "otherClaims": "股权价值桥接已涵盖披露的债务和租赁、可转债、具有普通股经济权利的优先股和员工奖励。",
+    "years": "采用十年统一预测期，便于跨公司比较。"
+  },
+  "sourceIds": [
+    "guided-addition-RKLB-ttm",
+    "guided-addition-RKLB-context-0",
+    "guided-addition-RKLB-context-2",
+    "guided-addition-RKLB-context-3"
+  ],
+  "newSources": {
+    "guided-refresh-RKLB-2026-09-30": {
+      "title": "Rocket Lab Corporation 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm",
+      "publishedAt": "2026-11-09"
+    },
+    "guided-refresh-usd-risk-free-2026-12-01": {
+      "title": "U.S. Treasury daily yield curve, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-industry-betas-2026": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    },
+    "guided-refresh-damodaran-industry-roic-2026": {
+      "title": "Damodaran global industry price-to-book and ROIC, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/pbvGlobal.xls",
+      "publishedAt": "2026-01-05"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "RKLB-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 881.9, "operatingIncome": -243.714, "operatingMargin": -0.2763510602},
+    {"snapshotId": "RKLB-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 769.146, "operatingIncome": -223.494, "operatingMargin": -0.2905742213},
+    {"snapshotId": "RKLB-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 601.799, "operatingIncome": -228.838, "operatingMargin": -0.3802565308}
+  ],
+  "changes": [
+    {"key": "otherAssets", "from": 85.405, "to": 0, "why": "The former add-on was long-term marketable securities. The September bridge includes the updated USD 95.894 million of noncurrent marketable securities in cash."}
+  ],
+  "reviewNotes": "The standalone case excludes the pending Iridium transaction. The October 14 filing pushed the first Neutron launch into 2027, and the September TTM dollar operating loss widened even as the loss margin narrowed. Confirm the September status of the June collared forwards, related future shares and deal financing before making any bridge adjustment."
+}

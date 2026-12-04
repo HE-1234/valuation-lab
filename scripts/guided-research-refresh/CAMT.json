@@ -1,0 +1,85 @@
+{
+  "ticker": "CAMT",
+  "mode": "refresh",
+  "snapshotId": "CAMT-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.36,
+    "targetMargin": 0.26,
+    "tax": 0.23,
+    "salesCapital": 1.43,
+    "wacc": 0.1125,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Advanced packaging and high-bandwidth memory support demand for Camtek's inspection and metrology systems. The case raises first-year growth as shipments accelerate and allows for working capital, concentrated demand, and equipment cycles.",
+  "summaryZh": "先进封装和高带宽存储器支撑市场对Camtek检测和量测设备的需求。随着出货加快，基准情景上调首年增速，同时考虑营运资本占用、需求集中和设备行业周期。",
+  "rationale": {
+    "growth": "September 2026 quarter sales grew 28.0% and the October update set an initial FY2027 outlook above $800m. That supports 36% year-one growth to about $740m on the new TTM base.",
+    "targetMargin": "A 26% mature margin is close to FY2025's 25.8%. Higher throughput across new inspection products can recover scale benefits from September 2026 TTM's 23.2%, even with ongoing R&D.",
+    "tax": "A 23% marginal rate assumes Camtek's Israeli incentives and international mix become less favorable as it scales. The September 2026 TTM's 14.5% effective rate reflects the current tax mix.",
+    "salesCapital": "At 1.43×, each dollar of new sales requires substantial funding for receivables, inventory and spare parts. The model allows for equipment assembly and qualification without wafer fabrication.",
+    "wacc": "An 11.25% USD WACC allows for shipping exposure to China and other Asian markets, Israeli operating risk, and equipment cyclicality against a 5.06% December 1, 2026 Treasury reference.",
+    "terminalGrowth": "At 3% nominal USD growth, equipment replacements, service and rising inspection intensity sustain a modest expansion after the advanced-packaging capacity buildout matures.",
+    "terminalROIC": "Tool qualification and process-specific inspection know-how support 15% on new capital. Customer capex cycles, competing tools and rising investment limit the spread over WACC.",
+    "otherAssets": "Camtek's current deposits and its current and noncurrent marketable securities are in the filing bridge, so additional assets are zero.",
+    "otherClaims": "The filing bridge handles Camtek's convertible notes, leases and employee awards, so the case adds zero discretionary claims.",
+    "years": "The shared 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "截至2026年9月的季度收入同比增长28.0%，10月更新给出的2027财年初步收入展望超过8亿美元。这支撑首年在新基期上增长36%，收入达到约7.4亿美元。",
+    "targetMargin": "26%的成熟期营业利润率接近2025财年的25.8%。新型检测设备交付量增加可恢复规模效应，即使持续投入研发，利润率也有望高于截至2026年9月过去12个月的23.2%。",
+    "tax": "23%的边际税率假设，随着规模扩大，Camtek在以色列的税收优惠及跨国利润分布带来的税务优势将减弱。截至2026年9月过去12个月14.5%的实际税率反映当前的税务结构。",
+    "salesCapital": "新增销售与投入资本之比取1.43倍。每增加一美元收入，都需要为应收账款、库存和备件投入相当的资金。模型计入设备组装和认证所需投入，Camtek自身无需制造晶圆。",
+    "wacc": "以2026年12月1日5.06%的美国国债收益率为参考，11.25%的美元加权平均资本成本考虑对中国及其他亚洲市场的出货敞口、以色列运营风险和设备行业周期。",
+    "terminalGrowth": "先进封装产能扩张进入成熟阶段后，设备更换、服务以及检测需求密度提升仍可支撑温和增长，美元名义增速取3%。",
+    "terminalROIC": "设备认证和针对特定工艺积累的检测技术支撑15%的新增资本回报率。客户资本开支周期、竞争设备和投入增加限制了相对资本成本的超额回报。",
+    "otherAssets": "基于申报数据的股权价值测算已计入Camtek的短期存款及流动和非流动有价证券，因此额外资产取零。",
+    "otherClaims": "基于申报数据的股权价值测算已涵盖Camtek的可转换票据、租赁及员工股权奖励，因此额外索偿取零。",
+    "years": "统一采用10年预测期，便于比较各公司的引导估值情景。"
+  },
+  "sourceIds": ["CAMT-ttm-filing", "CAMT-annual-filing"],
+  "newSources": {
+    "CAMT-refresh-2026-09-30-filing": {
+      "title": "Camtek 6-K for the period ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1109138/000117891326005000/zk2636329.htm",
+      "publishedAt": "2026-11-04"
+    },
+    "CAMT-refresh-2026-10-14-trading-update": {
+      "title": "Camtek October 14 update on preliminary Q3 results and initial 2027 outlook",
+      "url": "https://www.sec.gov/Archives/edgar/data/1109138/000117891326004767/zk2636225.htm",
+      "publishedAt": "2026-10-14"
+    },
+    "refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year par yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "refresh-implied-us-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "CAMT-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 544.32, "operatingIncome": 126.013, "operatingMargin": 0.2315053644914756},
+    {"snapshotId": "CAMT-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 509.019, "operatingIncome": 118.022, "operatingMargin": 0.2318616790335921},
+    {"snapshotId": "CAMT-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 496.072, "operatingIncome": 128.203, "operatingMargin": 0.2584362753793804}
+  ],
+  "changes": [
+    {"key": "growth", "from": 0.2726, "to": 0.36, "why": "Q3 sales growth accelerated to 28.0% year over year and the October outlook supports a higher twelve-month sales level on the September base."},
+    {"key": "wacc", "from": 0.1034, "to": 0.1125, "why": "The latest snapshot maps roughly 49% of sales to China by shipment geography. The December 4.62% U.S. equity premium and concentration support a higher flat WACC than the prior schedule average."},
+    {"key": "terminalROIC", "from": 0.18, "to": 0.15, "why": "Nine-month 2026 revenue grew 13.1% while EBIT fell 2.3% and R&D increased. Tool qualification supports a premium, tempered by recent operating leverage and the funding needs of the equipment cycle."},
+    {"key": "otherAssets", "from": 185.473, "to": 0, "why": "The September filing bridge already includes noncurrent marketable securities along with cash and current holdings."},
+    {"key": "normalizationDelta", "from": 19.413, "to": 0, "why": "Use reported September TTM operating income. The identified 2026 one-time tax item is below EBIT, and a recurring margin forecast is not a base-period adjustment."}
+  ],
+  "reviewNotes": "The October order intake spans multiple delivery periods. Year-one cash flow depends on collection and inventory as shipments rise. Shipment geography can differ from end demand. September fair value for the 2030 convertible is undisclosed and some award and lease inputs are carried from the annual filing."
+}

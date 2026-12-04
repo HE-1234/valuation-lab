@@ -61,11 +61,12 @@ test('base cases: only recorded untouched generic fallback drafts auto-upgrade w
  const mutations=[d=>d.assumptions.growth=.12,d=>d.notes.growth='My note',d=>d.quote.price=100,d=>d.waccWorksheet.beta=1.1,d=>d.normalizationDelta=100,d=>d.adjustmentReason='My reason',d=>d.reviewed.push(2),d=>d.modelReviewed=true,d=>d.cutoff='2026-10-16',d=>d.simulationConfig=simulationDefaults(defaults),d=>d.customAnalysis={memo:'keep'},d=>markDraftEdited(d,'growth'),d=>{d.notes.bad=42;}];
  for(const mutate of mutations){const changed=draftFor(company,raw);mutate(changed);assert.equal(isUntouchedGenericDraft(changed,company,raw),false);const kept=safeDraft(changed,company,raw,{baseCases});assert.notEqual(kept.assumptionProvenance.kind,'researched-base-case');assert.equal(kept.assumptions.growth,changed.assumptions.growth);}
 });
-test('base cases: reloading or new research revisions never silently replace a saved researched case',()=>{
+test('base cases: reloading or new research revisions never silently replace an edited researched case',()=>{
  const d=fresh();d.assumptions.growth=.123;d.notes.growth='My custom thesis';markDraftEdited(d,'growth');
  const v2=copy(baseCases);v2.version='test-v2';v2.companies.AAPL.assumptions.growth=.5;
  const kept=safeDraft(d,company,raw,{baseCases:v2});assert.equal(kept.assumptions.growth,.123);assert.equal(kept.assumptionProvenance.version,'test-v1');assert.deepEqual(kept.assumptionProvenance.rationale,d.assumptionProvenance.rationale);assert.deepEqual(kept.assumptionProvenance.sources,d.assumptionProvenance.sources);assert.equal(kept.assumptionProvenance.userEdited,true);assert.deepEqual(kept.notes,d.notes);
- assert.deepEqual(safeDraft(fresh(),company,raw,{baseCases:v2}).assumptions,assumptions);
+ // An unedited researched draft carries no judgment of yours, so it follows the refresh.
+ assert.equal(safeDraft(fresh(),company,raw,{baseCases:v2}).assumptions.growth,.5);
  // Even without the UI marker, a changed scalar is recognized during restore.
  const unmarked=fresh();unmarked.assumptions.growth=.22;assert.equal(safeDraft(unmarked,company,raw,{baseCases}).assumptionProvenance.userEdited,true);
 });
@@ -129,4 +130,25 @@ test('base cases: all current companies have source-matched researched cases wit
   assert.ok(accepted>0,c.ticker+' has at least one retained, date-valid researched case');
  }
  assert.ok(signatures.size>=56);assert.ok(supported>0);assert.equal(JSON.stringify(universe),before);
+});
+
+test('base cases: a tagged claim the bridge does not itemize (META settlement) reaches the bridge; other inherited balances stay zero',async()=>{
+ const {guidedAdditionalAmount}=await import('../dist/current-model.js');
+ const shipped=JSON.parse(fs.readFileSync(new URL('../dist/data/company-base-cases.json',import.meta.url)));
+ const meta=universe.companies.find(c=>c.ticker==='META'),metaRaw=meta.snapshots.find(s=>s.id===shipped.companies.META.snapshotId);
+ assert.deepEqual(shipped.companies.META.bridgeAdditions,['otherClaims']);
+ const c=researchCaseFor(shipped,meta,metaRaw);assert.equal(c.assumptions.otherClaims,9890);
+ const d=draftFor(meta,metaRaw,{baseCases:shipped});
+ assert.deepEqual(d.assumptionProvenance.bridgeAdditions,['otherClaims']);
+ assert.equal(guidedAdditionalAmount(d,'otherClaims'),9890);assert.equal(guidedAdditionalAmount(d,'otherAssets'),0);
+ const restored=safeDraft(copy(d),meta,metaRaw,{baseCases:shipped});assert.equal(guidedAdditionalAmount(restored,'otherClaims'),9890);
+ const plain=copy(d);delete plain.assumptionProvenance.bridgeAdditions;assert.equal(guidedAdditionalAmount(plain,'otherClaims'),0);
+});
+
+test('base cases: an unedited researched draft follows a newer research library; an edited one is kept',()=>{
+ const saved=copy(fresh()),newer=copy(baseCases);newer.version='test-v2';newer.companies.AAPL.assumptions={...assumptions,growth:.07};
+ const same=safeDraft(copy(saved),company,raw,{baseCases});assert.deepEqual(same.assumptions,assumptions);assert.equal(same.assumptionProvenance.version,'test-v1');
+ const upgraded=safeDraft(copy(saved),company,raw,{baseCases:newer});assert.equal(upgraded.assumptions.growth,.07);assert.equal(upgraded.assumptionProvenance.version,'test-v2');assert.equal(upgraded.assumptionProvenance.selection,'untouched-upgrade');
+ const edited=copy(saved);edited.assumptions.growth=.05;markDraftEdited(edited,'growth');
+ const kept=safeDraft(edited,company,raw,{baseCases:newer});assert.equal(kept.assumptions.growth,.05);assert.equal(kept.assumptionProvenance.version,'test-v1');
 });

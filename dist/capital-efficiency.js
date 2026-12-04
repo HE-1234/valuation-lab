@@ -8,7 +8,17 @@ const fields=['earlyEndYear','laterSalesCapital','fadeStartYear','terminalYear']
 // one by one; capital intensity then fades to the terminal-consistent level.
 export const YEARLY_CAPITAL_PATH_VERSION=2;
 export const MAX_YEARLY_CAPITAL_YEARS=15;
+export const MAX_DIRECT_REINVESTMENT_YEARS=30;
 export const isYearlyCapitalPath=p=>p?.version===YEARLY_CAPITAL_PATH_VERSION;
+export const isDirectCapitalPath=p=>p?.mode==='direct';
+function directCapitalIssues(path){
+ const errors=[],amounts=path.yearlyReinvestment;
+ if(path.enabled!==true||Object.keys(path).some(k=>!['enabled','mode','yearlyReinvestment','terminalYear'].includes(k)))errors.push('Choose a valid yearly reinvestment path.');
+ if(!Array.isArray(amounts)||amounts.length<1||amounts.length>MAX_DIRECT_REINVESTMENT_YEARS)errors.push('Set between 1 and 30 yearly reinvestment amounts.');
+ else Array.from(amounts).forEach((amount,i)=>{if(!finite(amount))errors.push(`Year ${i+1} reinvestment must be a finite amount.`);});
+ if(path.terminalYear!==undefined&&(!Number.isInteger(path.terminalYear)||path.terminalYear<1||path.terminalYear>30))errors.push('Choose a whole terminal year from 1 to 30.');
+ return errors;
+}
 function yearlyCapitalIssues(path){
  const errors=[],r=path.yearlySalesCapital;
  if(Object.keys(path).some(k=>!['enabled','version','yearlySalesCapital','terminalYear','inputText'].includes(k)))errors.push('The capital-efficiency path contains unsupported fields.');
@@ -23,6 +33,7 @@ export function capitalPathDefaults(draft){
 }
 export function capitalPathIssues(path){
  if(path===undefined||object(path)&&path.enabled===false)return [];
+ if(object(path)&&isDirectCapitalPath(path))return directCapitalIssues(path);
  if(object(path)&&path.enabled===true&&isYearlyCapitalPath(path))return yearlyCapitalIssues(path);
  if(!object(path)||path.enabled!==true||path.version!==1)return ['Choose a valid optional early/later capital-efficiency path.'];
  const errors=[];
@@ -85,17 +96,19 @@ function anchorIssue(anchor,date,currency){
  if(!object(anchor)||anchor.verified!==true||anchor.basis!=='adjusted-operating-invested-capital'||!finite(anchor.value)||anchor.value<=0||!/^https?:\/\//.test(anchor.sourceUrl||'')||!validDate(date)||anchor.date!==date||!currency||anchor.currency!==currency)return 'Annual ROIC is unavailable: opening invested capital must be positive, source-verified, adjusted consistently with operating earnings and investment, and match the forecast anchor date and currency.';
  return null;
 }
-export function capitalEfficiencyDiagnostics({rows=[],annualPath,defaultSalesCapital,anchorRevenue,anchorDate,currency,investedCapitalAnchor}={}){
+export function capitalEfficiencyDiagnostics({rows=[],annualPath,defaultSalesCapital,directReinvestment,anchorRevenue,anchorDate,currency,investedCapitalAnchor}={}){
  const issue=anchorIssue(investedCapitalAnchor,anchorDate,currency);
  let capital=issue?null:investedCapitalAnchor.value,previousRevenue=anchorRevenue;
  const diagnostics=rows.map((row,i)=>{
   const delta=finite(row.revenue)&&finite(previousRevenue)?row.revenue-previousRevenue:null;
   previousRevenue=row.revenue;
   const supplied=annualPath?.[i]?.salesCapital??defaultSalesCapital;
-  const ratio=finite(supplied)&&supplied>0?supplied:finite(delta)&&delta>0&&finite(row.reinvestment)&&row.reinvestment>0?delta/row.reinvestment:null;
-  const salesCapital=finite(ratio)&&ratio>0?ratio:null;
+  const direct=directReinvestment?.[i]!=null;
+  const ratio=direct?row.impliedSalesCapital:
+   finite(supplied)&&supplied>0?supplied:finite(delta)&&delta>0&&finite(row.reinvestment)&&row.reinvestment>0?delta/row.reinvestment:null;
+  const salesCapital=finite(ratio)&&(direct||ratio>0)?ratio:null;
   const afterTaxOperatingMargin=finite(row.nopat)&&finite(row.revenue)&&row.revenue>0?row.nopat/row.revenue:null;
-  const candidate=salesCapital!==null&&finite(afterTaxOperatingMargin)?salesCapital*afterTaxOperatingMargin:null;
+  const candidate=salesCapital>0&&finite(afterTaxOperatingMargin)?salesCapital*afterTaxOperatingMargin:null;
   const marginalReturnProxy=finite(candidate)?candidate:null,wacc=finite(row.wacc)?row.wacc:null;
   const beginningInvestedCapital=capital;
   const nextCapital=finite(capital)&&finite(row.reinvestment)?capital+row.reinvestment:null;

@@ -1,0 +1,81 @@
+{
+  "ticker": "NFLX",
+  "mode": "refresh",
+  "snapshotId": "NFLX-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.115,
+    "targetMargin": 0.35,
+    "tax": 0.21,
+    "salesCapital": 1.56,
+    "wacc": 0.095,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "Use reported TTM operating income. The Warner Bros. Discovery termination fee was recorded below operating income.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000212/nflx-20260630.htm"
+  },
+  "summary": "Subscription pricing and advertising support low-double-digit growth, with worldwide distribution spreading the cost of content across more revenue. Cash spending to keep the library fresh remains central to the valuation.",
+  "summaryZh": "订阅提价和广告业务支撑略高于 10% 的增长，全球发行让更多收入共同分担内容成本。持续更新片库所需的现金支出仍是估值的关键。",
+  "rationale": {
+    "growth": "Q3 2026 sales rose 11.8% year on year. Pricing and ad monetization support 11.5% on the $49.73bn September TTM base as the subscriber base matures.",
+    "targetMargin": "Distribution scale and ad revenue help spread content costs. The TTM EBIT margin reached 31.3% in Sep 2026 versus 29.5% in FY2025, supporting a 35% mature margin.",
+    "tax": "Use the 21% US federal marginal rate on mature earnings. The 16.6% effective rate in the TTM to Sep 2026 reflects the current tax mix and period-specific items.",
+    "salesCapital": "Global reuse of content supports 1.56x incremental sales per dollar reinvested. Upfront production and licensing cash still absorb capital even when physical capex is modest.",
+    "wacc": "A 5.06% Treasury yield, 4.62% US equity premium and an entertainment beta near 1.0 support a 9.5% hurdle after allowing for modest debt funding.",
+    "terminalGrowth": "Use 2.5% nominal USD growth as streaming matures. Pricing and incremental ad revenue can sustain modest gains below the 5.06% USD risk-free ceiling.",
+    "terminalROIC": "A 15% mature return reflects the ability to monetize a library across a global audience. Competition for attention and recurring spending on new titles limit that advantage.",
+    "otherAssets": "Add $0m. The bridge covers cash, marketable securities and sourced holdings, and the September filing extract gives no separate value for noncurrent investments.",
+    "otherClaims": "Add $0m because the bridge covers debt, leases, options and unvested awards. The reinvestment case already allows for cash spending on content obligations.",
+    "years": "Use the common 10-year forecast horizon for comparable cases."
+  },
+  "rationaleZh": {
+    "growth": "2026 年第三季度收入同比增长 11.8%。随着订阅用户规模逐步趋于成熟，提价和广告变现仍支持在截至 9 月的过去十二个月 497.3 亿美元收入基础上实现 11.5% 的增长。",
+    "targetMargin": "发行规模和广告收入有助于摊薄内容成本。截至 2026 年 9 月的过去十二个月营业利润率为 31.3%，高于 2025 财年的 29.5%，支撑 35% 的成熟期目标。",
+    "tax": "成熟期利润采用 21% 的美国联邦边际税率。截至 2026 年 9 月的过去十二个月有效税率为 16.6%，反映当期税务结构和特定项目。",
+    "salesCapital": "同一内容可面向全球观众发行，支撑 1.56 倍的增量销售资本比。即使实体资本支出不高，前期制作和授权费用仍会占用资金。",
+    "wacc": "美国国债收益率为 5.06%，美国股权风险溢价为 4.62%，娱乐行业贝塔约为 1.0。考虑适度的债务融资后，资本成本设为 9.5%。",
+    "terminalGrowth": "流媒体业务进入成熟期后，采用以美元计的 2.5% 名义增长率。提价和新增广告收入可延续温和增长，且低于 5.06% 的美元无风险利率上限。",
+    "terminalROIC": "15% 的成熟期新增资本回报率体现了面向全球观众变现片库的能力。争夺用户注意力的竞争和持续投入新内容的成本会限制这一优势。",
+    "otherAssets": "额外资产计 0 百万美元。权益价值计算已纳入现金、有价证券和有据可查的对外股权投资，9 月申报资料摘要未单独列出非流动投资的金额。",
+    "otherClaims": "额外索偿计 0 百万美元，因为权益价值计算已涵盖债务、租赁、期权和未归属股权奖励。再投资假设已考虑履行内容付款义务所需的现金支出。",
+    "years": "采用统一的 10 年显式预测期，便于比较各公司。"
+  },
+  "sourceIds": ["NFLX-annual-filing", "NFLX-ttm-filing"],
+  "newSources": {
+    "NFLX-10q-2026-09-30": {
+      "title": "Netflix, Inc. 10-Q for the period ended 2026-09-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm",
+      "publishedAt": "2026-10-21"
+    },
+    "usd-treasury-10y-2026-12-01": {
+      "title": "US Treasury 10-year nominal USD yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-us-erp-2026-12-01": {
+      "title": "Damodaran implied US equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-global-industry-betas-2026-01-05": {
+      "title": "Damodaran global industry betas, January 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaGlobal.xls",
+      "publishedAt": "2026-01-05"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "NFLX-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 49734.633, "operatingIncome": 15564.87, "operatingMargin": 0.3129583765099864},
+    {"snapshotId": "NFLX-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 48370.764, "operatingIncome": 14354.517, "operatingMargin": 0.2967601876207702},
+    {"snapshotId": "NFLX-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 45183.036, "operatingIncome": 13326.603, "operatingMargin": 0.2949470460550725}
+  ],
+  "changes": [
+    {"key": "wacc", "from": 0.09, "to": 0.095, "why": "The December 1 USD yield and equity premium, applied to an entertainment beta near 1.0, support a modest increase after allowing for a small debt weight."}
+  ],
+  "reviewNotes": "The September rebase implies $55.45bn in year-one revenue. Check content payment timing and the unquantified noncurrent investment and award exposures. Reported cash includes the Warner Bros. Discovery fee, which also complicates interpreting the starting effective tax rate."
+}

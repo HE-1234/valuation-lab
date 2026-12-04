@@ -1,0 +1,77 @@
+{
+  "ticker": "BAM",
+  "mode": "refresh",
+  "snapshotId": "BAM-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.12,
+    "targetMargin": 0.58,
+    "tax": 0.2,
+    "salesCapital": 3,
+    "wacc": 0.095,
+    "terminalGrowth": 0.03,
+    "terminalROIC": 0.15,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Growth centers on deploying more fee-bearing capital across Brookfield's alternative investment strategies. The September 2026 case uses consolidated revenue and operating income, including consolidated fund activity.",
+  "summaryZh": "增长主要来自在布鲁克菲尔德的另类投资策略中投放更多可收取管理费的资金。2026年9月案例采用合并收入及营业利润，其中包含纳入合并范围的基金业务。",
+  "rationale": {
+    "growth": "Use 12% on the September 2026 consolidated TTM base as new fundraising and deployments earn fees. The larger base and variable fund activity temper extrapolation from FY2025 revenue growth of 21.0%.",
+    "targetMargin": "Use 58% on consolidated revenue, near FY2024’s 58.3% and below the September 2026 TTM’s 61.3%. This allows for variation in fund contributions and the costs of scaling the platform.",
+    "tax": "Use a 20% marginal rate for recurring global profits across Brookfield's entities. It allows for higher taxes on new earnings than the 14.4% consolidated effective rate in the September 2026 TTM.",
+    "salesCapital": "Use 3× because new third-party commitments grow the fee base with limited direct capital from BAM. The ratio also allows for co-investment as the platform grows.",
+    "wacc": "Use 9.5% with the December 2026 USD yield and equity premium. Recurring fees temper sensitivity, and fundraising cycles, realization timing and overseas exposure add risk.",
+    "terminalGrowth": "Recurring fees on a growing pool of alternative assets support 3% nominal growth at scale as fundraising share gains fade, below the December 2026 USD risk-free reference of 5.06%.",
+    "terminalROIC": "Long-duration mandates and a broad origination network support a 15% return on new consolidated capital. Fund investment and co-investment commitments temper the fee franchise's premium returns.",
+    "otherAssets": "The filing-based bridge captures identified cash and qualifying investments, including the disclosed deployable cash proxy for the September 2026 snapshot.",
+    "otherClaims": "The filing-based bridge handles mapped borrowings, minority interests and employee options, while Brookfield Corporation's ordinary ownership is part of the common share base.",
+    "years": "Ten years is the common forecast horizon for comparing Guided cases."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年9月的过去12个月合并收入为基数，按新增募资和资金投放带来的费用收入，首年增长采用12%。基数扩大且基金业务存在波动，因此对2025财年21.0%的收入增速作保守外推。",
+    "targetMargin": "合并营业利润率采用58%，接近2024财年的58.3%，低于截至2026年9月的过去12个月的61.3%，以反映基金利润贡献的波动及平台扩张成本。",
+    "tax": "对布鲁克菲尔德各经营主体的全球经常性利润采用20%的边际税率。新增利润的税负可能高于截至2026年9月的过去12个月14.4%的合并实际税率。",
+    "salesCapital": "采用3倍的增量营收资本比。新增第三方认缴资金可扩大费用收入基础，BAM所需直接出资有限，同时仍为平台扩张所需的跟投预留资本。",
+    "wacc": "参考2026年12月美元国债收益率和股票风险溢价，采用9.5%。经常性管理费能缓冲波动，募资周期、投资退出时点及境外业务带来额外风险。",
+    "terminalGrowth": "募资份额的提升放缓后，随着另类资产规模扩大，经常性管理费可支撑3%的名义增长，低于2026年12月美元无风险利率参考值5.06%。",
+    "terminalROIC": "长期委托管理协议和广泛的项目获取网络可支撑15%的新增合并资本回报率。基金投资及跟投承诺会压低收费业务的超额回报。",
+    "otherAssets": "基于财报的股权价值桥接已计入可识别的现金及符合条件的投资，包括2026年9月基准采用的已披露可动用现金代理值。",
+    "otherClaims": "基于财报的股权价值桥接已处理识别出的借款、少数股东权益和员工期权。Brookfield Corporation持有的普通股已计入普通股股数。",
+    "years": "统一采用10年预测期，便于比较各个引导估值案例。"
+  },
+  "sourceIds": ["guided-addition-BAM-annual", "guided-addition-BAM-ttm"],
+  "newSources": {
+    "guided-refresh-bam-2026-09-30": {
+      "title": "Brookfield Asset Management Ltd. 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1937926/000162828026071827/bam-20260930.htm",
+      "publishedAt": "2026-11-09"
+    },
+    "guided-refresh-us-treasury-2026-12-01": {
+      "title": "U.S. Treasury daily par yields, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "guided-refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran mature implied equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "BAM-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 6634, "operatingIncome": 4066, "operatingMargin": 0.612903226},
+    {"snapshotId": "BAM-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 5737, "operatingIncome": 3532, "operatingMargin": 0.61565278},
+    {"snapshotId": "BAM-CURRENT-2025-12-31", "periodEnd": "2025-12-31", "revenue": 4817, "operatingIncome": 2888, "operatingMargin": 0.599543284}
+  ],
+  "changes": [
+    {"key": "targetMargin", "from": 0.54, "to": 0.58, "why": "The older target used attributable owner earnings over fee revenue. The September Guided base uses consolidated statements, with margins of 61.3% in the latest TTM and 58.3% to 62.3% in FY2023–FY2025."},
+    {"key": "terminalROIC", "from": 0.25, "to": 0.15, "why": "The June target described marginal common-equity returns for the attributable fee business. The September consolidated base includes fund activity and a wider capital base. Use a smaller return premium over the cost of capital."}
+  ],
+  "reviewNotes": "The September snapshot lacks the dated fee-business owner-earnings reconciliation used for June. This case uses the consolidated Guided basis, so check the allocation of consolidated fund cash, borrowings, investments and minority interests before comparing per-share results across snapshots. The 3× reinvestment assumption is a fee-business judgment with no comparable consolidated incremental-capital series."
+}

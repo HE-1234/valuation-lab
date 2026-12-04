@@ -1,0 +1,89 @@
+{
+  "ticker": "AAOI",
+  "mode": "refresh",
+  "snapshotId": "AAOI-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.6,
+    "targetMargin": 0.12,
+    "tax": 0.25,
+    "salesCapital": 0.8,
+    "wacc": 0.135,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.1,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {
+    "normalizationDelta": 0,
+    "adjustmentReason": "",
+    "adjustmentSource": ""
+  },
+  "summary": "Data-center transceiver shipments lifted Applied Optoelectronics' September sales base and narrowed its operating loss. The turnaround still hinges on customer qualification, manufacturing yields and financing the buildout.",
+  "summaryZh": "数据中心光收发模块出货增加，提高了 Applied Optoelectronics 截至 9 月的收入基数，也缩小了营业亏损。能否扭亏仍取决于客户认证、生产良率和扩产资金。",
+  "rationale": {
+    "growth": "Revenue rose 90.7% in the first nine months of 2026. The 60% year-one rate lets qualified high-speed modules drive further volume on the larger September TTM base, with room for ramp delays.",
+    "targetMargin": "The TTM GAAP operating loss narrowed from 11.3% of sales in June 2026 to 6.8% in September. A 12% mature margin requires higher factory utilization and a richer transceiver mix.",
+    "tax": "25% reflects marginal cash taxes once U.S. and Asian manufacturing operations earn sustained profits. Recent losses give little evidence for a durable reduction in the cash tax rate.",
+    "salesCapital": "1.25 dollars of net reinvestment per dollar of added sales allows for factory tooling and working capital. The FY2025 incremental book-capital ratio of 0.56x makes even 0.8x an execution assumption.",
+    "wacc": "13.5% keeps a material premium over December USD market references for dependence on a few buyers, uncertain yields during capacity expansion and the need to raise capital.",
+    "terminalGrowth": "2.5% reflects recurring upgrades and replacement demand for mature optical modules. Lower selling prices over each product cycle absorb part of the unit growth.",
+    "terminalROIC": "10% allows returns to recover once new lines are utilized. Buyer bargaining power and recurring tooling costs can leave mature returns below the riskier buildout's cost of capital.",
+    "otherAssets": "The equity bridge covers cash, marketable securities and cross-holdings, so the case uses zero additional assets.",
+    "otherClaims": "The equity bridge covers debt, leases, convertibles, minority and preferred interests, employee awards and a separate value for the vested customer warrant.",
+    "years": "Ten years is the common forecast horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "2026 年前九个月收入增长 90.7%。以截至 9 月的过去 12 个月较高收入为基期，首年 60% 的增长率反映已通过认证的高速模块出货增加，也给产能爬坡延迟留出余地。",
+    "targetMargin": "过去 12 个月 GAAP 营业亏损占收入的比例从截至 2026 年 6 月的 11.3% 降至截至 9 月的 6.8%。实现 12% 的成熟期利润率，需要提高工厂利用率并增加高利润光收发模块的占比。",
+    "tax": "25% 反映美国和亚洲制造业务实现持续盈利后的边际现金税负。近期亏损难以证明未来能长期享受较低的现金税率。",
+    "salesCapital": "每增加 1 美元收入需要 1.25 美元净再投资，用于生产设备和营运资金。2025 财年按账面资本估算的增量比率为 0.56 倍，实现 0.8 倍仍有赖于扩产顺利。",
+    "wacc": "相对于 12 月的美元市场参考值，13.5% 保留较大的风险补偿，反映客户集中、扩产期间良率不确定以及后续融资需求。",
+    "terminalGrowth": "2.5% 反映成熟光模块持续升级及更换带来的需求。每一代产品周期内的降价会抵消部分销量增长。",
+    "terminalROIC": "新产线利用率提高后，资本回报率可恢复至 10%。客户议价能力和持续的设备投入，可能使成熟期回报低于扩产阶段较高的资本成本。",
+    "otherAssets": "股权价值桥接已涵盖现金、有价证券和对外股权投资，因此额外资产设为零。",
+    "otherClaims": "股权价值桥接已涵盖债务、租赁、可转换债券、少数股东权益、优先股和员工股权奖励，并单独计入已归属客户认股权证的价值。",
+    "years": "统一采用十年预测期，便于比较各家公司。"
+  },
+  "sourceIds": [
+    "AAOI-filing",
+    "AAOI-annual-filing",
+    "AAOI-release"
+  ],
+  "newSources": {
+    "AAOI-2026-09-30-10q": {
+      "title": "Applied Optoelectronics, Inc. Form 10-Q for the quarter ended September 30, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm",
+      "publishedAt": "2026-11-05"
+    },
+    "refresh-usd-treasury-2026-12-01": {
+      "title": "U.S. Treasury 10-year nominal yield, December 1, 2026",
+      "url": "https://home.treasury.gov/api/rates/daily_treasury_yield_curve/current.json",
+      "publishedAt": "2026-12-01"
+    },
+    "refresh-damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {
+      "snapshotId": "AAOI-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 747.216,
+      "operatingIncome": -50.661,
+      "operatingMargin": -0.06779967238388901
+    },
+    {
+      "snapshotId": "AAOI-TTM-2026-06-30",
+      "periodEnd": "2026-06-30",
+      "revenue": 595.97,
+      "operatingIncome": -67.406,
+      "operatingMargin": -0.11310300854069837
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "The September TTM still shows an operating loss and lacks a mapped capex figure. Reconcile expansion funding, customer acceptance and contingent warrant vesting before relying on the smooth Guided path."
+}

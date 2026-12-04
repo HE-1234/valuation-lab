@@ -1,0 +1,85 @@
+{
+  "ticker": "UMC",
+  "mode": "refresh",
+  "snapshotId": "UMC-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.1219,
+    "targetMargin": 0.25,
+    "tax": 0.22,
+    "salesCapital": 1.5,
+    "wacc": 0.105,
+    "terminalGrowth": 0.014,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "otherAssets": 0,
+    "otherClaims": 0
+  },
+  "normalization": {"normalizationDelta": 0, "adjustmentReason": "", "adjustmentSource": ""},
+  "summary": "UMC’s foundry recovery supports year-one revenue near NT$300B, with a margin recovery from reported September 2026 TTM EBIT. Planned fab spending raises reinvestment, and the TWD risk-free rate limits perpetual growth.",
+  "summaryZh": "联电的晶圆代工业务复苏支撑首年营收接近3000亿新台币，营业利润率有望在截至2026年9月过去12个月的报告水平上继续回升。晶圆厂扩产计划提高了再投资需求，新台币无风险利率则限制了永续增长率。",
+  "rationale": {
+    "growth": "12.19% on the September 2026 TTM base takes year-one sales to NT$298.2B, near the prior detailed NT$300B case. Nine-month revenue grew 16.1% year over year as foundry demand recovered.",
+    "targetMargin": "25% assumes higher fab utilization spreads fixed costs as specialty process demand recovers. September 2026 TTM EBIT margin was 21.5%, and FY2023 reached 26.0%.",
+    "tax": "22% allows for Taiwan tax and higher future group taxes as Singapore tax-sparing benefits phase out. The 12.9% September 2026 TTM effective rate reflects the current profit and tax mix.",
+    "salesCapital": "1.5x allows more year-one net investment for the Singapore and Tainan fab expansions. It allows existing fabs to absorb some extra wafer volume and accounts for substantial gross equipment spend.",
+    "wacc": "10.5% allows for semiconductor cyclicality and Taiwan exposure on top of the low nominal TWD risk-free rate. The December 2026 references imply about 1.45% risk-free and 0.74% Taiwan country risk premium.",
+    "terminalGrowth": "1.4% allows modest nominal growth in mature-node wafer demand, below the 1.45% December 2026 TWD risk-free rate after removing sovereign default spread.",
+    "terminalROIC": "12% is close to the 10.5% WACC. Specialty process qualifications and established customer programs can support a small spread, while replacement fab investment and capacity competition limit it.",
+    "otherAssets": "Guided’s equity bridge already includes UMC’s mapped cash, marketable securities and quoted and unquoted cross-holdings.",
+    "otherClaims": "Guided’s equity bridge already accounts for mapped debt, leases, convertibles, minority interests and employee awards, and the June dividend was paid before September.",
+    "years": "Ten years is the common horizon for comparing companies."
+  },
+  "rationaleZh": {
+    "growth": "以截至2026年9月过去12个月的营收为基数，首年增长12.19%对应2982亿新台币，接近此前逐年模型的3000亿新台币。随着晶圆代工需求复苏，前九个月营收同比增长16.1%。",
+    "targetMargin": "25%假设特色制程需求回升，晶圆厂利用率提高，从而摊薄固定成本。截至2026年9月过去12个月的营业利润率为21.5%，2023财年曾达到26.0%。",
+    "tax": "22%计入台湾税负，以及新加坡税收饶让优惠逐步退出后集团税负可能上升的影响。截至2026年9月过去12个月12.9%的有效税率反映了当期利润和税务构成。",
+    "salesCapital": "1.5倍为新加坡和台南晶圆厂扩建预留了更多首年净投资。现有晶圆厂能消化部分新增晶圆产量，同时设备总投入仍然可观。",
+    "wacc": "10.5%的资本成本在较低的新台币名义无风险利率之上，计入半导体周期和台湾地区风险。2026年12月的参考数据对应约1.45%的无风险利率和0.74%的台湾地区风险溢价。",
+    "terminalGrowth": "1.4%反映成熟制程晶圆需求带来的温和名义增长，低于2026年12月剔除主权违约利差后约1.45%的新台币无风险利率。",
+    "terminalROIC": "12%的终值资本回报率接近10.5%的资本成本。特色制程认证和稳定的客户项目可支撑一定的超额回报，但晶圆厂更新投资和产能竞争会限制回报空间。",
+    "otherAssets": "Guided的股权价值调整已计入数据中列明的联电现金、可交易证券，以及对其他上市及非上市公司的持股。",
+    "otherClaims": "Guided的股权价值调整已计入数据中列明的债务、租赁、可转换债券、少数股东权益和员工股权奖励，6月底应付的股息也已在9月前支付。",
+    "years": "10年是用于比较不同公司的统一预测期。"
+  },
+  "sourceIds": ["UMC-annual-filing", "UMC-ttm-filing"],
+  "newSources": {
+    "UMC-2026-09-30-filing": {
+      "title": "United Microelectronics Corporation September 2026 consolidated interim financial statements, Form 6-K exhibit",
+      "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526435003/umc-ex99_1.htm",
+      "publishedAt": "2026-10-28"
+    },
+    "UMC-2026-07-29-expansion": {
+      "title": "United Microelectronics Corporation July 2026 board announcements, Form 6-K exhibit",
+      "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526322027/umc-ex99.htm",
+      "publishedAt": "2026-07-29"
+    },
+    "tpex-2026-12-01": {
+      "title": "Taipei Exchange benchmark TWD government bond yield curve, December 1, 2026",
+      "url": "https://www.tpex.org.tw/storage/bond_zone/tradeinfo/govbond/2026/202612/Curve.20261201-E.xls",
+      "publishedAt": "2026-12-01"
+    },
+    "damodaran-country-risk-2026-07-01": {
+      "title": "Damodaran country risk premiums and sovereign default spreads, July 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+      "publishedAt": "2026-07-01"
+    },
+    "damodaran-erp-2026-12-01": {
+      "title": "Damodaran implied U.S. equity risk premium, December 1, 2026",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm",
+      "publishedAt": "2026-12-01"
+    }
+  },
+  "reportedAnchors": [
+    {"snapshotId": "UMC-TTM-2026-09-30", "periodEnd": "2026-09-30", "revenue": 265819.226, "operatingIncome": 57094.373, "operatingMargin": 0.21478646920746053},
+    {"snapshotId": "UMC-TTM-2026-06-30", "periodEnd": "2026-06-30", "revenue": 250707.149, "operatingIncome": 49569.476, "operatingMargin": 0.19771863785184682}
+  ],
+  "changes": [
+    {"key": "salesCapital", "from": 2.03, "to": 1.5, "why": "On the September TTM base at 12.19% growth, this lifts modeled year-one net reinvestment from about NT$16.0B to NT$21.6B. That is closer to the detailed NT$27.1B expansion-year estimate, with some allowance for later moderation in spending."},
+    {"key": "terminalGrowth", "from": 0.025, "to": 0.014, "why": "The December 1 TWD sovereign yield of 1.93% less the 0.4772 percentage-point default spread gives a nominal TWD risk-free ceiling of about 1.453%."},
+    {"key": "otherAssets", "from": 146846.985, "to": 0, "why": "The September filing now maps noncurrent marketable securities and quoted and unquoted cross-holdings. Remove the old asset add-on to avoid overlap with the loaded bridge."},
+    {"key": "otherClaims", "from": 32708.215, "to": 0, "why": "The June extra claim was mainly the then-unpaid dividend, which has been paid. The standard bridge already handles minority interests, and the September filing inputs already carry the separate NT$45.6M convertible derivative liability."},
+    {"key": "normalizationDelta", "from": 8093.168, "to": 0, "why": "The prior uplift aimed for a modeled 23% starting margin from the June data. The September TTM starts at reported EBIT, with no specific operating one-off identified in the local filing facts."}
+  ],
+  "reviewNotes": "The expansion budget is phased and tied to customer commitments, so cash capex can differ materially from the constant sales-to-capital path. Verify the September listed investment marks and convertible valuation before relying on the equity bridge."
+}

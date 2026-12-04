@@ -1,0 +1,66 @@
+{
+  "ticker": "META",
+  "mode": "reasons-only",
+  "snapshotId": "META-TTM-2026-09-30",
+  "asOf": "2026-12-03",
+  "assumptions": {
+    "growth": 0.2,
+    "targetMargin": 0.35,
+    "tax": 0.2,
+    "salesCapital": 0.5,
+    "wacc": 0.1,
+    "terminalGrowth": 0.025,
+    "terminalROIC": 0.12,
+    "years": 10,
+    "otherClaims": 9890,
+    "otherAssets": 32624
+  },
+  "normalization": {
+    "normalizationDelta": 9890,
+    "adjustmentReason": "Add back only the separately identified $9,890m Q3 legal settlement charge to starting EBIT. Reported GAAP EBIT remains unchanged; other legal, severance, AI and Reality Labs costs remain expenses.",
+    "adjustmentSource": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm"
+  },
+  "summary": "AI improves ad ranking and monetization, while infrastructure and Reality Labs spending absorb part of the operating gains. The case normalizes the Q3 settlement charge in EBIT and estimates the remaining obligation in the equity bridge.",
+  "summaryZh": "人工智能改善广告排序和变现，基础设施与Reality Labs支出消耗部分经营收益。案例在营业利润中剔除第三季度和解费用，并在股权价值调整中估算剩余付款义务。",
+  "rationale": {
+    "growth": "Better ad ranking and engagement support 20% year-one growth. Q3 2026 revenue grew 26%, and the case allows for growth to slow as the ad business scales.",
+    "targetMargin": "A 35% mature EBIT margin gives back part of the 37.0% normalized margin in the TTM to Sep 2026 as AI depreciation, R&D and Reality Labs costs absorb ad profits.",
+    "tax": "20% assumes some tax benefits persist while allowing the long-run marginal rate to rise above management's 15–17% outlook for the rest of 2026 as temporary benefits unwind.",
+    "salesCapital": "At 0.5x, each $1 of added sales needs $2 of net reinvestment. Meta is adding AI data centers and leased capacity ahead of the ad revenue that the infrastructure can support.",
+    "wacc": "The 10% USD WACC uses a 1.2 beta and 10% debt weight. Cyclical ad demand, privacy regulation and a larger infrastructure build raise the return investors require.",
+    "terminalGrowth": "2.5% nominal USD growth reflects ad pricing and modest monetization gains after audience growth slows and Meta's share of digital advertising matures.",
+    "terminalROIC": "12% allows a modest premium over 10% WACC because Meta's audience and ad measurement tools reinforce each other. Ongoing infrastructure spending limits returns on new capital.",
+    "otherAssets": "The Q3 2026 release anchors the $32,624m nonmarketable equity balance in the legacy case. The current equity bridge already maps that balance to cross-holdings.",
+    "otherClaims": "The Q3 2026 settlement expense anchors the $9,890m reserve proxy, deducted once from equity value. The release leaves the actual unpaid balance and payment timing unresolved.",
+    "years": "A common 10-year forecast horizon makes Guided cases comparable."
+  },
+  "rationaleZh": {
+    "growth": "更精准的广告排序和更高的用户参与度支持首年增长20%。2026年第三季度营收增长26%，案例考虑了广告业务规模扩大后增速放缓的可能。",
+    "targetMargin": "截至2026年9月的过去12个月，正常化营业利润率为37.0%。人工智能基础设施折旧、研发和Reality Labs支出消耗部分广告利润，成熟期利润率因此设为35%。",
+    "tax": "20%假设部分税收优惠会持续。随着临时优惠退出，长期边际税率将高于管理层对2026年剩余时间给出的15%至17%展望。",
+    "salesCapital": "按0.5倍计算，每增加1美元销售额需要2美元净再投资。Meta需要先建设人工智能数据中心并扩充租赁算力，才能获得相关的广告收入。",
+    "wacc": "10%的美元加权平均资本成本采用1.2的贝塔系数和10%的债务权重。广告需求的周期性、隐私监管和更大规模的基础设施投资提高了投资者要求的回报。",
+    "terminalGrowth": "用户增长放缓、Meta的数字广告市场份额趋稳后，2.5%的美元名义永续增长率主要来自广告价格上涨和小幅变现改善。",
+    "terminalROIC": "Meta的用户规模与广告效果衡量工具相互促进，使12%的成熟期新增资本回报率略高于10%的加权平均资本成本。持续的基础设施投入限制了新增资本回报。",
+    "otherAssets": "2026年第三季度业绩公告为原案例的32,624百万美元非上市股权投资余额提供依据。当前股权价值调整已将该余额计入对外股权投资。",
+    "otherClaims": "以2026年第三季度和解费用为依据，用9,890百万美元估算和解准备金，并从股权价值中扣减一次。业绩公告未明确实际未付余额和付款时间。",
+    "years": "统一采用10年的预测期，便于比较不同的引导式估值案例。"
+  },
+  "sourceIds": [
+    "META-q3-release",
+    "META-filing",
+    "META-annual-filing"
+  ],
+  "newSources": {},
+  "reportedAnchors": [
+    {
+      "snapshotId": "META-TTM-2026-09-30",
+      "periodEnd": "2026-09-30",
+      "revenue": 241605,
+      "operatingIncome": 79380,
+      "operatingMargin": 0.3285528031290743
+    }
+  ],
+  "changes": [],
+  "reviewNotes": "Settlement cash timing, tax deductibility and amounts already paid remain uncertain. Confirm the $9,890m proxy is deducted once and reconcile the $32,624m legacy asset input with the identical cross-holdings balance in the current snapshot."
+}
